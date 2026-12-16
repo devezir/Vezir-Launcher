@@ -687,6 +687,9 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         // 10. Otomatik Yedekleme Tetikle
         OtomatikYedeklemeYoneticisi.kontrolEtVeYedekle(this);
 
+        // 10b. Mobil Ağ Modu Sistem Widget'larını Güncel Ağ Nesline Göre Tazele
+        AgModuWidgetTemelSaglayici.tumAgWidgetlariniGuncelle(this);
+
         // 11. Değişiklik Tespiti ve Akıllı Yenileme (Performans Darboğazı ve Donmayı Önleme)
         int sayfaSayisi = MasaustuYoneticisi.getSayfaSayisi(this);
         int siralama = CekmeceSiralamasi.getSiralamaTuru(this);

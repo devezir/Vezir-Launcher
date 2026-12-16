@@ -75,6 +75,12 @@ public class BirimTestler {
                 BirimTestler.dogrula(testAdi, kosul);
             }
         });
+        AgModuWidgetTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
 
         long sure = System.currentTimeMillis() - baslangic;
 

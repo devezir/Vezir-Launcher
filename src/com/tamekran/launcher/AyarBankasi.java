@@ -17,6 +17,13 @@ public final class AyarBankasi {
     public static final String PREF_OZEL_ETIKET_DOSYA = "tamekran_ozel_etiketler";
     public static final String PREF_SAYAC_DOSYA = "tamekran_kullanim_sayaci";
     public static final String PREF_KILIT_DOSYA = "tamekran_uygulama_kilidi";
+    public static final String PREF_AG_WIDGET_DOSYA = "tamekran_ag_widgetlari";
+
+    public static final String AG_MODU_VARSAYILAN_LISTE = "2G,3G,4G,5G";
+    public static final String AG_ACILIS_STANDART = "ayarlar";
+    public static final String AG_ACILIS_RADYO_BILGISI = "radyo_bilgisi";
+    public static final int AG_SIM_OTOMATIK = -1;
+    public static final int AG_WIDGET_VARSAYILAN_ID = 0;
 
     // Anahtarlar (Kanonsal SSOT Tanımları — Bağımlılıksız Yaprak Katman)
     public static final String PREF_MASAUSTU_KILITLI = "masaustu_kilitli";
@@ -404,5 +411,159 @@ public final class AyarBankasi {
         if (sp != null) {
             editorKaydet(sp.edit().remove(key));
         }
+    }
+
+    // =========================================================================
+    // MOBİL AĞ MODU WİDGET AYARLARI (appWidgetId BAZLI ÇİFT SIM & MOD PROFİLİ)
+    // =========================================================================
+
+    private static final String AG_K_MODLAR = "modlar_";
+    private static final String AG_K_SIM_SUB_ID = "sim_modu_";
+    private static final String AG_K_SIM_SLOT = "sim_slot_";
+    private static final String AG_K_SIM_ETIKET = "sim_etiket_";
+    private static final String AG_K_ACILIS_HEDEFI = "acilis_hedefi_";
+    private static final String AG_K_IPUCU_GOSTER = "ipucu_goster_";
+
+    public static SharedPreferences getAgWidgetAyarlari(Context context) {
+        return getOzelAyarlar(context, PREF_AG_WIDGET_DOSYA);
+    }
+
+    private static int gecerliWidgetId(int widgetId) {
+        return widgetId > 0 ? widgetId : AG_WIDGET_VARSAYILAN_ID;
+    }
+
+    public static String getAgWidgetModlari(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return AG_MODU_VARSAYILAN_LISTE;
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_MODLAR + id;
+        if (sp.contains(anahtar)) {
+            return sp.getString(anahtar, AG_MODU_VARSAYILAN_LISTE);
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getString(AG_K_MODLAR + AG_WIDGET_VARSAYILAN_ID, AG_MODU_VARSAYILAN_LISTE);
+        }
+        return AG_MODU_VARSAYILAN_LISTE;
+    }
+
+    public static void setAgWidgetModlari(Context context, int widgetId, String modCsv) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        String deger = (modCsv == null || modCsv.trim().isEmpty()) ? AG_MODU_VARSAYILAN_LISTE : modCsv.trim();
+        editorKaydet(sp.edit().putString(AG_K_MODLAR + gecerliWidgetId(widgetId), deger));
+    }
+
+    public static int getAgWidgetSimSubId(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return AG_SIM_OTOMATIK;
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_SIM_SUB_ID + id;
+        if (sp.contains(anahtar)) {
+            return sp.getInt(anahtar, AG_SIM_OTOMATIK);
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getInt(AG_K_SIM_SUB_ID + AG_WIDGET_VARSAYILAN_ID, AG_SIM_OTOMATIK);
+        }
+        return AG_SIM_OTOMATIK;
+    }
+
+    public static void setAgWidgetSimSubId(Context context, int widgetId, int subId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        editorKaydet(sp.edit().putInt(AG_K_SIM_SUB_ID + gecerliWidgetId(widgetId), subId));
+    }
+
+    public static int getAgWidgetSimSlot(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return -1;
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_SIM_SLOT + id;
+        if (sp.contains(anahtar)) {
+            return sp.getInt(anahtar, -1);
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getInt(AG_K_SIM_SLOT + AG_WIDGET_VARSAYILAN_ID, -1);
+        }
+        return -1;
+    }
+
+    public static void setAgWidgetSimSlot(Context context, int widgetId, int slotIndex) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        editorKaydet(sp.edit().putInt(AG_K_SIM_SLOT + gecerliWidgetId(widgetId), slotIndex));
+    }
+
+    public static String getAgWidgetSimEtiketi(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return "";
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_SIM_ETIKET + id;
+        if (sp.contains(anahtar)) {
+            return sp.getString(anahtar, "");
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getString(AG_K_SIM_ETIKET + AG_WIDGET_VARSAYILAN_ID, "");
+        }
+        return "";
+    }
+
+    public static void setAgWidgetSimEtiketi(Context context, int widgetId, String etiket) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        editorKaydet(sp.edit().putString(AG_K_SIM_ETIKET + gecerliWidgetId(widgetId), etiket != null ? etiket.trim() : ""));
+    }
+
+    public static String getAgWidgetAcilisHedefi(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return AG_ACILIS_STANDART;
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_ACILIS_HEDEFI + id;
+        if (sp.contains(anahtar)) {
+            return sp.getString(anahtar, AG_ACILIS_STANDART);
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getString(AG_K_ACILIS_HEDEFI + AG_WIDGET_VARSAYILAN_ID, AG_ACILIS_STANDART);
+        }
+        return AG_ACILIS_STANDART;
+    }
+
+    public static void setAgWidgetAcilisHedefi(Context context, int widgetId, String hedef) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        String deger = AG_ACILIS_RADYO_BILGISI.equals(hedef) ? AG_ACILIS_RADYO_BILGISI : AG_ACILIS_STANDART;
+        editorKaydet(sp.edit().putString(AG_K_ACILIS_HEDEFI + gecerliWidgetId(widgetId), deger));
+    }
+
+    public static boolean isAgWidgetIpucuAcik(Context context, int widgetId) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return true;
+        int id = gecerliWidgetId(widgetId);
+        String anahtar = AG_K_IPUCU_GOSTER + id;
+        if (sp.contains(anahtar)) {
+            return sp.getBoolean(anahtar, true);
+        }
+        if (id != AG_WIDGET_VARSAYILAN_ID) {
+            return sp.getBoolean(AG_K_IPUCU_GOSTER + AG_WIDGET_VARSAYILAN_ID, true);
+        }
+        return true;
+    }
+
+    public static void setAgWidgetIpucuAcik(Context context, int widgetId, boolean acik) {
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        editorKaydet(sp.edit().putBoolean(AG_K_IPUCU_GOSTER + gecerliWidgetId(widgetId), acik));
+    }
+
+    public static void agWidgetAyarlariniSil(Context context, int widgetId) {
+        if (widgetId <= 0) return;
+        SharedPreferences sp = getAgWidgetAyarlari(context);
+        if (sp == null) return;
+        editorKaydet(sp.edit()
+                .remove(AG_K_MODLAR + widgetId)
+                .remove(AG_K_SIM_SUB_ID + widgetId)
+                .remove(AG_K_SIM_SLOT + widgetId)
+                .remove(AG_K_SIM_ETIKET + widgetId)
+                .remove(AG_K_ACILIS_HEDEFI + widgetId)
+                .remove(AG_K_IPUCU_GOSTER + widgetId));
     }
 }

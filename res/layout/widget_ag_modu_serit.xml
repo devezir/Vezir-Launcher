@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_serit_kok"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_ag_kart_arkaplan"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="10dp"
+    android:paddingRight="8dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/widget_serit_durum_alan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingRight="8dp">
+
+        <TextView
+            android:id="@+id/widget_serit_aktif_nesil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="4G"
+            android:textColor="@color/renk_vurgu"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_serit_sim_etiket"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/ag_widget_otomatik_sim"
+            android:textColor="@color/renk_yazi_ikincil"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_serit_mod_2g"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_ag_cip_pasif"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="@dimen/buton_kompakt_min_yukseklik"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:text="2G"
+            android:textColor="@color/renk_yazi_ana"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_serit_mod_3g"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_ag_cip_pasif"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="@dimen/buton_kompakt_min_yukseklik"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:text="3G"
+            android:textColor="@color/renk_yazi_ana"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_serit_mod_4g"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_ag_cip_pasif"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="@dimen/buton_kompakt_min_yukseklik"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:text="4G"
+            android:textColor="@color/renk_yazi_ana"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_serit_mod_5g"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_ag_cip_pasif"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minHeight="@dimen/buton_kompakt_min_yukseklik"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
+            android:text="5G"
+            android:textColor="@color/renk_yazi_ana"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_serit_ayar_buton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:background="@drawable/widget_ag_cip_pasif"
+        android:contentDescription="@string/ag_widget_ayar_aciklama_buton"
+        android:gravity="center"
+        android:minHeight="@dimen/buton_kompakt_min_yukseklik"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
+        android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
+        android:text="⚙"
+        android:textColor="@color/renk_vurgu"
+        android:textSize="14sp" />
+
+</LinearLayout>

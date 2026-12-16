@@ -523,6 +523,16 @@ public class AyarlarActivity extends Activity {
             });
         }
 
+        Button dugmeAgWidgetAyarlari = (Button) findViewById(R.id.dugme_ag_widget_ayarlari);
+        if (dugmeAgWidgetAyarlari != null) {
+            dugmeAgWidgetAyarlari.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startActivity(new Intent(AyarlarActivity.this, AgModuWidgetAyarActivity.class));
+                }
+            });
+        }
+
         Button dugmeVarsayilanSayfa = (Button) findViewById(R.id.dugme_varsayilan_sayfa);
         if (dugmeVarsayilanSayfa != null) {
             dugmeVarsayilanSayfa.setOnClickListener(new View.OnClickListener() {

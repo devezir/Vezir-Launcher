@@ -142,12 +142,29 @@ def run_static_guards():
                 f"({len(cevrilmemis)} anahtar)"
             )
 
+    # 5. Play Store Guvenlik Guard: MODIFY_PHONE_STATE ve su kabuk cagrisi yasagi
+    manifest_yolu = os.path.join(base_dir, "AndroidManifest.xml")
+    with open(manifest_yolu, "r", encoding="utf-8", errors="replace") as f:
+        manifest_icerik = f.read()
+    if "MODIFY_PHONE_STATE" in manifest_icerik:
+        hatalar.append("[Play Store Guvenlik Ihlali] AndroidManifest.xml icinde MODIFY_PHONE_STATE yasak")
+
+    su_pattern = re.compile(r'Runtime\.getRuntime\(\)\.exec\s*\([^)]*["\']su["\']')
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        rel = os.path.relpath(java_path, base_dir)
+        if "MODIFY_PHONE_STATE" in icerik:
+            hatalar.append(f"[Play Store Guvenlik Ihlali] {rel}: MODIFY_PHONE_STATE yasak")
+        if su_pattern.search(icerik):
+            hatalar.append(f"[Play Store Guvenlik Ihlali] {rel}: su kabuk cagrisi yasak")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil).")
+    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik).")
 
 
 run_static_guards()

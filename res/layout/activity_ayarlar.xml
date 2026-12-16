@@ -122,7 +122,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12 ayar"
+                    android:text="13 ayar"
                     android:textColor="@color/renk_yazi_ikincil"
                     android:textSize="11sp"
                     android:layout_marginRight="8dp" />
@@ -283,8 +283,21 @@
                     android:minHeight="@dimen/buton_min_yukseklik"
                     android:paddingTop="@dimen/buton_ic_bosluk_dikey"
                     android:paddingBottom="@dimen/buton_ic_bosluk_dikey"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/kart_arkaplan"
                     android:text="Masaüstünü Kilitle: Kapalı"
+                    android:textColor="@color/renk_vurgu"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/dugme_ag_widget_ayarlari"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/buton_min_yukseklik"
+                    android:paddingTop="@dimen/buton_ic_bosluk_dikey"
+                    android:paddingBottom="@dimen/buton_ic_bosluk_dikey"
+                    android:background="@drawable/kart_arkaplan"
+                    android:text="@string/ayar_ag_widget_yonet"
                     android:textColor="@color/renk_vurgu"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -637,7 +650,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12 ayar"
+                    android:text="13 ayar"
                     android:textColor="@color/renk_yazi_ikincil"
                     android:textSize="11sp"
                     android:layout_marginRight="8dp" />
@@ -862,7 +875,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12 ayar"
+                    android:text="13 ayar"
                     android:textColor="@color/renk_yazi_ikincil"
                     android:textSize="11sp"
                     android:layout_marginRight="8dp" />
