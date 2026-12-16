@@ -329,7 +329,7 @@ public final class ArayuzYardimcisi {
     public static void guvenliUygulamaBaslat(final Activity activity, final UygulamaBilgisi app, final Runnable onBaslatildi) {
         if (activity == null || app == null) return;
 
-        if (app.paketAdi != null && app.paketAdi.startsWith("kisayol:")) {
+        if (OgeTuru.kisayolMu(app.paketAdi)) {
             final String hedefPaket = KisayolYoneticisi.kisayolHedefPaketGetir(activity, app.paketAdi);
             final Runnable kisayolGorevi = new Runnable() {
                 @Override

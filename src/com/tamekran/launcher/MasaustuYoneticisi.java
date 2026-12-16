@@ -582,8 +582,8 @@ public class MasaustuYoneticisi {
     public static boolean masaustundenKaldir(Context context, String paketAdi) {
         if (paketAdi == null) return false;
         synchronized (MASAUSTU_KILIDI) {
-            if (paketAdi.startsWith("kisayol:")) {
-                String kId = paketAdi.substring("kisayol:".length());
+            if (OgeTuru.kisayolMu(paketAdi)) {
+                String kId = OgeTuru.onektenArindir(paketAdi);
                 KisayolYoneticisi.kisayolSil(context, kId);
             }
             Map<Integer, List<MasaustuOgesi>> harita = sayfalariYukle(context);

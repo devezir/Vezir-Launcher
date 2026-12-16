@@ -394,6 +394,16 @@ public class AgModuWidgetAyarActivity extends Activity {
         try {
             AppWidgetManager mgr = AppWidgetManager.getInstance(this);
             if (mgr != null) {
+                android.appwidget.AppWidgetProviderInfo info = mgr.getAppWidgetInfo(widgetId);
+                if (info != null && info.provider != null) {
+                    String cls = info.provider.getClassName();
+                    if (AgModuSeritWidgetSaglayici.class.getName().equals(cls)) {
+                        return getString(R.string.ag_widget_serit_kisa, widgetId);
+                    }
+                    if (AgModuKompaktWidgetSaglayici.class.getName().equals(cls)) {
+                        return getString(R.string.ag_widget_kompakt_kisa, widgetId);
+                    }
+                }
                 int[] seritIds = mgr.getAppWidgetIds(new ComponentName(this, AgModuSeritWidgetSaglayici.class));
                 if (seritIds != null) {
                     for (int id : seritIds) {

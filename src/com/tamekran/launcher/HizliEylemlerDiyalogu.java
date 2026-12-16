@@ -139,7 +139,7 @@ public class HizliEylemlerDiyalogu {
 
         final boolean masaustuBaglami = masaustundeMi || docktaMi || klasorIcindeMi;
         final boolean ozelOge = app.paketAdi != null
-                && (app.paketAdi.startsWith("klasor:") || app.paketAdi.startsWith("kisayol:") || app.paketAdi.startsWith("arac:"));
+                && OgeTuru.kimliktenCoz(app.paketAdi).ozelOgeMi();
 
         TextView dugmeDuzenle = null;
         if (!ozelOge) {
@@ -202,8 +202,8 @@ public class HizliEylemlerDiyalogu {
             eylemEklendi[0] = true;
         }
 
-        if (!masaustuKilitli && app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
-            final String klasorId = app.paketAdi.substring("klasor:".length());
+        if (!masaustuKilitli && app.paketAdi != null && OgeTuru.klasorMu(app.paketAdi)) {
+            final String klasorId = OgeTuru.onektenArindir(app.paketAdi);
             final boolean kapakModu = KlasorKapakYoneticisi.isKlasorKapakModu(aktivite, klasorId);
             if (aktivite instanceof AnaEkranActivity) {
                 novaSatiriEkle(aktivite, listeKutusu, popup, "📂 Klasörü Aç", Color.WHITE, new Runnable() {
@@ -245,8 +245,8 @@ public class HizliEylemlerDiyalogu {
                 }
             });
             eylemEklendi[0] = true;
-        } else if (!masaustuKilitli && app.paketAdi != null && app.paketAdi.startsWith("kisayol:")) {
-            final String kisayolId = app.paketAdi.substring("kisayol:".length());
+        } else if (!masaustuKilitli && app.paketAdi != null && OgeTuru.kisayolMu(app.paketAdi)) {
+            final String kisayolId = OgeTuru.onektenArindir(app.paketAdi);
             novaSatiriEkle(aktivite, listeKutusu, popup, "✏️ Kısayol Adını Değiştir", Color.WHITE, new Runnable() {
                 @Override
                 public void run() {
@@ -263,7 +263,7 @@ public class HizliEylemlerDiyalogu {
                 }
             });
             eylemEklendi[0] = true;
-        } else if (!masaustuKilitli && app.paketAdi != null && app.paketAdi.startsWith("arac:")) {
+        } else if (!masaustuKilitli && app.paketAdi != null && OgeTuru.aracMu(app.paketAdi)) {
             if (masaustundeMi) {
                 novaSatiriEkle(aktivite, listeKutusu, popup, "📄 Başka Sayfaya Taşı", Color.WHITE, new Runnable() {
                     @Override public void run() { sayfaSecimDiyalogu(aktivite, app, veri, dinleyici); }
@@ -279,8 +279,7 @@ public class HizliEylemlerDiyalogu {
         }
 
         if (!eylemEklendi[0]) {
-            if (app.paketAdi != null && !app.paketAdi.startsWith("klasor:")
-                    && !app.paketAdi.startsWith("arac:") && !app.paketAdi.startsWith("widget:")
+            if (app.paketAdi != null && !OgeTuru.kimliktenCoz(app.paketAdi).ozelOgeMi()
                     && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "uygulama_kisayollari")) {
                 List<UygulamaKisayolYoneticisi.UygulamaKisayolu> appKisayollari =
                         UygulamaKisayolYoneticisi.kisayollariGetir(aktivite, app.paketAdi, 4);
@@ -456,11 +455,11 @@ public class HizliEylemlerDiyalogu {
 
         String klasorAdi = null;
         List<String> klasorPaketleri = null;
-        if (app.paketAdi != null && app.paketAdi.startsWith("kisayol:")) {
-            String kisayolId = app.paketAdi.substring("kisayol:".length());
+        if (app.paketAdi != null && OgeTuru.kisayolMu(app.paketAdi)) {
+            String kisayolId = OgeTuru.onektenArindir(app.paketAdi);
             KisayolYoneticisi.kisayolSil(aktivite, kisayolId);
-        } else if (app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
-            String kId = app.paketAdi.substring("klasor:".length());
+        } else if (app.paketAdi != null && OgeTuru.klasorMu(app.paketAdi)) {
+            String kId = OgeTuru.onektenArindir(app.paketAdi);
             List<KlasorYoneticisi.KlasorBilgisi> kList = KlasorYoneticisi.klasorleriYukle(aktivite);
             for (KlasorYoneticisi.KlasorBilgisi kb : kList) {
                 if (kb.id.equals(kId)) {
@@ -518,8 +517,8 @@ public class HizliEylemlerDiyalogu {
         }
 
         // Klasör kısayolu için özel menü
-        if (app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
-            final String klasorId = app.paketAdi.substring("klasor:".length());
+        if (app.paketAdi != null && OgeTuru.klasorMu(app.paketAdi)) {
+            final String klasorId = OgeTuru.onektenArindir(app.paketAdi);
             final boolean kapakModu = KlasorKapakYoneticisi.isKlasorKapakModu(aktivite, klasorId);
             CharSequence[] klasorSecenekleri = new CharSequence[]{
                 "📂 Klasörü Aç",
@@ -561,8 +560,8 @@ public class HizliEylemlerDiyalogu {
         }
 
         // Sistem Kısayolu için özel menü
-        if (app.paketAdi != null && app.paketAdi.startsWith("kisayol:")) {
-            final String kisayolId = app.paketAdi.substring("kisayol:".length());
+        if (app.paketAdi != null && OgeTuru.kisayolMu(app.paketAdi)) {
+            final String kisayolId = OgeTuru.onektenArindir(app.paketAdi);
             CharSequence[] ksSecenekleri = new CharSequence[]{
                 "✏️ Kısayol Adını Değiştir",
                 "📄 Başka Sayfaya Taşı",

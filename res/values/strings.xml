@@ -135,6 +135,7 @@
     <string name="kisayol_ekle_soru">%1$s kısayolu masaüstüne eklensin mi?</string>
     <string name="ekle">Ekle</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ Uygulama Kısayolları</string>
+    <string name="widget_yapilandir">⚙ Yapılandır</string>
 
     <!-- Mobil Ağ Modu Widget'ı (2G/3G/4G/5G & Çift SIM) -->
     <string name="ag_widget_kompakt_etiket">Mobil Ağ Modu (1×1)</string>

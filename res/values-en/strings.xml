@@ -120,6 +120,7 @@
     <string name="kisayol_ekle_soru">Add %1$s shortcut to your desktop?</string>
     <string name="ekle">Add</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ App Shortcuts</string>
+    <string name="widget_yapilandir">⚙ Configure</string>
 
     <!-- Mobile Network Mode Widget (2G/3G/4G/5G & Dual SIM) -->
     <string name="ag_widget_kompakt_etiket">Mobile Network Mode (1×1)</string>

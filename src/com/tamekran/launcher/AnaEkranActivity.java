@@ -1098,12 +1098,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         UygulamaBilgisi hedefApp = (existingChild != null && existingChild.getTag() instanceof UygulamaBilgisi)
                 ? (UygulamaBilgisi) existingChild.getTag() : null;
 
-        boolean suruklenenArac = veri.app.paketAdi != null
-                && (veri.app.paketAdi.startsWith("arac:") || veri.app.paketAdi.startsWith("widget:"));
-        boolean suruklenenKlasor = veri.app.paketAdi != null && veri.app.paketAdi.startsWith("klasor:");
-        boolean hedefArac = existingChild != null && (hedefApp == null
-                || (hedefApp.paketAdi != null && (hedefApp.paketAdi.startsWith("arac:") || hedefApp.paketAdi.startsWith("widget:"))));
-        boolean hedefKlasor = hedefApp != null && hedefApp.paketAdi != null && hedefApp.paketAdi.startsWith("klasor:");
+        boolean suruklenenArac = OgeTuru.aracVeyaWidgetMi(veri.app.paketAdi);
+        boolean suruklenenKlasor = OgeTuru.klasorMu(veri.app.paketAdi);
+        boolean hedefArac = existingChild != null && (hedefApp == null || OgeTuru.aracVeyaWidgetMi(hedefApp.paketAdi));
+        boolean hedefKlasor = hedefApp != null && OgeTuru.klasorMu(hedefApp.paketAdi);
 
         View kaynakView = (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakSayfa == aktifSayfa)
                 ? cl.findChildAtCell(veri.kaynakCellX, veri.kaynakCellY) : null;
@@ -1180,7 +1178,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                 ? (UygulamaBilgisi) existingChild.getTag() : null;
 
         // --- DURUM A: Bir simgenin veya klasörün tam üstüne bırakıldı (Klasörleme) ---
-        if (hedefApp != null && !suruklenenApp.paketAdi.startsWith("arac:") && !hedefApp.paketAdi.startsWith("arac:")) {
+        if (hedefApp != null && !OgeTuru.aracVeyaWidgetMi(suruklenenApp.paketAdi) && !OgeTuru.aracVeyaWidgetMi(hedefApp.paketAdi)) {
             String suruklenenKimlik = suruklenenApp.getBilesenKimligi();
             String hedefKimlik = hedefApp.getBilesenKimligi();
 
@@ -1194,8 +1192,8 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
             String hedefItemId = (hedefKayit != null) ? hedefKayit.id : null;
 
             // A.1: Hedef zaten bir klasör ise klasörün içine atomik olarak taşı
-            if (hedefApp.paketAdi.startsWith("klasor:")) {
-                String kId = hedefApp.paketAdi.substring("klasor:".length());
+            if (OgeTuru.klasorMu(hedefApp.paketAdi)) {
+                String kId = OgeTuru.onektenArindir(hedefApp.paketAdi);
                 if (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_KLASOR && kId.equals(veri.kaynakKlasorId)) {
                     return true;
                 }
@@ -1213,7 +1211,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
             }
 
             // A.2: Hedef normal bir uygulama ise ATOMİK OLARAK YENİ KLASÖR OLUŞTUR VE TAŞI
-            if (!suruklenenApp.paketAdi.startsWith("klasor:")) {
+            if (!OgeTuru.klasorMu(suruklenenApp.paketAdi)) {
                 String klasorAdi = "Klasör";
                 try {
                     String kat1 = KategoriYoneticisi.getKategori(this, hedefApp);
@@ -1546,7 +1544,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         DockArayuzKontrolcusu.dockYukle(this, dockYuvalari, dockKaydirici, tumUygulamalarListesi, new DockArayuzKontrolcusu.DockEylemDinleyici() {
             @Override
             public void onUygulamaTiklandi(UygulamaBilgisi app) {
-                if (app != null && app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
+                if (app != null && OgeTuru.klasorMu(app.paketAdi)) {
                     klasoruAc(app.paketAdi);
                     return;
                 }
@@ -1576,7 +1574,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                 new DockArayuzKontrolcusu.DockEylemDinleyici() {
                     @Override
                     public void onUygulamaTiklandi(UygulamaBilgisi app) {
-                        if (app != null && app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
+                        if (app != null && OgeTuru.klasorMu(app.paketAdi)) {
                             klasoruAc(app.paketAdi);
                             return;
                         }
@@ -1654,8 +1652,8 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     void klasoruAc(String klasorPaketAdi, boolean zorlaPencereAc) {
-        if (klasorPaketAdi == null || !klasorPaketAdi.startsWith("klasor:")) return;
-        String kId = klasorPaketAdi.substring("klasor:".length());
+        if (!OgeTuru.klasorMu(klasorPaketAdi)) return;
+        String kId = OgeTuru.onektenArindir(klasorPaketAdi);
         List<KlasorYoneticisi.KlasorBilgisi> list = KlasorYoneticisi.klasorleriYukle(this);
         for (final KlasorYoneticisi.KlasorBilgisi kb : list) {
             if (kb.id.equals(kId)) {
@@ -1701,11 +1699,11 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
     void uygulamaBaslat(final UygulamaBilgisi app) {
         if (app == null) return;
-        if (app.paketAdi != null && app.paketAdi.startsWith("klasor:")) {
+        if (OgeTuru.klasorMu(app.paketAdi)) {
             klasoruAc(app.paketAdi);
             return;
         }
-        if (app.paketAdi != null && app.paketAdi.startsWith("arac:")) {
+        if (OgeTuru.aracMu(app.paketAdi)) {
             HizliAraclarYoneticisi.araciCalistir(this, app.paketAdi, new Runnable() {
                 @Override
                 public void run() {

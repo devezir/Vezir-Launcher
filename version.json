@@ -1,14 +1,20 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.19",
+  "versionCode": 21,
+  "versionName": "1.0.20",
   "appName": "Tam Ekran: Eksiksiz Ana Arayüz",
   "packageName": "com.tamekran.launcher",
-  "apkName": "TamEkran_v1.0.19_vc20.apk",
+  "apkName": "TamEkran_v1.0.20_vc21.apk",
   "releaseDate": "2026-12-16",
   "githubRepo": "devezir/tam-ekran",
   "downloadUrl": "https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk",
-  "changelog": "Ekran Araci Ekle ve Tam Ekran Araclari tek menude birlestirildi; Tam Ekran (15 dahili arac + 2 sistem widgeti) alfabetik siradan bagimsiz olarak her zaman en ustte sabitlenir.",
+  "changelog": "OgeTuru merkezi tip/yetenek mimarisi, V2 tek yazici butunluk denetimi (widget silinme hatasi kokten giderildi), dolu sayfada otomatik sonraki/yeni sayfa yerlesimi ve widget uzun basma menusune Yapilandir dugmesi.",
   "history": [
+    {
+      "versionCode": 21,
+      "versionName": "1.0.20",
+      "date": "2026-12-16",
+      "changes": "OgeTuru merkezi tip/yetenek mimarisi, V2 tek yazici butunluk denetimi (widget silinme hatasi kokten giderildi), dolu sayfada otomatik sonraki/yeni sayfa yerlesimi ve widget uzun basma menusune Yapilandir dugmesi."
+    },
     {
       "versionCode": 20,
       "versionName": "1.0.19",
@@ -130,5 +136,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "c8df7093c4be2bc019212e0a35fee07909693f513da2582e36bf3ee6a85ac2cb"
+  "apkSha256": "7295e079bb75beb62bfa4de7662827720e021fe4207f10a5472e6d6dabd946e0"
 }

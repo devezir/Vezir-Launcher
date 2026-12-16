@@ -69,23 +69,22 @@ public class MasaustuKaydi {
     }
 
     public boolean klasorMu() {
-        return tur == TUR_KLASOR || (bilesenKimligi != null && bilesenKimligi.startsWith("klasor:"));
+        return tur == TUR_KLASOR || OgeTuru.klasorMu(bilesenKimligi);
     }
 
     public String getKlasorId() {
-        if (bilesenKimligi != null && bilesenKimligi.startsWith("klasor:")) {
-            return bilesenKimligi.substring("klasor:".length());
+        if (OgeTuru.klasorMu(bilesenKimligi)) {
+            return OgeTuru.onektenArindir(bilesenKimligi);
         }
         return id;
     }
 
+    public OgeTuru getOgeTuru() {
+        return OgeTuru.kimliktenCoz(bilesenKimligi);
+    }
+
     public static int turBelirle(String bilesenKimligi) {
-        if (bilesenKimligi == null) return TUR_UYGULAMA;
-        if (bilesenKimligi.startsWith("klasor:")) return TUR_KLASOR;
-        if (bilesenKimligi.startsWith("kisayol:")) return TUR_KISAYOL;
-        if (bilesenKimligi.startsWith("arac:")) return TUR_ARAC;
-        if (bilesenKimligi.startsWith("widget:")) return TUR_WIDGET;
-        return TUR_UYGULAMA;
+        return OgeTuru.kimliktenCoz(bilesenKimligi).kod;
     }
 
     public MasaustuKaydi kopyala() {

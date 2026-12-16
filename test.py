@@ -159,12 +159,24 @@ def run_static_guards():
         if su_pattern.search(icerik):
             hatalar.append(f"[Play Store Guvenlik Ihlali] {rel}: su kabuk cagrisi yasak")
 
+    # 6. OgeTuru Mimari Guard: Stringly-Typed onek aramasi yasagi
+    prefix_pattern = re.compile(r'\.startsWith\s*\(\s*"(?:klasor|arac|kisayol|widget):"\s*\)')
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        if os.path.basename(java_path) == "OgeTuru.java":
+            continue
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        for m in prefix_pattern.finditer(icerik):
+            lineno = icerik[:m.start()].count("\n") + 1
+            rel = os.path.relpath(java_path, base_dir)
+            hatalar.append(f"[Stringly-Typed Prefix Ihlali] {rel}:{lineno} -> OgeTuru kullanin")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik).")
+    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik + OgeTuru).")
 
 
 run_static_guards()

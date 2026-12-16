@@ -57,7 +57,7 @@ public class UygulamaBilgisi implements Comparable<UygulamaBilgisi> {
      */
     public String getBilesenKimligi() {
         if (paketAdi == null) return "";
-        if (paketAdi.startsWith("klasor:") || paketAdi.startsWith("arac:") || paketAdi.startsWith("kisayol:")) {
+        if (OgeTuru.kimliktenCoz(paketAdi).ozelOgeMi()) {
             return paketAdi;
         }
         if (etkinlikAdi != null && etkinlikAdi.trim().length() > 0) {
@@ -126,25 +126,26 @@ public class UygulamaBilgisi implements Comparable<UygulamaBilgisi> {
             List<UygulamaBilgisi> tumUygulamalar,
             List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler) {
         if (context == null || kimlik == null) return null;
-        if (kimlik.startsWith("klasor:")) {
-            String kId = kimlik.substring("klasor:".length());
-            List<KlasorYoneticisi.KlasorBilgisi> klasorler = (tumKlasorler != null)
-                    ? tumKlasorler
-                    : KlasorYoneticisi.klasorleriYukle(context);
-            for (KlasorYoneticisi.KlasorBilgisi kb : klasorler) {
-                if (kb != null && kId.equals(kb.id)) {
-                    Drawable klasorSimgesi = KlasorSimgeUretici.klasorSimgesiOlustur(context, kb, tumUygulamalar);
-                    return new UygulamaBilgisi("📁 " + kb.ad, kimlik, "", klasorSimgesi);
+        switch (OgeTuru.kimliktenCoz(kimlik)) {
+            case KLASOR: {
+                String kId = OgeTuru.onektenArindir(kimlik);
+                List<KlasorYoneticisi.KlasorBilgisi> klasorler = (tumKlasorler != null)
+                        ? tumKlasorler
+                        : KlasorYoneticisi.klasorleriYukle(context);
+                for (KlasorYoneticisi.KlasorBilgisi kb : klasorler) {
+                    if (kb != null && kId.equals(kb.id)) {
+                        Drawable klasorSimgesi = KlasorSimgeUretici.klasorSimgesiOlustur(context, kb, tumUygulamalar);
+                        return new UygulamaBilgisi("📁 " + kb.ad, kimlik, "", klasorSimgesi);
+                    }
                 }
+                return null;
             }
-            return null;
+            case KISAYOL:
+                return KisayolYoneticisi.kisayolUygulamasiGetir(context, kimlik);
+            case ARAC:
+                return HizliAraclarYoneticisi.aracUygulamaBilgisiAl(context, kimlik);
+            default:
+                return bilesenBul(tumUygulamalar, kimlik);
         }
-        if (kimlik.startsWith("kisayol:")) {
-            return KisayolYoneticisi.kisayolUygulamasiGetir(context, kimlik);
-        }
-        if (kimlik.startsWith("arac:")) {
-            return HizliAraclarYoneticisi.aracUygulamaBilgisiAl(context, kimlik);
-        }
-        return bilesenBul(tumUygulamalar, kimlik);
     }
 }

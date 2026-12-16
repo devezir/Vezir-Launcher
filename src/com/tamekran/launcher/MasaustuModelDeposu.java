@@ -255,7 +255,8 @@ public class MasaustuModelDeposu {
             String klasorAdi) {
         if (durum == null || suruklenenKimlik == null || hedefKimlik == null) return null;
         if (DockYoneticisi.bilesenEslesiyorMu(suruklenenKimlik, hedefKimlik)) return null;
-        if (suruklenenKimlik.startsWith("klasor:") || hedefKimlik.startsWith("klasor:")) return null;
+        if (!OgeTuru.kimliktenCoz(suruklenenKimlik).klasorlenebilirMi()
+                || !OgeTuru.kimliktenCoz(hedefKimlik).klasorlenebilirMi()) return null;
 
         MasaustuKaydi hedef = (hedefItemId != null) ? durum.idIleBul(hedefItemId) : null;
         if (hedef == null) {
@@ -355,7 +356,7 @@ public class MasaustuModelDeposu {
             int kaynakSayfa,
             String kaynakKlasorId) {
         if (durum == null || hedefKlasorId == null || suruklenenKimlik == null) return false;
-        if (suruklenenKimlik.startsWith("klasor:")) return false;
+        if (!OgeTuru.kimliktenCoz(suruklenenKimlik).klasorlenebilirMi()) return false;
         if (durum.idIleBul("klasor:" + hedefKlasorId) == null) return false;
         if (durum.klasordeBul(hedefKlasorId, suruklenenKimlik) != null) return false;
 
@@ -455,7 +456,7 @@ public class MasaustuModelDeposu {
                 masaustundenTumEslesenleriKaldir(durum, suruklenenKimlik);
             }
             durum.ogeler.add(new MasaustuKaydi(
-                    suruklenenKimlik.startsWith("klasor:") ? suruklenenKimlik : yeniIdUret("d"),
+                    OgeTuru.klasorMu(suruklenenKimlik) ? suruklenenKimlik : yeniIdUret("d"),
                     MasaustuKaydi.turBelirle(suruklenenKimlik),
                     suruklenenKimlik,
                     "",
@@ -591,7 +592,7 @@ public class MasaustuModelDeposu {
                 kayit = docktakiMevcut;
             } else {
                 kayit = new MasaustuKaydi(
-                        bilesenKimligi.startsWith("klasor:") ? bilesenKimligi : yeniIdUret("h"),
+                        OgeTuru.klasorMu(bilesenKimligi) ? bilesenKimligi : yeniIdUret("h"),
                         MasaustuKaydi.turBelirle(bilesenKimligi),
                         bilesenKimligi,
                         "",
@@ -748,7 +749,7 @@ public class MasaustuModelDeposu {
             int cx = Math.max(0, Math.min(Math.max(0, durum.sutun - sx), cellX));
             int cy = Math.max(0, Math.min(Math.max(0, durum.satir - sy), cellY));
             durum.ogeler.add(new MasaustuKaydi(
-                    hedefKimlik.startsWith("klasor:") ? hedefKimlik : yeniIdUret("u"),
+                    OgeTuru.klasorMu(hedefKimlik) ? hedefKimlik : yeniIdUret("u"),
                     MasaustuKaydi.turBelirle(hedefKimlik),
                     hedefKimlik,
                     "",
@@ -998,7 +999,7 @@ public class MasaustuModelDeposu {
 
     public static boolean klasoreUygulamaEkleBellek(ModelDurumu durum, String klasorId, String bilesenKimligi) {
         if (durum == null || klasorId == null || bilesenKimligi == null || bilesenKimligi.trim().length() == 0) return false;
-        if (bilesenKimligi.startsWith("klasor:")) return false;
+        if (!OgeTuru.kimliktenCoz(bilesenKimligi).klasorlenebilirMi()) return false;
         if (durum.klasorKaydiBul(klasorId) == null) return false;
         if (durum.klasordeBul(klasorId, bilesenKimligi) != null) return false;
         int sira = durum.klasorOgeleri(klasorId).size();
@@ -1060,7 +1061,7 @@ public class MasaustuModelDeposu {
         String yeniKlasorId = bosKlasorOlusturBellek(durum, sayfa, klasorAdi);
         if (yeniKlasorId == null) return null;
         for (String kimlik : bilesenKimlikleri) {
-            if (kimlik != null && kimlik.trim().length() > 0 && !kimlik.startsWith("klasor:")) {
+            if (kimlik != null && kimlik.trim().length() > 0 && OgeTuru.kimliktenCoz(kimlik).klasorlenebilirMi()) {
                 klasoreUygulamaEkleBellek(durum, yeniKlasorId, kimlik);
             }
         }

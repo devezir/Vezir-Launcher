@@ -2,6 +2,11 @@ package tests;
 
 import com.tamekran.launcher.AgNesliCozucu;
 import com.tamekran.launcher.AyarBankasi;
+import com.tamekran.launcher.MasaustuButunlukDenetleyici;
+import com.tamekran.launcher.MasaustuKaydi;
+import com.tamekran.launcher.MasaustuModelDeposu;
+import com.tamekran.launcher.OgeTuru;
+import com.tamekran.launcher.WidgetYoneticisi;
 
 import java.io.File;
 import java.util.Arrays;
@@ -133,6 +138,76 @@ public final class AgModuWidgetTestleri {
                             && AyarBankasi.getAgWidgetSimSubId(null, 101) == AyarBankasi.AG_SIM_OTOMATIK
                             && "2G,3G".equals(AyarBankasi.getAgWidgetModlari(null, 102))
                             && AyarBankasi.getAgWidgetSimSubId(null, 102) == 5);
+
+            // 6. OgeTuru merkezi tip/yetenek matrisi
+            d.dogrula("OgeTuru: Kimlik çözümleme ve yetenek matrisi doğru",
+                    OgeTuru.kimliktenCoz("com.android.settings") == OgeTuru.UYGULAMA
+                            && OgeTuru.kimliktenCoz("klasor:k1") == OgeTuru.KLASOR
+                            && OgeTuru.kimliktenCoz("kisayol:s1") == OgeTuru.KISAYOL
+                            && OgeTuru.kimliktenCoz("arac:wifi") == OgeTuru.ARAC
+                            && OgeTuru.kimliktenCoz("widget:101") == OgeTuru.WIDGET
+                            && "101".equals(OgeTuru.onektenArindir("widget:101"))
+                            && OgeTuru.UYGULAMA.paketOlarakDogrulanirMi()
+                            && !OgeTuru.WIDGET.paketOlarakDogrulanirMi()
+                            && !OgeTuru.WIDGET.klasorlenebilirMi()
+                            && !OgeTuru.WIDGET.dockaEklenebilirMi()
+                            && !OgeTuru.ARAC.klasorlenebilirMi()
+                            && OgeTuru.UYGULAMA.klasorlenebilirMi()
+                            && OgeTuru.WIDGET.ozelOgeMi());
+
+            // 7. Regresyon: Widget eklendikten sonra bütünlük denetimi widget'ları SİLMEZ, hayalet paketi siler
+            MasaustuModelDeposu.ModelDurumu durum = new MasaustuModelDeposu.ModelDurumu();
+            durum.toplamSayfa = 1;
+            durum.sutun = 4;
+            durum.satir = 4;
+            durum.ogeler.add(new MasaustuKaydi("a1", MasaustuKaydi.TUR_UYGULAMA, "com.valid.app", "Valid",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+            durum.ogeler.add(new MasaustuKaydi("a2", MasaustuKaydi.TUR_UYGULAMA, "com.uninstalled.app", "Ghost",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1));
+            durum.ogeler.add(new MasaustuKaydi("t1", MasaustuKaydi.TUR_ARAC, "arac:wifi", "Wi-Fi",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 0, 1, 1));
+            durum.ogeler.add(new MasaustuKaydi("k1", MasaustuKaydi.TUR_KISAYOL, "kisayol:ks1", "Kısayol",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 3, 0, 1, 1));
+            boolean kompaktEklendi = WidgetYoneticisi.widgetModelineEkleBellek(durum, 0, 102, 1, 1);
+            boolean seritEklendi = WidgetYoneticisi.widgetModelineEkleBellek(durum, 0, 101, 4, 1);
+            boolean onarildi = MasaustuButunlukDenetleyici.modeliDenetleVeOnarBellek(
+                    durum, Collections.singleton("com.valid.app"));
+            d.dogrula("Widget Yaşam Döngüsü: Bütünlük denetimi sonrası widget:101 ve widget:102 korunur, hayalet paket silinir",
+                    kompaktEklendi && seritEklendi && onarildi
+                            && durum.masaustundeBul(0, "widget:102") != null
+                            && durum.masaustundeBul(0, "widget:101") != null
+                            && durum.masaustundeBul(0, "arac:wifi") != null
+                            && durum.masaustundeBul(0, "kisayol:ks1") != null
+                            && durum.masaustundeBul(0, "com.valid.app") != null
+                            && durum.masaustundeBul(0, "com.uninstalled.app") == null);
+
+            // 8. Dolu sayfaya 4x1 widget ekleme taşması: mevcut simge üstüne binmez, yeni sayfa açar
+            MasaustuModelDeposu.ModelDurumu doluDurum = new MasaustuModelDeposu.ModelDurumu();
+            doluDurum.toplamSayfa = 1;
+            doluDurum.sutun = 4;
+            doluDurum.satir = 4;
+            for (int r = 0; r < 4; r++) {
+                for (int c = 0; c < 4; c++) {
+                    doluDurum.ogeler.add(new MasaustuKaydi("f_" + r + "_" + c, MasaustuKaydi.TUR_UYGULAMA,
+                            "com.app." + r + "." + c, "App", MasaustuKaydi.CONTAINER_MASAUSTU, 0, c, r, 1, 1));
+                }
+            }
+            boolean tasmaEklendi = WidgetYoneticisi.widgetModelineEkleBellek(doluDurum, 0, 201, 4, 1);
+            MasaustuKaydi w201 = doluDurum.idIleBul("w_201");
+            d.dogrula("Dolu Sayfada Widget Taşması: 4x1 widget (0,0) üstüne binmez, yeni Sayfa 1 açılır",
+                    tasmaEklendi && doluDurum.toplamSayfa == 2
+                            && w201 != null && w201.sayfa == 1 && w201.cellX == 0 && w201.cellY == 0);
+
+            // 9. Model seviyesinde Widget/Araç klasörleme engeli
+            String klasorEngel1 = MasaustuModelDeposu.klasorOlusturVeBirlestirBellek(
+                    durum, "a1", 0, "com.valid.app", "w_102", "widget:102",
+                    2, 0, null, "Test");
+            String klasorEngel2 = MasaustuModelDeposu.klasorOlusturVeBirlestirBellek(
+                    durum, "a1", 0, "com.valid.app", "t1", "arac:wifi",
+                    2, 0, null, "Test");
+            d.dogrula("Domain Klasörleme Engeli: widget ve arac öğeleri klasörlenemez",
+                    klasorEngel1 == null && klasorEngel2 == null
+                            && !MasaustuModelDeposu.klasoreOgeTasiBellek(durum, "k_yok", "w_102", "widget:102", 2, 0, null));
         } finally {
             AyarBankasi.setTestSaglayici(null);
             gecici.delete();

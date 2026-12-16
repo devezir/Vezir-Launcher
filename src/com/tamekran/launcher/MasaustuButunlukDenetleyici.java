@@ -209,10 +209,10 @@ public class MasaustuButunlukDenetleyici {
                         degisti = true;
                         continue;
                     }
-                    if (p.startsWith("kisayol:") || p.startsWith("arac:")) {
+                    if (!OgeTuru.kimliktenCoz(p).paketOlarakDogrulanirMi()) {
                         continue;
                     }
-                    String safPaket = p.contains("/") ? p.split("/", 2)[0] : p;
+                    String safPaket = OgeTuru.safPaketAdi(p);
                     if (!yukluPaketler.contains(safPaket)) {
                         k.paketler.remove(i);
                         degisti = true;
@@ -344,7 +344,7 @@ public class MasaustuButunlukDenetleyici {
                     }
 
                     // Araçlar (widget'lar) birden fazla bulunabilir, ancak uygulamalar ve klasörler tekil olmalıdır
-                    if (!oge.paketAdi.startsWith("arac:")) {
+                    if (!OgeTuru.aracVeyaWidgetMi(oge.paketAdi)) {
                         boolean mukerrer = false;
                         for (String gorulen : gorulenKimlikler) {
                             if (DockYoneticisi.bilesenEslesiyorMu(gorulen, oge.paketAdi)) {
@@ -374,7 +374,7 @@ public class MasaustuButunlukDenetleyici {
                         continue;
                     }
 
-                    if (!oge.paketAdi.startsWith("arac:")) {
+                    if (!OgeTuru.aracVeyaWidgetMi(oge.paketAdi)) {
                         boolean mukerrer = false;
                         for (String gorulen : sayfaGorulenKimlikler) {
                             if (DockYoneticisi.bilesenEslesiyorMu(gorulen, oge.paketAdi)) {
@@ -397,105 +397,178 @@ public class MasaustuButunlukDenetleyici {
     }
 
     /**
-     * Masaüstü veritabanını tarar, tüm sayfaları, ızgaraları ve klasörleri onarır
+     * V2 birleşik masaüstü modelini (MasaustuModelDeposu.ModelDurumu) bellek içinde denetler ve onarır.
+     * - OgeTuru.paketOlarakDogrulanirMi() false olan WIDGET/ARAC/KISAYOL/KLASOR kayıtları asla silinmez.
+     * - Yalnızca gerçekten kaldırılmış uygulamalar (UYGULAMA) temizlenir.
+     * - Boş/tek öğeli klasörler çözülür, mükerrer uygulama kopyaları temizlenir ve hücre çakışmaları onarılır.
+     */
+    public static boolean modeliDenetleVeOnarBellek(MasaustuModelDeposu.ModelDurumu durum, Set<String> yukluPaketler) {
+        if (durum == null) return false;
+        boolean degisti = false;
+
+        // 1. Geçersiz kimlikleri ve gerçekten kaldırılmış hayalet uygulamaları temizle
+        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
+            MasaustuKaydi k = durum.ogeler.get(i);
+            if (k == null || k.bilesenKimligi == null || k.bilesenKimligi.trim().isEmpty()) {
+                durum.ogeler.remove(i);
+                degisti = true;
+                continue;
+            }
+            if (yukluPaketler != null && !yukluPaketler.isEmpty()
+                    && OgeTuru.kimliktenCoz(k.bilesenKimligi).paketOlarakDogrulanirMi()) {
+                String safPaket = OgeTuru.safPaketAdi(k.bilesenKimligi);
+                if (!yukluPaketler.contains(safPaket)) {
+                    durum.ogeler.remove(i);
+                    degisti = true;
+                }
+            }
+        }
+
+        // 2. Klasör içi mükerrerleri ayıkla ve 0/1 öğeli klasörleri otomatik çöz
+        List<String> klasorIdler = new ArrayList<String>();
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k.klasorMu()) {
+                String kId = k.getKlasorId();
+                if (kId != null && !klasorIdler.contains(kId)) {
+                    klasorIdler.add(kId);
+                }
+            }
+        }
+        for (String kId : klasorIdler) {
+            List<MasaustuKaydi> icerik = durum.klasorOgeleri(kId);
+            List<String> gorulen = new ArrayList<String>();
+            for (MasaustuKaydi ic : icerik) {
+                boolean varMi = false;
+                for (String g : gorulen) {
+                    if (DockYoneticisi.bilesenEslesiyorMu(g, ic.bilesenKimligi)) {
+                        varMi = true;
+                        break;
+                    }
+                }
+                if (varMi) {
+                    durum.ogeler.remove(ic);
+                    degisti = true;
+                } else {
+                    gorulen.add(ic.bilesenKimligi);
+                }
+            }
+            int guncelSayi = durum.klasorOgeleri(kId).size();
+            if (guncelSayi <= 1) {
+                MasaustuModelDeposu.klasorKucultmeKontrolu(durum, kId);
+                degisti = true;
+            }
+        }
+
+        // 3. Mükerrer masaüstü öğelerini ayıkla (Widget ve Araçlar çoklu olabilir)
+        if (durum.tekKatmanModu) {
+            List<String> gorulen = new ArrayList<String>();
+            for (MasaustuKaydi k : durum.ogeler) {
+                if (k.klasorIcindeMi() && k.bilesenKimligi != null) {
+                    gorulen.add(k.bilesenKimligi);
+                }
+            }
+            List<MasaustuKaydi> masaustu = new ArrayList<MasaustuKaydi>();
+            for (MasaustuKaydi k : durum.ogeler) {
+                if (k.masaustundeMi()) masaustu.add(k);
+            }
+            Collections.sort(masaustu, new java.util.Comparator<MasaustuKaydi>() {
+                @Override
+                public int compare(MasaustuKaydi a, MasaustuKaydi b) {
+                    return Integer.compare(a.sayfa, b.sayfa);
+                }
+            });
+            for (MasaustuKaydi k : masaustu) {
+                if (OgeTuru.aracVeyaWidgetMi(k.bilesenKimligi)) continue;
+                boolean mukerrer = false;
+                for (String g : gorulen) {
+                    if (DockYoneticisi.bilesenEslesiyorMu(g, k.bilesenKimligi)) {
+                        mukerrer = true;
+                        break;
+                    }
+                }
+                if (mukerrer) {
+                    durum.ogeler.remove(k);
+                    degisti = true;
+                } else {
+                    gorulen.add(k.bilesenKimligi);
+                }
+            }
+        } else {
+            int maxSayfa = Math.max(1, durum.toplamSayfa);
+            for (MasaustuKaydi k : durum.ogeler) {
+                if (k.masaustundeMi() && k.sayfa + 1 > maxSayfa) maxSayfa = k.sayfa + 1;
+            }
+            for (int s = 0; s < maxSayfa; s++) {
+                List<String> sayfaGorulen = new ArrayList<String>();
+                for (MasaustuKaydi k : durum.sayfaOgeleri(s)) {
+                    if (OgeTuru.aracVeyaWidgetMi(k.bilesenKimligi)) continue;
+                    boolean mukerrer = false;
+                    for (String g : sayfaGorulen) {
+                        if (DockYoneticisi.bilesenEslesiyorMu(g, k.bilesenKimligi)) {
+                            mukerrer = true;
+                            break;
+                        }
+                    }
+                    if (mukerrer) {
+                        durum.ogeler.remove(k);
+                        degisti = true;
+                    } else {
+                        sayfaGorulen.add(k.bilesenKimligi);
+                    }
+                }
+            }
+        }
+
+        // 4. Hücre sınırlarını ve çakışmalarını V2 model içinde onar
+        List<String> oncekiDurum = new ArrayList<String>(durum.ogeler.size());
+        for (MasaustuKaydi k : durum.ogeler) {
+            oncekiDurum.add(k.id + "|" + k.container + "|" + k.sayfa + "|" + k.cellX + "|" + k.cellY + "|" + k.spanX + "|" + k.spanY);
+        }
+        MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
+        if (durum.ogeler.size() != oncekiDurum.size()) {
+            degisti = true;
+        } else {
+            for (int i = 0; i < durum.ogeler.size(); i++) {
+                MasaustuKaydi k = durum.ogeler.get(i);
+                String imza = k.id + "|" + k.container + "|" + k.sayfa + "|" + k.cellX + "|" + k.cellY + "|" + k.spanX + "|" + k.spanY;
+                if (!imza.equals(oncekiDurum.get(i))) {
+                    degisti = true;
+                    break;
+                }
+            }
+        }
+        return degisti;
+    }
+
+    /**
+     * Masaüstü veritabanını Tek Yazıcı (MasaustuModelDeposu V2) üzerinden tarar,
+     * tüm sayfaları, ızgaraları ve klasörleri V2 modelini sıfırlamadan atomik olarak onarır.
      */
     public static OnarimSonucu denetleVeOnar(Context context) {
-        OnarimSonucu genelSonuc = new OnarimSonucu();
+        final OnarimSonucu genelSonuc = new OnarimSonucu();
         if (context == null) return genelSonuc;
 
         try {
-            int sutun = AyarBankasi.getMasaustuSutun(context);
-            int satir = AyarBankasi.getMasaustuSatir(context);
-
-            Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> harita = MasaustuYoneticisi.sayfalariYukle(context);
+            MasaustuYoneticisi.sayfalariYukle(context);
             if (MasaustuYoneticisi.sonVeriBozukMu()) {
                 LauncherLog.w("MasaustuButunlukDenetleyici", "Bozuk masaustu JSON tespit edildi; karantina modunda yazma durduruldu.");
                 return genelSonuc;
             }
-            boolean herhangiBirSayfaDegisti = false;
-
-            // 1. Klasör Bütünlüğü ve Otomatik Çözülme (Auto-Unfold) Denetimi
-            Set<String> yukluPaketler = getYukluPaketleriGetir(context);
-            List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler = KlasorYoneticisi.klasorleriYukle(context);
-            List<String> dockListesi = DockYoneticisi.dockYukle(context);
-            boolean klasorlerOnarildi = klasorleriDenetleVeOnar(tumKlasorler, harita, dockListesi, yukluPaketler);
-            if (klasorlerOnarildi) {
-                KlasorYoneticisi.klasorleriKaydet(context, tumKlasorler);
-                DockYoneticisi.dockKaydet(context, dockListesi);
-                herhangiBirSayfaDegisti = true;
-            }
-
-            // 1.b Masaüstü ve Dock'taki Hayalet (Kaldırılmış) Paketleri Temizle
-            if (yukluPaketler != null && !yukluPaketler.isEmpty()) {
-                for (List<MasaustuYoneticisi.MasaustuOgesi> sayfaListesi : harita.values()) {
-                    if (sayfaListesi == null) continue;
-                    for (int i = sayfaListesi.size() - 1; i >= 0; i--) {
-                        MasaustuYoneticisi.MasaustuOgesi o = sayfaListesi.get(i);
-                        if (o == null || o.paketAdi == null) continue;
-                        if (o.paketAdi.startsWith("klasor:") || o.paketAdi.startsWith("kisayol:") || o.paketAdi.startsWith("arac:")) {
-                            continue;
-                        }
-                        String safPaket = o.paketAdi.contains("/") ? o.paketAdi.split("/", 2)[0] : o.paketAdi;
-                        if (!yukluPaketler.contains(safPaket)) {
-                            sayfaListesi.remove(i);
-                            herhangiBirSayfaDegisti = true;
-                        }
+            final Set<String> yukluPaketler = getYukluPaketleriGetir(context);
+            boolean degisti = MasaustuModelDeposu.modelMutasyonuCalistir(context, new MasaustuModelDeposu.ModelMutasyonu() {
+                @Override
+                public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
+                    genelSonuc.toplamOge = durum.ogeler.size();
+                    boolean onarildi = modeliDenetleVeOnarBellek(durum, yukluPaketler);
+                    if (onarildi) {
+                        genelSonuc.degisiklikYapildi = true;
+                        genelSonuc.onarilanOge = Math.max(1, Math.abs(genelSonuc.toplamOge - durum.ogeler.size()));
                     }
+                    return onarildi;
                 }
-                if (dockListesi != null) {
-                    boolean dockDegisti = false;
-                    for (int i = dockListesi.size() - 1; i >= 0; i--) {
-                        String p = dockListesi.get(i);
-                        if (p == null || p.startsWith("klasor:") || p.startsWith("kisayol:") || p.startsWith("arac:")) {
-                            continue;
-                        }
-                        String safPaket = p.contains("/") ? p.split("/", 2)[0] : p;
-                        if (!yukluPaketler.contains(safPaket)) {
-                            dockListesi.remove(i);
-                            dockDegisti = true;
-                            herhangiBirSayfaDegisti = true;
-                        }
-                    }
-                    if (dockDegisti) {
-                        DockYoneticisi.dockKaydet(context, dockListesi);
-                    }
-                }
-            }
-
-            // 2. Mükerrer Ögeleri Ayıkla (Deduplication)
-            boolean tekKatman = MasaustuYoneticisi.isTekKatmanModu(context);
-            List<String> klasordekiPaketler = new ArrayList<String>();
-            if (tekKatman && tumKlasorler != null) {
-                for (KlasorYoneticisi.KlasorBilgisi kb : tumKlasorler) {
-                    if (kb != null && kb.paketler != null) {
-                        klasordekiPaketler.addAll(kb.paketler);
-                    }
-                }
-            }
-            boolean mukerrerAyiklandi = mukerrerOgeleriAyikla(harita, tekKatman, klasordekiPaketler);
-            if (mukerrerAyiklandi) {
-                herhangiBirSayfaDegisti = true;
-            }
-
-            // 3. Hücre Matrisi ve Çakışma Denetimi
-            for (Map.Entry<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> entry : harita.entrySet()) {
-                List<MasaustuYoneticisi.MasaustuOgesi> sayfaListesi = entry.getValue();
-                if (sayfaListesi == null || sayfaListesi.isEmpty()) continue;
-
-                OnarimSonucu sayfaSonucu = hucreCakismalariniOnar(sayfaListesi, sutun, satir);
-                genelSonuc.toplamOge += sayfaSonucu.toplamOge;
-                genelSonuc.onarilanOge += sayfaSonucu.onarilanOge;
-                genelSonuc.kaldirilanGecersizOge += sayfaSonucu.kaldirilanGecersizOge;
-
-                if (sayfaSonucu.degisiklikYapildi) {
-                    herhangiBirSayfaDegisti = true;
-                }
-            }
-
-            if (herhangiBirSayfaDegisti) {
-                genelSonuc.degisiklikYapildi = true;
-                MasaustuYoneticisi.sayfalariKaydet(context, harita);
-                Log.i(TAG, "Masaüstü veri bütünlüğü onarıldı: " + genelSonuc);
+            });
+            if (degisti) {
+                Log.i(TAG, "Masaüstü V2 veri bütünlüğü onarıldı: " + genelSonuc);
             }
         } catch (Throwable t) {
             Log.e(TAG, "Masaüstü bütünlük denetimi sırasında hata: " + t.getMessage());

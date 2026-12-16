@@ -158,9 +158,7 @@ public class KisayolYoneticisi {
 
     public static String kisayolHedefPaketGetir(Context context, String kisayolPaketKimligi) {
         if (context == null || kisayolPaketKimligi == null) return null;
-        String kId = kisayolPaketKimligi.startsWith("kisayol:")
-                ? kisayolPaketKimligi.substring("kisayol:".length())
-                : kisayolPaketKimligi;
+        String kId = OgeTuru.onektenArindir(kisayolPaketKimligi);
         List<KisayolBilgisi> list = tumKisayollariYukle(context);
         for (KisayolBilgisi kb : list) {
             if (kb.id.equals(kId)) {
@@ -184,9 +182,7 @@ public class KisayolYoneticisi {
 
     public static boolean kisayolBaslat(Context context, String kisayolPaketKimligi) {
         if (context == null || kisayolPaketKimligi == null) return false;
-        String kId = kisayolPaketKimligi.startsWith("kisayol:")
-                ? kisayolPaketKimligi.substring("kisayol:".length())
-                : kisayolPaketKimligi;
+        String kId = OgeTuru.onektenArindir(kisayolPaketKimligi);
 
         List<KisayolBilgisi> list = tumKisayollariYukle(context);
         for (KisayolBilgisi kb : list) {
@@ -382,9 +378,7 @@ public class KisayolYoneticisi {
      */
     public static UygulamaBilgisi kisayolUygulamasiGetir(Context context, String kisayolPaketKimligi) {
         if (context == null || kisayolPaketKimligi == null) return null;
-        String kId = kisayolPaketKimligi.startsWith("kisayol:")
-                ? kisayolPaketKimligi.substring("kisayol:".length())
-                : kisayolPaketKimligi;
+        String kId = OgeTuru.onektenArindir(kisayolPaketKimligi);
 
         PackageManager pm = context.getPackageManager();
         List<KisayolBilgisi> list = tumKisayollariYukle(context);

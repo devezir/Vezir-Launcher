@@ -1,5 +1,6 @@
 package com.tamekran.launcher;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.appwidget.AppWidgetHost;
@@ -723,12 +724,12 @@ public class WidgetYoneticisi {
             }
         } else if (requestCode == REQUEST_CREATE_WIDGET) {
             int widgetId = (data != null) ? data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, bekleyenWidgetId) : bekleyenWidgetId;
-            if (resultCode == Activity.RESULT_OK) {
+            if (resultCode == Activity.RESULT_OK && widgetId > 0) {
                 widgetKaydet(context, bekleyenSayfa, widgetId);
                 if (etkiliDinleyici != null) etkiliDinleyici.onWidgetlerGuncellendi();
                 ArayuzYardimcisi.toast(activity, "Ekran aracı masaüstüne eklendi.");
             } else {
-                if (widgetId != -1 && host != null) {
+                if (widgetId > 0 && host != null) {
                     try { host.deleteAppWidgetId(widgetId); } catch (Throwable t) { LauncherLog.d("WidgetYoneticisi", "Widget silinemedi"); }
                 }
             }
@@ -767,6 +768,7 @@ public class WidgetYoneticisi {
 
             final AppWidgetHostView hostView = host.createView(activity, widgetId, info);
             hostView.setAppWidget(widgetId, info);
+            widgetBoyutunuBildir(activity, hostView, kayit, cl);
 
             View.OnLongClickListener uzunBasma = new View.OnLongClickListener() {
                 @Override
@@ -842,6 +844,12 @@ public class WidgetYoneticisi {
             aksiyonBar.addView(btnBoyut);
         }
 
+        Button btnYapilandir = null;
+        if (info != null && info.configure != null) {
+            btnYapilandir = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.widget_yapilandir), R.color.renk_vurgu, false);
+            aksiyonBar.addView(btnYapilandir);
+        }
+
         Button btnKaldir = ArayuzYardimcisi.dugmeOlustur(activity, "🗑️ Kaldır", R.color.renk_yazi_ana, false);
         btnKaldir.setTextColor(0xFFE57373);
         aksiyonBar.addView(btnKaldir);
@@ -876,11 +884,34 @@ public class WidgetYoneticisi {
                                                 return true;
                                             }
                                         });
+                                        kayit.cellX = cx;
+                                        kayit.cellY = cy;
+                                        kayit.spanX = sx;
+                                        kayit.spanY = sy;
+                                        widgetBoyutunuBildir(activity, hostView, kayit, cl);
                                         if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
                                     }
                                 });
                         ust.addView(cerceve, new ViewGroup.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                    }
+                }
+            });
+        }
+
+        if (btnYapilandir != null) {
+            btnYapilandir.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    diyalog.dismiss();
+                    Intent cfgNiyet = new Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
+                    cfgNiyet.setComponent(info.configure);
+                    cfgNiyet.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
+                    try {
+                        activity.startActivity(cfgNiyet);
+                    } catch (Throwable t) {
+                        LauncherLog.w("WidgetYoneticisi", "Widget yapilandirma acilamadi", t);
+                        ArayuzYardimcisi.toast(activity, "Ekran aracı ayarları açılamadı.");
                     }
                 }
             });
@@ -990,22 +1021,98 @@ public class WidgetYoneticisi {
         return new int[]{spanX, spanY};
     }
 
-    private static void widgetModelineEkle(Context ctx, final int sayfa, final int widgetId, final int spanX, final int spanY) {
-        final String kimlik = "widget:" + widgetId;
-        MasaustuModelDeposu.modelMutasyonuCalistir(ctx, new MasaustuModelDeposu.ModelMutasyonu() {
+    private static void widgetBoyutunuBildir(
+            final Context ctx,
+            final AppWidgetHostView hostView,
+            final MasaustuKaydi kayit,
+            final CellLayout cl) {
+        if (Build.VERSION.SDK_INT < 16 || ctx == null || hostView == null || kayit == null || cl == null) {
+            return;
+        }
+        Runnable gorev = new Runnable() {
+            @Override
+            public void run() {
+                int w = cl.getWidth() - cl.getPaddingLeft() - cl.getPaddingRight();
+                int h = cl.getHeight() - cl.getPaddingTop() - cl.getPaddingBottom();
+                int sutun = Math.max(1, cl.getSutunSayisi());
+                int satir = Math.max(1, cl.getSatirSayisi());
+                int minWDp = (w > 0) ? ArayuzYardimcisi.pxToDp(ctx, (w * kayit.spanX) / sutun) : (kayit.spanX * 70);
+                int minHDp = (h > 0) ? ArayuzYardimcisi.pxToDp(ctx, (h * kayit.spanY) / satir) : (kayit.spanY * 70);
+                Api16BoyutYardimcisi.boyutBildir(hostView, Math.max(30, minWDp), Math.max(30, minHDp));
+            }
+        };
+        if (cl.getWidth() > 0 && cl.getHeight() > 0) {
+            gorev.run();
+        } else {
+            cl.post(gorev);
+        }
+    }
+
+    @TargetApi(16)
+    private static final class Api16BoyutYardimcisi {
+        static void boyutBildir(AppWidgetHostView view, int wDp, int hDp) {
+            try {
+                view.updateAppWidgetSize(null, wDp, hDp, wDp, hDp);
+            } catch (Throwable t) {
+                LauncherLog.d("WidgetYoneticisi", "updateAppWidgetSize hatasi: " + t.getMessage());
+            }
+        }
+    }
+
+    public static boolean widgetModelineEkleBellek(
+            MasaustuModelDeposu.ModelDurumu durum,
+            int sayfa,
+            int widgetId,
+            int spanX,
+            int spanY) {
+        if (durum == null || widgetId <= 0) return false;
+        int sx = Math.max(1, Math.min(durum.sutun, spanX));
+        int sy = Math.max(1, Math.min(durum.satir, spanY));
+        int toplamSayfa = Math.max(1, durum.toplamSayfa);
+        int tercihSayfa = Math.max(0, Math.min(toplamSayfa - 1, sayfa));
+
+        int hedefSayfa = -1;
+        int[] bos = bosAlanBul(durum.sayfaOgeleri(tercihSayfa), durum.sutun, durum.satir, sx, sy);
+        if (bos != null) {
+            hedefSayfa = tercihSayfa;
+        } else {
+            for (int s = tercihSayfa + 1; s < toplamSayfa; s++) {
+                bos = bosAlanBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                if (bos != null) {
+                    hedefSayfa = s;
+                    break;
+                }
+            }
+            if (bos == null) {
+                for (int s = 0; s < tercihSayfa; s++) {
+                    bos = bosAlanBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                    if (bos != null) {
+                        hedefSayfa = s;
+                        break;
+                    }
+                }
+            }
+            if (bos == null) {
+                hedefSayfa = toplamSayfa;
+                durum.toplamSayfa = toplamSayfa + 1;
+                bos = new int[]{0, 0};
+            }
+        }
+
+        final String kimlik = OgeTuru.WIDGET.onek + widgetId;
+        durum.ogeler.add(new MasaustuKaydi(
+                "w_" + widgetId, MasaustuKaydi.TUR_WIDGET, kimlik, "Widget",
+                MasaustuKaydi.CONTAINER_MASAUSTU, hedefSayfa, bos[0], bos[1], sx, sy));
+        MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
+    private static boolean widgetModelineEkle(Context ctx, final int sayfa, final int widgetId, final int spanX, final int spanY) {
+        if (ctx == null || widgetId <= 0) return false;
+        return MasaustuModelDeposu.modelMutasyonuCalistir(ctx, new MasaustuModelDeposu.ModelMutasyonu() {
             @Override
             public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
-                int hedefSayfa = Math.max(0, Math.min(Math.max(0, durum.toplamSayfa - 1), sayfa));
-                int sx = Math.max(1, Math.min(durum.sutun, spanX));
-                int sy = Math.max(1, Math.min(durum.satir, spanY));
-                int[] bos = bosAlanBul(durum.sayfaOgeleri(hedefSayfa), durum.sutun, durum.satir, sx, sy);
-                int cx = bos != null ? bos[0] : 0;
-                int cy = bos != null ? bos[1] : 0;
-                durum.ogeler.add(new MasaustuKaydi(
-                        "w_" + widgetId, MasaustuKaydi.TUR_WIDGET, kimlik, "Widget",
-                        MasaustuKaydi.CONTAINER_MASAUSTU, hedefSayfa, cx, cy, sx, sy));
-                MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
-                return true;
+                return widgetModelineEkleBellek(durum, sayfa, widgetId, spanX, spanY);
             }
         });
     }
