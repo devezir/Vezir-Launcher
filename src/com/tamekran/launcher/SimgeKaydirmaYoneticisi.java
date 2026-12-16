@@ -198,17 +198,18 @@ public class SimgeKaydirmaYoneticisi {
             "🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)"
         };
 
-        new AlertDialog.Builder(context)
-            .setTitle("👆 Yukarı Kaydırma: " + etiket)
-            .setItems(secenekler, new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            context,
+            "👆 Yukarı Kaydırma: " + etiket,
+            secenekler,
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == 0) {
                         setKaydirmaEylemi(context, paketAdi, EYLEM_YOK, "", "");
                         ArayuzYardimcisi.toast(context, "Kaydırma eylemi kaldırıldı.");
                         if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                     } else if (which == 1) {
-                        // Uygulama seçimi
                         uygulamaSecimDiyalogu(context, paketAdi, tumUygulamalar, guncellemeSonrasi);
                     } else {
                         int eylem = EYLEM_YOK;
@@ -226,9 +227,8 @@ public class SimgeKaydirmaYoneticisi {
                         if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                     }
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     private static void uygulamaSecimDiyalogu(
@@ -251,19 +251,20 @@ public class SimgeKaydirmaYoneticisi {
             basliklar[i] = adaylar.get(i).etiket;
         }
 
-        new AlertDialog.Builder(context)
-            .setTitle("👆 Açılacak Uygulamayı Seçin")
-            .setItems(basliklar, new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            context,
+            "👆 Açılacak Uygulamayı Seçin",
+            basliklar,
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     UygulamaBilgisi secilen = adaylar.get(which);
                     setKaydirmaEylemi(context, paketAdi, EYLEM_UYGULAMA, secilen.paketAdi, secilen.etiket);
                     ArayuzYardimcisi.toast(context, "Yukarı kaydırınca açılacak: " + secilen.etiket);
                     if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 }
 

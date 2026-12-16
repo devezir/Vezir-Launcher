@@ -1,0 +1,53 @@
+package com.tamekran.launcher;
+
+import android.os.Handler;
+import android.os.Looper;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Tam Ekran - Merkezi Arka Plan İş Havuzu (Shared Thread Pool)
+ * Kontrolsüz ham Thread açmak yerine tek bir daemon ExecutorService üzerinden
+ * APK paylaşımı, güncelleme kontrolü ve otomatik yedekleme gibi G/Ç işlerini yürütür.
+ */
+public final class ArkaPlanHavuzu {
+
+    private static final AtomicInteger SAYAC = new AtomicInteger(1);
+    private static final ExecutorService HAVUZ = Executors.newFixedThreadPool(3, new ThreadFactory() {
+        @Override
+        public Thread newThread(Runnable r) {
+            Thread t = new Thread(r, "TamEkran-IO-" + SAYAC.getAndIncrement());
+            t.setDaemon(true);
+            t.setPriority(Thread.NORM_PRIORITY - 1);
+            return t;
+        }
+    });
+
+    private static volatile Handler anaKanal;
+
+    private ArkaPlanHavuzu() {}
+
+    public static void calistir(Runnable gorev) {
+        if (gorev == null) return;
+        try {
+            HAVUZ.execute(gorev);
+        } catch (Throwable t) {
+            LauncherLog.w("ArkaPlanHavuzu", "Arka plan gorevi baslatilamadi", t);
+        }
+    }
+
+    public static void anaKanaldaCalistir(Runnable gorev) {
+        if (gorev == null) return;
+        try {
+            if (anaKanal == null) {
+                anaKanal = new Handler(Looper.getMainLooper());
+            }
+            anaKanal.post(gorev);
+        } catch (Throwable t) {
+            LauncherLog.w("ArkaPlanHavuzu", "Ana kanal gorevi gonderilemedi", t);
+        }
+    }
+}

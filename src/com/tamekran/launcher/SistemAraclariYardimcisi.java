@@ -479,47 +479,54 @@ public final class SistemAraclariYardimcisi {
                  .append("2. Ardından Erişilebilirlik iznini tekrar kontrol edin.");
         }
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity)
-            .setTitle("🔋 Pil Kısıtlama Kaldırma Rehberi")
-            .setMessage(mesaj.toString())
-            .setPositiveButton("Pil Ayarını Aç", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    if (Build.VERSION.SDK_INT >= 23) {
-                        try {
-                            Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-                            activity.startActivity(intent);
-                            ArayuzYardimcisi.toastUzun(activity, "Listeden 'Tam Ekran'ı bulup Sınırsız / Optimize Etme seçin.");
-                            return;
-                        } catch (Throwable t) {
-                            LauncherLog.d("SistemAraclari", "ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS basarisiz: " + t.getMessage());
-                        }
+        Runnable pilAyariAc = new Runnable() {
+            @Override
+            public void run() {
+                if (Build.VERSION.SDK_INT >= 23) {
+                    try {
+                        Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                        activity.startActivity(intent);
+                        ArayuzYardimcisi.toastUzun(activity, "Listeden 'Tam Ekran'ı bulup Sınırsız / Optimize Etme seçin.");
+                        return;
+                    } catch (Throwable t) {
+                        LauncherLog.d("SistemAraclari", "ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS basarisiz: " + t.getMessage());
                     }
-                    uygulamaBilgisiAc(activity, activity.getPackageName());
                 }
-            })
-            .setNegativeButton(R.string.iptal, null);
+                uygulamaBilgisiAc(activity, activity.getPackageName());
+            }
+        };
 
-        if (ozelUretici) {
-            builder.setNeutralButton("Otomatik Başlatma", new DialogInterface.OnClickListener() {
+        CharSequence ikincilMetin = ozelUretici
+            ? activity.getString(R.string.otomatik_baslatma)
+            : activity.getString(R.string.erisilebilirlik);
+        Runnable ikincilGorev = ozelUretici
+            ? new Runnable() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void run() {
                     otomatikBaslatmaAyariniAc(activity);
                 }
-            });
-        } else {
-            builder.setNeutralButton("Erişilebilirlik", new DialogInterface.OnClickListener() {
+            }
+            : new Runnable() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void run() {
                     try {
                         activity.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
                     } catch (Throwable t) {
                         uygulamaBilgisiAc(activity, activity.getPackageName());
                     }
                 }
-            });
-        }
-        builder.show();
+            };
+
+        AyarDiyalogYardimcisi.bilgiVeyaEylemDiyalogu(
+            activity,
+            activity.getString(R.string.pil_rehber_baslik),
+            mesaj.toString(),
+            activity.getString(R.string.pil_ayarini_ac),
+            pilAyariAc,
+            ikincilMetin,
+            ikincilGorev,
+            activity.getString(R.string.iptal)
+        );
     }
 
     private static void otomatikBaslatmaAyariniAc(Activity activity) {

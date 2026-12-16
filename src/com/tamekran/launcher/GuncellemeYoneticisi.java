@@ -110,17 +110,18 @@ public class GuncellemeYoneticisi {
 
         // 1. ADIM: Bilinmeyen Kaynaklar İzni Kontrolü
         if (!bilinmeyenKaynaklarIzniVarMi(activity)) {
-            new AlertDialog.Builder(activity)
-                .setTitle(activity.getString(R.string.bilinmeyen_kaynak_baslik))
-                .setMessage(activity.getString(R.string.bilinmeyen_kaynak_mesaj))
-                .setPositiveButton(activity.getString(R.string.izin_ver), new DialogInterface.OnClickListener() {
+            AyarDiyalogYardimcisi.onayDiyalogu(
+                activity,
+                activity.getString(R.string.bilinmeyen_kaynak_baslik),
+                activity.getString(R.string.bilinmeyen_kaynak_mesaj),
+                activity.getString(R.string.izin_ver),
+                new Runnable() {
                     @Override
-                    public void onClick(DialogInterface dialog, int which) {
+                    public void run() {
                         bilinmeyenKaynaklarAyariniAc(activity);
                     }
-                })
-                .setNegativeButton(activity.getString(R.string.iptal), null)
-                .show();
+                }
+            );
 
             if (dinleyici != null) {
                 dinleyici.durumGuncelle("Güncelleme için yükleme izni gerekiyor.");
@@ -133,7 +134,7 @@ public class GuncellemeYoneticisi {
             dinleyici.durumGuncelle(activity.getString(R.string.guncelleme_denetleniyor));
         }
 
-        new Thread(new Runnable() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
                 try {
@@ -191,17 +192,18 @@ public class GuncellemeYoneticisi {
                                 if (dinleyici != null) {
                                     dinleyici.durumGuncelle("Yeni sürüm hazır: v" + yeniVersionName);
                                 }
-                                new AlertDialog.Builder(activity)
-                                    .setTitle(activity.getString(R.string.guncelleme_yeni_surum_baslik, yeniVersionName))
-                                    .setMessage(aciklama + "\n\nŞimdi indirilip kurulsun mu?")
-                                    .setPositiveButton(activity.getString(R.string.guncelleme_indir_ve_kur), new DialogInterface.OnClickListener() {
+                                AyarDiyalogYardimcisi.onayDiyalogu(
+                                    activity,
+                                    activity.getString(R.string.guncelleme_yeni_surum_baslik, yeniVersionName),
+                                    aciklama + "\n\nŞimdi indirilip kurulsun mu?",
+                                    activity.getString(R.string.guncelleme_indir_ve_kur),
+                                    new Runnable() {
                                         @Override
-                                        public void onClick(DialogInterface dialog, int which) {
+                                        public void run() {
                                             apkIndirVeKur(activity, indirmeAdresi, yeniVersionName, beklenenSha256);
                                         }
-                                    })
-                                    .setNegativeButton(activity.getString(R.string.iptal), null)
-                                    .show();
+                                    }
+                                );
                             } else {
                                 // Zaten en güncel sürüm
                                 if (dinleyici != null) {
@@ -216,7 +218,7 @@ public class GuncellemeYoneticisi {
                     bildirHata(activity, dinleyici, t.getMessage());
                 }
             }
-        }).start();
+        });
     }
 
     private static void bildirHata(final Activity activity, final DurumDinleyici dinleyici, final String hata) {
@@ -529,7 +531,7 @@ public class GuncellemeYoneticisi {
         ilerlemeKutusu.setCancelable(false);
         ilerlemeKutusu.show();
 
-        new Thread(new Runnable() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
                 try {
@@ -595,7 +597,7 @@ public class GuncellemeYoneticisi {
                     });
                 }
             }
-        }).start();
+        });
     }
 
     /**

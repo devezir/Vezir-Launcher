@@ -233,28 +233,32 @@ public class UygulamaKilidiYoneticisi {
         input.setLayoutParams(lp);
         layout.addView(input);
 
-        new AlertDialog.Builder(activity)
-            .setTitle("🔒 Güvenlik Kilidi")
-            .setView(layout)
-            .setPositiveButton("Aç", new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.ozelGorunumDiyalogu(
+            activity,
+            activity.getString(R.string.guvenlik_kilidi_baslik),
+            layout,
+            activity.getString(R.string.pin_ac),
+            new AyarDiyalogYardimcisi.OnayKontrolDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public boolean onOnayla() {
                     long kalanMs = kalanKilitlemeSuresiMs(activity);
                     if (kalanMs > 0L) {
                         long sn = Math.max(1L, (kalanMs + 999L) / 1000L);
                         ArayuzYardimcisi.toast(activity, "Çok fazla hatalı deneme. " + sn + " sn sonra tekrar deneyin.");
-                        return;
+                        return false;
                     }
                     String girilen = input.getText().toString();
                     if (pinDogrula(activity, girilen)) {
                         basariliGorev.run();
+                        return true;
                     } else {
-                        ArayuzYardimcisi.toast(activity, "Hatalı PIN kodu!");
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.pin_hatali));
+                        return false;
                     }
                 }
-            })
-            .setNegativeButton("İptal", null)
-            .show();
+            },
+            activity.getString(R.string.iptal)
+        );
     }
 
     /**
@@ -292,30 +296,33 @@ public class UygulamaKilidiYoneticisi {
         input2.setHintTextColor(Color.GRAY);
         layout.addView(input2);
 
-        new AlertDialog.Builder(activity)
-            .setTitle("🔐 Yeni PIN Belirle")
-            .setView(layout)
-            .setPositiveButton("Kaydet", new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.ozelGorunumDiyalogu(
+            activity,
+            activity.getString(R.string.yeni_pin_baslik),
+            layout,
+            activity.getString(R.string.pin_kaydet),
+            new AyarDiyalogYardimcisi.OnayKontrolDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public boolean onOnayla() {
                     String p1 = input1.getText().toString().trim();
                     String p2 = input2.getText().toString().trim();
                     if (p1.length() < 4) {
-                        ArayuzYardimcisi.toast(activity, "PIN en az 4 haneli olmalıdır.");
-                        return;
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.pin_en_az_4));
+                        return false;
                     }
                     if (!p1.equals(p2)) {
-                        ArayuzYardimcisi.toast(activity, "Girdiğiniz PIN kodları uyuşmuyor!");
-                        return;
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.pin_uyusmuyor));
+                        return false;
                     }
                     pinBelirle(activity, p1);
-                    ArayuzYardimcisi.toast(activity, "Güvenlik PIN'i başarıyla kaydedildi.");
+                    ArayuzYardimcisi.toast(activity, activity.getString(R.string.pin_kaydedildi));
                     if (tamamlandiGorevi != null) {
                         tamamlandiGorevi.run();
                     }
+                    return true;
                 }
-            })
-            .setNegativeButton("İptal", null)
-            .show();
+            },
+            activity.getString(R.string.iptal)
+        );
     }
 }

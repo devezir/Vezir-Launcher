@@ -50,13 +50,14 @@ public class SekmeYonetimDiyalogu {
 
         CharSequence[] secenekler = gorunenList.toArray(new CharSequence[0]);
 
-        new AlertDialog.Builder(context)
-            .setTitle("🏷️ Menü Sekmeleri & Kategori Yönetimi")
-            .setItems(secenekler, new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            context,
+            "🏷️ Menü Sekmeleri & Kategori Yönetimi",
+            secenekler,
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == 0) {
-                        // Yeni sekme oluştur
                         yeniSekmeDiyalogu(context, tumUygulamalar, dinleyici);
                     } else {
                         final String secilenKat = kategoriler.get(which - 1);
@@ -67,9 +68,8 @@ public class SekmeYonetimDiyalogu {
                         sekmeAksiyonDiyalogu(context, secilenKat, tumUygulamalar, dinleyici);
                     }
                 }
-            })
-            .setNegativeButton("Kapat", null)
-            .show();
+            }
+        );
     }
 
     private static void yeniSekmeDiyalogu(
@@ -247,19 +247,22 @@ public class SekmeYonetimDiyalogu {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        new AlertDialog.Builder(context)
-            .setTitle("🏷️ " + kategori + " Uygulamaları")
-            .setView(layout)
-            .setPositiveButton("Kaydet", new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.ozelGorunumDiyalogu(
+            context,
+            "🏷️ " + kategori + " Uygulamaları",
+            layout,
+            "Kaydet",
+            new AyarDiyalogYardimcisi.OnayKontrolDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public boolean onOnayla() {
                     List<String> list = new ArrayList<String>(seciliPaketler);
                     KategoriYoneticisi.kategoriUygulamalariAta(context, kategori, list);
                     ArayuzYardimcisi.toast(context, seciliPaketler.size() + " uygulama '" + kategori + "' sekmesine atandı.");
                     if (dinleyici != null) dinleyici.onSekmelerGuncellendi();
+                    return true;
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            },
+            context.getString(R.string.iptal)
+        );
     }
 }

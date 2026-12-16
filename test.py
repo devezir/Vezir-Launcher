@@ -171,12 +171,22 @@ def run_static_guards():
             rel = os.path.relpath(java_path, base_dir)
             hatalar.append(f"[Stringly-Typed Prefix Ihlali] {rel}:{lineno} -> OgeTuru kullanin")
 
+    # 7. Koyu Diyalog Guard: AlertDialog sistem alt cubugu (setPositive/Negative/NeutralButton) yasagi
+    dialog_btn_pattern = re.compile(r'\.set(?:Positive|Negative|Neutral)Button\s*\(')
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        for m in dialog_btn_pattern.finditer(icerik):
+            lineno = icerik[:m.start()].count("\n") + 1
+            rel = os.path.relpath(java_path, base_dir)
+            hatalar.append(f"[Koyu Diyalog Ihlali] {rel}:{lineno} -> AyarDiyalogYardimcisi kullanin")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik + OgeTuru).")
+    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik + OgeTuru + Koyu Diyalog).")
 
 
 run_static_guards()

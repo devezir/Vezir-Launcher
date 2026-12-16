@@ -104,11 +104,8 @@ public class HizliEylemlerDiyalogu {
         kart.setOrientation(LinearLayout.VERTICAL);
         kart.setPadding(dp10, dp10, dp10, dp8);
 
-        GradientDrawable arkaPlan = new GradientDrawable();
-        arkaPlan.setColor(0xF01C1F26);
-        arkaPlan.setCornerRadius(ArayuzYardimcisi.dpToPx(aktivite, 16));
-        arkaPlan.setStroke(ArayuzYardimcisi.dpToPx(aktivite, 1), 0x33FFFFFF);
-        kart.setBackgroundDrawable(arkaPlan);
+        GradientDrawable arkaPlan = UyumYardimcisi.yuvarlakArkaplanOlustur(aktivite, 0xF01C1F26, 0x33FFFFFF, 1, 16);
+        UyumYardimcisi.arkaplanUygula(kart, arkaPlan);
         if (Build.VERSION.SDK_INT >= 21) {
             kart.setElevation(ArayuzYardimcisi.dpToPx(aktivite, 10));
         }
@@ -377,15 +374,6 @@ public class HizliEylemlerDiyalogu {
                     @Override public void run() { uygulamayiSil(aktivite, app.paketAdi); }
                 });
             }
-
-            if (!masaustundeMi && !docktaMi && !klasorIcindeMi) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "⋯ Tüm Seçenekler", 0xFFB0BEC5, new Runnable() {
-                    @Override
-                    public void run() {
-                        goster(aktivite, kaynakGorunum, app, masaustundeMi, masaustuSayfasi, dinleyici);
-                    }
-                });
-            }
         }
 
         // Boyutu ölç ve ikonun hemen üstüne (yer yoksa altına) hizala
@@ -498,265 +486,6 @@ public class HizliEylemlerDiyalogu {
         }
     }
 
-    public static void goster(
-        final Activity aktivite,
-        final View kaynakGorunum,
-        final UygulamaBilgisi app,
-        final boolean masaustundeMi,
-        final int masaustuSayfasi,
-        final IslemDinleyici dinleyici
-    ) {
-        if (aktivite == null || app == null) return;
-
-        SharedPreferences ayarlar = AyarBankasi.getAyarlar(aktivite);
-        boolean masaustuKilitli = ayarlar.getBoolean(YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI, false);
-
-        if (masaustundeMi && masaustuKilitli) {
-            ArayuzYardimcisi.toast(aktivite, "Masaüstü kilitli. Değişiklik yapmak için Ayarlar'dan kilidi kaldırın.");
-            return;
-        }
-
-        // Klasör kısayolu için özel menü
-        if (app.paketAdi != null && OgeTuru.klasorMu(app.paketAdi)) {
-            final String klasorId = OgeTuru.onektenArindir(app.paketAdi);
-            final boolean kapakModu = KlasorKapakYoneticisi.isKlasorKapakModu(aktivite, klasorId);
-            CharSequence[] klasorSecenekleri = new CharSequence[]{
-                "📂 Klasörü Aç",
-                "✏️ Klasör Adını Değiştir",
-                kapakModu ? "📁 Kapak Modu (İlk Uygulamayı Aç): Açık" : "📁 Kapak Modu (İlk Uygulamayı Aç): Kapalı",
-                "📄 Başka Sayfaya Taşı",
-                "🗑️ Masaüstünden Kaldır",
-                "❌ Klasörü Tamamen Sil"
-            };
-
-            new AlertDialog.Builder(aktivite)
-                .setTitle("📁 " + app.etiket)
-                .setItems(klasorSecenekleri, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) {
-                            if (aktivite instanceof AnaEkranActivity) {
-                                ((AnaEkranActivity) aktivite).klasoruAc(app.paketAdi, true);
-                            }
-                        } else if (which == 1) {
-                            klasorAdDegistirIsle(aktivite, klasorId, app.etiket, dinleyici);
-                        } else if (which == 2) {
-                            kapakModuDegistirIsle(aktivite, klasorId, kapakModu, dinleyici);
-                        } else if (which == 3) {
-                            sayfaSecimDiyalogu(aktivite, app, dinleyici);
-                        } else if (which == 4) {
-                            MasaustuYoneticisi.masaustundenKaldir(aktivite, app.paketAdi);
-                            if (dinleyici != null) dinleyici.listeYenile();
-                        } else if (which == 5) {
-                            KlasorYoneticisi.klasorUygulamalariniMasaustuneDokVeSil(aktivite, klasorId);
-                            if (dinleyici != null) dinleyici.listeYenile();
-                            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasor_silindi_mesaj));
-                        }
-                    }
-                })
-                .setNegativeButton(R.string.iptal, null)
-                .show();
-            return;
-        }
-
-        // Sistem Kısayolu için özel menü
-        if (app.paketAdi != null && OgeTuru.kisayolMu(app.paketAdi)) {
-            final String kisayolId = OgeTuru.onektenArindir(app.paketAdi);
-            CharSequence[] ksSecenekleri = new CharSequence[]{
-                "✏️ Kısayol Adını Değiştir",
-                "📄 Başka Sayfaya Taşı",
-                "🗑️ Masaüstünden Kaldır"
-            };
-
-            new AlertDialog.Builder(aktivite)
-                .setTitle("⚡ " + app.etiket)
-                .setItems(ksSecenekleri, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) {
-                            kisayolAdlandirDiyalogu(aktivite, app, kisayolId, dinleyici);
-                        } else if (which == 1) {
-                            sayfaSecimDiyalogu(aktivite, app, dinleyici);
-                        } else if (which == 2) {
-                            KisayolYoneticisi.kisayolSil(aktivite, kisayolId);
-                            if (dinleyici != null) dinleyici.listeYenile();
-                            ArayuzYardimcisi.toast(aktivite, app.etiket + " kaldırıldı.");
-                        }
-                    }
-                })
-                .setNegativeButton(R.string.iptal, null)
-                .show();
-            return;
-        }
-
-        List<String> secenekler = new ArrayList<String>();
-        final List<Integer> eylemKodlari = new ArrayList<Integer>();
-
-        // 2. Yeniden Adlandır
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "adlandir")) {
-            secenekler.add("✏️ Yeniden Adlandır (" + app.etiket + ")");
-            eylemKodlari.add(2);
-        }
-
-        // 2b. Özel Simge Seç
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "ozel_simge")) {
-            secenekler.add("🖼️ Özel Simge Seç");
-            eylemKodlari.add(12);
-        }
-
-        // 2c. Uygulama Kilidi & PIN Koruması
-        final boolean kilitli = UygulamaKilidiYoneticisi.kilitliMi(aktivite, app.paketAdi);
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "kilit")) {
-            secenekler.add(kilitli ? "🔓 Uygulama Kilidini Kaldır" : "🔒 Uygulamayı Kilitle (PIN)");
-            eylemKodlari.add(13);
-        }
-
-        // 2d. Nova Swipe Action: Yukarı Kaydırma Eylemi
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "kaydirma")) {
-            String eylemOzeti = SimgeKaydirmaYoneticisi.getEylemOzeti(aktivite, app.paketAdi);
-            secenekler.add("👆 Yukarı Kaydırma Eylemi (" + eylemOzeti + ")");
-            eylemKodlari.add(14);
-        }
-
-        // 3. Masaüstü İşlemleri
-        if (masaustundeMi) {
-            secenekler.add("🗑️ Masaüstünden Kaldır");
-            eylemKodlari.add(3);
-
-            secenekler.add("📄 Başka Sayfaya Taşı");
-            eylemKodlari.add(4);
-        } else if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "masaustune_ekle")) {
-            secenekler.add("➕ Masaüstüne Ekle (Sayfa Seç)");
-            eylemKodlari.add(5);
-        }
-
-        // 3b. Alt Bar (Dock) İşlemleri
-        final boolean dockta = DockYoneticisi.docktaVarMi(aktivite, app.getBilesenKimligi());
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "dock")) {
-            secenekler.add(dockta ? "📌 Alt Bardan Kaldır" : "📌 Alt Bara Sabitle");
-            eylemKodlari.add(16);
-        }
-
-        // 4. Klasöre Ekle
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "klasor")) {
-            secenekler.add("📁 Klasöre Ekle");
-            eylemKodlari.add(6);
-        }
-
-        // 5. Kategori Ata (Yalnızca Çekmece)
-        if (!masaustundeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "kategori")) {
-            secenekler.add("🏷️ Menü Kategorisi Belirle");
-            eylemKodlari.add(7);
-        }
-
-        // 6. Uygulama Bilgisi & Boyut
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "uygulama_bilgisi")) {
-            secenekler.add("ℹ️ Uygulama Bilgisi & Boyutu");
-            eylemKodlari.add(8);
-        }
-
-        // 7. Mağaza / Google Play (Yalnızca Çekmece)
-        if (!masaustundeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "play_store")) {
-            secenekler.add("🛍️ Google Play'de Göster");
-            eylemKodlari.add(9);
-        }
-
-        // 7b. APK Paylaşımı (Yalnızca Çekmece)
-        if (!masaustundeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "apk_paylas")) {
-            secenekler.add("📦 APK Dosyasını Paylaş");
-            eylemKodlari.add(15);
-        }
-
-        // 8. Menüde Gizle (Yalnızca Çekmece)
-        if (!masaustundeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "gizle")) {
-            secenekler.add("👁️ Menüde Gizle");
-            eylemKodlari.add(10);
-        }
-
-        // 9. Kaldır (Uninstall)
-        if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustundeMi, "kaldir")) {
-            secenekler.add("📲 Uygulamayı Kaldır (Uninstall)");
-            eylemKodlari.add(11);
-        }
-
-        new AlertDialog.Builder(aktivite)
-            .setTitle(app.etiket)
-            .setIcon(app.simge)
-            .setItems(secenekler.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    int eylem = eylemKodlari.get(which);
-                    switch (eylem) {
-                        case 2: // Yeniden adlandır
-                            adlandirDiyalogu(aktivite, app, dinleyici);
-                            break;
-
-                        case 3: // Masaüstünden kaldır
-                            MasaustuModelDeposu.ogeKaldir(
-                                    aktivite,
-                                    null,
-                                    SuruklemeVerisi.KAYNAK_MASAUSTU,
-                                    masaustuSayfasi,
-                                    app.getBilesenKimligi());
-                            ArayuzYardimcisi.toast(aktivite, app.etiket + " masaüstünden kaldırıldı.");
-                            if (dinleyici != null) dinleyici.listeYenile();
-                            break;
-
-                        case 16: // Alt Bara Ekle / Kaldır
-                            dockSabitlemeDegistirIsle(aktivite, app, dockta, dinleyici);
-                            break;
-
-                        case 4: // Sayfa taşı
-                        case 5: // Sayfa seçerek masaüstüne ekle
-                            sayfaSecimDiyalogu(aktivite, app, dinleyici);
-                            break;
-
-                        case 6: // Klasöre ekle
-                            klasorSecimDiyalogu(aktivite, app, dinleyici);
-                            break;
-
-                        case 7: // Kategori seç
-                            kategoriSecimDiyalogu(aktivite, app, dinleyici);
-                            break;
-
-                        case 8: // Uygulama bilgisi & boyut kartı
-                            UygulamaDetayDiyalogu.goster(aktivite, app);
-                            break;
-
-                        case 9: // Play store
-                            playStoreAc(aktivite, app.paketAdi);
-                            break;
-
-                        case 10: // Menüde gizle
-                            menudeGizleIsle(aktivite, app, dinleyici);
-                            break;
-
-                        case 11: // Uygulama sil
-                            uygulamayiSil(aktivite, app.paketAdi);
-                            break;
-
-                        case 12: // Özel Simge Seç
-                            ozelSimgeSecimDiyalogu(aktivite, app, dinleyici);
-                            break;
-
-                        case 13: // Uygulama Kilidi & PIN
-                            uygulamaKilitDegistirIsle(aktivite, app, kilitli, dinleyici);
-                            break;
-
-                        case 14: // Yukarı Kaydırma Eylemi
-                            kaydirmaEylemiSecIsle(aktivite, app, dinleyici);
-                            break;
-
-                        case 15: // APK Paylaş
-                            ApkPaylasimYardimcisi.apkPaylas(aktivite, app);
-                            break;
-                    }
-                }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
-    }
-
     private static void ozelSimgeSecimDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
         final SimgePaketiYoneticisi motor = new SimgePaketiYoneticisi(aktivite);
         final List<SimgePaketiYoneticisi.SimgePaketiBilgisi> paketler = motor.yukluPaketleriBul();
@@ -768,11 +497,13 @@ public class HizliEylemlerDiyalogu {
             basliklar.add("🎨 " + p.baslik);
         }
 
-        new AlertDialog.Builder(aktivite)
-            .setTitle("Özel Simge Seç: " + app.etiket)
-            .setItems(basliklar.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            aktivite,
+            "Özel Simge Seç: " + app.etiket,
+            basliklar.toArray(new CharSequence[0]),
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == 1) {
                         OzelSimgeYoneticisi.galeriSeciminiBaslat(aktivite, app.getBilesenKimligi(), app.paketAdi);
                         return;
@@ -804,9 +535,8 @@ public class HizliEylemlerDiyalogu {
                     }
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     private static void adlandirDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
@@ -861,14 +591,7 @@ public class HizliEylemlerDiyalogu {
             @Override
             public void onMetinGirildi(String yeniAd) {
                 if (yeniAd != null && yeniAd.length() > 0) {
-                    List<KlasorYoneticisi.KlasorBilgisi> list = KlasorYoneticisi.klasorleriYukle(aktivite);
-                    for (KlasorYoneticisi.KlasorBilgisi k : list) {
-                        if (k.id.equals(klasorId)) {
-                            k.ad = yeniAd;
-                            break;
-                        }
-                    }
-                    KlasorYoneticisi.klasorleriKaydet(aktivite, list);
+                    MasaustuModelDeposu.klasorAdiDegistir(aktivite, klasorId, yeniAd);
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
             }
@@ -911,11 +634,13 @@ public class HizliEylemlerDiyalogu {
             sayfalar[i] = "Sayfa " + (i + 1);
         }
 
-        new AlertDialog.Builder(aktivite)
-            .setTitle("Masaüstü Sayfası Seçin")
-            .setItems(sayfalar, new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            aktivite,
+            "Masaüstü Sayfası Seçin",
+            sayfalar,
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (veri != null && veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU) {
                         MasaustuModelDeposu.masaustuneOgeTasi(aktivite, veri, which, 0, 0);
                         ArayuzYardimcisi.toast(aktivite, app.etiket + " Sayfa " + (which + 1) + "'e taşındı.");
@@ -928,9 +653,8 @@ public class HizliEylemlerDiyalogu {
                     }
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     private static void kategoriSecimDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
@@ -938,11 +662,13 @@ public class HizliEylemlerDiyalogu {
         final List<String> secenekListesi = new ArrayList<String>(kategoriler);
         secenekListesi.add("+ Yeni Kategori Oluştur");
 
-        new AlertDialog.Builder(aktivite)
-            .setTitle("Kategori Belirle: " + app.etiket)
-            .setItems(secenekListesi.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            aktivite,
+            "Kategori Belirle: " + app.etiket,
+            secenekListesi.toArray(new CharSequence[0]),
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == secenekListesi.size() - 1) {
                         yeniKategoriDiyalogu(aktivite, app, dinleyici);
                     } else {
@@ -952,9 +678,8 @@ public class HizliEylemlerDiyalogu {
                         if (dinleyici != null) dinleyici.listeYenile();
                     }
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     private static void yeniKategoriDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
@@ -983,11 +708,13 @@ public class HizliEylemlerDiyalogu {
             basliklar.add("📁 " + k.ad + " (" + k.paketler.size() + " öğe)");
         }
 
-        new AlertDialog.Builder(aktivite)
-            .setTitle(R.string.klasore_ekle)
-            .setItems(basliklar.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            aktivite,
+            aktivite.getString(R.string.klasore_ekle),
+            basliklar.toArray(new CharSequence[0]),
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == 0) {
                         AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, aktivite.getString(R.string.klasor_olustur), null, "Klasör Adı", new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
                             @Override
@@ -1018,26 +745,24 @@ public class HizliEylemlerDiyalogu {
                                 }
 
                                 final List<UygulamaBilgisi> sonAdaylar = adaylar;
-                                CharSequence[] adlar = new CharSequence[sonAdaylar.size()];
-                                final boolean[] secimler = new boolean[sonAdaylar.size()];
+                                String[] adlar = new String[sonAdaylar.size()];
+                                boolean[] secimler = new boolean[sonAdaylar.size()];
                                 for (int i = 0; i < sonAdaylar.size(); i++) {
                                     adlar[i] = sonAdaylar.get(i).etiket;
                                 }
-                                new AlertDialog.Builder(aktivite)
-                                    .setTitle("En az 1 uygulama daha seçin (" + ad + ")")
-                                    .setMultiChoiceItems(adlar, secimler, new DialogInterface.OnMultiChoiceClickListener() {
+                                AyarDiyalogYardimcisi.cokluSecimDiyalogu(
+                                    aktivite,
+                                    "En az 1 uygulama daha seçin (" + ad + ")",
+                                    adlar,
+                                    secimler,
+                                    aktivite.getString(R.string.tamam),
+                                    new AyarDiyalogYardimcisi.CokluSecimDinleyicisi() {
                                         @Override
-                                        public void onClick(DialogInterface d, int idx, boolean isChecked) {
-                                            secimler[idx] = isChecked;
-                                        }
-                                    })
-                                    .setPositiveButton(R.string.tamam, new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface d, int w) {
+                                        public void onOnaylandi(boolean[] sonSecimler) {
                                             List<String> secilenKimlikler = new ArrayList<String>();
                                             secilenKimlikler.add(appKimlik);
-                                            for (int i = 0; i < secimler.length; i++) {
-                                                if (secimler[i]) {
+                                            for (int i = 0; i < sonSecimler.length; i++) {
+                                                if (sonSecimler[i]) {
                                                     secilenKimlikler.add(sonAdaylar.get(i).getBilesenKimligi());
                                                 }
                                             }
@@ -1052,9 +777,8 @@ public class HizliEylemlerDiyalogu {
                                             ArayuzYardimcisi.toast(aktivite, ad + " klasörü oluşturuldu.");
                                             if (dinleyici != null) dinleyici.listeYenile();
                                         }
-                                    })
-                                    .setNegativeButton(R.string.iptal, null)
-                                    .show();
+                                    }
+                                );
                             }
                         });
                     } else {
@@ -1073,9 +797,8 @@ public class HizliEylemlerDiyalogu {
                         }
                     }
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     public static void uzunBasmaOzellestirDiyalogu(final Activity aktivite, final boolean masaustuMu) {
@@ -1116,27 +839,24 @@ public class HizliEylemlerDiyalogu {
         for (int i = 0; i < anahtarlar.length; i++) {
             secimler[i] = !devreDisi.contains(anahtarlar[i]);
         }
-        new AlertDialog.Builder(aktivite)
-            .setTitle(masaustuMu ? "🏠 Ana Sayfa Uzun Basma Menüsü" : "📱 Çekmece Uzun Basma Menüsü")
-            .setMultiChoiceItems(etiketler, secimler, new DialogInterface.OnMultiChoiceClickListener() {
+        AyarDiyalogYardimcisi.cokluSecimDiyalogu(
+            aktivite,
+            masaustuMu ? "🏠 Ana Sayfa Uzun Basma Menüsü" : "📱 Çekmece Uzun Basma Menüsü",
+            etiketler,
+            secimler,
+            aktivite.getString(R.string.tamam),
+            new AyarDiyalogYardimcisi.CokluSecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which, boolean isChecked) {
-                    secimler[which] = isChecked;
-                }
-            })
-            .setPositiveButton(R.string.tamam, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onOnaylandi(boolean[] sonSecimler) {
                     java.util.Set<String> yeniDevreDisi = new java.util.HashSet<String>();
                     for (int i = 0; i < anahtarlar.length; i++) {
-                        if (!secimler[i]) yeniDevreDisi.add(anahtarlar[i]);
+                        if (!sonSecimler[i]) yeniDevreDisi.add(anahtarlar[i]);
                     }
                     AyarBankasi.setUzunBasmaDevreDisiOgeler(aktivite, masaustuMu, yeniDevreDisi);
                     ArayuzYardimcisi.toast(aktivite, "Uzun basma menüsü güncellendi.");
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 
     private static void kisayolAdlandirDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final String kisayolId, final IslemDinleyici dinleyici) {

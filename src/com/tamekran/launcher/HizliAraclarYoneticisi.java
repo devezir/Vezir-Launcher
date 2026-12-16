@@ -214,103 +214,14 @@ public class HizliAraclarYoneticisi {
             spanX = sutun;
         }
 
-        boolean eklendi = MasaustuYoneticisi.sayfayaOgeEkle(activity, sayfa, secilen.id, spanX, spanY);
+        boolean eklendi = MasaustuModelDeposu.masaustuneOgeEkle(activity, sayfa, secilen.id, spanX, spanY);
         if (eklendi) {
-            ArayuzYardimcisi.toast(activity, secilen.baslik + " masaüstüne eklendi.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.arac_masaustune_eklendi, secilen.baslik));
             if (onEklendi != null) onEklendi.run();
         } else {
-            ArayuzYardimcisi.toastUzun(activity, "Bu sayfada yeterli boş hücre bulunamadı.");
+            ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.sayfada_bos_hucre_yok));
         }
         return eklendi;
-    }
-
-    /**
-     * Masaüstü uzun basışında açılan "Tam Ekran Araçları" seçim penceresi
-     */
-    public static void aracSecimDiyaloguGoster(final Activity activity, final int sayfa, final Runnable onEklendi) {
-        if (activity == null || activity.isFinishing()) return;
-
-        final List<AracTanimi> araclar = getTumAraclar();
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle("⚡ Tam Ekran Araçları (Widget & Kontroller)");
-
-        BaseAdapter adapter = new BaseAdapter() {
-            @Override
-            public int getCount() {
-                return araclar.size();
-            }
-
-            @Override
-            public Object getItem(int position) {
-                return araclar.get(position);
-            }
-
-            @Override
-            public long getItemId(int position) {
-                return position;
-            }
-
-            @Override
-            public View getView(int position, View convertView, ViewGroup parent) {
-                LinearLayout layout;
-                if (convertView instanceof LinearLayout) {
-                    layout = (LinearLayout) convertView;
-                } else {
-                    layout = new LinearLayout(activity);
-                    layout.setOrientation(LinearLayout.HORIZONTAL);
-                    layout.setGravity(Gravity.CENTER_VERTICAL);
-                    int dp10 = ArayuzYardimcisi.dpToPx(activity, 10);
-                    layout.setPadding(dp10, dp10, dp10, dp10);
-
-                    ImageView simge = new ImageView(activity);
-                    simge.setId(1001);
-                    int dp40 = ArayuzYardimcisi.dpToPx(activity, 40);
-                    LinearLayout.LayoutParams lpImg = new LinearLayout.LayoutParams(dp40, dp40);
-                    lpImg.setMargins(0, 0, dp10, 0);
-                    layout.addView(simge, lpImg);
-
-                    LinearLayout metinKutusu = new LinearLayout(activity);
-                    metinKutusu.setOrientation(LinearLayout.VERTICAL);
-
-                    TextView txtBaslik = new TextView(activity);
-                    txtBaslik.setId(1002);
-                    txtBaslik.setTextSize(15);
-                    txtBaslik.setTextColor(Color.WHITE);
-                    txtBaslik.getPaint().setFakeBoldText(true);
-                    metinKutusu.addView(txtBaslik);
-
-                    TextView txtAciklama = new TextView(activity);
-                    txtAciklama.setId(1003);
-                    txtAciklama.setTextSize(12);
-                    txtAciklama.setTextColor(Color.parseColor("#AAAAAA"));
-                    metinKutusu.addView(txtAciklama);
-
-                    layout.addView(metinKutusu);
-                }
-
-                AracTanimi tanim = araclar.get(position);
-                ImageView img = (ImageView) layout.findViewById(1001);
-                TextView baslik = (TextView) layout.findViewById(1002);
-                TextView aciklama = (TextView) layout.findViewById(1003);
-
-                if (img != null) img.setImageDrawable(cizAracSimgesi(activity, tanim.id));
-                if (baslik != null) baslik.setText(tanim.baslik);
-                if (aciklama != null) aciklama.setText(tanim.aciklama);
-
-                return layout;
-            }
-        };
-
-        builder.setAdapter(adapter, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                AracTanimi secilen = araclar.get(which);
-                araciMasaustuneEkle(activity, sayfa, secilen, onEklendi);
-            }
-        });
-
-        builder.setNegativeButton(R.string.iptal, null);
-        builder.show();
     }
 
     /**

@@ -35,7 +35,7 @@ public class OtomatikYedeklemeYoneticisi {
         if (simdi - sonYedekZamani < 60000) return;
         sonYedekZamani = simdi;
 
-        new Thread(new Runnable() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
                 try {
@@ -62,7 +62,7 @@ public class OtomatikYedeklemeYoneticisi {
                     LauncherLog.w("OtomatikYedeklemeYoneticisi", "otomatikYedekle hatasi", t);
                 }
             }
-        }).start();
+        });
     }
 
     public static List<OtoYedekBilgisi> otoYedekleriListele(Context context) {

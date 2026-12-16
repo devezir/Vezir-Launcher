@@ -535,7 +535,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_VARSAYILAN_BASLATICI) {
             if (varsayilanBaslaticiMi(this)) {
-                ArayuzYardimcisi.toast(this, "Tam Ekran varsayılan başlatıcı olarak ayarlandı!");
+                ArayuzYardimcisi.toast(this, getString(R.string.varsayilan_baslatici_ayarlandi));
             }
             return;
         }
@@ -579,17 +579,21 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
             public void run() {
                 if (isFinishing()) return;
                 if (!varsayilanBaslaticiMi(AnaEkranActivity.this)) {
-                    new AlertDialog.Builder(AnaEkranActivity.this)
-                        .setTitle("Varsayılan Başlatıcı")
-                        .setMessage("Tam Ekran'ı telefonunuzun varsayılan ana ekranı olarak ayarlamak ister misiniz?")
-                        .setPositiveButton("Varsayılan Yap", new DialogInterface.OnClickListener() {
+                    AyarDiyalogYardimcisi.bilgiVeyaEylemDiyalogu(
+                        AnaEkranActivity.this,
+                        getString(R.string.varsayilan_baslatici_baslik),
+                        getString(R.string.varsayilan_baslatici_mesaj),
+                        getString(R.string.varsayilan_yap),
+                        new Runnable() {
                             @Override
-                            public void onClick(DialogInterface dialog, int which) {
+                            public void run() {
                                 varsayilanBaslaticiAyarla(AnaEkranActivity.this);
                             }
-                        })
-                        .setNegativeButton("Şimdi Değil", null)
-                        .show();
+                        },
+                        null,
+                        null,
+                        getString(R.string.simdi_degil)
+                    );
                 }
             }
         }, 800);

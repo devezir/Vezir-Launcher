@@ -79,17 +79,19 @@ public class EkranKilitleyici {
         if (activity == null || activity.isFinishing()) return;
 
         CharSequence[] secenekler = new CharSequence[]{
-            "1. Erişilebilirlik İzni Ver (Önerilen)",
-            "2. Kısıtlı Ayarları Aç (Uygulama Bilgisi)",
-            "3. Cihaz Yöneticisi (Klasik Hızlı Kilit)",
-            "4. Pil Kısıtlamasını Kaldır (İzin Düşmesini Önle)"
+            activity.getString(R.string.ekran_kilit_sec_1),
+            activity.getString(R.string.ekran_kilit_sec_2),
+            activity.getString(R.string.ekran_kilit_sec_3),
+            activity.getString(R.string.ekran_kilit_sec_4)
         };
 
-        new AlertDialog.Builder(activity)
-            .setTitle("Ekran Kilitleme İzni")
-            .setItems(secenekler, new DialogInterface.OnClickListener() {
+        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+            activity,
+            activity.getString(R.string.ekran_kilit_izin_baslik),
+            secenekler,
+            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
-                public void onClick(DialogInterface dialog, int which) {
+                public void onSecildi(int which) {
                     if (which == 0) {
                         try {
                             Intent niyet = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
@@ -114,8 +116,7 @@ public class EkranKilitleyici {
                         SistemAraclariYardimcisi.pilKisitlamaRehberiGoster(activity);
                     }
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        );
     }
 }

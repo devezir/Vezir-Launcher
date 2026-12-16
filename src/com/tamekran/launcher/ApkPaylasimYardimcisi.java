@@ -58,7 +58,7 @@ public class ApkPaylasimYardimcisi {
 
     private static void apkIndirilenlereKaydet(final Activity activity, final String paketAdi, final String hedefDosyaAdi) {
         ArayuzYardimcisi.toast(activity, "💾 " + hedefDosyaAdi + " kaydediliyor...");
-        new Thread(new Runnable() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
                 InputStream in = null;
@@ -106,7 +106,7 @@ public class ApkPaylasimYardimcisi {
                     try { if (out != null) out.close(); } catch (Exception e) { LauncherLog.d("ApkPaylasimYardimcisi", "Cikti akisi kapatilamadi: " + e.getMessage()); }
                 }
             }
-        }).start();
+        });
     }
 
     private static void toastUi(final Activity activity, final String mesaj) {
@@ -124,7 +124,7 @@ public class ApkPaylasimYardimcisi {
 
         ArayuzYardimcisi.toast(activity, "📦 " + app.etiket + " APK hazırlanıyor...");
 
-        new Thread(new Runnable() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
                 try {
@@ -192,6 +192,6 @@ public class ApkPaylasimYardimcisi {
                     });
                 }
             }
-        }).start();
+        });
     }
 }

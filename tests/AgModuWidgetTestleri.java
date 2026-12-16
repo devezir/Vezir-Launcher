@@ -1,11 +1,13 @@
 package tests;
 
 import com.tamekran.launcher.AgNesliCozucu;
+import com.tamekran.launcher.ArkaPlanHavuzu;
 import com.tamekran.launcher.AyarBankasi;
 import com.tamekran.launcher.MasaustuButunlukDenetleyici;
 import com.tamekran.launcher.MasaustuKaydi;
 import com.tamekran.launcher.MasaustuModelDeposu;
 import com.tamekran.launcher.OgeTuru;
+import com.tamekran.launcher.UyumYardimcisi;
 import com.tamekran.launcher.WidgetYoneticisi;
 
 import java.io.File;
@@ -208,6 +210,22 @@ public final class AgModuWidgetTestleri {
             d.dogrula("Domain Klasörleme Engeli: widget ve arac öğeleri klasörlenemez",
                     klasorEngel1 == null && klasorEngel2 == null
                             && !MasaustuModelDeposu.klasoreOgeTasiBellek(durum, "k_yok", "w_102", "widget:102", 2, 0, null));
+
+            // 10. Tek Yazıcı V2: masaustuneOgeEkleBellek (dahili araç taşması + yeni sayfa)
+            boolean aracTasma = MasaustuModelDeposu.masaustuneOgeEkleBellek(doluDurum, 0, "arac:serit_guc", 4, 1);
+            MasaustuKaydi seritKayit = doluDurum.masaustundeBul(1, "arac:serit_guc");
+            d.dogrula("Tek Yazıcı V2 Araç Ekleme: Dolu Sayfa 0'da arac:serit_guc Sayfa 1'e taşar",
+                    aracTasma && seritKayit != null && seritKayit.sayfa == 1 && seritKayit.cellY == 1);
+
+            // 11. ArkaPlanHavuzu ve UyumYardimcisi null güvenliği
+            boolean havuzGuvenli = true;
+            try {
+                ArkaPlanHavuzu.calistir(null);
+                UyumYardimcisi.arkaplanUygula(null, null);
+            } catch (Throwable t) {
+                havuzGuvenli = false;
+            }
+            d.dogrula("ArkaPlanHavuzu & UyumYardimcisi: Null girişlerde güvenli", havuzGuvenli);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             gecici.delete();

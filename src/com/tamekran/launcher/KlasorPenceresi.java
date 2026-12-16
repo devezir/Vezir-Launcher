@@ -158,11 +158,8 @@ public class KlasorPenceresi {
         int pad = ArayuzYardimcisi.dpToPx(activity, 16);
         kok.setPadding(pad, pad, pad, pad);
 
-        GradientDrawable kartBg = new GradientDrawable();
-        kartBg.setColor(0xF01C1F26);
-        kartBg.setCornerRadius(ArayuzYardimcisi.dpToPx(activity, 18));
-        kartBg.setStroke(ArayuzYardimcisi.dpToPx(activity, 1), 0x33FFFFFF);
-        kok.setBackgroundDrawable(kartBg);
+        GradientDrawable kartBg = UyumYardimcisi.yuvarlakArkaplanOlustur(activity, 0xF01C1F26, 0x33FFFFFF, 1, 18);
+        UyumYardimcisi.arkaplanUygula(kok, kartBg);
         if (Build.VERSION.SDK_INT >= 21) {
             kok.setElevation(ArayuzYardimcisi.dpToPx(activity, 12));
         }
@@ -494,20 +491,18 @@ public class KlasorPenceresi {
                     basliklar[i] = eklenebilirler.get(i).etiket;
                 }
 
-                new AlertDialog.Builder(activity)
-                    .setTitle("Klasöre Ekle: " + klasor.ad)
-                    .setMultiChoiceItems(basliklar, secimler, new DialogInterface.OnMultiChoiceClickListener() {
+                AyarDiyalogYardimcisi.cokluSecimDiyalogu(
+                    activity,
+                    "Klasöre Ekle: " + klasor.ad,
+                    basliklar,
+                    secimler,
+                    activity.getString(R.string.tamam),
+                    new AyarDiyalogYardimcisi.CokluSecimDinleyicisi() {
                         @Override
-                        public void onClick(DialogInterface d, int which, boolean isChecked) {
-                            secimler[which] = isChecked;
-                        }
-                    })
-                    .setPositiveButton(R.string.tamam, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface d, int which) {
+                        public void onOnaylandi(boolean[] sonSecimler) {
                             boolean eklendi = false;
-                            for (int i = 0; i < secimler.length; i++) {
-                                if (secimler[i]) {
+                            for (int i = 0; i < sonSecimler.length; i++) {
+                                if (sonSecimler[i]) {
                                     UygulamaBilgisi app = eklenebilirler.get(i);
                                     String appKimlik = app.getBilesenKimligi();
                                     boolean eklendiSonuc = MasaustuModelDeposu.klasoreUygulamaEkle(activity, klasor.id, appKimlik);
@@ -524,9 +519,8 @@ public class KlasorPenceresi {
                                 ArayuzYardimcisi.toast(activity, "Uygulamalar klasöre eklendi.");
                             }
                         }
-                    })
-                    .setNegativeButton(R.string.iptal, null)
-                    .show();
+                    }
+                );
             }
         });
 

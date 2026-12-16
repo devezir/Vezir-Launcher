@@ -636,30 +636,15 @@ public class AgModuWidgetAyarActivity extends Activity {
         return tv;
     }
 
-    @SuppressWarnings("deprecation")
     private void secimArkaplaniUygula(Button btn, boolean secili, int vurguRenk) {
         if (btn == null) return;
         if (!secili) {
             btn.setBackgroundResource(R.drawable.kart_arkaplan);
             return;
         }
-        GradientDrawable gd = new GradientDrawable();
-        gd.setShape(GradientDrawable.RECTANGLE);
-        gd.setCornerRadius(ArayuzYardimcisi.dpToPx(this, 14));
-        gd.setColor((0x33 << 24) | (vurguRenk & 0x00FFFFFF));
-        gd.setStroke(ArayuzYardimcisi.dpToPx(this, 1), vurguRenk);
-        if (Build.VERSION.SDK_INT >= 16) {
-            Api16Yardimcisi.arkaplanAyarla(btn, gd);
-        } else {
-            btn.setBackgroundDrawable(gd);
-        }
-    }
-
-    @TargetApi(16)
-    private static final class Api16Yardimcisi {
-        static void arkaplanAyarla(View v, GradientDrawable gd) {
-            v.setBackground(gd);
-        }
+        GradientDrawable gd = UyumYardimcisi.yuvarlakArkaplanOlustur(
+                this, (0x33 << 24) | (vurguRenk & 0x00FFFFFF), vurguRenk, 1, 14);
+        UyumYardimcisi.arkaplanUygula(btn, gd);
     }
 
     @TargetApi(23)

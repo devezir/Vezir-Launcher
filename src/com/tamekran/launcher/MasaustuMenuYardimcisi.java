@@ -16,12 +16,12 @@ public final class MasaustuMenuYardimcisi {
 
         CharSequence[] secenekler = new CharSequence[]{
             activity.getString(R.string.duvar_kagidi_sec),
-            "🧩 Ekran Aracı Ekle",
-            "🔗 Sistem Kısayolu Ekle",
-            "📐 Canlı Düzen Stüdyosu",
-            "📐 Güvenli Alan / Kenar Kırpma",
-            "📊 Kullanım Raporu",
-            "🔒 Ekranı Kilitle",
+            activity.getString(R.string.menu_ekran_araci_ekle),
+            activity.getString(R.string.menu_sistem_kisayolu_ekle),
+            activity.getString(R.string.menu_canli_duzen_studyosu),
+            activity.getString(R.string.menu_guvenli_alan),
+            activity.getString(R.string.menu_kullanim_raporu),
+            activity.getString(R.string.menu_ekrani_kilitle),
             activity.getString(R.string.ayar_baslik)
         };
 

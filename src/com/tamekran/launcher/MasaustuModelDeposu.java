@@ -1056,6 +1056,76 @@ public class MasaustuModelDeposu {
         });
     }
 
+    /**
+     * Masaüstüne herhangi bir bileşeni (dahili araç, uygulama, kısayol) tek yazıcı V2 modeli
+     * üzerinden ekler; tercih edilen sayfada yer yoksa sonraki sayfalara veya yeni sayfaya taşır.
+     */
+    public static boolean masaustuneOgeEkle(
+            Context context,
+            final int sayfa,
+            final String bilesenKimligi,
+            final int spanX,
+            final int spanY) {
+        if (bilesenKimligi == null || bilesenKimligi.trim().isEmpty()) return false;
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                return masaustuneOgeEkleBellek(durum, sayfa, bilesenKimligi, spanX, spanY);
+            }
+        });
+    }
+
+    public static boolean masaustuneOgeEkleBellek(
+            ModelDurumu durum,
+            int sayfa,
+            String bilesenKimligi,
+            int spanX,
+            int spanY) {
+        if (durum == null || bilesenKimligi == null || bilesenKimligi.trim().isEmpty()) return false;
+        int sx = Math.max(1, Math.min(durum.sutun, spanX));
+        int sy = Math.max(1, Math.min(durum.satir, spanY));
+        int toplamSayfa = Math.max(1, durum.toplamSayfa);
+        int tercihSayfa = Math.max(0, Math.min(toplamSayfa - 1, sayfa));
+
+        int hedefSayfa = -1;
+        int[] bos = ilkBosHucreBul(durum.sayfaOgeleri(tercihSayfa), durum.sutun, durum.satir, sx, sy);
+        if (bos != null) {
+            hedefSayfa = tercihSayfa;
+        } else {
+            for (int s = tercihSayfa + 1; s < toplamSayfa; s++) {
+                bos = ilkBosHucreBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                if (bos != null) {
+                    hedefSayfa = s;
+                    break;
+                }
+            }
+            if (bos == null) {
+                for (int s = 0; s < tercihSayfa; s++) {
+                    bos = ilkBosHucreBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                    if (bos != null) {
+                        hedefSayfa = s;
+                        break;
+                    }
+                }
+            }
+            if (bos == null) {
+                hedefSayfa = toplamSayfa;
+                durum.toplamSayfa = toplamSayfa + 1;
+                bos = new int[]{0, 0};
+            }
+        }
+
+        durum.ogeler.add(new MasaustuKaydi(
+                OgeTuru.klasorMu(bilesenKimligi) ? bilesenKimligi : yeniIdUret("d"),
+                MasaustuKaydi.turBelirle(bilesenKimligi),
+                bilesenKimligi,
+                "",
+                MasaustuKaydi.CONTAINER_MASAUSTU,
+                hedefSayfa, bos[0], bos[1], sx, sy));
+        butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
     public static String klasorOlusturVeCokluEkleBellek(ModelDurumu durum, int sayfa, String klasorAdi, List<String> bilesenKimlikleri) {
         if (durum == null || bilesenKimlikleri == null || bilesenKimlikleri.isEmpty()) return null;
         String yeniKlasorId = bosKlasorOlusturBellek(durum, sayfa, klasorAdi);

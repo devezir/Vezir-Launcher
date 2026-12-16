@@ -233,21 +233,22 @@ public class KullanimRaporuDiyalogu {
         btnSifirla.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                new AlertDialog.Builder(activity)
-                    .setTitle("İstatistikleri Sıfırla")
-                    .setMessage("Tüm uygulama başlatma sayaçları sıfırlanacak. Emin misiniz?")
-                    .setPositiveButton("Evet, Sıfırla", new DialogInterface.OnClickListener() {
+                AyarDiyalogYardimcisi.onayDiyalogu(
+                    activity,
+                    activity.getString(R.string.istatistik_sifirla_baslik),
+                    activity.getString(R.string.istatistik_sifirla_mesaj),
+                    activity.getString(R.string.istatistik_sifirla_onay),
+                    new Runnable() {
                         @Override
-                        public void onClick(DialogInterface d, int which) {
+                        public void run() {
                             SharedPreferences sp = AyarBankasi.getOzelAyarlar(activity, AyarBankasi.PREF_SAYAC_DOSYA);
                             if (sp != null) AyarBankasi.editorKaydet(sp.edit().clear());
-                            ArayuzYardimcisi.toast(activity, "Kullanım istatistikleri sıfırlandı.");
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.istatistik_sifirlandi));
                             diyalog.dismiss();
                             if (sifirlamaGorevi != null) sifirlamaGorevi.run();
                         }
-                    })
-                    .setNegativeButton("İptal", null)
-                    .show();
+                    }
+                );
             }
         });
 

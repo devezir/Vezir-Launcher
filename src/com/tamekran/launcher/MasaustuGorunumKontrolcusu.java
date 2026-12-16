@@ -234,18 +234,26 @@ public class MasaustuGorunumKontrolcusu {
                 kaydedilmisSayfalar = MasaustuYoneticisi.sayfalariYukle(aktivite);
                 toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
             } else {
-                int limit = Math.min(8, tumUygulamalarListesi.size());
-                List<MasaustuYoneticisi.MasaustuOgesi> ilkSayfa = kaydedilmisSayfalar.get(0);
-                if (ilkSayfa == null) {
-                    ilkSayfa = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-                    kaydedilmisSayfalar.put(0, ilkSayfa);
-                }
-                for (int i = 0; i < limit; i++) {
-                    int cx = i % sutun;
-                    int cy = i / sutun;
-                    ilkSayfa.add(new MasaustuYoneticisi.MasaustuOgesi(tumUygulamalarListesi.get(i).paketAdi, cx, cy));
-                }
-                MasaustuYoneticisi.sayfalariKaydet(aktivite, kaydedilmisSayfalar);
+                final int limit = Math.min(8, tumUygulamalarListesi.size());
+                final int fSutun = sutun;
+                MasaustuModelDeposu.modelMutasyonuCalistir(aktivite, new MasaustuModelDeposu.ModelMutasyonu() {
+                    @Override
+                    public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
+                        if (!durum.ogeler.isEmpty()) return false;
+                        for (int i = 0; i < limit; i++) {
+                            String pkg = tumUygulamalarListesi.get(i).paketAdi;
+                            durum.ogeler.add(new MasaustuKaydi(
+                                    MasaustuModelDeposu.yeniIdUret("init"),
+                                    MasaustuKaydi.turBelirle(pkg),
+                                    pkg,
+                                    "",
+                                    MasaustuKaydi.CONTAINER_MASAUSTU,
+                                    0, i % fSutun, i / fSutun, 1, 1));
+                        }
+                        MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
+                        return true;
+                    }
+                });
             }
         }
 
