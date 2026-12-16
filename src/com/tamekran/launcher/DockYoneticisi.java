@@ -194,7 +194,7 @@ public class DockYoneticisi {
                     liste.add(kimlik);
                 }
             }
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.d("DockYoneticisi", "ekleVarsayilan resolve hatasi: " + t.getMessage());
         }
     }

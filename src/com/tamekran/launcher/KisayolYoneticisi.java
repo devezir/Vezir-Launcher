@@ -53,7 +53,8 @@ public class KisayolYoneticisi {
             fos.flush();
             fos.close();
             return dosya.getAbsolutePath();
-        } catch (Throwable t) {
+        } catch (Exception e) {
+            LauncherLog.w("KisayolYoneticisi", "Simge dosyaya kaydedilemedi", e);
             return null;
         }
     }
@@ -63,8 +64,8 @@ public class KisayolYoneticisi {
         Intent niyet = new Intent(Intent.ACTION_CREATE_SHORTCUT);
         try {
             activity.startActivityForResult(niyet, KOD_KISAYOL_SEC);
-        } catch (Throwable t) {
-            // Alternatif picker bulunamadıysa
+        } catch (Exception e) {
+            LauncherLog.d("KisayolYoneticisi", "Kisayol secici acilamadi: " + e.getMessage());
         }
     }
 
@@ -251,7 +252,7 @@ public class KisayolYoneticisi {
 
                 liste.add(kb);
             }
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.w("KisayolYoneticisi", "tumKisayollariYukle JSON hatası", t);
         }
 
@@ -284,7 +285,7 @@ public class KisayolYoneticisi {
             }
             SharedPreferences sp = AyarBankasi.getAyarlar(context);
             AyarBankasi.editorKaydet(sp.edit().putString(PREF_KISAYOLLAR, arr.toString()));
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.e("KisayolYoneticisi", "kisayollariKaydet JSON yazma hatası", t);
         }
     }
@@ -300,7 +301,7 @@ public class KisayolYoneticisi {
                 if (kb.simgeDosyaYolu != null) {
                     try {
                         new java.io.File(kb.simgeDosyaYolu).delete();
-                    } catch (Throwable t) {
+                    } catch (Exception t) {
                         LauncherLog.d("KisayolYoneticisi", "Simge dosyasi silinemedi: " + t.getMessage());
                     }
                 }
@@ -324,7 +325,7 @@ public class KisayolYoneticisi {
                             : null;
                     Drawable simge = simgeYukle(context, pm, kb);
                     sonuc.add(new UygulamaBilgisi(kb.ad, "kisayol:" + kb.id, simge, niyet));
-                } catch (Throwable t) {
+                } catch (Exception t) {
                     LauncherLog.w("KisayolYoneticisi", "sayfadakiKisayollariAl niyet cozumleme hatasi", t);
                 }
             }
@@ -368,7 +369,7 @@ public class KisayolYoneticisi {
         }
 
         if (simge == null) {
-            simge = context.getResources().getDrawable(R.drawable.simge_varsayilan);
+            simge = UyumYardimcisi.drawableAl(context, R.drawable.simge_varsayilan);
         }
         return simge;
     }
@@ -390,7 +391,7 @@ public class KisayolYoneticisi {
                             : null;
                     Drawable simge = simgeYukle(context, pm, kb);
                     return new UygulamaBilgisi(kb.ad, "kisayol:" + kb.id, simge, niyet);
-                } catch (Throwable t) {
+                } catch (Exception t) {
                     LauncherLog.w("KisayolYoneticisi", "kisayolUygulamasiGetir cozumleme hatasi", t);
                 }
                 break;

@@ -34,7 +34,7 @@ public final class ArkaPlanHavuzu {
         if (gorev == null) return;
         try {
             HAVUZ.execute(gorev);
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.w("ArkaPlanHavuzu", "Arka plan gorevi baslatilamadi", t);
         }
     }
@@ -46,7 +46,7 @@ public final class ArkaPlanHavuzu {
                 anaKanal = new Handler(Looper.getMainLooper());
             }
             anaKanal.post(gorev);
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.w("ArkaPlanHavuzu", "Ana kanal gorevi gonderilemedi", t);
         }
     }

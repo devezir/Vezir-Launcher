@@ -25,6 +25,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,30 +40,33 @@ public class HizliEylemlerDiyalogu {
         void listeYenile();
     }
 
-    private static PopupWindow aktifPopup = null;
+    private static WeakReference<PopupWindow> aktifPopupRef = null;
 
     public static boolean aktifPopupAcikMi() {
-        return aktifPopup != null && aktifPopup.isShowing();
+        PopupWindow p = aktifPopupRef != null ? aktifPopupRef.get() : null;
+        return p != null && p.isShowing();
     }
 
     public static void kapatAktifPopup() {
-        if (aktifPopup != null) {
+        PopupWindow p = aktifPopupRef != null ? aktifPopupRef.get() : null;
+        if (p != null) {
             try {
-                if (aktifPopup.isShowing()) {
-                    aktifPopup.dismiss();
+                if (p.isShowing()) {
+                    p.dismiss();
                 }
             } catch (Exception e) {
                 LauncherLog.d("HizliEylemler", "Popup kapatma atlandi: " + e.getMessage());
             }
-            aktifPopup = null;
         }
+        aktifPopupRef = null;
     }
 
     public static void popupEtkilesimeAc() {
-        if (aktifPopup != null && aktifPopup.isShowing() && !aktifPopup.isFocusable()) {
+        PopupWindow p = aktifPopupRef != null ? aktifPopupRef.get() : null;
+        if (p != null && p.isShowing() && !p.isFocusable()) {
             try {
-                aktifPopup.setFocusable(true);
-                aktifPopup.update();
+                p.setFocusable(true);
+                p.update();
             } catch (Exception e) {
                 LauncherLog.d("HizliEylemler", "Popup odak guncelleme atlandi: " + e.getMessage());
             }
@@ -180,17 +184,17 @@ public class HizliEylemlerDiyalogu {
         popup.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
             public void onDismiss() {
-                if (aktifPopup == popup) {
-                    aktifPopup = null;
+                if (aktifPopupRef != null && aktifPopupRef.get() == popup) {
+                    aktifPopupRef = null;
                 }
             }
         });
-        aktifPopup = popup;
+        aktifPopupRef = new WeakReference<PopupWindow>(popup);
 
         final boolean[] eylemEklendi = new boolean[1];
 
         if ((masaustundeMi || docktaMi) && masaustuKilitli) {
-            novaSatiriEkle(aktivite, listeKutusu, popup, "🔒 Masaüstü kilitli", 0xFFFFB74D, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_masaustu_kilitli), 0xFFFFB74D, new Runnable() {
                 @Override
                 public void run() {
                     ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uyari_masaustu_kilitli));
@@ -203,40 +207,42 @@ public class HizliEylemlerDiyalogu {
             final String klasorId = OgeTuru.onektenArindir(app.paketAdi);
             final boolean kapakModu = KlasorKapakYoneticisi.isKlasorKapakModu(aktivite, klasorId);
             if (aktivite instanceof AnaEkranActivity) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📂 Klasörü Aç", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasoru_ac), Color.WHITE, new Runnable() {
                     @Override
                     public void run() {
                         ((AnaEkranActivity) aktivite).klasoruAc(app.paketAdi, true);
                     }
                 });
             }
-            novaSatiriEkle(aktivite, listeKutusu, popup, "✏️ Klasör Adını Değiştir", Color.WHITE, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasor_ad_degistir), Color.WHITE, new Runnable() {
                 @Override
                 public void run() {
                     klasorAdDegistirIsle(aktivite, klasorId, app.etiket, dinleyici);
                 }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, kapakModu ? "📁 Kapak Modu: Açık" : "📁 Kapak Modu: Kapalı", Color.WHITE, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                    kapakModu ? R.string.popup_kapak_acik : R.string.popup_kapak_kapali), Color.WHITE, new Runnable() {
                 @Override
                 public void run() {
                     kapakModuDegistirIsle(aktivite, klasorId, kapakModu, dinleyici);
                 }
             });
             if (masaustundeMi) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📄 Başka Sayfaya Taşı", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_baska_sayfaya_tasi), Color.WHITE, new Runnable() {
                     @Override public void run() { sayfaSecimDiyalogu(aktivite, app, veri, dinleyici); }
                 });
             }
-            novaSatiriEkle(aktivite, listeKutusu, popup, docktaMi ? "🗑️ Alt Bardan Kaldır" : "🗑️ Masaüstünden Kaldır", 0xFFFF8A80, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
                 }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, "❌ Klasörü Tamamen Sil", 0xFFFF5252, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasoru_tamamen_sil), 0xFFFF5252, new Runnable() {
                 @Override
                 public void run() {
-                    KlasorYoneticisi.klasorUygulamalariniMasaustuneDokVeSil(aktivite, klasorId);
+                    MasaustuModelDeposu.klasoruSilVeMasaustuneDok(aktivite, klasorId);
                     if (dinleyici != null) dinleyici.listeYenile();
                     ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasor_silindi_mesaj));
                 }
@@ -244,16 +250,16 @@ public class HizliEylemlerDiyalogu {
             eylemEklendi[0] = true;
         } else if (!masaustuKilitli && app.paketAdi != null && OgeTuru.kisayolMu(app.paketAdi)) {
             final String kisayolId = OgeTuru.onektenArindir(app.paketAdi);
-            novaSatiriEkle(aktivite, listeKutusu, popup, "✏️ Kısayol Adını Değiştir", Color.WHITE, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_kisayol_ad_degistir), Color.WHITE, new Runnable() {
                 @Override
                 public void run() {
                     kisayolAdlandirDiyalogu(aktivite, app, kisayolId, dinleyici);
                 }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, "📄 Başka Sayfaya Taşı", Color.WHITE, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_baska_sayfaya_tasi), Color.WHITE, new Runnable() {
                 @Override public void run() { sayfaSecimDiyalogu(aktivite, app, dinleyici); }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, "🗑️ Kaldır", 0xFFFF8A80, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, "🗑️ " + aktivite.getString(R.string.sil), 0xFFFF8A80, new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
@@ -262,11 +268,12 @@ public class HizliEylemlerDiyalogu {
             eylemEklendi[0] = true;
         } else if (!masaustuKilitli && app.paketAdi != null && OgeTuru.aracMu(app.paketAdi)) {
             if (masaustundeMi) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📄 Başka Sayfaya Taşı", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_baska_sayfaya_tasi), Color.WHITE, new Runnable() {
                     @Override public void run() { sayfaSecimDiyalogu(aktivite, app, veri, dinleyici); }
                 });
             }
-            novaSatiriEkle(aktivite, listeKutusu, popup, docktaMi ? "🗑️ Alt Bardan Kaldır" : "🗑️ Masaüstünden Kaldır", 0xFFFF8A80, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
@@ -317,20 +324,22 @@ public class HizliEylemlerDiyalogu {
             }
 
             if ((masaustundeMi || docktaMi) && !masaustuKilitli) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, docktaMi ? "🗑️ Alt Bardan Kaldır" : "🗑️ Masaüstünden Kaldır", 0xFFFF8A80, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                        docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
                     @Override public void run() { konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici); }
                 });
             }
 
             if (!masaustundeMi && !docktaMi && !klasorIcindeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "masaustune_ekle")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "➕ Masaüstüne Ekle", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_masaustune_ekle), Color.WHITE, new Runnable() {
                     @Override public void run() { sayfaSecimDiyalogu(aktivite, app, veri, dinleyici); }
                 });
             }
 
             if (!docktaMi && !masaustuKilitli && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "dock")) {
                 final boolean docktaVar = DockYoneticisi.docktaVarMi(aktivite, app.getBilesenKimligi());
-                novaSatiriEkle(aktivite, listeKutusu, popup, docktaVar ? "📌 Alt Bardan Kaldır" : "📌 Alt Bara Sabitle", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                        docktaVar ? R.string.popup_alt_bardan_kaldir : R.string.popup_alt_bara_sabitle), Color.WHITE, new Runnable() {
                     @Override
                     public void run() {
                         dockSabitlemeDegistirIsle(aktivite, app, docktaVar, dinleyici);
@@ -339,7 +348,7 @@ public class HizliEylemlerDiyalogu {
             }
 
             if (!klasorIcindeMi && !masaustuKilitli && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "klasor")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📁 Klasöre Ekle", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasore_ekle), Color.WHITE, new Runnable() {
                     @Override public void run() { klasorSecimDiyalogu(aktivite, app, veri, dinleyici); }
                 });
             }
@@ -404,7 +413,7 @@ public class HizliEylemlerDiyalogu {
             popup.showAtLocation(kok, Gravity.NO_GRAVITY, x, y);
         } catch (Exception e) {
             LauncherLog.w("HizliEylemler", "Nova popup gosterilemedi", e);
-            aktifPopup = null;
+            aktifPopupRef = null;
         }
     }
 
@@ -456,7 +465,9 @@ public class HizliEylemlerDiyalogu {
                     break;
                 }
             }
-            KlasorYoneticisi.klasorSil(aktivite, kId);
+            if (veri.kaynakTuru != SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakTuru != SuruklemeVerisi.KAYNAK_DOCK) {
+                KlasorYoneticisi.klasorSil(aktivite, kId);
+            }
         }
 
         int kaynakSayfa = (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU) ? veri.kaynakSayfa : 0;
@@ -604,7 +615,8 @@ public class HizliEylemlerDiyalogu {
             boolean mevcutKapakModu,
             IslemDinleyici dinleyici) {
         KlasorKapakYoneticisi.setKlasorKapakModu(aktivite, klasorId, !mevcutKapakModu);
-        ArayuzYardimcisi.toast(aktivite, "Kapak modu " + (!mevcutKapakModu ? "etkinleştirildi (Tek tık ilk uygulamayı açar)." : "kapatıldı."));
+        ArayuzYardimcisi.toast(aktivite, aktivite.getString(
+                !mevcutKapakModu ? R.string.kapak_modu_acildi : R.string.kapak_modu_kapandi));
         if (dinleyici != null) dinleyici.listeYenile();
     }
 
@@ -614,11 +626,11 @@ public class HizliEylemlerDiyalogu {
             boolean docktaVar,
             IslemDinleyici dinleyici) {
         if (docktaVar) {
-            DockYoneticisi.docktanKaldir(aktivite, app.getBilesenKimligi());
-            ArayuzYardimcisi.toast(aktivite, app.etiket + " alt bardan kaldırıldı.");
+            MasaustuModelDeposu.ogeKaldir(aktivite, null, SuruklemeVerisi.KAYNAK_DOCK, 0, app.getBilesenKimligi());
+            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.dock_kaldirildi_bildirim, app.etiket));
         } else {
-            DockYoneticisi.dockaEkle(aktivite, app.getBilesenKimligi());
-            ArayuzYardimcisi.toast(aktivite, app.etiket + " alt bara sabitlendi.");
+            MasaustuModelDeposu.dockaOgeTasi(aktivite, new SuruklemeVerisi(app, SuruklemeVerisi.KAYNAK_CEKMECE), -1);
+            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.dock_sabitlendi_bildirim, app.etiket));
         }
         if (dinleyici != null) dinleyici.listeYenile();
     }
@@ -631,7 +643,7 @@ public class HizliEylemlerDiyalogu {
         int toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
         String[] sayfalar = new String[toplamSayfa];
         for (int i = 0; i < toplamSayfa; i++) {
-            sayfalar[i] = "Sayfa " + (i + 1);
+            sayfalar[i] = aktivite.getString(R.string.sayfa_secim_oge_bicim, i + 1);
         }
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(

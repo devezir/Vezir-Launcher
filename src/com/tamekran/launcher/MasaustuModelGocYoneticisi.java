@@ -180,7 +180,7 @@ public final class MasaustuModelGocYoneticisi {
                     .putString(PREF_KLASORLER, klasorArr.toString())
                     .putString(DockYoneticisi.PREF_DOCK_UYGULAMALARI_JSON,
                             JsonYardimcisi.stringListesiToJsonArray(dockListe).toString()));
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.e("MasaustuModelGocYoneticisi", "kaydetDahili hatası", t);
         }
     }

@@ -202,9 +202,9 @@ public class IzgaraKalibratoru {
 
                 if (dockMu) {
                     // Alt Bar (Dock) slider değerleri
-                    if (yaziSatir != null) yaziSatir.setText("📏 Alt Bar Yüksekliği: " + dYukseklik[0] + " dp");
-                    if (yaziSutun != null) yaziSutun.setText("⚡ Yuva Sayısı: " + dYuva[0] + " Simge");
-                    if (yaziSimge != null) yaziSimge.setText("⚓ Dock Simge Büyüklüğü: %" + dSimge[0]);
+                    if (yaziSatir != null) yaziSatir.setText(aktivite.getString(R.string.izgara_dock_yukseklik, dYukseklik[0]));
+                    if (yaziSutun != null) yaziSutun.setText(aktivite.getString(R.string.izgara_dock_yuva, dYuva[0]));
+                    if (yaziSimge != null) yaziSimge.setText(aktivite.getString(R.string.izgara_dock_simge_boyut, dSimge[0]));
 
                     if (seekSatir != null) {
                         if (seekSatir.getMax() != 48) seekSatir.setMax(48);
@@ -219,15 +219,17 @@ public class IzgaraKalibratoru {
                     }
 
                     if (dugmeDockKaydir != null) {
-                        dugmeDockKaydir.setText(dKaydirilabilir[0] ? "🔄 Kaydırılabilir Alt Bar: Açık" : "🔒 Sabit Alt Bar: Kapalı");
+                        dugmeDockKaydir.setText(aktivite.getString(dKaydirilabilir[0]
+                                ? R.string.izgara_dock_kaydir_acik : R.string.izgara_dock_kaydir_kapali));
                         dugmeDockKaydir.setTextColor(dKaydirilabilir[0] ? 0xFF00E5FF : 0xFFFFA726);
                     }
                     if (dugmeDockStili != null) {
                         String stilAdi = DockArkaPlanYoneticisi.STIL_ISIMLERI[Math.max(0, Math.min(DockArkaPlanYoneticisi.STIL_ISIMLERI.length - 1, dStil[0]))];
-                        dugmeDockStili.setText("🎨 Dock Stili: " + stilAdi);
+                        dugmeDockStili.setText(aktivite.getString(R.string.izgara_dock_stili, stilAdi));
                     }
                     if (dugmeDockGorunur != null) {
-                        dugmeDockGorunur.setText(dGorunur[0] ? "👁️ Alt Bar Görünürlüğü: Görünür" : "👁️ Alt Bar Görünürlüğü: Gizli");
+                        dugmeDockGorunur.setText(aktivite.getString(dGorunur[0]
+                                ? R.string.izgara_dock_gorunur : R.string.izgara_dock_gizli));
                         dugmeDockGorunur.setTextColor(dGorunur[0] ? 0xFF69F0AE : 0xFFFF5252);
                     }
 
@@ -240,9 +242,12 @@ public class IzgaraKalibratoru {
                     int anlikSutun = masaustuMu ? mSutun[0] : cSutun[0];
                     int anlikSimge = masaustuMu ? mSimge[0] : cSimge[0];
 
-                    if (yaziSatir != null) yaziSatir.setText("↕️ Satır Sayısı (Rows): " + anlikSatir + " Satır");
-                    if (yaziSutun != null) yaziSutun.setText("↔️ Sütun Sayısı (Columns): " + anlikSutun + " Sütun");
-                    if (yaziSimge != null) yaziSimge.setText((masaustuMu ? "🏠 Masaüstü" : "📱 Çekmece") + " Simge Büyüklüğü: %" + anlikSimge);
+                    if (yaziSatir != null) yaziSatir.setText(aktivite.getString(R.string.izgara_satir_sayisi, anlikSatir));
+                    if (yaziSutun != null) yaziSutun.setText(aktivite.getString(R.string.izgara_sutun_sayisi, anlikSutun));
+                    if (yaziSimge != null) {
+                        yaziSimge.setText(aktivite.getString(masaustuMu
+                                ? R.string.izgara_masaustu_simge_boyut : R.string.izgara_cekmece_simge_boyut, anlikSimge));
+                    }
 
                     if (seekSatir != null) {
                         if (seekSatir.getMax() != 9) seekSatir.setMax(9);
@@ -256,7 +261,8 @@ public class IzgaraKalibratoru {
                         seekSimge.setProgress(anlikSimge - 50);
                     }
 
-                    String kilavuzMetin = kilavuzAcik[0] ? "📐 Hücre Kılavuz Çizgileri: Açık" : "📐 Hücre Kılavuz Çizgileri: Kapalı";
+                    String kilavuzMetin = aktivite.getString(kilavuzAcik[0]
+                            ? R.string.izgara_kilavuz_acik : R.string.izgara_kilavuz_kapali);
                     int kilavuzRenk = kilavuzAcik[0] ? 0xFF00E5FF : 0xFF888888;
                     if (dugmeKilavuz != null) {
                         dugmeKilavuz.setText(kilavuzMetin);
@@ -269,18 +275,20 @@ public class IzgaraKalibratoru {
 
                     if (masaustuMu) {
                         if (dugmeEtiket != null) {
-                            dugmeEtiket.setText(etiketGoster[0] ? "🏷️ Simge Yazıları: Açık" : "🏷️ Simge Yazıları: Kapalı");
+                            dugmeEtiket.setText(aktivite.getString(etiketGoster[0]
+                                    ? R.string.izgara_simge_yazi_acik : R.string.izgara_simge_yazi_kapali));
                         }
                         if (dugmeDolgu != null) {
-                            dugmeDolgu.setText("📏 Kenar Boşluğu: " + DOLGU_ISIMLERI[Math.max(0, Math.min(2, masaustuDolgu[0]))]);
+                            dugmeDolgu.setText(aktivite.getString(R.string.izgara_kenar_boslugu,
+                                    DOLGU_ISIMLERI[Math.max(0, Math.min(2, masaustuDolgu[0]))]));
                         }
                         if (dugmeKlasorSekli != null) {
                             String ksAdi = KlasorSimgeUretici.SEKIL_ISIMLERI[Math.max(0, Math.min(KlasorSimgeUretici.SEKIL_ISIMLERI.length - 1, klasorSekli[0]))];
-                            dugmeKlasorSekli.setText("📁 Klasör Şekli: " + ksAdi);
+                            dugmeKlasorSekli.setText(aktivite.getString(R.string.izgara_klasor_sekli, ksAdi));
                         }
                         if (dugmeGecisEfekti != null) {
                             String geAdi = SayfaliMasaustuGorunumu.EFEKT_ISIMLERI[Math.max(0, Math.min(SayfaliMasaustuGorunumu.EFEKT_ISIMLERI.length - 1, gecisEfekti[0]))];
-                            dugmeGecisEfekti.setText("✨ Geçiş Efekti: " + geAdi);
+                            dugmeGecisEfekti.setText(aktivite.getString(R.string.izgara_gecis_efekti, geAdi));
                         }
 
                         aktivite.masaustuIzgaraGuncelle(mSutun[0], mSatir[0], kilavuzAcik[0]);
@@ -288,19 +296,21 @@ public class IzgaraKalibratoru {
                         aktivite.canliMasaustuDolguGuncelle(masaustuDolgu[0]);
                         aktivite.canliEtiketGosterGuncelle(etiketGoster[0]);
                     } else {
-                        if (yaziSaydamlik != null) yaziSaydamlik.setText("🎨 Çekmece Şeffaflığı: %" + saydamlik[0]);
+                        if (yaziSaydamlik != null) yaziSaydamlik.setText(aktivite.getString(R.string.izgara_cekmece_seffaflik, saydamlik[0]));
                         if (seekSaydamlik != null && seekSaydamlik.getProgress() != saydamlik[0]) {
                             seekSaydamlik.setProgress(saydamlik[0]);
                         }
                         if (dugmeSikKullanilanlar != null) {
-                            dugmeSikKullanilanlar.setText(sikKullanilanlar[0] ? "⭐ Sık Kullanılanlar Satırı: Açık" : "⭐ Sık Kullanılanlar Satırı: Kapalı");
+                            dugmeSikKullanilanlar.setText(aktivite.getString(sikKullanilanlar[0]
+                                    ? R.string.izgara_sik_kullanilanlar_acik : R.string.izgara_sik_kullanilanlar_kapali));
                         }
                         if (dugmeCekmeceSekmeleri != null) {
-                            dugmeCekmeceSekmeleri.setText(cekmeceSekmeleri[0] ? "🏷️ Çekmece Sekmeleri: Görünür" : "🏷️ Çekmece Sekmeleri: Gizli");
+                            dugmeCekmeceSekmeleri.setText(aktivite.getString(cekmeceSekmeleri[0]
+                                    ? R.string.izgara_cekmece_sekmeler_gorunur : R.string.izgara_cekmece_sekmeler_gizli));
                         }
                         if (dugmeSiralama != null) {
                             String sirAdi = CekmeceSiralamasi.SIRALAMA_ISIMLERI[Math.max(0, Math.min(CekmeceSiralamasi.SIRALAMA_ISIMLERI.length - 1, siralama[0]))];
-                            dugmeSiralama.setText("🔤 Sıralama: " + sirAdi);
+                            dugmeSiralama.setText(aktivite.getString(R.string.izgara_siralama, sirAdi));
                         }
 
                         aktivite.cekmeceIzgaraGuncelle(cSutun[0], cSatir[0], kilavuzAcik[0]);

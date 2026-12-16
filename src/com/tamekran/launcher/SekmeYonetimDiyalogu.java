@@ -41,18 +41,18 @@ public class SekmeYonetimDiyalogu {
 
         final List<String> kategoriler = KategoriYoneticisi.getKategoriler(context);
         List<String> gorunenList = new ArrayList<String>();
-        gorunenList.add("➕ Yeni Sekme Oluştur...");
+        gorunenList.add(context.getString(R.string.sekme_yeni_olustur_oge));
 
         for (String kat : kategoriler) {
             int sayi = KategoriYoneticisi.getKategoriUygulamaSayisi(context, kat, tumUygulamalar);
-            gorunenList.add(kat + " (" + sayi + " uygulama)");
+            gorunenList.add(context.getString(R.string.sekme_oge_sayisi_bicim, kat, sayi));
         }
 
         CharSequence[] secenekler = gorunenList.toArray(new CharSequence[0]);
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             context,
-            "🏷️ Menü Sekmeleri & Kategori Yönetimi",
+            context.getString(R.string.sekme_yonetim_baslik),
             secenekler,
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
@@ -77,12 +77,17 @@ public class SekmeYonetimDiyalogu {
         final List<UygulamaBilgisi> tumUygulamalar,
         final SekmeGuncellemeDinleyicisi dinleyici
     ) {
-        AyarDiyalogYardimcisi.metinGirdiDiyalogu(context, "➕ Yeni Sekme Oluştur", null, "Örn: Finans, İş, Oyunlar 2", new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+        AyarDiyalogYardimcisi.metinGirdiDiyalogu(
+                context,
+                context.getString(R.string.sekme_yeni_baslik),
+                null,
+                context.getString(R.string.sekme_yeni_ipucu),
+                new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String ad) {
                 if (ad != null && ad.length() > 0) {
                     KategoriYoneticisi.kategoriEkle(context, ad);
-                    ArayuzYardimcisi.toast(context, "'" + ad + "' sekmesi oluşturuldu.");
+                    ArayuzYardimcisi.toast(context, context.getString(R.string.sekme_olusturuldu, ad));
                     if (dinleyici != null) dinleyici.onSekmelerGuncellendi();
                     // Hemen ardından uygulama atama ekranını aç
                     uygulamaAtamaDiyalogu(context, ad, tumUygulamalar, dinleyici);
@@ -103,10 +108,10 @@ public class SekmeYonetimDiyalogu {
                              kategori.equals(KategoriYoneticisi.KAT_OYUNLAR);
 
         List<CharSequence> aksiyonlar = new ArrayList<CharSequence>();
-        aksiyonlar.add("📋 Uygulamaları Ata / Seç");
+        aksiyonlar.add(context.getString(R.string.sekme_uygulama_ata));
         if (!varsayilan) {
-            aksiyonlar.add("✏️ Sekmeyi Yeniden Adlandır");
-            aksiyonlar.add("❌ Sekmeyi Sil");
+            aksiyonlar.add(context.getString(R.string.sekme_yeniden_adlandir));
+            aksiyonlar.add(context.getString(R.string.sekme_sil));
         }
 
         final CharSequence[] liste = aksiyonlar.toArray(new CharSequence[0]);
@@ -117,24 +122,32 @@ public class SekmeYonetimDiyalogu {
                 if (which == 0) {
                     uygulamaAtamaDiyalogu(context, kategori, tumUygulamalar, dinleyici);
                 } else if (which == 1) {
-                    // Yeniden adlandır
-                    AyarDiyalogYardimcisi.metinGirdiDiyalogu(context, "Sekmeyi Yeniden Adlandır", kategori, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+                    AyarDiyalogYardimcisi.metinGirdiDiyalogu(
+                            context,
+                            context.getString(R.string.sekme_ad_girdi_baslik),
+                            kategori,
+                            null,
+                            new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
                         @Override
                         public void onMetinGirildi(String yeni) {
                             if (yeni != null && yeni.length() > 0 && !yeni.equals(kategori)) {
                                 KategoriYoneticisi.kategoriYenidenAdlandir(context, kategori, yeni);
-                                ArayuzYardimcisi.toast(context, "Sekme adı güncellendi.");
+                                ArayuzYardimcisi.toast(context, context.getString(R.string.sekme_ad_guncellendi));
                                 if (dinleyici != null) dinleyici.onSekmelerGuncellendi();
                             }
                         }
                     });
                 } else if (which == 2) {
-                    // Sil
-                    AyarDiyalogYardimcisi.onayDiyalogu(context, "Sekmeyi Sil", "'" + kategori + "' sekmesini silmek istediğinizden emin misiniz?", "Sil", new Runnable() {
+                    AyarDiyalogYardimcisi.onayDiyalogu(
+                            context,
+                            context.getString(R.string.sekme_sil_baslik),
+                            context.getString(R.string.sekme_sil_onay_mesaj, kategori),
+                            context.getString(R.string.sil),
+                            new Runnable() {
                         @Override
                         public void run() {
                             KategoriYoneticisi.kategoriSil(context, kategori);
-                            ArayuzYardimcisi.toast(context, "Sekme silindi.");
+                            ArayuzYardimcisi.toast(context, context.getString(R.string.sekme_silindi));
                             if (dinleyici != null) dinleyici.onSekmelerGuncellendi();
                         }
                     });
@@ -249,15 +262,15 @@ public class SekmeYonetimDiyalogu {
 
         AyarDiyalogYardimcisi.ozelGorunumDiyalogu(
             context,
-            "🏷️ " + kategori + " Uygulamaları",
+            context.getString(R.string.sekme_uygulamalari_baslik, kategori),
             layout,
-            "Kaydet",
+            context.getString(R.string.kaydet),
             new AyarDiyalogYardimcisi.OnayKontrolDinleyicisi() {
                 @Override
                 public boolean onOnayla() {
                     List<String> list = new ArrayList<String>(seciliPaketler);
                     KategoriYoneticisi.kategoriUygulamalariAta(context, kategori, list);
-                    ArayuzYardimcisi.toast(context, seciliPaketler.size() + " uygulama '" + kategori + "' sekmesine atandı.");
+                    ArayuzYardimcisi.toast(context, context.getString(R.string.sekme_atandi, seciliPaketler.size(), kategori));
                     if (dinleyici != null) dinleyici.onSekmelerGuncellendi();
                     return true;
                 }

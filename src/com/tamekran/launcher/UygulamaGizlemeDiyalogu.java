@@ -49,21 +49,21 @@ public class UygulamaGizlemeDiyalogu {
 
         // Başlık
         TextView baslik = new TextView(activity);
-        baslik.setText("👁️ Uygulamaları Gizle / Göster");
+        baslik.setText(R.string.gizle_diyalog_baslik);
         baslik.setTextSize(18);
         baslik.setTypeface(null, android.graphics.Typeface.BOLD);
         baslik.setTextColor(Color.WHITE);
         layout.addView(baslik);
 
         TextView aciklama = new TextView(activity);
-        aciklama.setText("İşaretlenen uygulamalar 'Tüm Uygulamalar' çekmecesinden gizlenir.");
+        aciklama.setText(R.string.gizle_diyalog_aciklama);
         aciklama.setTextSize(12);
         aciklama.setTextColor(Color.LTGRAY);
         layout.addView(aciklama);
 
         // Arama Kutusu
         final EditText aramaGirdi = new EditText(activity);
-        aramaGirdi.setHint("Gizlenecek uygulamayı ara...");
+        aramaGirdi.setHint(R.string.gizle_arama_ipucu);
         aramaGirdi.setHintTextColor(Color.GRAY);
         aramaGirdi.setTextColor(Color.WHITE);
         aramaGirdi.setBackgroundResource(R.drawable.arama_arkaplan);
@@ -185,14 +185,17 @@ public class UygulamaGizlemeDiyalogu {
         AkisSatiriLayout altBar = new AkisSatiriLayout(activity);
         altBar.setPadding(0, ArayuzYardimcisi.dpToPx(activity, 8), 0, 0);
 
-        Button btnTemizle = ArayuzYardimcisi.dugmeOlustur(activity, "Tümünü Göster", R.color.renk_yazi_ikincil, false);
+        Button btnTemizle = ArayuzYardimcisi.dugmeOlustur(
+                activity, activity.getString(R.string.gizle_tumunu_goster), R.color.renk_yazi_ikincil, false);
         altBar.addView(btnTemizle);
 
-        Button btnKaydet = ArayuzYardimcisi.dugmeOlustur(activity, "Kaydet (" + seciliPaketler.size() + ")", R.color.renk_vurgu, false);
+        final Button btnKaydet = ArayuzYardimcisi.dugmeOlustur(
+                activity, activity.getString(R.string.gizle_kaydet_sayi, seciliPaketler.size()), R.color.renk_vurgu, false);
         btnKaydet.setTypeface(null, android.graphics.Typeface.BOLD);
         altBar.addView(btnKaydet);
 
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(activity, "İptal", R.color.renk_yazi_ikincil, false);
+        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(
+                activity, activity.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
         altBar.addView(btnIptal);
 
         layout.addView(altBar);
@@ -213,7 +216,7 @@ public class UygulamaGizlemeDiyalogu {
             public void onClick(View v) {
                 seciliPaketler.clear();
                 adaptor.notifyDataSetChanged();
-                btnKaydet.setText("Kaydet (0)");
+                btnKaydet.setText(activity.getString(R.string.gizle_kaydet_sayi, 0));
             }
         });
 
@@ -221,7 +224,7 @@ public class UygulamaGizlemeDiyalogu {
             @Override
             public void onClick(View v) {
                 YedeklemeYoneticisi.gizlenenleriKaydet(activity, new ArrayList<String>(seciliPaketler));
-                ArayuzYardimcisi.toast(activity, seciliPaketler.size() + " uygulama gizlendi.");
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.gizle_sonuc_bildirim, seciliPaketler.size()));
                 diyalog.dismiss();
                 if (guncellendiGorevi != null) {
                     guncellendiGorevi.run();

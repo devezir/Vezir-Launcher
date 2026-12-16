@@ -442,7 +442,7 @@ public class AgModuWidgetAyarActivity extends Activity {
             boolean secili = seciliModSet.contains(nesil);
             int vurguRenk = AgNesliCozucu.nesilRengiAl(nesil);
             b.setText((secili ? "✓ " : "") + nesil);
-            b.setTextColor(secili ? vurguRenk : getResources().getColor(R.color.renk_yazi_ikincil));
+            b.setTextColor(secili ? vurguRenk : UyumYardimcisi.renkAl(this, R.color.renk_yazi_ikincil));
             b.setTypeface(null, secili ? Typeface.BOLD : Typeface.NORMAL);
             secimArkaplaniUygula(b, secili, vurguRenk);
         }
@@ -531,7 +531,7 @@ public class AgModuWidgetAyarActivity extends Activity {
 
             TextView izinNotu = new TextView(this);
             izinNotu.setText(R.string.ag_widget_sim_izin_aciklama);
-            izinNotu.setTextColor(getResources().getColor(R.color.renk_yazi_ikincil));
+            izinNotu.setTextColor(UyumYardimcisi.renkAl(this, R.color.renk_yazi_ikincil));
             izinNotu.setTextSize(11);
             LinearLayout.LayoutParams notLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -542,7 +542,7 @@ public class AgModuWidgetAyarActivity extends Activity {
         } else if (izinVar && hatlar.isEmpty()) {
             TextView yokNotu = new TextView(this);
             yokNotu.setText(R.string.ag_widget_sim_bulunamadi);
-            yokNotu.setTextColor(getResources().getColor(R.color.renk_yazi_ikincil));
+            yokNotu.setTextColor(UyumYardimcisi.renkAl(this, R.color.renk_yazi_ikincil));
             yokNotu.setTextSize(11);
             LinearLayout.LayoutParams yokLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -624,7 +624,7 @@ public class AgModuWidgetAyarActivity extends Activity {
     private TextView bolumBasligiOlustur(String metin) {
         TextView tv = new TextView(this);
         tv.setText(metin);
-        tv.setTextColor(getResources().getColor(R.color.renk_vurgu));
+        tv.setTextColor(UyumYardimcisi.renkAl(this, R.color.renk_vurgu));
         tv.setTextSize(14);
         tv.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(

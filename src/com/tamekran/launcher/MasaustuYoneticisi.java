@@ -80,7 +80,7 @@ public class MasaustuYoneticisi {
                 obj.put("y", cellY);
                 obj.put("sx", spanX);
                 obj.put("sy", spanY);
-            } catch (Throwable t) {
+            } catch (Exception t) {
                 LauncherLog.w("MasaustuOgesi", "toJsonObject hatası", t);
             }
             return obj;
@@ -247,7 +247,7 @@ public class MasaustuYoneticisi {
                 String jsonKey = isTekKatmanModu(context) ? PREF_TEK_KATMAN_SAYFALARI_JSON : PREF_MASAUSTU_SAYFALARI_JSON;
                 AyarBankasi.putString(context, jsonKey, anaObj.toString());
                 MasaustuModelDeposu.v2ModeliniSifirla(context);
-            } catch (Throwable t) {
+            } catch (Exception t) {
                 LauncherLog.e("MasaustuYoneticisi", "sayfalariKaydet JSON yazma hatası", t);
             }
         }

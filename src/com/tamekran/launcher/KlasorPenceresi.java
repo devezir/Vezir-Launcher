@@ -516,7 +516,7 @@ public class KlasorPenceresi {
                             if (eklendi) {
                                 sayfaGuncelleyici.run();
                                 if (dinleyici != null) dinleyici.onKlasorGuncellendi();
-                                ArayuzYardimcisi.toast(activity, "Uygulamalar klasöre eklendi.");
+                                ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_uygulamalar_eklendi));
                             }
                         }
                     }
@@ -533,16 +533,16 @@ public class KlasorPenceresi {
                 }
                 AyarDiyalogYardimcisi.onayDiyalogu(
                     activity,
-                    "Klasörü Sil",
-                    "'" + klasor.ad + "' klasörünü silmek istediğinize emin misiniz? İçindeki uygulamalar masaüstüne yerleştirilecektir.",
-                    "Sil",
+                    activity.getString(R.string.klasoru_sil_baslik),
+                    activity.getString(R.string.klasoru_sil_onay_mesaj, klasor.ad),
+                    activity.getString(R.string.sil),
                     new Runnable() {
                         @Override
                         public void run() {
                             MasaustuModelDeposu.klasoruSilVeMasaustuneDok(activity, klasor.id);
                             kapat();
                             if (dinleyici != null) dinleyici.onKlasorGuncellendi();
-                            ArayuzYardimcisi.toast(activity, klasor.ad + " klasörü silindi, uygulamalar masaüstüne çıkarıldı.");
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_silindi_dok_bildirim, klasor.ad));
                         }
                     }
                 );
@@ -577,10 +577,10 @@ public class KlasorPenceresi {
             return;
         }
         String secilenKimlik = secilen.getBilesenKimligi();
-        int sonuc = KlasorYoneticisi.klasordenUygulamaCikar(activity, klasor.id, secilenKimlik);
+        int sonuc = MasaustuModelDeposu.klasordenUygulamaCikar(activity, klasor.id, secilenKimlik);
 
         if (sonuc == KlasorYoneticisi.CIKARIM_BASARISIZ) {
-            ArayuzYardimcisi.toast(activity, "Uygulama çıkarılamadı.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarilamadi));
             return;
         }
 
@@ -588,10 +588,10 @@ public class KlasorPenceresi {
 
         if (sonuc == KlasorYoneticisi.CIKARIM_VE_COZULDU) {
             kapat();
-            ArayuzYardimcisi.toast(activity, secilen.etiket + " masaüstüne çıkarıldı. Klasör tek uygulama kaldığı için çözüldü.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarildi_cozuldu, secilen.etiket));
         } else if (sonuc == KlasorYoneticisi.CIKARIM_VE_SILINDI) {
             kapat();
-            ArayuzYardimcisi.toast(activity, secilen.etiket + " masaüstüne çıkarıldı. Klasör silindi.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarildi_silindi, secilen.etiket));
         } else {
             for (int i = klasor.paketler.size() - 1; i >= 0; i--) {
                 if (DockYoneticisi.bilesenEslesiyorMu(klasor.paketler.get(i), secilenKimlik)) {
@@ -599,7 +599,7 @@ public class KlasorPenceresi {
                 }
             }
             if (sayfaGuncelleyici != null) sayfaGuncelleyici.run();
-            ArayuzYardimcisi.toast(activity, secilen.etiket + " masaüstüne çıkarıldı.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_uygulama_cikarildi, secilen.etiket));
         }
 
         if (dinleyici != null) dinleyici.onKlasorGuncellendi();

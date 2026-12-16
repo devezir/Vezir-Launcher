@@ -50,7 +50,7 @@ public class KlasorYoneticisi {
                     k.paketler = JsonYardimcisi.jsonArrayToStringListesi(obj.optJSONArray("paketler"));
                     liste.add(k);
                 }
-            } catch (Throwable t) {
+            } catch (Exception t) {
                 LauncherLog.w("KlasorYoneticisi", "klasorleriYukle JSON okuma hatası", t);
             }
             return liste;
@@ -72,7 +72,7 @@ public class KlasorYoneticisi {
                 SharedPreferences sp = AyarBankasi.getAyarlar(context);
                 AyarBankasi.editorKaydet(sp.edit().putString(PREF_KLASORLER, arr.toString()));
                 MasaustuModelDeposu.v2ModeliniSifirla(context);
-            } catch (Throwable t) {
+            } catch (Exception t) {
                 LauncherLog.e("KlasorYoneticisi", "klasorleriKaydet JSON yazma hatası", t);
             }
         }
