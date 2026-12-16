@@ -104,7 +104,7 @@ public class MasaustuKaydi {
             obj.put("y", cellY);
             obj.put("sx", spanX);
             obj.put("sy", spanY);
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LauncherLog.w("MasaustuKaydi", "toJsonObject hatası", t);
         }
         return obj;

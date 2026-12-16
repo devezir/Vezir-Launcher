@@ -351,7 +351,16 @@ public class AyarlarActivity extends Activity {
             dugmeSimgePaketi.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    simgePaketiSecimDiyalogu();
+                    AyarlarOzelDiyaloglar.simgePaketiSecimDiyalogu(
+                            AyarlarActivity.this,
+                            simgeMotoru,
+                            ayarlar,
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    durumlariGuncelle();
+                                }
+                            });
                 }
             });
         }
@@ -362,7 +371,12 @@ public class AyarlarActivity extends Activity {
             dugmeUygulamaGizle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    uygulamaGizlemeDiyalogu();
+                    AyarlarOzelDiyaloglar.uygulamaGizlemeDiyalogu(AyarlarActivity.this, new Runnable() {
+                        @Override
+                        public void run() {
+                            durumlariGuncelle();
+                        }
+                    });
                 }
             });
         }
@@ -590,7 +604,12 @@ public class AyarlarActivity extends Activity {
             dugmeUygulamaKilidi.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    uygulamaKilidiYonetimDiyalogu();
+                    AyarlarOzelDiyaloglar.uygulamaKilidiYonetimDiyalogu(AyarlarActivity.this, new Runnable() {
+                        @Override
+                        public void run() {
+                            durumlariGuncelle();
+                        }
+                    });
                 }
             });
         }
@@ -600,7 +619,7 @@ public class AyarlarActivity extends Activity {
             dugmeKullanimRaporu.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    kullanimRaporuAc();
+                    AyarlarOzelDiyaloglar.kullanimRaporuAc(AyarlarActivity.this);
                 }
             });
         }
@@ -699,26 +718,10 @@ public class AyarlarActivity extends Activity {
             dugmeOtoYedekYukle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    final List<OtomatikYedeklemeYoneticisi.OtoYedekBilgisi> yedekler = OtomatikYedeklemeYoneticisi.otoYedekleriListele(AyarlarActivity.this);
-                    if (yedekler == null || yedekler.isEmpty()) {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Kayıtlı otomatik yedek bulunamadı.");
-                        return;
-                    }
-                    String[] basliklar = new String[yedekler.size()];
-                    for (int i = 0; i < yedekler.size(); i++) {
-                        OtomatikYedeklemeYoneticisi.OtoYedekBilgisi b = yedekler.get(i);
-                        basliklar[i] = "Yedek " + b.sira + " (" + b.tarihEtiketi + ")";
-                    }
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Otomatik Yedekten Geri Yükle", basliklar, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarlarOzelDiyaloglar.otoYedekYukleDiyalogu(AyarlarActivity.this, new Runnable() {
                         @Override
-                        public void onSecildi(int which) {
-                            boolean ok = OtomatikYedeklemeYoneticisi.otoYedektenGeriYukle(AyarlarActivity.this, yedekler.get(which).dosya);
-                            if (ok) {
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Otomatik yedek yüklendi!");
-                                durumlariGuncelle();
-                            } else {
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Otomatik yedek geri yüklenemedi.");
-                            }
+                        public void run() {
+                            durumlariGuncelle();
                         }
                     });
                 }
@@ -789,52 +792,14 @@ public class AyarlarActivity extends Activity {
         }
 
         Button dugmeDil = (Button) findViewById(R.id.dugme_uygulama_dili);
-        if (dugmeDil != null) {
-            final String[] dilAdlari = DilYoneticisi.DIL_ADLARI.clone();
-            dilAdlari[0] = getString(R.string.ayar_dil_sistem);
-            String seciliKod = DilYoneticisi.getSeciliDilKodu(this);
-            String seciliAd = (seciliKod == null || seciliKod.length() == 0)
-                    ? dilAdlari[0] : DilYoneticisi.getDilAdi(seciliKod);
-            dugmeDil.setText(getString(R.string.ayar_uygulama_dili) + ": " + seciliAd);
-            dugmeDil.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(
-                            AyarlarActivity.this,
-                            getString(R.string.ayar_uygulama_dili),
-                            dilAdlari,
-                            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
-                                @Override
-                                public void onSecildi(int which) {
-                                    DilYoneticisi.setSeciliDilKodu(AyarlarActivity.this, DilYoneticisi.DIL_KODLARI[which]);
-                                    ArayuzYardimcisi.toast(AyarlarActivity.this, dilAdlari[which]);
-                                    DilYoneticisi.yenidenOlustur(AyarlarActivity.this);
-                                }
-                            });
-                }
-            });
-        }
+        AyarlarOzelDiyaloglar.uygulamaDiliButonuBagla(this, dugmeDil);
 
         Button dugmeGeriBildirim = (Button) findViewById(R.id.dugme_geri_bildirim);
         if (dugmeGeriBildirim != null) {
             dugmeGeriBildirim.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    String surum = "1.0.0";
-                    try {
-                        PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                        if (pi != null && pi.versionName != null) surum = pi.versionName;
-                    } catch (Throwable t) {
-                        LauncherLog.d("AyarlarActivity", "Surum alinamadi: " + t.getMessage());
-                    }
-                    Intent mail = new Intent(Intent.ACTION_SENDTO);
-                    mail.setData(Uri.parse("mailto:" + getString(R.string.destek_eposta)));
-                    mail.putExtra(Intent.EXTRA_SUBJECT, "Tam Ekran v" + surum + " (Android " + android.os.Build.VERSION.RELEASE + ")");
-                    try {
-                        startActivity(Intent.createChooser(mail, getString(R.string.ayar_geri_bildirim)));
-                    } catch (Throwable t) {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.destek_eposta));
-                    }
+                    AyarlarOzelDiyaloglar.geriBildirimGonder(AyarlarActivity.this);
                 }
             });
         }
@@ -854,12 +819,7 @@ public class AyarlarActivity extends Activity {
             dugmeGizlilik.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/devezir/tam-ekran/blob/main/PRIVACY.md")));
-                    } catch (Throwable t) {
-                        LauncherLog.d("AyarlarActivity", "Gizlilik linki acilamadi: " + t.getMessage());
-                    }
+                    AyarlarOzelDiyaloglar.gizlilikPolitikasiAc(AyarlarActivity.this);
                 }
             });
         }
@@ -887,146 +847,7 @@ public class AyarlarActivity extends Activity {
     }
 
     private void akordeonlariVeAramayiAyarla() {
-        final int[] kartIds = new int[]{
-                R.id.kart_akordeon_1, R.id.kart_akordeon_2, R.id.kart_akordeon_3, R.id.kart_akordeon_4,
-                R.id.kart_akordeon_5, R.id.kart_akordeon_6, R.id.kart_akordeon_7, R.id.kart_akordeon_8
-        };
-        final int[] baslikIds = new int[]{
-                R.id.baslik_akordeon_1, R.id.baslik_akordeon_2, R.id.baslik_akordeon_3, R.id.baslik_akordeon_4,
-                R.id.baslik_akordeon_5, R.id.baslik_akordeon_6, R.id.baslik_akordeon_7, R.id.baslik_akordeon_8
-        };
-        final int[] icerikIds = new int[]{
-                R.id.icerik_akordeon_1, R.id.icerik_akordeon_2, R.id.icerik_akordeon_3, R.id.icerik_akordeon_4,
-                R.id.icerik_akordeon_5, R.id.icerik_akordeon_6, R.id.icerik_akordeon_7, R.id.icerik_akordeon_8
-        };
-        final int[] okIds = new int[]{
-                R.id.ok_akordeon_1, R.id.ok_akordeon_2, R.id.ok_akordeon_3, R.id.ok_akordeon_4,
-                R.id.ok_akordeon_5, R.id.ok_akordeon_6, R.id.ok_akordeon_7, R.id.ok_akordeon_8
-        };
-
-        final boolean[] acikDurumlar = new boolean[kartIds.length];
-        for (int i = 0; i < kartIds.length; i++) {
-            final int indeks = i;
-            View baslik = findViewById(baslikIds[i]);
-            final View icerik = findViewById(icerikIds[i]);
-            final TextView ok = (TextView) findViewById(okIds[i]);
-            if (baslik != null && icerik != null) {
-                baslik.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        boolean yeniDurum = icerik.getVisibility() != View.VISIBLE;
-                        acikDurumlar[indeks] = yeniDurum;
-                        icerik.setVisibility(yeniDurum ? View.VISIBLE : View.GONE);
-                        if (ok != null) {
-                            ok.setText(yeniDurum ? "▾" : "▸");
-                        }
-                    }
-                });
-            }
-        }
-
-        EditText girdiAra = (EditText) findViewById(R.id.girdi_ayar_ara);
-        if (girdiAra != null) {
-            girdiAra.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    ayarlariFiltrele(s != null ? s.toString() : "", kartIds, icerikIds, okIds, acikDurumlar);
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) {}
-            });
-        }
-    }
-
-    private void ayarlariFiltrele(
-            String hamSorgu,
-            int[] kartIds,
-            int[] icerikIds,
-            int[] okIds,
-            boolean[] acikDurumlar) {
-        String sorgu = turkceKucult(hamSorgu).trim();
-        boolean aramaAktif = sorgu.length() > 0;
-
-        for (int i = 0; i < kartIds.length; i++) {
-            View kart = findViewById(kartIds[i]);
-            ViewGroup icerik = (ViewGroup) findViewById(icerikIds[i]);
-            TextView ok = (TextView) findViewById(okIds[i]);
-            if (kart == null || icerik == null) continue;
-
-            if (!aramaAktif) {
-                kart.setVisibility(View.VISIBLE);
-                for (int c = 0; c < icerik.getChildCount(); c++) {
-                    icerik.getChildAt(c).setVisibility(View.VISIBLE);
-                }
-                icerik.setVisibility(acikDurumlar[i] ? View.VISIBLE : View.GONE);
-                if (ok != null) ok.setText(acikDurumlar[i] ? "▾" : "▸");
-                continue;
-            }
-
-            int eslesenSatir = 0;
-            for (int c = 0; c < icerik.getChildCount(); c++) {
-                View satir = icerik.getChildAt(c);
-                String satirMetni = turkceKucult(gorunumMetniniTopla(satir));
-                if (satirMetni.contains(sorgu)) {
-                    satir.setVisibility(View.VISIBLE);
-                    eslesenSatir++;
-                } else {
-                    satir.setVisibility(View.GONE);
-                }
-            }
-
-            if (eslesenSatir > 0) {
-                kart.setVisibility(View.VISIBLE);
-                icerik.setVisibility(View.VISIBLE);
-                if (ok != null) ok.setText("▾");
-            } else {
-                kart.setVisibility(View.GONE);
-            }
-        }
-    }
-
-    private static String gorunumMetniniTopla(View v) {
-        if (v == null) return "";
-        if (v instanceof TextView) {
-            CharSequence cs = ((TextView) v).getText();
-            return cs != null ? cs.toString() : "";
-        }
-        if (v instanceof ViewGroup) {
-            ViewGroup vg = (ViewGroup) v;
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < vg.getChildCount(); i++) {
-                String parca = gorunumMetniniTopla(vg.getChildAt(i));
-                if (parca.length() > 0) {
-                    if (sb.length() > 0) sb.append(' ');
-                    sb.append(parca);
-                }
-            }
-            return sb.toString();
-        }
-        return "";
-    }
-
-    private static String turkceKucult(String s) {
-        if (s == null) return "";
-        String kucuk = s.toLowerCase(Locale.US);
-        StringBuilder sb = new StringBuilder(kucuk.length());
-        for (int i = 0; i < kucuk.length(); i++) {
-            char c = kucuk.charAt(i);
-            switch (c) {
-                case 'ç': case 'Ç': sb.append('c'); break;
-                case 'ğ': case 'Ğ': sb.append('g'); break;
-                case 'ı': case 'İ': sb.append('i'); break;
-                case 'ö': case 'Ö': sb.append('o'); break;
-                case 'ş': case 'Ş': sb.append('s'); break;
-                case 'ü': case 'Ü': sb.append('u'); break;
-                default: sb.append(c); break;
-            }
-        }
-        return sb.toString();
+        AyarlarOzelDiyaloglar.akordeonlariVeAramayiAyarla(this);
     }
 
     private void canliKalibratorAc(String extraKey, int izgaraModu) {
@@ -1305,90 +1126,5 @@ public class AyarlarActivity extends Activity {
             );
         MasaustuYoneticisi.izgaraSinirlariniUyarla(this, sutun, satir);
         ArayuzYardimcisi.toast(this, "Izgara düzeni " + sutun + "×" + satir + " olarak güncellendi.");
-    }
-
-    private void uygulamaKilidiYonetimDiyalogu() {
-        if (!UygulamaKilidiYoneticisi.pinAyarliMi(this)) {
-            UygulamaKilidiYoneticisi.yeniPinBelirleDiyalogu(this, new Runnable() {
-                @Override
-                public void run() {
-                    durumlariGuncelle();
-                    ArayuzYardimcisi.toastUzun(AyarlarActivity.this, "PIN belirlendi. Şimdi uygulamalara uzun basarak kilitleyebilirsiniz.");
-                }
-            });
-        } else {
-            final Set<String> kilitliler = UygulamaKilidiYoneticisi.kilitliPaketleriAl(this);
-            CharSequence[] secenekler = new CharSequence[]{
-                "✏️ PIN Kodunu Değiştir",
-                "🔓 PIN Korumasını ve Tüm Kilitleri Sıfırla (" + kilitliler.size() + " kilitli)"
-            };
-
-            AyarDiyalogYardimcisi.listeSecimDiyalogu(this, "🔒 Uygulama Kilidi Yönetimi", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
-                @Override
-                public void onSecildi(int which) {
-                    if (which == 0) {
-                        UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(AyarlarActivity.this, new Runnable() {
-                            @Override
-                            public void run() {
-                                UygulamaKilidiYoneticisi.yeniPinBelirleDiyalogu(AyarlarActivity.this, new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        durumlariGuncelle();
-                                    }
-                                });
-                            }
-                        });
-                    } else if (which == 1) {
-                        UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(AyarlarActivity.this, new Runnable() {
-                            @Override
-                            public void run() {
-                                UygulamaKilidiYoneticisi.pinSifirla(AyarlarActivity.this);
-                                durumlariGuncelle();
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Uygulama kilidi ve PIN sıfırlandı.");
-                            }
-                        });
-                    }
-                }
-            });
-        }
-    }
-
-    private void kullanimRaporuAc() {
-        List<UygulamaBilgisi> apps = UygulamaYukleyici.tumunuYukle(this);
-        KullanimRaporuDiyalogu.goster(this, apps, null);
-    }
-
-    private void simgePaketiSecimDiyalogu() {
-        final List<SimgePaketiYoneticisi.SimgePaketiBilgisi> paketler = simgeMotoru.yukluPaketleriBul();
-
-        List<String> isimler = new ArrayList<String>();
-        isimler.add(getString(R.string.varsayilan_simgeler));
-
-        for (SimgePaketiYoneticisi.SimgePaketiBilgisi p : paketler) {
-            isimler.add(p.baslik);
-        }
-
-        AyarDiyalogYardimcisi.listeSecimDiyalogu(this, getString(R.string.ayar_simge_paketi), isimler.toArray(new CharSequence[0]), new AyarDiyalogYardimcisi.SecimDinleyicisi() {
-            @Override
-            public void onSecildi(int which) {
-                if (which == 0) {
-                    AyarBankasi.editorKaydet(ayarlar.edit().putString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, ""));
-                } else {
-                    AyarBankasi.editorKaydet(ayarlar.edit().putString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, paketler.get(which - 1).paketAdi));
-                }
-                durumlariGuncelle();
-                ArayuzYardimcisi.toast(AyarlarActivity.this, "Simge paketi uygulandı.");
-            }
-        });
-    }
-
-    private void uygulamaGizlemeDiyalogu() {
-        List<UygulamaBilgisi> list = UygulamaYukleyici.tumunuYukle(this);
-        UygulamaGizlemeDiyalogu.goster(this, list, new Runnable() {
-            @Override
-            public void run() {
-                durumlariGuncelle();
-            }
-        });
     }
 }

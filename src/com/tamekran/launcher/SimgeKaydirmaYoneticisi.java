@@ -83,26 +83,28 @@ public class SimgeKaydirmaYoneticisi {
         KaydirmaBilgisi b = getKaydirmaEylemi(context, paketAdi);
         switch (b.eylemTuru) {
             case EYLEM_UYGULAMA:
-                return b.hedefEtiket.length() > 0 ? ("Uygulama: " + b.hedefEtiket) : "İkincil Uygulama";
+                return b.hedefEtiket.length() > 0
+                        ? context.getString(R.string.kaydirma_ozet_uygulama, b.hedefEtiket)
+                        : context.getString(R.string.kaydirma_ozet_ikincil);
             case EYLEM_BILDIRIMLER:
-                return "Bildirimler";
+                return context.getString(R.string.kaydirma_ozet_bildirimler);
             case EYLEM_HIZLI_AYARLAR:
-                return "Hızlı Ayarlar";
+                return context.getString(R.string.kaydirma_ozet_hizli_ayarlar);
             case EYLEM_CEKMECE:
-                return "Uygulama Menüsü";
+                return context.getString(R.string.kaydirma_ozet_cekmece);
             case EYLEM_KILITLE:
-                return "Ekranı Kilitle";
+                return context.getString(R.string.kaydirma_ozet_kilitle);
             case EYLEM_SESLI_ARAMA:
-                return "Sesli Arama";
+                return context.getString(R.string.kaydirma_ozet_sesli_arama);
             case EYLEM_AYARLAR:
-                return "Başlatıcı Ayarları";
+                return context.getString(R.string.kaydirma_ozet_ayarlar);
             case EYLEM_FENER:
-                return "Fener";
+                return context.getString(R.string.kaydirma_ozet_fener);
             case EYLEM_SES_MODU:
-                return "Ses Profili";
+                return context.getString(R.string.kaydirma_ozet_ses);
             case EYLEM_YOK:
             default:
-                return "Tanımsız";
+                return context.getString(R.string.kaydirma_ozet_tanimsiz);
         }
     }
 
@@ -125,8 +127,9 @@ public class SimgeKaydirmaYoneticisi {
                             ArayuzYardimcisi.guvenliUygulamaBaslat(aktivite, hedefApp, null);
                             return true;
                         }
-                    } catch (Throwable t) {
-                        ArayuzYardimcisi.toast(aktivite, "Hedef uygulama başlatılamadı.");
+                    } catch (Exception e) {
+                        LauncherLog.d("SimgeKaydirmaYoneticisi", "Hedef uygulama baslatilamadi: " + e.getMessage());
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.kaydirma_hedef_acilamadi));
                     }
                 }
                 return false;
@@ -186,28 +189,28 @@ public class SimgeKaydirmaYoneticisi {
         if (context == null || paketAdi == null) return;
 
         CharSequence[] secenekler = new CharSequence[]{
-            "❌ Kaydırma Eylemini Kaldır (Kapalı)",
-            "📱 Başka Bir Uygulama Başlat...",
-            "🔔 Bildirim Panelini Aç",
-            "⚙️ Hızlı Ayarlar Panelini Aç",
-            "📂 Tüm Uygulamalar Menüsünü Aç",
-            "🔒 Ekranı Kilitle",
-            "🎙️ Sesli Aramayı Başlat",
-            "🛠️ Başlatıcı Ayarlarını Aç",
-            "🔦 Feneri Aç / Kapat",
-            "🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)"
+            context.getString(R.string.kaydirma_secenek_kapat),
+            context.getString(R.string.kaydirma_secenek_uygulama),
+            context.getString(R.string.kaydirma_secenek_bildirimler),
+            context.getString(R.string.kaydirma_secenek_hizli_ayarlar),
+            context.getString(R.string.kaydirma_secenek_cekmece),
+            context.getString(R.string.kaydirma_secenek_kilitle),
+            context.getString(R.string.kaydirma_secenek_sesli),
+            context.getString(R.string.kaydirma_secenek_ayarlar),
+            context.getString(R.string.kaydirma_secenek_fener),
+            context.getString(R.string.kaydirma_secenek_ses)
         };
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             context,
-            "👆 Yukarı Kaydırma: " + etiket,
+            context.getString(R.string.kaydirma_yukari_baslik, etiket),
             secenekler,
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
                 public void onSecildi(int which) {
                     if (which == 0) {
                         setKaydirmaEylemi(context, paketAdi, EYLEM_YOK, "", "");
-                        ArayuzYardimcisi.toast(context, "Kaydırma eylemi kaldırıldı.");
+                        ArayuzYardimcisi.toast(context, context.getString(R.string.kaydirma_kaldirildi));
                         if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                     } else if (which == 1) {
                         uygulamaSecimDiyalogu(context, paketAdi, tumUygulamalar, guncellemeSonrasi);
@@ -223,7 +226,7 @@ public class SimgeKaydirmaYoneticisi {
                         else if (which == 9) eylem = EYLEM_SES_MODU;
 
                         setKaydirmaEylemi(context, paketAdi, eylem, "", "");
-                        ArayuzYardimcisi.toast(context, "Yukarı kaydırma eylemi atandı.");
+                        ArayuzYardimcisi.toast(context, context.getString(R.string.kaydirma_atandi));
                         if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                     }
                 }
@@ -253,14 +256,14 @@ public class SimgeKaydirmaYoneticisi {
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             context,
-            "👆 Açılacak Uygulamayı Seçin",
+            context.getString(R.string.kaydirma_uygulama_sec_baslik),
             basliklar,
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
                 public void onSecildi(int which) {
                     UygulamaBilgisi secilen = adaylar.get(which);
                     setKaydirmaEylemi(context, paketAdi, EYLEM_UYGULAMA, secilen.paketAdi, secilen.etiket);
-                    ArayuzYardimcisi.toast(context, "Yukarı kaydırınca açılacak: " + secilen.etiket);
+                    ArayuzYardimcisi.toast(context, context.getString(R.string.kaydirma_uygulama_atandi, secilen.etiket));
                     if (guncellemeSonrasi != null) guncellemeSonrasi.run();
                 }
             }

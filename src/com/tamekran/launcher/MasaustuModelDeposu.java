@@ -1046,6 +1046,71 @@ public class MasaustuModelDeposu {
         return true;
     }
 
+    public static int klasordenUygulamaCikar(Context context, final String klasorId, final String bilesenKimligi) {
+        if (context == null || klasorId == null || bilesenKimligi == null) {
+            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+        }
+        synchronized (MODEL_KILIDI) {
+            ModelDurumu durum = yukle(context);
+            int sonuc = klasordenUygulamaCikarBellek(durum, klasorId, bilesenKimligi);
+            if (sonuc != KlasorYoneticisi.CIKARIM_BASARISIZ) {
+                kaydetDahili(context, durum);
+                KlasorSimgeUretici.onbellegiTemizle();
+            }
+            return sonuc;
+        }
+    }
+
+    public static int klasordenUygulamaCikarBellek(ModelDurumu durum, String klasorId, String bilesenKimligi) {
+        if (durum == null || klasorId == null || bilesenKimligi == null) {
+            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+        }
+        MasaustuKaydi klasor = durum.klasorKaydiBul(klasorId);
+        MasaustuKaydi hedef = durum.klasordeBul(klasorId, bilesenKimligi);
+        if (hedef == null) {
+            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+        }
+
+        int hedefSayfa = (klasor != null && klasor.masaustundeMi()) ? Math.max(0, klasor.sayfa) : 0;
+        int toplamSayfa = Math.max(1, durum.toplamSayfa);
+        if (hedefSayfa >= toplamSayfa) {
+            durum.toplamSayfa = hedefSayfa + 1;
+        }
+        int secilenSayfa = -1;
+        int[] bos = ilkBosHucreBul(durum.sayfaOgeleri(hedefSayfa), durum.sutun, durum.satir, 1, 1);
+        if (bos != null) {
+            secilenSayfa = hedefSayfa;
+        } else {
+            for (int s = 0; s < durum.toplamSayfa; s++) {
+                bos = ilkBosHucreBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, 1, 1);
+                if (bos != null) {
+                    secilenSayfa = s;
+                    break;
+                }
+            }
+            if (bos == null) {
+                secilenSayfa = durum.toplamSayfa;
+                durum.toplamSayfa = secilenSayfa + 1;
+                bos = new int[]{0, 0};
+            }
+        }
+
+        hedef.container = MasaustuKaydi.CONTAINER_MASAUSTU;
+        hedef.sayfa = secilenSayfa;
+        hedef.cellX = bos[0];
+        hedef.cellY = bos[1];
+        hedef.spanX = 1;
+        hedef.spanY = 1;
+
+        int kalanSayi = durum.klasorOgeleri(klasorId).size();
+        klasorKucultmeKontrolu(durum, klasorId);
+        butunlukDogrulaVeOnar(durum);
+
+        if (kalanSayi == 1) return KlasorYoneticisi.CIKARIM_VE_COZULDU;
+        if (kalanSayi == 0) return KlasorYoneticisi.CIKARIM_VE_SILINDI;
+        return KlasorYoneticisi.CIKARIM_NORMAL;
+    }
+
     public static String klasorOlusturVeCokluEkle(Context context, final int sayfa, final String klasorAdi, final List<String> bilesenKimlikleri) {
         if (bilesenKimlikleri == null || bilesenKimlikleri.isEmpty()) return null;
         return modelIdMutasyonuCalistir(context, new ModelIdMutasyonu() {

@@ -6,13 +6,11 @@ import com.tamekran.launcher.AyarlarActivity;
 import com.tamekran.launcher.DosyaSaglayici;
 import com.tamekran.launcher.GeriAlYoneticisi;
 import com.tamekran.launcher.GuncellemeYoneticisi;
-import com.tamekran.launcher.HesapAramaYardimcisi;
 import com.tamekran.launcher.KlasorYoneticisi;
 import com.tamekran.launcher.LauncherDurumu;
 import com.tamekran.launcher.MasaustuButunlukDenetleyici;
 import com.tamekran.launcher.MasaustuYoneticisi;
 import com.tamekran.launcher.SuruklemeVerisi;
-import com.tamekran.launcher.T9AramaYardimcisi;
 import com.tamekran.launcher.YedeklemeYoneticisi;
 import com.tamekran.launcher.DockYoneticisi;
 import com.tamekran.launcher.HizliAraclarYoneticisi;
@@ -49,9 +47,12 @@ public class BirimTestler {
 
         long baslangic = System.currentTimeMillis();
 
-        testMatematikHesaplayici();
-        testT9AramaMotoru();
-        testAabbHucreCakismaAlgoritmasi();
+        CekirdekAlgoritmaTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
         testMasaustuButunlukVeOnarim();
         testMasaustuKilidiMantigi();
         testYedeklemeSemasiVeBirimTesti();
@@ -68,7 +69,12 @@ public class BirimTestler {
         testYeniSimgeBoyutlariVeDockStudyoMimarisi();
         testGuncellemeVeDinamikAracOnbellegi();
         testMimariSagliklastirmaVeGuvenlik();
-        testBirlesikModelVeAtomikKlasorleme();
+        BirlesikModelTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
         KalicilikVeGocTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
             @Override
             public void dogrula(String testAdi, boolean kosul) {
@@ -108,75 +114,6 @@ public class BirimTestler {
             hataliTest++;
             System.err.println("  [HATA]  " + testAdi + " BEKLENEN SONUÇ ALINAMADI!");
         }
-    }
-
-    // =========================================================================
-    // 1. ARAMA ÇUBUĞU HESAP MAKİNESİ TESTLERİ
-    // =========================================================================
-    private static void testMatematikHesaplayici() {
-        System.out.println("\n[1/7] Matematik Hesaplayıcı (HesapAramaYardimcisi) Testleri:");
-
-        HesapAramaYardimcisi.HesapSonucu r1 = HesapAramaYardimcisi.hesapla("25 * 4");
-        dogrula("Çarpma: 25 * 4 == 100", r1.basarili && Math.abs(r1.deger - 100.0) < 0.0001);
-
-        HesapAramaYardimcisi.HesapSonucu r2 = HesapAramaYardimcisi.hesapla("1200 + 350");
-        dogrula("Toplama: 1200 + 350 == 1550", r2.basarili && Math.abs(r2.deger - 1550.0) < 0.0001);
-
-        HesapAramaYardimcisi.HesapSonucu r3 = HesapAramaYardimcisi.hesapla("(40 + 10) / 2");
-        dogrula("Parantez Önceliği: (40 + 10) / 2 == 25", r3.basarili && Math.abs(r3.deger - 25.0) < 0.0001);
-
-        HesapAramaYardimcisi.HesapSonucu r4 = HesapAramaYardimcisi.hesapla("500 * 18%");
-        dogrula("Yüzde Hesabı: 500 * 18% == 90", r4.basarili && Math.abs(r4.deger - 90.0) < 0.0001);
-
-        HesapAramaYardimcisi.HesapSonucu r5 = HesapAramaYardimcisi.hesapla("-5 + 15");
-        dogrula("Negatif Sayı: -5 + 15 == 10", r5.basarili && Math.abs(r5.deger - 10.0) < 0.0001);
-
-        HesapAramaYardimcisi.HesapSonucu r6 = HesapAramaYardimcisi.hesapla("whatsapp");
-        dogrula("Normal Kelimeyi Reddetme: 'whatsapp' -> basarisiz", !r6.basarili);
-
-        HesapAramaYardimcisi.HesapSonucu r7 = HesapAramaYardimcisi.hesapla("insta 123");
-        dogrula("Metin ve Sayı Karışımını Reddetme: 'insta 123' -> basarisiz", !r7.basarili);
-    }
-
-    // =========================================================================
-    // 2. T9 TÜRKÇE AKILLI ARAMA TESTLERİ
-    // =========================================================================
-    private static void testT9AramaMotoru() {
-        System.out.println("\n[2/7] T9 Akıllı Tuş Takımı Arama Testleri:");
-
-        dogrula("Türkçe ç -> 2", T9AramaYardimcisi.harfiT9RakaminaCevir('ç') == '2');
-        dogrula("Türkçe ğ -> 4", T9AramaYardimcisi.harfiT9RakaminaCevir('ğ') == '4');
-        dogrula("Türkçe ı -> 4", T9AramaYardimcisi.harfiT9RakaminaCevir('ı') == '4');
-        dogrula("Türkçe ö -> 6", T9AramaYardimcisi.harfiT9RakaminaCevir('ö') == '6');
-        dogrula("Türkçe ş -> 7", T9AramaYardimcisi.harfiT9RakaminaCevir('ş') == '7');
-        dogrula("Türkçe ü -> 8", T9AramaYardimcisi.harfiT9RakaminaCevir('ü') == '8');
-
-        dogrula("T9 Kelime Eşleme: '942' -> 'WhatsApp'", T9AramaYardimcisi.eslesiyorMu("942", "WhatsApp"));
-        dogrula("T9 Kelime Eşleme: '43727' -> 'Hesap Makinesi'", T9AramaYardimcisi.eslesiyorMu("43727", "Hesap Makinesi"));
-        dogrula("T9 İkinci Kelime Başlangıcı: '625' -> 'Hesap Makinesi'", T9AramaYardimcisi.eslesiyorMu("625", "Hesap Makinesi"));
-        dogrula("T9 Yanlış Sorguyu Reddetme: '99999' -> 'Kamera'", !T9AramaYardimcisi.eslesiyorMu("99999", "Kamera"));
-    }
-
-    // =========================================================================
-    // 3. 2D AABB ÇOKLU HÜCRE ÇAKIŞMA TESTLERİ
-    // =========================================================================
-    private static void testAabbHucreCakismaAlgoritmasi() {
-        System.out.println("\n[3/7] 2D AABB Çoklu Hücre Çakışma ve Matris Testleri:");
-
-        dogrula("AABB Çakışma: (0,0, 4x1) ile (2,0, 1x1) çakışmalı",
-                MasaustuYoneticisi.hucrelerCakisiyorMu(0, 0, 4, 1, 2, 0, 1, 1));
-
-        dogrula("AABB Komşu Ayrımı: (0,0, 2x1) ile (2,0, 2x1) çakışmamalı",
-                !MasaustuYoneticisi.hucrelerCakisiyorMu(0, 0, 2, 1, 2, 0, 2, 1));
-
-        dogrula("AABB Farklı Satır: (1,0, 2x1) ile (1,1, 2x1) çakışmamalı",
-                !MasaustuYoneticisi.hucrelerCakisiyorMu(1, 0, 2, 1, 1, 1, 2, 1));
-
-        MasaustuYoneticisi.MasaustuOgesi oge = new MasaustuYoneticisi.MasaustuOgesi("arac:serit", 0, 1, 4, 1);
-        dogrula("Hücre Kapsama: Şerit (0,1, 4x1) (2,1) hücresini kapsar",
-                MasaustuYoneticisi.hucreyiKapsiyorMu(oge, 2, 1));
-        dogrula("Hücre Kapsama Dışı: Şerit (0,1, 4x1) (2,2) hücresini kapsamaz",
-                !MasaustuYoneticisi.hucreyiKapsiyorMu(oge, 2, 2));
     }
 
     // =========================================================================
@@ -992,318 +929,5 @@ public class BirimTestler {
                 !com.tamekran.launcher.KisayolYoneticisi.kisayolBaslat(null, "kisayol:1"));
         dogrula("PinKisayolYardimcisi: Null context baslatPinnedShortcut güvenliği",
                 !com.tamekran.launcher.PinKisayolYardimcisi.baslatPinnedShortcut(null, "com.google.android.apps.docs", "id"));
-    }
-
-    // =========================================================================
-    // 20. BİRLEŞİK ITEMINFO MODELİ VE ATOMİK KLASÖRLEME / TAŞIMA TESTLERİ
-    // =========================================================================
-    private static void testBirlesikModelVeAtomikKlasorleme() {
-        System.out.println("\n[20/20] Birleşik ItemInfo Modeli ve Atomik Klasörleme Testleri:");
-
-        com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu durum =
-                new com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu();
-        durum.toplamSayfa = 2;
-        durum.sutun = 4;
-        durum.satir = 6;
-
-        com.tamekran.launcher.MasaustuKaydi appA = new com.tamekran.launcher.MasaustuKaydi(
-                "item_a", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.a/com.example.a.Main", "Uygulama A",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 1, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi appB = new com.tamekran.launcher.MasaustuKaydi(
-                "item_b", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.b/com.example.b.Main", "Uygulama B",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 1, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi appC = new com.tamekran.launcher.MasaustuKaydi(
-                "item_c", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.c/com.example.c.Main", "Uygulama C",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 1, 0, 0, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi appDock = new com.tamekran.launcher.MasaustuKaydi(
-                "item_dock", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.d/com.example.d.Main", "Uygulama D",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_DOCK, 0, 0, 0, 1, 1);
-
-        durum.ogeler.add(appA);
-        durum.ogeler.add(appB);
-        durum.ogeler.add(appC);
-        durum.ogeler.add(appDock);
-
-        // 1. Aynı sayfa masaüstü -> masaüstü klasör oluşturma: sürüklenen öğe masaüstünde KALMAMALI
-        String k1 = com.tamekran.launcher.MasaustuModelDeposu.klasorOlusturVeBirlestirBellek(
-                durum,
-                "item_a", 0, "com.example.a/com.example.a.Main",
-                "item_b", "com.example.b/com.example.b.Main",
-                SuruklemeVerisi.KAYNAK_MASAUSTU, 0, null, "Araçlar");
-
-        dogrula("Atomik Klasörleme: Yeni klasör ID üretildi", k1 != null && k1.length() > 0);
-        dogrula("Atomik Klasörleme: Masaüstü sayfa 0'da yalnızca 1 öğe (yeni klasör) kaldı",
-                durum.sayfaOgeleri(0).size() == 1 && durum.sayfaOgeleri(0).get(0).klasorMu());
-        dogrula("Atomik Klasörleme: Sürüklenen uygulama B artık masaüstünde DEĞİL",
-                durum.masaustundeBul(0, "com.example.b/com.example.b.Main") == null);
-        dogrula("Atomik Klasörleme: Hedef uygulama A artık masaüstünde DEĞİL",
-                durum.masaustundeBul(0, "com.example.a/com.example.a.Main") == null);
-        dogrula("Atomik Klasörleme: Klasör içinde tam 2 öğe var (A ve B)",
-                durum.klasorOgeleri(k1).size() == 2);
-        dogrula("Atomik Klasörleme: Klasör hedefin (1,1) koordinatına yerleşti",
-                durum.sayfaOgeleri(0).get(0).cellX == 1 && durum.sayfaOgeleri(0).get(0).cellY == 1);
-
-        // 2. Bayat kaynakSayfa (0 verilse bile öğe aslında Sayfa 1'de) -> Mevcut klasöre ekleme
-        boolean k1Eklendi = com.tamekran.launcher.MasaustuModelDeposu.klasoreOgeTasiBellek(
-                durum,
-                k1,
-                "item_c",
-                "com.example.c/com.example.c.Main",
-                SuruklemeVerisi.KAYNAK_MASAUSTU,
-                0, // kasıtlı bayat sayfa!
-                null);
-        dogrula("Atomik Klasöre Ekleme: Sayfa 1'deki C öğesi klasöre taşındı", k1Eklendi);
-        dogrula("Atomik Klasöre Ekleme: Sayfa 1'de C artık kalmadı",
-                durum.masaustundeBul(1, "com.example.c/com.example.c.Main") == null
-                        && durum.sayfaOgeleri(1).isEmpty());
-        dogrula("Atomik Klasöre Ekleme: Klasör içinde 3 öğe var",
-                durum.klasorOgeleri(k1).size() == 3);
-
-        // 3. Dock -> Mevcut klasöre taşıma (Dock'tan otomatik çıkmalı)
-        boolean dockTasindi = com.tamekran.launcher.MasaustuModelDeposu.klasoreOgeTasiBellek(
-                durum,
-                k1,
-                "item_dock",
-                "com.example.d/com.example.d.Main",
-                SuruklemeVerisi.KAYNAK_DOCK,
-                0,
-                null);
-        dogrula("Dock -> Klasör Taşıma: Başarılı", dockTasindi);
-        dogrula("Dock -> Klasör Taşıma: Dock'ta artık D yok",
-                durum.docktaBul("com.example.d/com.example.d.Main") == null);
-        dogrula("Dock -> Klasör Taşıma: Klasör içinde 4 öğe var",
-                durum.klasorOgeleri(k1).size() == 4);
-
-        // 4. Klasörden Masaüstüne Çıkarma + Otomatik Çözülme (2 -> 1 öğe kalınca)
-        com.tamekran.launcher.MasaustuModelDeposu.masaustuneOgeTasiBellek(
-                durum, "item_dock", "com.example.d/com.example.d.Main",
-                SuruklemeVerisi.KAYNAK_KLASOR, 0, k1, 0, 3, 2, 1, 1);
-        com.tamekran.launcher.MasaustuModelDeposu.masaustuneOgeTasiBellek(
-                durum, "item_c", "com.example.c/com.example.c.Main",
-                SuruklemeVerisi.KAYNAK_KLASOR, 0, k1, 1, 2, 2, 1, 1);
-        dogrula("Klasörden Çıkarma: Klasörde 2 öğe kaldı, klasör hala açık",
-                durum.klasorOgeleri(k1).size() == 2 && durum.idIleBul("klasor:" + k1) != null);
-
-        com.tamekran.launcher.MasaustuModelDeposu.masaustuneOgeTasiBellek(
-                durum, "item_b", "com.example.b/com.example.b.Main",
-                SuruklemeVerisi.KAYNAK_KLASOR, 0, k1, 0, 0, 0, 1, 1);
-        dogrula("Otomatik Çözülme: 1 öğe kalınca klasör silindi ve A masaüstüne döndü",
-                durum.idIleBul("klasor:" + k1) == null
-                        && durum.masaustundeBul(0, "com.example.a/com.example.a.Main") != null);
-        dogrula("Otomatik Çözülme: Çözülen A klasörün (1,1) hücresini devraldı",
-                appA.cellX == 1 && appA.cellY == 1 && appA.masaustundeMi());
-
-        // 5. SuruklemeVerisi.withItemId() testi
-        SuruklemeVerisi sv = new SuruklemeVerisi(
-                new UygulamaBilgisi("A", "com.example.a", "", (android.graphics.drawable.Drawable) null),
-                SuruklemeVerisi.KAYNAK_MASAUSTU, 0, 1, 1).withItemId("item_a");
-        dogrula("SuruklemeVerisi.withItemId: itemId alanı taşınır", "item_a".equals(sv.itemId));
-
-        // 6. KlasorKapakYoneticisi öncelik hiyerarşisi testleri
-        Set<String> kapakAcik = new HashSet<String>(Arrays.asList("k_acik"));
-        Set<String> kapakKapali = new HashSet<String>(Arrays.asList("k_kapali"));
-        dogrula("KlasorKapakYoneticisi: Genel açıkken özel kapalı klasör false döner",
-                !com.tamekran.launcher.KlasorKapakYoneticisi.hesaplaKapakModu(true, kapakAcik, kapakKapali, "k_kapali"));
-        dogrula("KlasorKapakYoneticisi: Genel açıkken istisnasız klasör true döner",
-                com.tamekran.launcher.KlasorKapakYoneticisi.hesaplaKapakModu(true, kapakAcik, kapakKapali, "k_diger"));
-        dogrula("KlasorKapakYoneticisi: Genel kapalıyken özel açık klasör true döner",
-                com.tamekran.launcher.KlasorKapakYoneticisi.hesaplaKapakModu(false, kapakAcik, kapakKapali, "k_acik"));
-        dogrula("KlasorKapakYoneticisi: Genel kapalıyken istisnasız klasör false döner",
-                !com.tamekran.launcher.KlasorKapakYoneticisi.hesaplaKapakModu(false, kapakAcik, kapakKapali, "k_diger"));
-
-        // 7. Aynı uygulamadan masaüstünde 2+ kısayol varken tekil silme / dock'a taşıma / sayfaya taşıma testleri
-        com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu cokluDurum =
-                new com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu();
-        cokluDurum.toplamSayfa = 2;
-        cokluDurum.sutun = 4;
-        cokluDurum.satir = 6;
-        cokluDurum.dockLimit = 5;
-
-        com.tamekran.launcher.MasaustuKaydi kopya1 = new com.tamekran.launcher.MasaustuKaydi(
-                "dup_1", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.dup/com.example.dup.Main", "Uygulama",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi kopya2 = new com.tamekran.launcher.MasaustuKaydi(
-                "dup_2", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.dup/com.example.dup.Main", "Uygulama",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 0, 1, 1);
-        cokluDurum.ogeler.add(kopya1);
-        cokluDurum.ogeler.add(kopya2);
-
-        // Bütünlük kontrolü aynı sayfadaki 2 ayrı id'li kopyayı korumalı
-        com.tamekran.launcher.MasaustuModelDeposu.butunlukDogrulaVeOnar(cokluDurum);
-        dogrula("Çoklu Kısayol: Aynı sayfada aynı uygulamadan 2 kısayol korunur",
-                cokluDurum.sayfaOgeleri(0).size() == 2);
-
-        // Sadece dup_1 kaldırıldığında dup_2 masaüstünde kalmalı
-        boolean tekSilindi = com.tamekran.launcher.MasaustuModelDeposu.ogeKaldirBellek(
-                cokluDurum, "dup_1", SuruklemeVerisi.KAYNAK_MASAUSTU, 0, "com.example.dup/com.example.dup.Main");
-        dogrula("Çoklu Kısayol Tekil Silme: İşlem başarılı", tekSilindi);
-        dogrula("Çoklu Kısayol Tekil Silme: Yalnızca dup_1 silindi, dup_2 masaüstünde kaldı",
-                cokluDurum.sayfaOgeleri(0).size() == 1 && "dup_2".equals(cokluDurum.sayfaOgeleri(0).get(0).id));
-
-        // Çekmeceden 2. bir kopya (dup_3) eklenip Dock'a taşındığında masaüstündeki dup_2 korunmalı
-        com.tamekran.launcher.MasaustuModelDeposu.masaustuneOgeTasiBellek(
-                cokluDurum, null, "com.example.dup/com.example.dup.Main",
-                SuruklemeVerisi.KAYNAK_CEKMECE, 0, null, 0, 1, 0, 1, 1);
-        dogrula("Çoklu Kısayol Çekmeceden Ekleme: Sayfada tekrar 2 kısayol oldu",
-                cokluDurum.sayfaOgeleri(0).size() == 2);
-
-        String ikinciId = null;
-        for (com.tamekran.launcher.MasaustuKaydi mk : cokluDurum.sayfaOgeleri(0)) {
-            if (!"dup_2".equals(mk.id)) {
-                ikinciId = mk.id;
-                break;
-            }
-        }
-        boolean dockaGitti = com.tamekran.launcher.MasaustuModelDeposu.dockaOgeTasiBellek(
-                cokluDurum, ikinciId, "com.example.dup/com.example.dup.Main",
-                SuruklemeVerisi.KAYNAK_MASAUSTU, 0, null, 0);
-        dogrula("Çoklu Kısayol -> Dock Taşıma: Başarılı", dockaGitti);
-        dogrula("Çoklu Kısayol -> Dock Taşıma: Dock'ta 1 öğe var",
-                cokluDurum.dockOgeleri().size() == 1);
-        dogrula("Çoklu Kısayol -> Dock Taşıma: Masaüstündeki diğer kopya (dup_2) korundu",
-                cokluDurum.sayfaOgeleri(0).size() == 1 && "dup_2".equals(cokluDurum.sayfaOgeleri(0).get(0).id));
-
-        // 8. Uygulama kaldırma (Uninstall) tüm kopyaları (masaüstü + dock + klasör) atomik temizler
-        com.tamekran.launcher.MasaustuKaydi silKlasor = new com.tamekran.launcher.MasaustuKaydi(
-                "klasor:k_del", com.tamekran.launcher.MasaustuKaydi.TUR_KLASOR,
-                "klasor:k_del", "SilTest",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 1, 0, 0, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi silIc1 = new com.tamekran.launcher.MasaustuKaydi(
-                "ic_1", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.dup/com.example.dup.Main", "Dup",
-                "k_del", 0, 0, 0, 1, 1);
-        com.tamekran.launcher.MasaustuKaydi silIc2 = new com.tamekran.launcher.MasaustuKaydi(
-                "ic_2", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.kalan/com.example.kalan.Main", "Kalan",
-                "k_del", 1, 0, 0, 1, 1);
-        cokluDurum.ogeler.add(silKlasor);
-        cokluDurum.ogeler.add(silIc1);
-        cokluDurum.ogeler.add(silIc2);
-
-        boolean tumuSilindi = com.tamekran.launcher.MasaustuModelDeposu.paketTumKopyalariSilBellek(
-                cokluDurum, "com.example.dup");
-        dogrula("Paket Uninstall Temizliği: Tüm kopyalar silindi", tumuSilindi);
-        dogrula("Paket Uninstall Temizliği: Masaüstü ve dockta kopya kalmadı",
-                cokluDurum.masaustundeBul(0, "com.example.dup") == null
-                        && cokluDurum.docktaBul("com.example.dup") == null);
-        dogrula("Paket Uninstall Temizliği: Tek öğeye düşen klasör otomatik çözüldü",
-                cokluDurum.idIleBul("klasor:k_del") == null
-                        && cokluDurum.masaustundeBul(1, "com.example.kalan") != null);
-
-        // 9. API 8 güvenli editorKaydet null koruması
-        AyarBankasi.editorKaydet(null);
-        dogrula("AyarBankasi.editorKaydet: Null editor ile güvenli", true);
-
-        // 10. Geri Al (Undo) 2. kısayolu silmeden silineni eski hücresine geri yüklemeli
-        com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu geriAlDurum =
-                new com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu();
-        geriAlDurum.toplamSayfa = 2;
-        geriAlDurum.sutun = 4;
-        geriAlDurum.satir = 6;
-        geriAlDurum.ogeler.add(new com.tamekran.launcher.MasaustuKaydi(
-                "g_1", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.app/com.example.app.Main", "App",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
-        geriAlDurum.ogeler.add(new com.tamekran.launcher.MasaustuKaydi(
-                "g_2", com.tamekran.launcher.MasaustuKaydi.TUR_UYGULAMA,
-                "com.example.app/com.example.app.Main", "App",
-                com.tamekran.launcher.MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 0, 1, 1));
-
-        com.tamekran.launcher.MasaustuModelDeposu.ogeKaldirBellek(
-                geriAlDurum, "g_1", SuruklemeVerisi.KAYNAK_MASAUSTU, 0, "com.example.app/com.example.app.Main");
-        dogrula("Geri Al Önkoşul: g_1 silindi, g_2 kaldı",
-                geriAlDurum.sayfaOgeleri(0).size() == 1 && "g_2".equals(geriAlDurum.sayfaOgeleri(0).get(0).id));
-
-        boolean geriYuklendi = com.tamekran.launcher.MasaustuModelDeposu.ogeGeriYukleBellek(
-                geriAlDurum, SuruklemeVerisi.KAYNAK_MASAUSTU, 0,
-                "com.example.app/com.example.app.Main", 0, 0, 1, 1, null, null);
-        dogrula("Geri Al: Öğe geri yüklendi", geriYuklendi);
-        dogrula("Geri Al: Aynı sayfadaki 2. kısayol (g_2) silinmeden toplam 2 kısayol oluştu",
-                geriAlDurum.sayfaOgeleri(0).size() == 2 && geriAlDurum.idIleBul("g_2") != null);
-
-        // 11. UygulamaKilidiYoneticisi API 8 güvenli null kontrolleri
-        dogrula("UygulamaKilidiYoneticisi: Null context ile boş set döner",
-                com.tamekran.launcher.UygulamaKilidiYoneticisi.kilitliPaketleriAl(null).isEmpty());
-        dogrula("UygulamaKilidiYoneticisi: Null context ile kilitliMi false döner",
-                !com.tamekran.launcher.UygulamaKilidiYoneticisi.kilitliMi(null, "com.example.app"));
-        com.tamekran.launcher.UygulamaKilidiYoneticisi.kilitle(null, "com.example.app");
-        com.tamekran.launcher.UygulamaKilidiYoneticisi.kilidiKaldir(null, "com.example.app");
-        dogrula("UygulamaKilidiYoneticisi: Null context kilitle/kilidiKaldir güvenli", true);
-
-        // 12. GeriTusuYardimcisi null güvenliği
-        com.tamekran.launcher.GeriTusuYardimcisi.kaydet(null, null);
-        dogrula("GeriTusuYardimcisi: Null activity ve runnable ile güvenli", true);
-
-        // 13. UygulamaBilgisi.kimliktenCozumle DRY çözücü testi
-        dogrula("UygulamaBilgisi.kimliktenCozumle: Null context ile güvenli",
-                UygulamaBilgisi.kimliktenCozumle(null, "com.example.app", null, null) == null);
-
-        // 14. PIN tuzlu SHA-256 özetleme ve geriye dönük uyumluluk
-        String pinHash = com.tamekran.launcher.UygulamaKilidiYoneticisi.pinHashUret("abcdef1234567890", "2580");
-        dogrula("PIN Hash: v2 formatında üretilir", pinHash.startsWith("v2:abcdef1234567890:"));
-        dogrula("PIN Hash: Doğru PIN doğrulanır",
-                com.tamekran.launcher.UygulamaKilidiYoneticisi.pinHashDogrula(pinHash, "2580"));
-        dogrula("PIN Hash: Yanlış PIN reddedilir",
-                !com.tamekran.launcher.UygulamaKilidiYoneticisi.pinHashDogrula(pinHash, "1234"));
-        dogrula("PIN Hash: Eski düz metin PIN ile geriye dönük doğrulama çalışır",
-                com.tamekran.launcher.UygulamaKilidiYoneticisi.pinHashDogrula("4321", "4321"));
-
-        // 15. OTA SHA-256 64-hex zorunlu doğrulama
-        dogrula("OTA SHA-256: Boş/null/kısa/geçersiz hex reddedilir",
-                !com.tamekran.launcher.GuncellemeYoneticisi.sha256FormatGecerliMi(null)
-                && !com.tamekran.launcher.GuncellemeYoneticisi.sha256FormatGecerliMi("")
-                && !com.tamekran.launcher.GuncellemeYoneticisi.sha256FormatGecerliMi("abc123")
-                && !com.tamekran.launcher.GuncellemeYoneticisi.sha256FormatGecerliMi("zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"));
-        dogrula("OTA SHA-256: Geçerli 64-hex kabul edilir",
-                com.tamekran.launcher.GuncellemeYoneticisi.sha256FormatGecerliMi(
-                        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"));
-
-        // 16. V2 Tek Yazar klasör yaşam döngüsü (oluştur -> ad değiştir -> ekle -> sil ve masaüstüne dök)
-        com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu kDurum =
-                new com.tamekran.launcher.MasaustuModelDeposu.ModelDurumu();
-        kDurum.toplamSayfa = 2;
-        kDurum.sutun = 4;
-        kDurum.satir = 6;
-        String kId = com.tamekran.launcher.MasaustuModelDeposu.bosKlasorOlusturBellek(kDurum, 0, "Araçlar");
-        dogrula("V2 Boş Klasör: Oluşturuldu", kId != null && kDurum.klasorKaydiBul(kId) != null);
-        dogrula("V2 Klasör Adı: Değiştirildi",
-                com.tamekran.launcher.MasaustuModelDeposu.klasorAdiDegistirBellek(kDurum, kId, "Sistem")
-                && "Sistem".equals(kDurum.klasorKaydiBul(kId).etiket));
-        dogrula("V2 Klasöre Ekleme: 2 uygulama eklendi",
-                com.tamekran.launcher.MasaustuModelDeposu.klasoreUygulamaEkleBellek(kDurum, kId, "com.a/Main")
-                && com.tamekran.launcher.MasaustuModelDeposu.klasoreUygulamaEkleBellek(kDurum, kId, "com.b/Main")
-                && kDurum.klasorOgeleri(kId).size() == 2);
-        dogrula("V2 Klasör Silme: Klasör silindi ve 2 uygulama masaüstüne döküldü",
-                com.tamekran.launcher.MasaustuModelDeposu.klasoruSilVeMasaustuneDokBellek(kDurum, kId)
-                && kDurum.klasorKaydiBul(kId) == null
-                && kDurum.sayfaOgeleri(0).size() == 2);
-
-        // 17. V2 Çoklu Ekleme ile Klasör Oluşturma
-        java.util.List<String> coklu = new java.util.ArrayList<String>();
-        coklu.add("com.x/Main");
-        coklu.add("com.y/Main");
-        String ckId = com.tamekran.launcher.MasaustuModelDeposu.klasorOlusturVeCokluEkleBellek(kDurum, 1, "Sosyal", coklu);
-        dogrula("V2 Çoklu Klasör: 2 öğeli klasör sayfa 1'de oluşturuldu",
-                ckId != null && kDurum.klasorKaydiBul(ckId) != null
-                && kDurum.klasorKaydiBul(ckId).sayfa == 1
-                && kDurum.klasorOgeleri(ckId).size() == 2);
-
-        // 18. Ekran Süresi Biçimlendirme & Null Güvenlik Kontrolleri
-        dogrula("KullanimSayaci.sureBicimlendir: Saat/dakika biçimlendirme doğru",
-                "".equals(com.tamekran.launcher.KullanimSayaci.sureBicimlendir(0L))
-                && "< 1 dk".equals(com.tamekran.launcher.KullanimSayaci.sureBicimlendir(30000L))
-                && "15 dk".equals(com.tamekran.launcher.KullanimSayaci.sureBicimlendir(900000L))
-                && "1 sa 30 dk".equals(com.tamekran.launcher.KullanimSayaci.sureBicimlendir(5400000L)));
-        dogrula("AyarBankasi & OzelSimgeYoneticisi: Null context güvenli",
-                AyarBankasi.isCekmeceSekmeleriGoster(null)
-                && AyarBankasi.uzunBasmaOgesiAktifMi(null, "adlandir")
-                && AyarBankasi.uzunBasmaOgesiAktifMi(null, false, "gizle")
-                && com.tamekran.launcher.OzelSimgeYoneticisi.ozelSimgeKaydiAl(null, "a/b", "a") == null);
     }
 }

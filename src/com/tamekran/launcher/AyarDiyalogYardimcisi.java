@@ -44,7 +44,7 @@ public final class AyarDiyalogYardimcisi {
         int pad8 = ArayuzYardimcisi.dpToPx(context, 8);
         LinearLayout kok = new LinearLayout(context);
         kok.setOrientation(LinearLayout.VERTICAL);
-        kok.setBackgroundColor(context.getResources().getColor(R.color.renk_panel));
+        kok.setBackgroundColor(UyumYardimcisi.renkAl(context, R.color.renk_panel));
         kok.setPadding(pad16, pad16, pad16, pad16);
 
         if (baslik != null && baslik.length() > 0) {
@@ -52,7 +52,7 @@ public final class AyarDiyalogYardimcisi {
             tvBaslik.setText(baslik);
             tvBaslik.setTextSize(17);
             tvBaslik.setTypeface(null, Typeface.BOLD);
-            tvBaslik.setTextColor(context.getResources().getColor(R.color.renk_yazi_ana));
+            tvBaslik.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ana));
             tvBaslik.setPadding(0, 0, 0, pad8);
             kok.addView(tvBaslik);
         }
@@ -109,7 +109,7 @@ public final class AyarDiyalogYardimcisi {
             TextView satir = new TextView(context);
             satir.setText(secenekler[i]);
             satir.setTextSize(15);
-            satir.setTextColor(context.getResources().getColor(R.color.renk_yazi_ana));
+            satir.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ana));
             satir.setGravity(Gravity.CENTER_VERTICAL);
             satir.setMinimumHeight(minH);
             satir.setPadding(padH, padV, padH, padV);
@@ -170,7 +170,7 @@ public final class AyarDiyalogYardimcisi {
             TextView satir = new TextView(context);
             satir.setText((secili ? "●  " : "○  ") + secenekler[i]);
             satir.setTextSize(15);
-            satir.setTextColor(context.getResources().getColor(secili ? R.color.renk_vurgu : R.color.renk_yazi_ana));
+            satir.setTextColor(UyumYardimcisi.renkAl(context, secili ? R.color.renk_vurgu : R.color.renk_yazi_ana));
             satir.setTypeface(null, secili ? Typeface.BOLD : Typeface.NORMAL);
             satir.setGravity(Gravity.CENTER_VERTICAL);
             satir.setMinimumHeight(minH);
@@ -246,7 +246,7 @@ public final class AyarDiyalogYardimcisi {
             TextView tvMesaj = new TextView(context);
             tvMesaj.setText(mesaj);
             tvMesaj.setTextSize(14);
-            tvMesaj.setTextColor(context.getResources().getColor(R.color.renk_yazi_ikincil));
+            tvMesaj.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ikincil));
             tvMesaj.setPadding(0, 0, 0, ArayuzYardimcisi.dpToPx(context, 4));
             kok.addView(kaydiriciSar(context, tvMesaj, 320));
         }
@@ -306,8 +306,8 @@ public final class AyarDiyalogYardimcisi {
             final MetinGirdiDinleyicisi dinleyici) {
         if (context == null) return;
         final EditText girdi = new EditText(context);
-        girdi.setTextColor(context.getResources().getColor(R.color.renk_yazi_ana));
-        girdi.setHintTextColor(context.getResources().getColor(R.color.renk_yazi_ikincil));
+        girdi.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ana));
+        girdi.setHintTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ikincil));
         girdi.setBackgroundResource(R.drawable.kart_arkaplan);
         int pad10 = ArayuzYardimcisi.dpToPx(context, 10);
         girdi.setPadding(pad10, pad10, pad10, pad10);
@@ -364,7 +364,7 @@ public final class AyarDiyalogYardimcisi {
             CheckBox cb = new CheckBox(context);
             cb.setText(etiketler[i]);
             cb.setChecked(secili[i]);
-            cb.setTextColor(context.getResources().getColor(R.color.renk_yazi_ana));
+            cb.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ana));
             cb.setTextSize(14);
             cb.setPadding(padV, padV, padV, padV);
             cb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {

@@ -45,10 +45,48 @@ public final class UyumYardimcisi {
         return gd;
     }
 
+    /**
+     * API 8-36+ uyumlu renk cozumleyici (API 23+ Context.getColor, altinda Resources.getColor).
+     */
+    @SuppressWarnings("deprecation")
+    public static int renkAl(Context context, int renkId) {
+        if (context == null) return 0;
+        if (Build.VERSION.SDK_INT >= 23) {
+            return Api23Yardimcisi.renkAl(context, renkId);
+        }
+        return context.getResources().getColor(renkId);
+    }
+
+    /**
+     * API 8-36+ uyumlu drawable cozumleyici (API 21+ Context.getDrawable, altinda Resources.getDrawable).
+     */
+    @SuppressWarnings("deprecation")
+    public static Drawable drawableAl(Context context, int drawableId) {
+        if (context == null) return null;
+        if (Build.VERSION.SDK_INT >= 21) {
+            return Api21Yardimcisi.drawableAl(context, drawableId);
+        }
+        return context.getResources().getDrawable(drawableId);
+    }
+
     @TargetApi(16)
     private static final class Api16Yardimcisi {
         static void arkaplanAyarla(View view, Drawable drawable) {
             view.setBackground(drawable);
+        }
+    }
+
+    @TargetApi(21)
+    private static final class Api21Yardimcisi {
+        static Drawable drawableAl(Context context, int drawableId) {
+            return context.getDrawable(drawableId);
+        }
+    }
+
+    @TargetApi(23)
+    private static final class Api23Yardimcisi {
+        static int renkAl(Context context, int renkId) {
+            return context.getColor(renkId);
         }
     }
 }

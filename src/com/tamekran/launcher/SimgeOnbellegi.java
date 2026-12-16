@@ -76,7 +76,7 @@ public class SimgeOnbellegi {
         try {
             varsayilanSimge = info.loadIcon(pm);
         } catch (Throwable t) {
-            varsayilanSimge = context.getResources().getDrawable(R.drawable.simge_varsayilan);
+            varsayilanSimge = UyumYardimcisi.drawableAl(context, R.drawable.simge_varsayilan);
         }
 
         Drawable sonSimge = varsayilanSimge;

@@ -77,7 +77,7 @@ public class KullanimRaporuDiyalogu {
         yaziToplam.setText("📊 Toplam Başlatma: " + toplamAcilis + " kez");
         yaziToplam.setTextSize(16);
         yaziToplam.setTypeface(null, android.graphics.Typeface.BOLD);
-        yaziToplam.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
+        yaziToplam.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_vurgu));
         kartOzet.addView(yaziToplam);
 
         TextView yaziAciklama = new TextView(activity);
@@ -93,7 +93,7 @@ public class KullanimRaporuDiyalogu {
             Button btnSureIzni = new Button(activity);
             btnSureIzni.setText("⏱️ Ekran Süresi (Saat/Dk) İçin İzin Ver");
             btnSureIzni.setTextSize(11);
-            btnSureIzni.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
+            btnSureIzni.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_vurgu));
             btnSureIzni.setBackgroundResource(R.drawable.kart_arkaplan);
             LinearLayout.LayoutParams lpIzin = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lpIzin.setMargins(0, ArayuzYardimcisi.dpToPx(activity, 8), 0, 0);

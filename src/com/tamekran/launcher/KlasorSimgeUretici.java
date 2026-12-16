@@ -55,7 +55,7 @@ public class KlasorSimgeUretici {
         List<UygulamaBilgisi> tumUygulamalar
     ) {
         if (context == null || klasor == null) {
-            return context != null ? context.getResources().getDrawable(R.drawable.simge_varsayilan) : null;
+            return UyumYardimcisi.drawableAl(context, R.drawable.simge_varsayilan);
         }
 
         int sekil = getKlasorSekli(context);
@@ -100,7 +100,7 @@ public class KlasorSimgeUretici {
         // 3. Mini Simgeleri 2x2 Izgaraya Çiz (Paylaşılan Drawable sınırlarını bozmadan)
         if (miniSimgeler.isEmpty()) {
             // Boş klasör ise varsayılan simgeyi merkeze çiz
-            Drawable def = context.getResources().getDrawable(R.drawable.simge_varsayilan);
+            Drawable def = UyumYardimcisi.drawableAl(context, R.drawable.simge_varsayilan);
             if (def != null) {
                 int pad = boyut / 4;
                 guvenliCiz(def, canvas, pad, pad, boyut - pad, boyut - pad);

@@ -69,10 +69,10 @@ public class GuvenliAlanKalibratoru {
         final Runnable guncelleGorunumler = new Runnable() {
             @Override
             public void run() {
-                if (yaziUst != null) yaziUst.setText("⬆️ Üst Boşluk (Top): " + ust[0] + " dp");
-                if (yaziAlt != null) yaziAlt.setText("⬇️ Alt Boşluk (Bottom): " + alt[0] + " dp");
-                if (yaziSol != null) yaziSol.setText("⬅️ Sol Boşluk (Left): " + sol[0] + " dp");
-                if (yaziSag != null) yaziSag.setText("➡️ Sağ Boşluk (Right): " + sag[0] + " dp");
+                if (yaziUst != null) yaziUst.setText(aktivite.getString(R.string.guvenli_ust_bosluk, ust[0]));
+                if (yaziAlt != null) yaziAlt.setText(aktivite.getString(R.string.guvenli_alt_bosluk, alt[0]));
+                if (yaziSol != null) yaziSol.setText(aktivite.getString(R.string.guvenli_sol_bosluk, sol[0]));
+                if (yaziSag != null) yaziSag.setText(aktivite.getString(R.string.guvenli_sag_bosluk, sag[0]));
 
                 // Canlı masaüstü ve kılavuz çerçeve güncellemesi
                 GuvenliAlanYoneticisi.uygulaPiksel(aktivite, sol[0], ust[0], sag[0], alt[0]);
@@ -98,7 +98,7 @@ public class GuvenliAlanKalibratoru {
                     if (seekSol != null) seekSol.setProgress(0);
                     if (seekSag != null) seekSag.setProgress(0);
                     guncelleGorunumler.run();
-                    ArayuzYardimcisi.toast(aktivite, "Güvenli alan sıfırlandı.");
+                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.guvenli_alan_sifirlandi));
                 }
             });
         }
@@ -122,7 +122,7 @@ public class GuvenliAlanKalibratoru {
                     GuvenliAlanYoneticisi.uygula(aktivite);
                     aktivite.guvenliAlanKilavuzunuGizle();
                     dialog.dismiss();
-                    ArayuzYardimcisi.toast(aktivite, "Güvenli alan ayarları kaydedildi.");
+                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.guvenli_alan_kaydedildi));
                 }
             });
         }

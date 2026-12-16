@@ -593,7 +593,7 @@ public class WidgetYoneticisi {
         int pad8 = ArayuzYardimcisi.dpToPx(activity, 8);
         LinearLayout kok = new LinearLayout(activity);
         kok.setOrientation(LinearLayout.VERTICAL);
-        kok.setBackgroundColor(activity.getResources().getColor(R.color.renk_panel));
+        kok.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel));
         kok.setPadding(pad16, pad16, pad16, pad16);
 
         TextView baslik = new TextView(activity);
@@ -601,7 +601,7 @@ public class WidgetYoneticisi {
         baslik.setText(etiket);
         baslik.setTextSize(16);
         baslik.setTypeface(null, Typeface.BOLD);
-        baslik.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+        baslik.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ana));
         baslik.setPadding(0, 0, 0, pad8);
         kok.addView(baslik);
 

@@ -49,21 +49,21 @@ public final class WidgetSeciciDiyalogu {
         int pad8 = ArayuzYardimcisi.dpToPx(activity, 8);
         LinearLayout kok = new LinearLayout(activity);
         kok.setOrientation(LinearLayout.VERTICAL);
-        kok.setBackgroundColor(activity.getResources().getColor(R.color.renk_panel));
+        kok.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel));
         kok.setPadding(pad16, pad16, pad16, pad16);
 
         final TextView yaziBaslik = new TextView(activity);
         yaziBaslik.setText(activity.getString(R.string.widget_sec_baslik, tumGruplar.size()));
         yaziBaslik.setTextSize(17);
         yaziBaslik.setTypeface(null, Typeface.BOLD);
-        yaziBaslik.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+        yaziBaslik.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ana));
         yaziBaslik.setPadding(0, 0, 0, pad8);
         kok.addView(yaziBaslik);
 
         final EditText girdiAra = new EditText(activity);
         girdiAra.setHint(R.string.widget_ara_ipucu);
-        girdiAra.setHintTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
-        girdiAra.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+        girdiAra.setHintTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ikincil));
+        girdiAra.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ana));
         girdiAra.setTextSize(14);
         girdiAra.setSingleLine(true);
         girdiAra.setBackgroundResource(R.drawable.arama_arkaplan);
@@ -78,7 +78,7 @@ public final class WidgetSeciciDiyalogu {
 
         final ListView listeGorunumu = new ListView(activity);
         listeGorunumu.setDivider(new android.graphics.drawable.ColorDrawable(
-                activity.getResources().getColor(R.color.renk_ayirici)));
+                UyumYardimcisi.renkAl(activity, R.color.renk_ayirici)));
         listeGorunumu.setDividerHeight(1);
         int listeYukseklik = Math.min(
                 ArayuzYardimcisi.dpToPx(activity, 360),
@@ -147,7 +147,7 @@ public final class WidgetSeciciDiyalogu {
                     baslikView = new TextView(activity);
                     baslikView.setTextSize(15);
                     baslikView.setTypeface(null, Typeface.BOLD);
-                    baslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+                    baslikView.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ana));
                     metinKutusu.addView(baslikView);
 
                     altBaslikView = new TextView(activity);
@@ -158,7 +158,7 @@ public final class WidgetSeciciDiyalogu {
                     okView = new TextView(activity);
                     okView.setText("›");
                     okView.setTextSize(20);
-                    okView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                    okView.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ikincil));
                     okView.setPadding(p8, 0, 0, 0);
                     layout.addView(okView);
 
@@ -176,7 +176,7 @@ public final class WidgetSeciciDiyalogu {
                     WidgetYoneticisi.WidgetGrubu grup = gorunenGruplar.get(position);
                     simgeView.setImageDrawable(grup.simge);
                     baslikView.setText(grup.uygulamaAdi);
-                    altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                    altBaslikView.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ikincil));
                     altBaslikView.setText(grup.dahiliGrup
                             ? activity.getString(R.string.widget_sayi_dahili, grup.widgetlar.size())
                             : activity.getString(R.string.widget_sayi, grup.widgetlar.size()));
@@ -186,10 +186,10 @@ public final class WidgetSeciciDiyalogu {
                     simgeView.setImageDrawable(item.simge);
                     baslikView.setText(item.aracAdi);
                     if (item.dahiliArac != null && item.aciklama != null && item.aciklama.length() > 0) {
-                        altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                        altBaslikView.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ikincil));
                         altBaslikView.setText(item.boyutMetni + " • " + item.aciklama);
                     } else {
-                        altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
+                        altBaslikView.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_vurgu));
                         altBaslikView.setText(activity.getString(R.string.widget_boyut_etiket, item.boyutMetni));
                     }
                     okView.setVisibility(View.GONE);
