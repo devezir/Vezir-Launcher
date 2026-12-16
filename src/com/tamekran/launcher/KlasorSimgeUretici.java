@@ -97,21 +97,18 @@ public class KlasorSimgeUretici {
             }
         }
 
-        // 3. Mini Simgeleri 2x2 Izgaraya Çiz
+        // 3. Mini Simgeleri 2x2 Izgaraya Çiz (Paylaşılan Drawable sınırlarını bozmadan)
         if (miniSimgeler.isEmpty()) {
             // Boş klasör ise varsayılan simgeyi merkeze çiz
             Drawable def = context.getResources().getDrawable(R.drawable.simge_varsayilan);
             if (def != null) {
                 int pad = boyut / 4;
-                def.setBounds(pad, pad, boyut - pad, boyut - pad);
-                def.draw(canvas);
+                guvenliCiz(def, canvas, pad, pad, boyut - pad, boyut - pad);
             }
         } else if (miniSimgeler.size() == 1) {
             // Tek uygulama varsa ortala
-            Drawable s = miniSimgeler.get(0);
             int pad = boyut / 5;
-            s.setBounds(pad, pad, boyut - pad, boyut - pad);
-            s.draw(canvas);
+            guvenliCiz(miniSimgeler.get(0), canvas, pad, pad, boyut - pad, boyut - pad);
         } else {
             // 2, 3 veya 4 uygulama: 2x2 ızgara
             int miniBoyut = (int) (boyut * 0.38f);
@@ -119,43 +116,44 @@ public class KlasorSimgeUretici {
             int araBosluk = boyut - (2 * kenarBosluk) - (2 * miniBoyut);
 
             // Pozisyon 1: Sol Üst
-            Drawable s1 = miniSimgeler.get(0);
             int l1 = kenarBosluk;
             int t1 = kenarBosluk;
-            s1.setBounds(l1, t1, l1 + miniBoyut, t1 + miniBoyut);
-            s1.draw(canvas);
+            guvenliCiz(miniSimgeler.get(0), canvas, l1, t1, l1 + miniBoyut, t1 + miniBoyut);
 
             // Pozisyon 2: Sağ Üst
             if (miniSimgeler.size() > 1) {
-                Drawable s2 = miniSimgeler.get(1);
                 int l2 = l1 + miniBoyut + araBosluk;
-                int t2 = t1;
-                s2.setBounds(l2, t2, l2 + miniBoyut, t2 + miniBoyut);
-                s2.draw(canvas);
+                guvenliCiz(miniSimgeler.get(1), canvas, l2, t1, l2 + miniBoyut, t1 + miniBoyut);
             }
 
             // Pozisyon 3: Sol Alt
             if (miniSimgeler.size() > 2) {
-                Drawable s3 = miniSimgeler.get(2);
-                int l3 = l1;
                 int t3 = t1 + miniBoyut + araBosluk;
-                s3.setBounds(l3, t3, l3 + miniBoyut, t3 + miniBoyut);
-                s3.draw(canvas);
+                guvenliCiz(miniSimgeler.get(2), canvas, l1, t3, l1 + miniBoyut, t3 + miniBoyut);
             }
 
             // Pozisyon 4: Sağ Alt
             if (miniSimgeler.size() > 3) {
-                Drawable s4 = miniSimgeler.get(3);
                 int l4 = l1 + miniBoyut + araBosluk;
                 int t4 = t1 + miniBoyut + araBosluk;
-                s4.setBounds(l4, t4, l4 + miniBoyut, t4 + miniBoyut);
-                s4.draw(canvas);
+                guvenliCiz(miniSimgeler.get(3), canvas, l4, t4, l4 + miniBoyut, t4 + miniBoyut);
             }
         }
 
         BitmapDrawable sonuc = new BitmapDrawable(context.getResources(), bitmap);
         simgeOnbellegi.put(anahtar, sonuc);
         return sonuc;
+    }
+
+    private static void guvenliCiz(Drawable d, Canvas canvas, int l, int t, int r, int b) {
+        if (d == null || canvas == null) return;
+        android.graphics.Rect eskiSinir = d.copyBounds();
+        try {
+            d.setBounds(l, t, r, b);
+            d.draw(canvas);
+        } finally {
+            d.setBounds(eskiSinir);
+        }
     }
 }
 

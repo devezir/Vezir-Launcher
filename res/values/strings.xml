@@ -134,4 +134,5 @@
     <string name="kisayol_ekle_baslik">Ana Ekrana Ekle</string>
     <string name="kisayol_ekle_soru">%1$s kısayolu masaüstüne eklensin mi?</string>
     <string name="ekle">Ekle</string>
+    <string name="uzun_basma_uygulama_kisayollari">⚡ Uygulama Kısayolları</string>
 </resources>

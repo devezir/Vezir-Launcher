@@ -279,6 +279,21 @@ public class HizliEylemlerDiyalogu {
         }
 
         if (!eylemEklendi[0]) {
+            if (app.paketAdi != null && !app.paketAdi.startsWith("klasor:")
+                    && !app.paketAdi.startsWith("arac:") && !app.paketAdi.startsWith("widget:")
+                    && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "uygulama_kisayollari")) {
+                List<UygulamaKisayolYoneticisi.UygulamaKisayolu> appKisayollari =
+                        UygulamaKisayolYoneticisi.kisayollariGetir(aktivite, app.paketAdi, 4);
+                for (final UygulamaKisayolYoneticisi.UygulamaKisayolu ak : appKisayollari) {
+                    novaSatiriEkle(aktivite, listeKutusu, popup, "⚡ " + ak.etiket, 0xFF80D8FF, new Runnable() {
+                        @Override
+                        public void run() {
+                            UygulamaKisayolYoneticisi.kisayoluBaslat(aktivite, ak);
+                        }
+                    });
+                }
+            }
+
             if (klasorIcindeMi && klasordenCikarGorevi != null && !masaustuKilitli) {
                 novaSatiriEkle(aktivite, listeKutusu, popup, "📤 Klasörden Çıkar", 0xFF80D8FF, klasordenCikarGorevi);
             }
@@ -1067,10 +1082,11 @@ public class HizliEylemlerDiyalogu {
     public static void uzunBasmaOzellestirDiyalogu(final Activity aktivite, final boolean masaustuMu) {
         if (aktivite == null) return;
         final String[] anahtarlar = masaustuMu
-                ? new String[]{"adlandir", "ozel_simge", "kaydirma", "dock", "klasor", "kilit", "uygulama_bilgisi", "kaldir"}
-                : new String[]{"masaustune_ekle", "dock", "klasor", "kategori", "gizle", "adlandir", "ozel_simge", "kilit", "uygulama_bilgisi", "play_store", "apk_paylas", "kaldir"};
+                ? new String[]{"uygulama_kisayollari", "adlandir", "ozel_simge", "kaydirma", "dock", "klasor", "kilit", "uygulama_bilgisi", "kaldir"}
+                : new String[]{"uygulama_kisayollari", "masaustune_ekle", "dock", "klasor", "kategori", "gizle", "adlandir", "ozel_simge", "kilit", "uygulama_bilgisi", "play_store", "apk_paylas", "kaldir"};
         final String[] etiketler = masaustuMu
                 ? new String[]{
+                    aktivite.getString(R.string.uzun_basma_uygulama_kisayollari),
                     "✏️ Yeniden Adlandır",
                     "🖼️ Özel Simge Seç",
                     "👆 Yukarı Kaydırma Eylemi",
@@ -1081,6 +1097,7 @@ public class HizliEylemlerDiyalogu {
                     "📲 Uygulamayı Kaldır (Uninstall)"
                 }
                 : new String[]{
+                    aktivite.getString(R.string.uzun_basma_uygulama_kisayollari),
                     "➕ Masaüstüne Ekle",
                     "📌 Alt Bara Sabitle / Kaldır",
                     "📁 Klasöre Ekle",

@@ -1740,5 +1740,24 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     public WidgetYoneticisi getWidgetYoneticisi() {
         return widgetYoneticisi;
     }
+
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN || level == TRIM_MEMORY_RUNNING_LOW) {
+            SimgeNormalizasyonYoneticisi.onbellegiTemizle();
+        }
+        if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
+            SimgeOnbellegi.tumunuTemizle();
+            KlasorSimgeUretici.onbellegiTemizle();
+        }
+    }
+
+    @Override
+    public void onLowMemory() {
+        super.onLowMemory();
+        SimgeOnbellegi.tumunuTemizle();
+        KlasorSimgeUretici.onbellegiTemizle();
+    }
 }
 

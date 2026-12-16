@@ -13,12 +13,15 @@ import com.tamekran.launcher.PaketDegisimAlicisi;
 import com.tamekran.launcher.SuruklemeKontrolcusu;
 import com.tamekran.launcher.SuruklemeVerisi;
 import com.tamekran.launcher.UygulamaKilidiYoneticisi;
+import com.tamekran.launcher.UygulamaKisayolYoneticisi;
 import com.tamekran.launcher.WidgetYoneticisi;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -217,6 +220,17 @@ public final class KalicilikVeGocTestleri {
                     && "tr".equals(DilYoneticisi.localeOlustur("tr").getLanguage())
                     && DilYoneticisi.localeOlustur("") == null
                     && "Sistem Dili (Otomatik)".equals(DilYoneticisi.getDilAdi("bilinmeyen")));
+
+            // 5m. Uygulama içi kısayol uzun basma tercihi (Ana Sayfa & Çekmece bağımsız) + null güvenliği
+            boolean baslangicAktif = AyarBankasi.uzunBasmaOgesiAktifMi(null, true, "uygulama_kisayollari");
+            AyarBankasi.setUzunBasmaDevreDisiOgeler(null, true, new HashSet<String>(Collections.singletonList("uygulama_kisayollari")));
+            boolean masaustuKapali = !AyarBankasi.uzunBasmaOgesiAktifMi(null, true, "uygulama_kisayollari");
+            boolean cekmeceHalaAcik = AyarBankasi.uzunBasmaOgesiAktifMi(null, false, "uygulama_kisayollari");
+            d.dogrula("Uygulama Kısayolları Uzun Basma Ayarı: Ana Sayfa ve Çekmece bağımsız yönetilir",
+                    baslangicAktif && masaustuKapali && cekmeceHalaAcik);
+            d.dogrula("UygulamaKisayolYoneticisi: Null context güvenli ve boş liste döner",
+                    UygulamaKisayolYoneticisi.kisayollariGetir(null, "com.example", 4).isEmpty()
+                    && !UygulamaKisayolYoneticisi.kisayoluBaslat(null, null));
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

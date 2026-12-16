@@ -125,6 +125,7 @@ public class SimgeOnbellegi {
                 }
             }
         }
+        SimgeNormalizasyonYoneticisi.onbellegiTemizle();
     }
 
     /**
@@ -134,6 +135,7 @@ public class SimgeOnbellegi {
         synchronized (ONBELLEK_KILIDI) {
             BELLEK_ONBELLEGI.clear();
         }
+        SimgeNormalizasyonYoneticisi.onbellegiTemizle();
     }
 
     public static void onbellegeEkle(String bilesenKimlik, OnbellekOgesi oge) {

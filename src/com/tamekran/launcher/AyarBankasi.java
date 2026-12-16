@@ -322,7 +322,7 @@ public final class AyarBankasi {
     }
 
     public static boolean uzunBasmaOgesiAktifMi(Context context, boolean masaustuMu, String ogeAnahtari) {
-        if (context == null || ogeAnahtari == null) return true;
+        if (!baglamGecerliMi(context) || ogeAnahtari == null) return true;
         return !getUzunBasmaDevreDisiOgeler(context, masaustuMu).contains(ogeAnahtari);
     }
 

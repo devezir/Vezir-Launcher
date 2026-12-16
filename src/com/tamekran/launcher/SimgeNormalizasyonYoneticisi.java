@@ -2,15 +2,16 @@ package com.tamekran.launcher;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 
 /**
  * Tam Ekran - Simge Boyut ve Şekil Normalizasyon Yöneticisi (Nova Icon Normalization)
@@ -73,17 +74,27 @@ public class SimgeNormalizasyonYoneticisi {
         onbellegiTemizle();
     }
 
+    private static final class NormalizeEdilmisDrawable extends BitmapDrawable {
+        NormalizeEdilmisDrawable(Resources res, Bitmap bmp) {
+            super(res, bmp);
+        }
+    }
+
     /**
      * Verilen simgeyi normalizasyon ve şekil ayarlarına göre düzenler.
-     * LRU önbellek sayesinde kaydırma sırasında sıfır Bitmap tahsisi yapar.
+     * Çift normalizasyonu ve paylaşılan Drawable sınır bozulmasını önler.
      */
     public static Drawable normalizeEt(Context context, Drawable orijinal) {
         if (context == null || orijinal == null) return orijinal;
+        if (orijinal instanceof NormalizeEdilmisDrawable) return orijinal;
 
         boolean norm = isNormalizasyonAktif(context);
         int sekil = getSimgeSekli(context);
 
         if (!norm && sekil == SEKIL_ORIJINAL) {
+            return orijinal;
+        }
+        if (sekil == SEKIL_ORIJINAL && Build.VERSION.SDK_INT >= 26 && orijinal instanceof AdaptiveIconDrawable) {
             return orijinal;
         }
 
@@ -95,6 +106,7 @@ public class SimgeNormalizasyonYoneticisi {
             }
         }
 
+        Rect eskiSinir = orijinal.copyBounds();
         try {
             int boyut = ArayuzYardimcisi.dpToPx(context, 56);
             if (boyut <= 0) boyut = 96;
@@ -129,13 +141,16 @@ public class SimgeNormalizasyonYoneticisi {
                 orijinal.draw(canvas);
             }
 
-            Drawable sonuc = new BitmapDrawable(context.getResources(), cikti);
+            Drawable sonuc = new NormalizeEdilmisDrawable(context.getResources(), cikti);
             synchronized (onbellek) {
                 onbellek.put(anahtar, sonuc);
             }
             return sonuc;
         } catch (Throwable t) {
+            LauncherLog.d("SimgeNormalizasyon", "Simge normalize edilemedi: " + t.getMessage());
             return orijinal;
+        } finally {
+            orijinal.setBounds(eskiSinir);
         }
     }
 }
