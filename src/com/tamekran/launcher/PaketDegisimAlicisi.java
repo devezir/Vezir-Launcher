@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
+import java.lang.ref.WeakReference;
 import java.util.List;
 
 /**
@@ -22,14 +23,18 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
         void onPaketlerDegisti();
     }
 
-    private static PaketDegisimDinleyici dinleyici;
+    private static WeakReference<PaketDegisimDinleyici> dinleyiciRef;
 
     public static void setDinleyici(PaketDegisimDinleyici d) {
-        dinleyici = d;
+        dinleyiciRef = (d != null) ? new WeakReference<PaketDegisimDinleyici>(d) : null;
+    }
+
+    private static PaketDegisimDinleyici dinleyiciAl() {
+        return dinleyiciRef != null ? dinleyiciRef.get() : null;
     }
 
     public static void paketiSistemdenTemizle(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
 
         // 1-3. Masaüstü, Dock ve Klasörlerdeki tüm kopyaları tek atomik işlemde temizle
         MasaustuModelDeposu.paketTumKopyalariSil(context, paketAdi);
@@ -49,28 +54,29 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
         KlasorSimgeUretici.onbellegiTemizle();
 
         paketDegisikligiOldu = true;
-        if (dinleyici != null) {
+        PaketDegisimDinleyici d = dinleyiciAl();
+        if (d != null) {
             try {
-                dinleyici.onPaketlerDegisti();
-            } catch (Throwable t) {
-                LauncherLog.w("PaketDegisimAlicisi", "dinleyici bildirim hatasi", t);
+                d.onPaketlerDegisti();
+            } catch (Exception e) {
+                LauncherLog.w("PaketDegisimAlicisi", "dinleyici bildirim hatasi", e);
             }
         }
     }
 
     public static void paketiSistemeEkle(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
 
         SharedPreferences ayarlar = AyarBankasi.getAyarlar(context);
         if (MasaustuYoneticisi.isTekKatmanModu(context)) {
             // Tek katman (iOS) modunda tüm yeni uygulamalar otomatik olarak masaüstüne eklenir
-            MasaustuYoneticisi.bostaHucreyeVeyaYeniSayfayaEkle(context, paketAdi);
+            MasaustuModelDeposu.masaustuneOgeEkle(context, 0, paketAdi, 1, 1);
         } else {
             boolean otoEkle = ayarlar.getBoolean(PREF_OTOMATIK_MASAUSTUNE_EKLE, true);
             if (otoEkle) {
-                // Varsayılan sayfaya veya ilk sayfaya ekle
+                // Varsayılan sayfaya veya sonraki boş hücreye V2 Tek Yazıcı ile ekle
                 int sayfa = MasaustuYoneticisi.getVarsayilanSayfa(context);
-                MasaustuYoneticisi.sayfayaUygulamaEkle(context, sayfa, paketAdi);
+                MasaustuModelDeposu.masaustuneOgeEkle(context, sayfa, paketAdi, 1, 1);
             }
         }
 
@@ -78,11 +84,12 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
         KlasorSimgeUretici.onbellegiTemizle();
 
         paketDegisikligiOldu = true;
-        if (dinleyici != null) {
+        PaketDegisimDinleyici d = dinleyiciAl();
+        if (d != null) {
             try {
-                dinleyici.onPaketlerDegisti();
-            } catch (Throwable t) {
-                LauncherLog.w("PaketDegisimAlicisi", "dinleyici bildirim hatasi", t);
+                d.onPaketlerDegisti();
+            } catch (Exception e) {
+                LauncherLog.w("PaketDegisimAlicisi", "dinleyici bildirim hatasi", e);
             }
         }
     }
@@ -106,7 +113,8 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
                 SimgeOnbellegi.paketTemizle(paketAdi);
                 KlasorSimgeUretici.onbellegiTemizle();
                 paketDegisikligiOldu = true;
-                if (dinleyici != null) dinleyici.onPaketlerDegisti();
+                PaketDegisimDinleyici d = dinleyiciAl();
+                if (d != null) d.onPaketlerDegisti();
             }
         } else if (Intent.ACTION_PACKAGE_REMOVED.equals(action) || "android.intent.action.PACKAGE_FULLY_REMOVED".equals(action)) {
             if (!replacing) {
@@ -119,7 +127,8 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
             SimgeOnbellegi.paketTemizle(paketAdi);
             KlasorSimgeUretici.onbellegiTemizle();
             paketDegisikligiOldu = true;
-            if (dinleyici != null) dinleyici.onPaketlerDegisti();
+            PaketDegisimDinleyici d = dinleyiciAl();
+            if (d != null) d.onPaketlerDegisti();
         }
     }
 }

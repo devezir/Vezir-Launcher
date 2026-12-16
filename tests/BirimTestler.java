@@ -55,9 +55,12 @@ public class BirimTestler {
         });
         testMasaustuButunlukVeOnarim();
         testMasaustuKilidiMantigi();
-        testYedeklemeSemasiVeBirimTesti();
-        testGeriAlVeEsZamanlilikGuvenligi();
-        testDryMimarisiVeYardimcilari();
+        YedeklemeVeYardimciTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
         testCekmeceAraciVeOzelEtiket();
         testMasaustuModuVeTekKatmanSerpme();
         testMasaustuMukerrerOgeAyiklama();
@@ -272,138 +275,6 @@ public class BirimTestler {
         // Kural 9: Kilit açıldığında (false) tüm eylemler serbesttir
         masaustuKilitli = false;
         dogrula("Kilit Kuralı: Kilit kapalıyken (false) sürükle-bırak serbest = true", !masaustuKilitli);
-    }
-
-    // =========================================================================
-    // 6. YEDEKLEME VE GERİ YÜKLEME ŞEMA BÜTÜNLÜK TESTLERİ
-    // =========================================================================
-    private static void testYedeklemeSemasiVeBirimTesti() {
-        System.out.println("\n[6/7] Yedekleme ve Geri Yükleme Şema Bütünlük Testleri:");
-
-        dogrula("Yedekleme Anahtarı: PREF_MASAUSTU_KILITLI tanımlı",
-                "masaustu_kilitli".equals(YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI));
-
-        dogrula("Yedekleme Anahtarı: PREF_GIZLENENLER_CSV tanımlı",
-                "gizlenen_uygulamalar_csv".equals(YedeklemeYoneticisi.PREF_GIZLENENLER_CSV));
-
-        dogrula("Yedekleme Anahtarı: PREF_DOCK_SIMGE_SAYISI tanımlı",
-                "dock_simge_sayisi".equals(YedeklemeYoneticisi.PREF_DOCK_SIMGE_SAYISI));
-
-        dogrula("Yedekleme Anahtarı: PREF_SIMGE_BOYUTU tanımlı",
-                "simge_boyutu_olcek".equals(YedeklemeYoneticisi.PREF_SIMGE_BOYUTU));
-
-        dogrula("Yedekleme Anahtarı: PREF_ETIKETLERI_GOSTER tanımlı",
-                "etiketleri_goster".equals(YedeklemeYoneticisi.PREF_ETIKETLERI_GOSTER));
-
-        dogrula("Hareket Anahtarı: PREF_HAREKET_ANA_EKRAN tanımlı",
-                "hareket_ana_ekran".equals(com.tamekran.launcher.HareketYoneticisi.PREF_HAREKET_ANA_EKRAN));
-
-        dogrula("Hareket Anahtarı: PREF_HAREKET_GERI_TUSU tanımlı",
-                "hareket_geri_tusu".equals(com.tamekran.launcher.HareketYoneticisi.PREF_HAREKET_GERI_TUSU));
-    }
-
-    // =========================================================================
-    // 7. GERİ AL (UNDO) VE SPEC MİMARİ GÜVENLİK TESTLERİ (ADDY OSMANI & MATT POCOCK)
-    // =========================================================================
-    private static void testGeriAlVeEsZamanlilikGuvenligi() {
-        System.out.println("\n[7/7] Geri Al (Undo) ve Şartname Güvenliği Testleri:");
-
-        GeriAlYoneticisi.temizle();
-        dogrula("Geri Al Başlangıç: Kuyruk temiz", GeriAlYoneticisi.getSonSilinen() == null);
-        dogrula("Geri Al Durumu: Silinen yokken geriAlinabilirMi = false", !GeriAlYoneticisi.geriAlinabilirMi());
-
-        // Masaüstü öğesi silinme kaydı simülasyonu
-        GeriAlYoneticisi.silineniKaydet(
-                SuruklemeVerisi.KAYNAK_MASAUSTU,
-                1,
-                "com.whatsapp",
-                "WhatsApp",
-                2,
-                3,
-                1,
-                1,
-                null,
-                null
-        );
-
-        dogrula("Geri Al Kaydı: Öğeyi tutuyor", GeriAlYoneticisi.getSonSilinen() != null);
-        dogrula("Geri Al Koordinat: cellX korundu (2)", GeriAlYoneticisi.getSonSilinen().cellX == 2);
-        dogrula("Geri Al Koordinat: cellY korundu (3)", GeriAlYoneticisi.getSonSilinen().cellY == 3);
-        dogrula("Geri Al Sayfa: kaynakSayfa korundu (1)", GeriAlYoneticisi.getSonSilinen().kaynakSayfa == 1);
-        dogrula("Geri Al Süre: Yeni silinen öğe geri alınabilir = true", GeriAlYoneticisi.geriAlinabilirMi());
-
-        // Klasör silinme kaydı simülasyonu
-        List<String> klasorPaketleri = Arrays.asList("com.google.android.gm", "com.google.android.apps.docs");
-        GeriAlYoneticisi.silineniKaydet(
-                SuruklemeVerisi.KAYNAK_MASAUSTU,
-                0,
-                "klasor:999",
-                "Google",
-                0,
-                1,
-                1,
-                1,
-                "Google",
-                klasorPaketleri
-        );
-
-        dogrula("Geri Al Klasör: Klasör adı saklandı ('Google')", "Google".equals(GeriAlYoneticisi.getSonSilinen().klasorAdi));
-        dogrula("Geri Al Klasör: İçerik paket sayısı korundu (2)", GeriAlYoneticisi.getSonSilinen().klasorPaketleri.size() == 2);
-        dogrula("Geri Al Klasör: İlk paket korundu ('com.google.android.gm')", "com.google.android.gm".equals(GeriAlYoneticisi.getSonSilinen().klasorPaketleri.get(0)));
-
-        // Süre aşımı simülasyonu (10 saniye sınırı)
-        GeriAlYoneticisi.getSonSilinen().silinmeZamani = System.currentTimeMillis() - 15000;
-        dogrula("Geri Al Süre Aşımı: 15 saniye sonra geriAlinabilirMi = false", !GeriAlYoneticisi.geriAlinabilirMi());
-
-        // SPEC.md Izgara Sınır Kontratı Doğrulaması (AABB Sınır Taşırma Kontrolü)
-        int sutun = 4;
-        int satir = 6;
-        int testX = 3;
-        int testSpanX = 2; // 3 + 2 = 5 > 4 (Sınır taşması)
-        dogrula("SPEC Kontratı: x + spanX > sutun sınır taşması tespiti", (testX + testSpanX) > sutun);
-
-        int testY = 5;
-        int testSpanY = 2; // 5 + 2 = 7 > 6 (Sınır taşması)
-        dogrula("SPEC Kontratı: y + spanY > satir sınır taşması tespiti", (testY + testSpanY) > satir);
-    }
-
-    private static void testDryMimarisiVeYardimcilari() {
-        System.out.println("\n[8/8] DRY Mimarisi (AyarBankasi ve ArayuzYardimcisi) Testleri:");
-
-        dogrula("AyarBankasi: Pref adı eşleşmesi", "tamekran_ayarlar".equals(AyarBankasi.AYARLAR_PREF));
-        dogrula("AyarBankasi: Masaüstü kilit anahtarı SSOT", YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI.equals(AyarBankasi.PREF_MASAUSTU_KILITLI));
-        dogrula("AyarBankasi: Simge boyutu anahtarı SSOT", YedeklemeYoneticisi.PREF_SIMGE_BOYUTU.equals(AyarBankasi.PREF_SIMGE_BOYUTU));
-        dogrula("AyarBankasi: Izgara sütun anahtarı SSOT", AyarlarActivity.ANAHTAR_IZGARA_SUTUN.equals(AyarBankasi.ANAHTAR_IZGARA_SUTUN));
-        dogrula("AyarBankasi: Izgara satır anahtarı SSOT", AyarlarActivity.ANAHTAR_IZGARA_SATIR.equals(AyarBankasi.ANAHTAR_IZGARA_SATIR));
-        dogrula("AyarBankasi: Null context güvenliği (getAyarlar)", AyarBankasi.getAyarlar(null) == null);
-        dogrula("AyarBankasi: Null context güvenliği (isMasaustuKilitli)", !AyarBankasi.isMasaustuKilitli(null));
-        dogrula("AyarBankasi: Null context güvenliği (isTamEkranModu)", !AyarBankasi.isTamEkranModu(null));
-
-        dogrula("ArayuzYardimcisi: Standart kilit uyarısı mesajı", ArayuzYardimcisi.UYARI_MASAUSTU_KILITLI != null && ArayuzYardimcisi.UYARI_MASAUSTU_KILITLI.contains("Masaüstü kilitli"));
-        dogrula("ArayuzYardimcisi: Null context dpToPx fallback", ArayuzYardimcisi.dpToPx((Context) null, 24.0f) == 24);
-        dogrula("ArayuzYardimcisi: Null context getDurumCubuguYuksekligi", ArayuzYardimcisi.getDurumCubuguYuksekligi(null) == 0);
-        dogrula("ArayuzYardimcisi: Null context kilitliMiVeUyar", !ArayuzYardimcisi.kilitliMiVeUyar(null));
-        dogrula("ArayuzYardimcisi: Null paket uygulamaBaslat güvenliği", !ArayuzYardimcisi.uygulamaBaslat(null, null));
-        dogrula("UygulamaBilgisi: Doğrudan bileşen eşleşme doğrulaması", UygulamaBilgisi.bilesenEslesiyorMu("com.android.settings", "com.android.settings/com.android.settings.Settings"));
-        dogrula("UygulamaBilgisi: Yanlış bileşen eşleşme reddi", !UygulamaBilgisi.bilesenEslesiyorMu("com.android.chrome", "com.android.settings"));
-        dogrula("AyarBankasi: AYARLAR_PREF SSOT bağımsızlık", AyarBankasi.AYARLAR_PREF != null && !AyarBankasi.AYARLAR_PREF.isEmpty());
-        dogrula("AyarBankasi: Null context getBoolean fallback", AyarBankasi.getBoolean(null, "test_key", true));
-        dogrula("AyarBankasi: Null context getInt fallback", AyarBankasi.getInt(null, "test_key", 42) == 42);
-
-        // JsonYardimcisi Testleri
-        List<String> testListe = new ArrayList<String>();
-        testListe.add("com.whatsapp");
-        testListe.add("com.instagram.android");
-        String jsonStr = com.tamekran.launcher.JsonYardimcisi.stringListesiToJson(testListe);
-        dogrula("JsonYardimcisi: List to JSON dönüşümü", jsonStr.contains("com.whatsapp") && jsonStr.contains("com.instagram.android"));
-        List<String> parsed = com.tamekran.launcher.JsonYardimcisi.jsonToStringListesi(jsonStr);
-        dogrula("JsonYardimcisi: JSON to List dönüşüm boyutu (2)", parsed.size() == 2);
-        dogrula("JsonYardimcisi: JSON to List ilk öğe doğrulaması", "com.whatsapp".equals(parsed.get(0)));
-        dogrula("JsonYardimcisi: Null güvenliği", com.tamekran.launcher.JsonYardimcisi.jsonToStringListesi(null).isEmpty());
-
-        // SistemAraclariYardimcisi Testleri
-        dogrula("SistemAraclariYardimcisi: Request kodu doğru", com.tamekran.launcher.SistemAraclariYardimcisi.REQUEST_VARSAYILAN_BASLATICI == 8001);
-        dogrula("SistemAraclariYardimcisi: Null context varsayilanBaslaticiMi güvenliği", !com.tamekran.launcher.SistemAraclariYardimcisi.varsayilanBaslaticiMi(null));
     }
 
     private static void testCekmeceAraciVeOzelEtiket() {

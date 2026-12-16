@@ -240,22 +240,7 @@ public final class AyarlarOzelDiyaloglar {
     }
 
     private static String turkceKucult(String s) {
-        if (s == null) return "";
-        String kucuk = s.toLowerCase(Locale.US);
-        StringBuilder sb = new StringBuilder(kucuk.length());
-        for (int i = 0; i < kucuk.length(); i++) {
-            char c = kucuk.charAt(i);
-            switch (c) {
-                case 'ç': case 'Ç': sb.append('c'); break;
-                case 'ğ': case 'Ğ': sb.append('g'); break;
-                case 'ı': case 'İ': sb.append('i'); break;
-                case 'ö': case 'Ö': sb.append('o'); break;
-                case 'ş': case 'Ş': sb.append('s'); break;
-                case 'ü': case 'Ü': sb.append('u'); break;
-                default: sb.append(c); break;
-            }
-        }
-        return sb.toString();
+        return MetinYardimcisi.turkceNormalize(s);
     }
 
     public static void uygulamaKilidiYonetimDiyalogu(final Activity aktivite, final Runnable onGuncelle) {

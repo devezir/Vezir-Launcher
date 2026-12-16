@@ -113,6 +113,19 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     private String oncekiSimgePaketi = "";
     private long sonSayfaDegisimZamani = 0;
 
+    private final PaketDegisimAlicisi.PaketDegisimDinleyici paketDegisimDinleyicisi =
+            new PaketDegisimAlicisi.PaketDegisimDinleyici() {
+                @Override
+                public void onPaketlerDegisti() {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            uygulamalariYukle();
+                        }
+                    });
+                }
+            };
+
     // Ayar durum takibi (Gereksiz onResume yeniden yüklemelerini ve donmaları engellemek için)
     private int oncekiMasaustuSutun = -1;
     private int oncekiMasaustuSatir = -1;
@@ -188,17 +201,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
         BildirimDinleyiciServisi.setGuncellemeDinleyicisi(this);
 
-        PaketDegisimAlicisi.setDinleyici(new PaketDegisimAlicisi.PaketDegisimDinleyici() {
-            @Override
-            public void onPaketlerDegisti() {
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        uygulamalariYukle();
-                    }
-                });
-            }
-        });
+        PaketDegisimAlicisi.setDinleyici(paketDegisimDinleyicisi);
 
         if (Build.VERSION.SDK_INT >= 33) {
             GeriTusuYardimcisi.kaydet(this, new Runnable() {

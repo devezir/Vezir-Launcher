@@ -45,7 +45,7 @@ public class UygulamaGizlemeDiyalogu {
         LinearLayout layout = new LinearLayout(activity);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(pad, pad, pad, pad);
-        layout.setBackgroundColor(0xFF1E1E1E);
+        layout.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel_ikincil));
 
         // Başlık
         TextView baslik = new TextView(activity);
@@ -165,14 +165,13 @@ public class UygulamaGizlemeDiyalogu {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override
             public void afterTextChanged(Editable s) {
-                String q = s.toString().trim().toLowerCase(new Locale("tr", "TR"));
+                String q = MetinYardimcisi.kucult(s.toString().trim());
                 filtrelenmis.clear();
                 if (q.length() == 0) {
                     filtrelenmis.addAll(tumUygulamalar);
                 } else {
                     for (UygulamaBilgisi app : tumUygulamalar) {
-                        if ((app.etiket != null && app.etiket.toLowerCase(new Locale("tr", "TR")).contains(q)) ||
-                            (app.paketAdi != null && app.paketAdi.toLowerCase(new Locale("tr", "TR")).contains(q))) {
+                        if (MetinYardimcisi.icerirMi(app.etiket, q) || MetinYardimcisi.icerirMi(app.paketAdi, q)) {
                             filtrelenmis.add(app);
                         }
                     }
@@ -200,9 +199,7 @@ public class UygulamaGizlemeDiyalogu {
 
         layout.addView(altBar);
 
-        final AlertDialog diyalog = new AlertDialog.Builder(activity)
-            .setView(layout)
-            .create();
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, layout);
 
         btnIptal.setOnClickListener(new View.OnClickListener() {
             @Override

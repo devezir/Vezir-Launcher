@@ -120,7 +120,7 @@ public class AramaVeCekmeceKontrolcusu {
         if (activity == null || filtrelenmisListe == null) return;
         filtrelenmisListe.clear();
 
-        final String aranan = metin != null ? metin.trim().toLowerCase(new Locale("tr", "TR")) : "";
+        final String aranan = metin != null ? MetinYardimcisi.kucult(metin.trim()) : "";
 
         if (tumUygulamalarListesi != null) {
             for (UygulamaBilgisi app : tumUygulamalarListesi) {
@@ -138,8 +138,8 @@ public class AramaVeCekmeceKontrolcusu {
                 if (aranan.isEmpty()) {
                     filtrelenmisListe.add(app);
                 } else {
-                    boolean etiketUygun = app.etiket != null && app.etiket.toLowerCase(new Locale("tr", "TR")).contains(aranan);
-                    boolean paketUygun = app.paketAdi != null && app.paketAdi.toLowerCase(new Locale("tr", "TR")).contains(aranan);
+                    boolean etiketUygun = MetinYardimcisi.icerirMi(app.etiket, aranan);
+                    boolean paketUygun = MetinYardimcisi.icerirMi(app.paketAdi, aranan);
                     boolean t9Uygun = T9AramaYardimcisi.eslesiyorMu(aranan, app.etiket);
                     if (etiketUygun || paketUygun || t9Uygun) {
                         filtrelenmisListe.add(app);

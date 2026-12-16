@@ -108,7 +108,11 @@ public class HizliEylemlerDiyalogu {
         kart.setOrientation(LinearLayout.VERTICAL);
         kart.setPadding(dp10, dp10, dp10, dp8);
 
-        GradientDrawable arkaPlan = UyumYardimcisi.yuvarlakArkaplanOlustur(aktivite, 0xF01C1F26, 0x33FFFFFF, 1, 16);
+        GradientDrawable arkaPlan = UyumYardimcisi.yuvarlakArkaplanOlustur(
+                aktivite,
+                UyumYardimcisi.renkAl(aktivite, R.color.renk_panel_yuzen),
+                UyumYardimcisi.renkAl(aktivite, R.color.renk_kenar_ince),
+                1, 16);
         UyumYardimcisi.arkaplanUygula(kart, arkaPlan);
         if (Build.VERSION.SDK_INT >= 21) {
             kart.setElevation(ArayuzYardimcisi.dpToPx(aktivite, 10));
@@ -155,7 +159,7 @@ public class HizliEylemlerDiyalogu {
         kart.addView(baslikSatiri);
 
         View ayirici = new View(aktivite);
-        ayirici.setBackgroundColor(0x26FFFFFF);
+        ayirici.setBackgroundColor(UyumYardimcisi.renkAl(aktivite, R.color.renk_ayirici_ince));
         LinearLayout.LayoutParams ayrLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
         ayrLp.setMargins(0, 0, 0, dp8 / 2);
         ayirici.setLayoutParams(ayrLp);
@@ -194,7 +198,8 @@ public class HizliEylemlerDiyalogu {
         final boolean[] eylemEklendi = new boolean[1];
 
         if ((masaustundeMi || docktaMi) && masaustuKilitli) {
-            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_masaustu_kilitli), 0xFFFFB74D, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_masaustu_kilitli),
+                    UyumYardimcisi.renkAl(aktivite, R.color.renk_uyari_turuncu), new Runnable() {
                 @Override
                 public void run() {
                     ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uyari_masaustu_kilitli));
@@ -233,13 +238,15 @@ public class HizliEylemlerDiyalogu {
                 });
             }
             novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
-                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
+                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir),
+                    UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_acik), new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
                 }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasoru_tamamen_sil), 0xFFFF5252, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasoru_tamamen_sil),
+                    UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_kirmizi), new Runnable() {
                 @Override
                 public void run() {
                     MasaustuModelDeposu.klasoruSilVeMasaustuneDok(aktivite, klasorId);
@@ -259,7 +266,8 @@ public class HizliEylemlerDiyalogu {
             novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_baska_sayfaya_tasi), Color.WHITE, new Runnable() {
                 @Override public void run() { sayfaSecimDiyalogu(aktivite, app, dinleyici); }
             });
-            novaSatiriEkle(aktivite, listeKutusu, popup, "🗑️ " + aktivite.getString(R.string.sil), 0xFFFF8A80, new Runnable() {
+            novaSatiriEkle(aktivite, listeKutusu, popup, "🗑️ " + aktivite.getString(R.string.sil),
+                    UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_acik), new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
@@ -273,7 +281,8 @@ public class HizliEylemlerDiyalogu {
                 });
             }
             novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
-                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
+                    docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir),
+                    UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_acik), new Runnable() {
                 @Override
                 public void run() {
                     konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici);
@@ -298,23 +307,24 @@ public class HizliEylemlerDiyalogu {
             }
 
             if (klasorIcindeMi && klasordenCikarGorevi != null && !masaustuKilitli) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📤 Klasörden Çıkar", 0xFF80D8FF, klasordenCikarGorevi);
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_klasorden_cikar),
+                        UyumYardimcisi.renkAl(aktivite, R.color.renk_bilgi_mavi), klasordenCikarGorevi);
             }
 
             if (!masaustuKilitli) {
                 if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "adlandir")) {
-                    novaSatiriEkle(aktivite, listeKutusu, popup, "✏️ Yeniden Adlandır", Color.WHITE, new Runnable() {
+                    novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_yeniden_adlandir), Color.WHITE, new Runnable() {
                         @Override public void run() { adlandirDiyalogu(aktivite, app, dinleyici); }
                     });
                 }
                 if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "ozel_simge")) {
-                    novaSatiriEkle(aktivite, listeKutusu, popup, "🖼️ Özel Simge Seç", Color.WHITE, new Runnable() {
+                    novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_ozel_simge_sec), Color.WHITE, new Runnable() {
                         @Override public void run() { ozelSimgeSecimDiyalogu(aktivite, app, dinleyici); }
                     });
                 }
                 if ((masaustundeMi || docktaMi) && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "kaydirma")) {
                     String eylemOzeti = SimgeKaydirmaYoneticisi.getEylemOzeti(aktivite, app.paketAdi);
-                    novaSatiriEkle(aktivite, listeKutusu, popup, "👆 Yukarı Kaydırma (" + eylemOzeti + ")", Color.WHITE, new Runnable() {
+                    novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_yukari_kaydirma_satir, eylemOzeti), Color.WHITE, new Runnable() {
                         @Override
                         public void run() {
                             kaydirmaEylemiSecIsle(aktivite, app, dinleyici);
@@ -325,7 +335,8 @@ public class HizliEylemlerDiyalogu {
 
             if ((masaustundeMi || docktaMi) && !masaustuKilitli) {
                 novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
-                        docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir), 0xFFFF8A80, new Runnable() {
+                        docktaMi ? R.string.popup_alt_bardan_kaldir : R.string.popup_masaustunden_kaldir),
+                        UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_acik), new Runnable() {
                     @Override public void run() { konumdanKaldirVeGeriAlKaydet(aktivite, app, veri, dinleyici); }
                 });
             }
@@ -355,7 +366,8 @@ public class HizliEylemlerDiyalogu {
 
             final boolean kilitli = UygulamaKilidiYoneticisi.kilitliMi(aktivite, app.paketAdi);
             if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "kilit")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, kilitli ? "🔓 Kilidi Kaldır" : "🔒 Uygulamayı Kilitle", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
+                        kilitli ? R.string.popup_kilidi_kaldir : R.string.popup_uygulamayi_kilitle), Color.WHITE, new Runnable() {
                     @Override
                     public void run() {
                         uygulamaKilitDegistirIsle(aktivite, app, kilitli, dinleyici);
@@ -364,13 +376,13 @@ public class HizliEylemlerDiyalogu {
             }
 
             if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "uygulama_bilgisi")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "ℹ️ Uygulama Bilgisi", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_uygulama_bilgisi), Color.WHITE, new Runnable() {
                     @Override public void run() { UygulamaDetayDiyalogu.goster(aktivite, app); }
                 });
             }
 
             if (!masaustundeMi && !docktaMi && !klasorIcindeMi && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "gizle")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "👁️ Menüde Gizle", Color.WHITE, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_menude_gizle), Color.WHITE, new Runnable() {
                     @Override
                     public void run() {
                         menudeGizleIsle(aktivite, app, dinleyici);
@@ -379,7 +391,8 @@ public class HizliEylemlerDiyalogu {
             }
 
             if (AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "kaldir")) {
-                novaSatiriEkle(aktivite, listeKutusu, popup, "📲 Uygulamayı Sil (Uninstall)", 0xFFFF8A80, new Runnable() {
+                novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(R.string.popup_uygulamayi_sil),
+                        UyumYardimcisi.renkAl(aktivite, R.color.renk_tehlike_acik), new Runnable() {
                     @Override public void run() { uygulamayiSil(aktivite, app.paketAdi); }
                 });
             }
@@ -493,7 +506,7 @@ public class HizliEylemlerDiyalogu {
         if (aktivite instanceof AnaEkranActivity) {
             ((AnaEkranActivity) aktivite).geriAlCubugunuGoster(app.etiket);
         } else {
-            ArayuzYardimcisi.toast(aktivite, app.etiket + " kaldırıldı.");
+            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_kaldirildi_kisa, app.etiket));
         }
     }
 
@@ -502,15 +515,15 @@ public class HizliEylemlerDiyalogu {
         final List<SimgePaketiYoneticisi.SimgePaketiBilgisi> paketler = motor.yukluPaketleriBul();
 
         List<String> basliklar = new ArrayList<String>();
-        basliklar.add("Varsayılan (Ana Temaya Uy)");
-        basliklar.add("🖼️ Galeriden Resim Seç (PNG/JPG)");
+        basliklar.add(aktivite.getString(R.string.simge_varsayilan_tema));
+        basliklar.add(aktivite.getString(R.string.simge_galeriden_sec));
         for (SimgePaketiYoneticisi.SimgePaketiBilgisi p : paketler) {
             basliklar.add("🎨 " + p.baslik);
         }
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             aktivite,
-            "Özel Simge Seç: " + app.etiket,
+            aktivite.getString(R.string.ozel_simge_sec_baslik, app.etiket),
             basliklar.toArray(new CharSequence[0]),
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
@@ -575,7 +588,7 @@ public class HizliEylemlerDiyalogu {
                         // sessizce devam et
                     }
                 }
-                ArayuzYardimcisi.toast(aktivite, "Uygulama adı güncellendi.");
+                ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uygulama_adi_guncellendi));
                 SimgeOnbellegi.etiketGuncelle(kimlik, app.etiket);
                 if (yeniAd.length() == 0) {
                     SimgeOnbellegi.paketTemizle(app.paketAdi);
@@ -598,7 +611,7 @@ public class HizliEylemlerDiyalogu {
             final String klasorId,
             final String mevcutAd,
             final IslemDinleyici dinleyici) {
-        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, "Klasör Adı", mevcutAd, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, aktivite.getString(R.string.klasor_adi_girdi_baslik), mevcutAd, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String yeniAd) {
                 if (yeniAd != null && yeniAd.length() > 0) {
@@ -648,20 +661,20 @@ public class HizliEylemlerDiyalogu {
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             aktivite,
-            "Masaüstü Sayfası Seçin",
+            aktivite.getString(R.string.masaustu_sayfasi_sec_baslik),
             sayfalar,
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
                 public void onSecildi(int which) {
                     if (veri != null && veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU) {
                         MasaustuModelDeposu.masaustuneOgeTasi(aktivite, veri, which, 0, 0);
-                        ArayuzYardimcisi.toast(aktivite, app.etiket + " Sayfa " + (which + 1) + "'e taşındı.");
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_sayfaya_tasindi, app.etiket, which + 1));
                     } else {
                         MasaustuModelDeposu.masaustuneOgeTasi(
                                 aktivite,
                                 new SuruklemeVerisi(app, SuruklemeVerisi.KAYNAK_CEKMECE),
                                 which, 0, 0);
-                        ArayuzYardimcisi.toast(aktivite, app.etiket + " Sayfa " + (which + 1) + "'e eklendi.");
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_sayfaya_eklendi, app.etiket, which + 1));
                     }
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
@@ -672,11 +685,11 @@ public class HizliEylemlerDiyalogu {
     private static void kategoriSecimDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
         final List<String> kategoriler = KategoriYoneticisi.getKategoriler(aktivite);
         final List<String> secenekListesi = new ArrayList<String>(kategoriler);
-        secenekListesi.add("+ Yeni Kategori Oluştur");
+        secenekListesi.add(aktivite.getString(R.string.yeni_kategori_olustur_oge));
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
             aktivite,
-            "Kategori Belirle: " + app.etiket,
+            aktivite.getString(R.string.kategori_belirle_baslik, app.etiket),
             secenekListesi.toArray(new CharSequence[0]),
             new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
@@ -686,7 +699,7 @@ public class HizliEylemlerDiyalogu {
                     } else {
                         String secilen = kategoriler.get(which);
                         KategoriYoneticisi.kategoriAta(aktivite, app.paketAdi, secilen);
-                        ArayuzYardimcisi.toast(aktivite, app.etiket + " -> " + secilen + " kategorisine atandı.");
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.kategori_atandi_bildirim, app.etiket, secilen));
                         if (dinleyici != null) dinleyici.listeYenile();
                     }
                 }
@@ -695,13 +708,18 @@ public class HizliEylemlerDiyalogu {
     }
 
     private static void yeniKategoriDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final IslemDinleyici dinleyici) {
-        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, "Yeni Kategori Oluştur", null, "Kategori Adı (Örn: Finans)", new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+        AyarDiyalogYardimcisi.metinGirdiDiyalogu(
+                aktivite,
+                aktivite.getString(R.string.yeni_kategori_baslik),
+                null,
+                aktivite.getString(R.string.yeni_kategori_ipucu),
+                new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String ad) {
                 if (ad.length() > 0) {
                     KategoriYoneticisi.kategoriEkle(aktivite, ad);
                     KategoriYoneticisi.kategoriAta(aktivite, app.paketAdi, ad);
-                    ArayuzYardimcisi.toast(aktivite, ad + " kategorisi oluşturuldu ve atandı.");
+                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.yeni_kategori_olusturuldu, ad));
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
             }
@@ -715,9 +733,9 @@ public class HizliEylemlerDiyalogu {
     private static void klasorSecimDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final SuruklemeVerisi veri, final IslemDinleyici dinleyici) {
         final List<KlasorYoneticisi.KlasorBilgisi> klasorler = KlasorYoneticisi.klasorleriYukle(aktivite);
         List<String> basliklar = new ArrayList<String>();
-        basliklar.add("+ Yeni Klasör Oluştur");
+        basliklar.add(aktivite.getString(R.string.yeni_klasor_olustur_oge));
         for (KlasorYoneticisi.KlasorBilgisi k : klasorler) {
-            basliklar.add("📁 " + k.ad + " (" + k.paketler.size() + " öğe)");
+            basliklar.add(aktivite.getString(R.string.klasor_oge_sayisi_satir, k.ad, k.paketler.size()));
         }
 
         AyarDiyalogYardimcisi.listeSecimDiyalogu(
@@ -728,7 +746,12 @@ public class HizliEylemlerDiyalogu {
                 @Override
                 public void onSecildi(int which) {
                     if (which == 0) {
-                        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, aktivite.getString(R.string.klasor_olustur), null, "Klasör Adı", new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+                        AyarDiyalogYardimcisi.metinGirdiDiyalogu(
+                                aktivite,
+                                aktivite.getString(R.string.klasor_olustur),
+                                null,
+                                aktivite.getString(R.string.klasor_adi_girdi_baslik),
+                                new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
                             @Override
                             public void onMetinGirildi(final String ad) {
                                 if (ad == null || ad.trim().length() == 0) return;
@@ -751,7 +774,7 @@ public class HizliEylemlerDiyalogu {
                                     if (veri != null && (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU || veri.kaynakTuru == SuruklemeVerisi.KAYNAK_DOCK)) {
                                         MasaustuModelDeposu.ogeKaldir(aktivite, veri.itemId, veri.kaynakTuru, veri.kaynakSayfa, appKimlik);
                                     }
-                                    ArayuzYardimcisi.toast(aktivite, app.etiket + ", " + ad + " klasörüne eklendi.");
+                                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasore_eklendi_mesaj, app.etiket, ad));
                                     if (dinleyici != null) dinleyici.listeYenile();
                                     return;
                                 }
@@ -764,7 +787,7 @@ public class HizliEylemlerDiyalogu {
                                 }
                                 AyarDiyalogYardimcisi.cokluSecimDiyalogu(
                                     aktivite,
-                                    "En az 1 uygulama daha seçin (" + ad + ")",
+                                    aktivite.getString(R.string.klasor_ikinci_uygulama_sec, ad),
                                     adlar,
                                     secimler,
                                     aktivite.getString(R.string.tamam),
@@ -779,14 +802,14 @@ public class HizliEylemlerDiyalogu {
                                                 }
                                             }
                                             if (secilenKimlikler.size() < 2) {
-                                                ArayuzYardimcisi.toast(aktivite, "Klasör için en az 2 uygulama gerekir.");
+                                                ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasor_en_az_iki_uyari));
                                                 return;
                                             }
                                             if (veri != null && (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU || veri.kaynakTuru == SuruklemeVerisi.KAYNAK_DOCK)) {
                                                 MasaustuModelDeposu.ogeKaldir(aktivite, veri.itemId, veri.kaynakTuru, veri.kaynakSayfa, appKimlik);
                                             }
                                             MasaustuModelDeposu.klasorOlusturVeCokluEkle(aktivite, aktifSayfa, ad.trim(), secilenKimlikler);
-                                            ArayuzYardimcisi.toast(aktivite, ad + " klasörü oluşturuldu.");
+                                            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasor_olusturuldu_ad, ad));
                                             if (dinleyici != null) dinleyici.listeYenile();
                                         }
                                     }
@@ -805,7 +828,7 @@ public class HizliEylemlerDiyalogu {
                             ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasore_eklendi_mesaj, app.etiket, secilen.ad));
                             if (dinleyici != null) dinleyici.listeYenile();
                         } else {
-                            ArayuzYardimcisi.toast(aktivite, app.etiket + " zaten bu klasörde var.");
+                            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.klasorde_zaten_var, app.etiket));
                         }
                     }
                 }
@@ -821,29 +844,29 @@ public class HizliEylemlerDiyalogu {
         final String[] etiketler = masaustuMu
                 ? new String[]{
                     aktivite.getString(R.string.uzun_basma_uygulama_kisayollari),
-                    "✏️ Yeniden Adlandır",
-                    "🖼️ Özel Simge Seç",
-                    "👆 Yukarı Kaydırma Eylemi",
-                    "📌 Alt Bara Sabitle / Kaldır",
-                    "📁 Klasöre Ekle",
-                    "🔒 Uygulamayı Kilitle / Aç",
-                    "ℹ️ Uygulama Bilgisi",
-                    "📲 Uygulamayı Kaldır (Uninstall)"
+                    aktivite.getString(R.string.popup_yeniden_adlandir),
+                    aktivite.getString(R.string.popup_ozel_simge_sec),
+                    aktivite.getString(R.string.uzun_basma_opt_kaydirma),
+                    aktivite.getString(R.string.uzun_basma_opt_dock),
+                    aktivite.getString(R.string.popup_klasore_ekle),
+                    aktivite.getString(R.string.uzun_basma_opt_kilit),
+                    aktivite.getString(R.string.popup_uygulama_bilgisi),
+                    aktivite.getString(R.string.popup_uygulamayi_sil)
                 }
                 : new String[]{
                     aktivite.getString(R.string.uzun_basma_uygulama_kisayollari),
-                    "➕ Masaüstüne Ekle",
-                    "📌 Alt Bara Sabitle / Kaldır",
-                    "📁 Klasöre Ekle",
-                    "🏷️ Menü Kategorisi Belirle",
-                    "👁️ Menüde Gizle",
-                    "✏️ Yeniden Adlandır",
-                    "🖼️ Özel Simge Seç",
-                    "🔒 Uygulamayı Kilitle / Aç",
-                    "ℹ️ Uygulama Bilgisi",
-                    "🛍️ Google Play'de Göster",
-                    "📦 APK Dosyasını Paylaş",
-                    "📲 Uygulamayı Kaldır (Uninstall)"
+                    aktivite.getString(R.string.popup_masaustune_ekle),
+                    aktivite.getString(R.string.uzun_basma_opt_dock),
+                    aktivite.getString(R.string.popup_klasore_ekle),
+                    aktivite.getString(R.string.uzun_basma_opt_kategori),
+                    aktivite.getString(R.string.popup_menude_gizle),
+                    aktivite.getString(R.string.popup_yeniden_adlandir),
+                    aktivite.getString(R.string.popup_ozel_simge_sec),
+                    aktivite.getString(R.string.uzun_basma_opt_kilit),
+                    aktivite.getString(R.string.popup_uygulama_bilgisi),
+                    aktivite.getString(R.string.uzun_basma_opt_play),
+                    aktivite.getString(R.string.uzun_basma_opt_apk),
+                    aktivite.getString(R.string.popup_uygulamayi_sil)
                 };
 
         java.util.Set<String> devreDisi = AyarBankasi.getUzunBasmaDevreDisiOgeler(aktivite, masaustuMu);
@@ -853,7 +876,7 @@ public class HizliEylemlerDiyalogu {
         }
         AyarDiyalogYardimcisi.cokluSecimDiyalogu(
             aktivite,
-            masaustuMu ? "🏠 Ana Sayfa Uzun Basma Menüsü" : "📱 Çekmece Uzun Basma Menüsü",
+            aktivite.getString(masaustuMu ? R.string.uzun_basma_masaustu_baslik : R.string.uzun_basma_cekmece_baslik),
             etiketler,
             secimler,
             aktivite.getString(R.string.tamam),
@@ -865,14 +888,14 @@ public class HizliEylemlerDiyalogu {
                         if (!sonSecimler[i]) yeniDevreDisi.add(anahtarlar[i]);
                     }
                     AyarBankasi.setUzunBasmaDevreDisiOgeler(aktivite, masaustuMu, yeniDevreDisi);
-                    ArayuzYardimcisi.toast(aktivite, "Uzun basma menüsü güncellendi.");
+                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uzun_basma_guncellendi));
                 }
             }
         );
     }
 
     private static void kisayolAdlandirDiyalogu(final Activity aktivite, final UygulamaBilgisi app, final String kisayolId, final IslemDinleyici dinleyici) {
-        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, "Kısayol Adı", app.etiket, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+        AyarDiyalogYardimcisi.metinGirdiDiyalogu(aktivite, aktivite.getString(R.string.kisayol_adi_girdi_baslik), app.etiket, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String yeniAd) {
                 if (yeniAd != null && yeniAd.length() > 0) {
@@ -897,13 +920,13 @@ public class HizliEylemlerDiyalogu {
                     @Override
                     public void run() {
                         UygulamaKilidiYoneticisi.kilitle(aktivite, app.paketAdi);
-                        ArayuzYardimcisi.toast(aktivite, "🔒 " + app.etiket + " kilitlendi.");
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uygulama_kilitlendi_bildirim, app.etiket));
                         if (dinleyici != null) dinleyici.listeYenile();
                     }
                 });
             } else {
                 UygulamaKilidiYoneticisi.kilitle(aktivite, app.paketAdi);
-                ArayuzYardimcisi.toast(aktivite, "🔒 " + app.etiket + " kilitlendi.");
+                ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uygulama_kilitlendi_bildirim, app.etiket));
                 if (dinleyici != null) dinleyici.listeYenile();
             }
         } else {
@@ -911,7 +934,7 @@ public class HizliEylemlerDiyalogu {
                 @Override
                 public void run() {
                     UygulamaKilidiYoneticisi.kilidiKaldir(aktivite, app.paketAdi);
-                    ArayuzYardimcisi.toast(aktivite, "🔓 " + app.etiket + " kilidi kaldırıldı.");
+                    ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.uygulama_kilidi_kaldirildi_bildirim, app.etiket));
                     if (dinleyici != null) dinleyici.listeYenile();
                 }
             });
@@ -923,7 +946,7 @@ public class HizliEylemlerDiyalogu {
         if (!gizliler.contains(app.paketAdi)) {
             gizliler.add(app.paketAdi);
             YedeklemeYoneticisi.gizlenenleriKaydet(aktivite, gizliler);
-            ArayuzYardimcisi.toast(aktivite, app.etiket + " menüden gizlendi.");
+            ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.menuden_gizlendi_bildirim, app.etiket));
             if (dinleyici != null) dinleyici.listeYenile();
         }
     }

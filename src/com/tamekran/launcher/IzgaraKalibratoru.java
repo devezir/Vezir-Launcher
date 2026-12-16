@@ -221,7 +221,8 @@ public class IzgaraKalibratoru {
                     if (dugmeDockKaydir != null) {
                         dugmeDockKaydir.setText(aktivite.getString(dKaydirilabilir[0]
                                 ? R.string.izgara_dock_kaydir_acik : R.string.izgara_dock_kaydir_kapali));
-                        dugmeDockKaydir.setTextColor(dKaydirilabilir[0] ? 0xFF00E5FF : 0xFFFFA726);
+                        dugmeDockKaydir.setTextColor(UyumYardimcisi.renkAl(aktivite,
+                                dKaydirilabilir[0] ? R.color.renk_vurgu : R.color.renk_uyari_turuncu));
                     }
                     if (dugmeDockStili != null) {
                         String stilAdi = DockArkaPlanYoneticisi.STIL_ISIMLERI[Math.max(0, Math.min(DockArkaPlanYoneticisi.STIL_ISIMLERI.length - 1, dStil[0]))];
@@ -230,7 +231,8 @@ public class IzgaraKalibratoru {
                     if (dugmeDockGorunur != null) {
                         dugmeDockGorunur.setText(aktivite.getString(dGorunur[0]
                                 ? R.string.izgara_dock_gorunur : R.string.izgara_dock_gizli));
-                        dugmeDockGorunur.setTextColor(dGorunur[0] ? 0xFF69F0AE : 0xFFFF5252);
+                        dugmeDockGorunur.setTextColor(UyumYardimcisi.renkAl(aktivite,
+                                dGorunur[0] ? R.color.renk_basari_yesil : R.color.renk_tehlike_kirmizi));
                     }
 
                     aktivite.canliDockGorunurlukGuncelle(dGorunur[0]);
@@ -263,7 +265,8 @@ public class IzgaraKalibratoru {
 
                     String kilavuzMetin = aktivite.getString(kilavuzAcik[0]
                             ? R.string.izgara_kilavuz_acik : R.string.izgara_kilavuz_kapali);
-                    int kilavuzRenk = kilavuzAcik[0] ? 0xFF00E5FF : 0xFF888888;
+                    int kilavuzRenk = UyumYardimcisi.renkAl(aktivite,
+                            kilavuzAcik[0] ? R.color.renk_vurgu : R.color.renk_yazi_ikincil);
                     if (dugmeKilavuz != null) {
                         dugmeKilavuz.setText(kilavuzMetin);
                         dugmeKilavuz.setTextColor(kilavuzRenk);

@@ -6,6 +6,7 @@ import android.os.Build;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,11 +23,11 @@ public class BildirimDinleyiciServisi extends NotificationListenerService {
     }
 
     private static final Map<String, Integer> bildirimSayilari = new HashMap<String, Integer>();
-    private static BildirimGuncellemeDinleyicisi dinleyici;
+    private static WeakReference<BildirimGuncellemeDinleyicisi> dinleyiciRef;
     private static boolean servisBagli = false;
 
     public static void setGuncellemeDinleyicisi(BildirimGuncellemeDinleyicisi d) {
-        dinleyici = d;
+        dinleyiciRef = (d != null) ? new WeakReference<BildirimGuncellemeDinleyicisi>(d) : null;
     }
 
     public static boolean isServisAktif() {
@@ -90,8 +91,9 @@ public class BildirimDinleyiciServisi extends NotificationListenerService {
                 bildirimSayilari.putAll(yeniHarita);
             }
 
-            if (dinleyici != null) {
-                dinleyici.onBildirimlerDegisti();
+            BildirimGuncellemeDinleyicisi d = dinleyiciRef != null ? dinleyiciRef.get() : null;
+            if (d != null) {
+                d.onBildirimlerDegisti();
             }
         } catch (Throwable t) {
             LauncherLog.w("BildirimDinleyiciServisi", "tazele hatasi", t);

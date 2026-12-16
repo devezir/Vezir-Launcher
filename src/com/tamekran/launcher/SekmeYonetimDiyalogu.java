@@ -248,10 +248,10 @@ public class SekmeYonetimDiyalogu {
         aramaKutusu.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String aranan = s.toString().toLowerCase(new Locale("tr", "TR")).trim();
+                String aranan = MetinYardimcisi.kucult(s.toString().trim());
                 filtrelenmis.clear();
                 for (UygulamaBilgisi app : tumUygulamalar) {
-                    if (aranan.length() == 0 || (app.etiket != null && app.etiket.toLowerCase(new Locale("tr", "TR")).contains(aranan))) {
+                    if (aranan.length() == 0 || MetinYardimcisi.icerirMi(app.etiket, aranan)) {
                         filtrelenmis.add(app);
                     }
                 }

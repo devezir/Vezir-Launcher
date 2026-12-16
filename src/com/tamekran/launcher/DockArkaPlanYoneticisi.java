@@ -71,21 +71,15 @@ public class DockArkaPlanYoneticisi {
             dockView.setBackgroundColor(Color.TRANSPARENT);
             dockView.setPadding(pad12, 0, pad12, pad6);
         } else if (stil == STIL_DIKDORTGEN) {
-            GradientDrawable gd = new GradientDrawable();
-            gd.setColor(RENK_DIKDORTGEN);
+            GradientDrawable gd = UyumYardimcisi.yuvarlakArkaplanOlustur(context, RENK_DIKDORTGEN, 0, 0, 0);
             UyumYardimcisi.arkaplanUygula(dockView, gd);
             dockView.setPadding(pad12, 0, pad12, pad6);
         } else if (stil == STIL_KAYAN_HAP) {
-            GradientDrawable gd = new GradientDrawable();
-            gd.setColor(RENK_KAYAN_HAP);
-            gd.setCornerRadius(ArayuzYardimcisi.dpToPx(context, 26));
-            gd.setStroke(ArayuzYardimcisi.dpToPx(context, 1.5f), RENK_HAP_STROKE);
+            GradientDrawable gd = UyumYardimcisi.yuvarlakArkaplanOlustur(context, RENK_KAYAN_HAP, RENK_HAP_STROKE, 1.5f, 26);
             UyumYardimcisi.arkaplanUygula(dockView, gd);
             dockView.setPadding(pad16, 0, pad16, pad6);
         } else if (stil == STIL_UST_CIZGI) {
-            GradientDrawable gd = new GradientDrawable();
-            gd.setColor(RENK_UST_CIZGI);
-            gd.setStroke(ArayuzYardimcisi.dpToPx(context, 1), RENK_CIZGI_STROKE);
+            GradientDrawable gd = UyumYardimcisi.yuvarlakArkaplanOlustur(context, RENK_UST_CIZGI, RENK_CIZGI_STROKE, 1, 0);
             UyumYardimcisi.arkaplanUygula(dockView, gd);
             dockView.setPadding(pad12, 0, pad12, pad6);
         }

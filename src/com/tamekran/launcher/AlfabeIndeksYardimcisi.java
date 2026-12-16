@@ -73,10 +73,9 @@ public final class AlfabeIndeksYardimcisi {
         if ("#".equals(harf)) {
             hedef = filtrelenmisListe.size() - 1;
         } else {
-            Locale trLocale = new Locale("tr", "TR");
             for (int i = 0; i < filtrelenmisListe.size(); i++) {
                 String etiket = filtrelenmisListe.get(i).etiket;
-                if (etiket != null && etiket.toUpperCase(trLocale).startsWith(harf)) {
+                if (etiket != null && MetinYardimcisi.buyut(etiket).startsWith(harf)) {
                     hedef = i;
                     break;
                 }
