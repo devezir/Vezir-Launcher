@@ -199,6 +199,32 @@ public class HizliAraclarYoneticisi {
     }
 
     /**
+     * Seçilen dahili aracı boyut kurallarına göre masaüstüne ekler.
+     */
+    public static boolean araciMasaustuneEkle(Activity activity, int sayfa, AracTanimi secilen, Runnable onEklendi) {
+        if (activity == null || secilen == null) return false;
+        int spanX = secilen.varsayilanSpanX;
+        int spanY = secilen.varsayilanSpanY;
+
+        if (ARAC_SERIT_GUC.equals(secilen.id)) {
+            int sutun = AyarlarActivity.getMasaustuSutunSayisi(activity);
+            spanX = Math.min(sutun, 5);
+        } else if (ARAC_SERIT_ARAMA.equals(secilen.id)) {
+            int sutun = AyarlarActivity.getMasaustuSutunSayisi(activity);
+            spanX = sutun;
+        }
+
+        boolean eklendi = MasaustuYoneticisi.sayfayaOgeEkle(activity, sayfa, secilen.id, spanX, spanY);
+        if (eklendi) {
+            ArayuzYardimcisi.toast(activity, secilen.baslik + " masaüstüne eklendi.");
+            if (onEklendi != null) onEklendi.run();
+        } else {
+            ArayuzYardimcisi.toastUzun(activity, "Bu sayfada yeterli boş hücre bulunamadı.");
+        }
+        return eklendi;
+    }
+
+    /**
      * Masaüstü uzun basışında açılan "Tam Ekran Araçları" seçim penceresi
      */
     public static void aracSecimDiyaloguGoster(final Activity activity, final int sayfa, final Runnable onEklendi) {
@@ -279,24 +305,7 @@ public class HizliAraclarYoneticisi {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 AracTanimi secilen = araclar.get(which);
-                int spanX = secilen.varsayilanSpanX;
-                int spanY = secilen.varsayilanSpanY;
-
-                if (ARAC_SERIT_GUC.equals(secilen.id)) {
-                    int sutun = AyarlarActivity.getMasaustuSutunSayisi(activity);
-                    spanX = Math.min(sutun, 5);
-                } else if (ARAC_SERIT_ARAMA.equals(secilen.id)) {
-                    int sutun = AyarlarActivity.getMasaustuSutunSayisi(activity);
-                    spanX = sutun;
-                }
-
-                boolean eklendi = MasaustuYoneticisi.sayfayaOgeEkle(activity, sayfa, secilen.id, spanX, spanY);
-                if (eklendi) {
-                    ArayuzYardimcisi.toast(activity, secilen.baslik + " masaüstüne eklendi.");
-                    if (onEklendi != null) onEklendi.run();
-                } else {
-                    ArayuzYardimcisi.toastUzun(activity, "Bu sayfada yeterli boş hücre bulunamadı.");
-                }
+                araciMasaustuneEkle(activity, sayfa, secilen, onEklendi);
             }
         });
 

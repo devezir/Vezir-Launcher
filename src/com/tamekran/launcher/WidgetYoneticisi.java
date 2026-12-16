@@ -76,9 +76,11 @@ public class WidgetYoneticisi {
 
     public static class EkranAraciOgesi {
         public AppWidgetProviderInfo info;
+        public HizliAraclarYoneticisi.AracTanimi dahiliArac;
         public String paketAdi;
         public String uygulamaAdi;
         public String aracAdi;
+        public String aciklama;
         public Drawable simge;
         public String boyutMetni;
     }
@@ -87,6 +89,7 @@ public class WidgetYoneticisi {
         public String paketAdi;
         public String uygulamaAdi;
         public Drawable simge;
+        public boolean dahiliGrup;
         public final List<EkranAraciOgesi> widgetlar = new ArrayList<EkranAraciOgesi>();
     }
 
@@ -94,6 +97,14 @@ public class WidgetYoneticisi {
      * Ekran araçlarını uygulama/paket bazında gruplar; her grubun içini ve grupları alfabetik sıralar.
      */
     public static List<WidgetGrubu> gruplaVeSirala(List<EkranAraciOgesi> ogeler) {
+        return gruplaVeSirala(ogeler, null);
+    }
+
+    /**
+     * Ekran araçlarını uygulama/paket bazında gruplar. {@code oncelikliPaketAdi} verilirse
+     * o uygulama grubu alfabetik sıradan bağımsız olarak en üstte sabitlenir ve kendi iç sırası korunur.
+     */
+    public static List<WidgetGrubu> gruplaVeSirala(List<EkranAraciOgesi> ogeler, String oncelikliPaketAdi) {
         Map<String, WidgetGrubu> harita = new LinkedHashMap<String, WidgetGrubu>();
         if (ogeler != null) {
             for (EkranAraciOgesi oge : ogeler) {
@@ -107,6 +118,7 @@ public class WidgetYoneticisi {
                     grup.paketAdi = anahtar;
                     grup.uygulamaAdi = oge.uygulamaAdi != null ? oge.uygulamaAdi : anahtar;
                     grup.simge = oge.simge;
+                    grup.dahiliGrup = (oncelikliPaketAdi != null && oncelikliPaketAdi.equals(anahtar));
                     harita.put(anahtar, grup);
                 }
                 grup.widgetlar.add(oge);
@@ -114,18 +126,23 @@ public class WidgetYoneticisi {
         }
         List<WidgetGrubu> sonuc = new ArrayList<WidgetGrubu>(harita.values());
         for (WidgetGrubu g : sonuc) {
-            Collections.sort(g.widgetlar, new Comparator<EkranAraciOgesi>() {
-                @Override
-                public int compare(EkranAraciOgesi o1, EkranAraciOgesi o2) {
-                    String a1 = o1.aracAdi != null ? o1.aracAdi : "";
-                    String a2 = o2.aracAdi != null ? o2.aracAdi : "";
-                    return a1.compareToIgnoreCase(a2);
-                }
-            });
+            if (!g.dahiliGrup) {
+                Collections.sort(g.widgetlar, new Comparator<EkranAraciOgesi>() {
+                    @Override
+                    public int compare(EkranAraciOgesi o1, EkranAraciOgesi o2) {
+                        String a1 = o1.aracAdi != null ? o1.aracAdi : "";
+                        String a2 = o2.aracAdi != null ? o2.aracAdi : "";
+                        return a1.compareToIgnoreCase(a2);
+                    }
+                });
+            }
         }
         Collections.sort(sonuc, new Comparator<WidgetGrubu>() {
             @Override
             public int compare(WidgetGrubu g1, WidgetGrubu g2) {
+                if (g1.dahiliGrup != g2.dahiliGrup) {
+                    return g1.dahiliGrup ? -1 : 1;
+                }
                 String u1 = g1.uygulamaAdi != null ? g1.uygulamaAdi : "";
                 String u2 = g2.uygulamaAdi != null ? g2.uygulamaAdi : "";
                 return u1.compareToIgnoreCase(u2);
@@ -258,78 +275,119 @@ public class WidgetYoneticisi {
     }
 
     public void widgetSeciminiBaslat(final Activity activity, final int sayfa, final WidgetIslemDinleyici dinleyici) {
-        if (activity == null || host == null || manager == null) return;
+        if (activity == null) return;
         this.bekleyenSayfa = sayfa;
         this.bekleyenDinleyici = dinleyici;
 
         List<AppWidgetProviderInfo> providers = null;
-        try {
-            providers = manager.getInstalledProviders();
-        } catch (Throwable t) {
-            ArayuzYardimcisi.toast(activity, "Ekran araçları listelenemedi: " + t.getMessage());
-            return;
-        }
-
-        if (providers == null || providers.isEmpty()) {
-            ArayuzYardimcisi.toast(activity, "Cihazınızda kullanılabilir ekran aracı bulunamadı.");
-            return;
+        if (manager != null) {
+            try {
+                providers = manager.getInstalledProviders();
+            } catch (Throwable t) {
+                LauncherLog.w("WidgetYoneticisi", "Ekran araçları listelenemedi", t);
+            }
         }
 
         final PackageManager pm = activity.getPackageManager();
         final List<EkranAraciOgesi> liste = new ArrayList<EkranAraciOgesi>();
 
-        for (AppWidgetProviderInfo info : providers) {
-            if (info == null || info.provider == null) continue;
-            EkranAraciOgesi oge = new EkranAraciOgesi();
-            oge.info = info;
-
-            String appName = info.provider.getPackageName();
-            Drawable appIcon = null;
+        final String tamEkranPaket = activity.getPackageName();
+        final String tamEkranAdi = activity.getString(R.string.uygulama_adi);
+        Drawable tamEkranSimge = null;
+        try {
+            tamEkranSimge = pm.getApplicationIcon(tamEkranPaket);
+        } catch (Throwable t) {
+            LauncherLog.d("WidgetYoneticisi", "Tam Ekran simgesi alinamadi: " + t.getMessage());
+        }
+        if (tamEkranSimge == null) {
             try {
-                ApplicationInfo ai = pm.getApplicationInfo(info.provider.getPackageName(), 0);
-                appName = pm.getApplicationLabel(ai).toString();
-                appIcon = pm.getApplicationIcon(ai);
+                tamEkranSimge = pm.getDefaultActivityIcon();
             } catch (Throwable t) {
-                LauncherLog.d("WidgetYoneticisi", "Uygulama simgesi alinamadi: " + t.getMessage());
+                LauncherLog.d("WidgetYoneticisi", "Varsayilan simge alinamadi: " + t.getMessage());
             }
-            if (appIcon == null) {
-                try {
-                    appIcon = pm.getDefaultActivityIcon();
-                } catch (Throwable t) {
-                    LauncherLog.d("WidgetYoneticisi", "Varsayilan simge alinamadi: " + t.getMessage());
-                }
-            }
-
-            oge.paketAdi = info.provider.getPackageName();
-            oge.uygulamaAdi = appName;
-            oge.simge = appIcon;
-
-            String label = null;
-            if (Build.VERSION.SDK_INT >= 21) {
-                try {
-                    label = info.loadLabel(pm);
-                } catch (Throwable t) {
-                    LauncherLog.d("WidgetYoneticisi", "Widget etiketi yuklenemedi: " + t.getMessage());
-                }
-            }
-            if (label == null || label.trim().isEmpty()) {
-                label = info.label;
-            }
-            if (label == null || label.trim().isEmpty()) {
-                label = appName;
-            }
-            oge.aracAdi = label;
-
-            int widthDp = ArayuzYardimcisi.pxToDp(activity, info.minWidth);
-            int heightDp = ArayuzYardimcisi.pxToDp(activity, info.minHeight);
-            int cellsW = Math.max(1, (widthDp + 30) / 70);
-            int cellsH = Math.max(1, (heightDp + 30) / 70);
-            oge.boyutMetni = cellsW + "x" + cellsH;
-
-            liste.add(oge);
         }
 
-        final List<WidgetGrubu> tumGruplar = gruplaVeSirala(liste);
+        for (HizliAraclarYoneticisi.AracTanimi tanim : HizliAraclarYoneticisi.getTumAraclar()) {
+            if (tanim == null) continue;
+            EkranAraciOgesi dahili = new EkranAraciOgesi();
+            dahili.dahiliArac = tanim;
+            dahili.paketAdi = tamEkranPaket;
+            dahili.uygulamaAdi = tamEkranAdi;
+            dahili.aracAdi = tanim.baslik;
+            dahili.aciklama = tanim.aciklama;
+            dahili.boyutMetni = tanim.varsayilanSpanX + "x" + tanim.varsayilanSpanY;
+            dahili.simge = HizliAraclarYoneticisi.cizAracSimgesi(activity, tanim.id);
+            liste.add(dahili);
+        }
+
+        if (providers != null && host != null) {
+            for (AppWidgetProviderInfo info : providers) {
+                if (info == null || info.provider == null) continue;
+                EkranAraciOgesi oge = new EkranAraciOgesi();
+                oge.info = info;
+
+                String pkg = info.provider.getPackageName();
+                String appName = pkg;
+                Drawable appIcon = null;
+                if (tamEkranPaket.equals(pkg)) {
+                    appName = tamEkranAdi;
+                    appIcon = tamEkranSimge;
+                } else {
+                    try {
+                        ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                        appName = pm.getApplicationLabel(ai).toString();
+                        appIcon = pm.getApplicationIcon(ai);
+                    } catch (Throwable t) {
+                        LauncherLog.d("WidgetYoneticisi", "Uygulama simgesi alinamadi: " + t.getMessage());
+                    }
+                    if (appIcon == null) {
+                        try {
+                            appIcon = pm.getDefaultActivityIcon();
+                        } catch (Throwable t) {
+                            LauncherLog.d("WidgetYoneticisi", "Varsayilan simge alinamadi: " + t.getMessage());
+                        }
+                    }
+                }
+
+                oge.paketAdi = pkg;
+                oge.uygulamaAdi = appName;
+                oge.simge = appIcon;
+
+                String label = null;
+                if (Build.VERSION.SDK_INT >= 21) {
+                    try {
+                        label = info.loadLabel(pm);
+                    } catch (Throwable t) {
+                        LauncherLog.d("WidgetYoneticisi", "Widget etiketi yuklenemedi: " + t.getMessage());
+                    }
+                }
+                if (label == null || label.trim().isEmpty()) {
+                    label = info.label;
+                }
+                if (label == null || label.trim().isEmpty()) {
+                    label = appName;
+                }
+                oge.aracAdi = label;
+
+                int widthDp = ArayuzYardimcisi.pxToDp(activity, info.minWidth);
+                int heightDp = ArayuzYardimcisi.pxToDp(activity, info.minHeight);
+                int cellsW = Math.max(1, (widthDp + 30) / 70);
+                int cellsH = Math.max(1, (heightDp + 30) / 70);
+                oge.boyutMetni = cellsW + "x" + cellsH;
+
+                liste.add(oge);
+            }
+        }
+
+        if (liste.isEmpty()) {
+            ArayuzYardimcisi.toast(activity, "Cihazınızda kullanılabilir ekran aracı bulunamadı.");
+            return;
+        }
+
+        final List<WidgetGrubu> tumGruplar = gruplaVeSirala(liste, tamEkranPaket);
+        if (!tumGruplar.isEmpty() && tumGruplar.get(0).dahiliGrup && tamEkranSimge != null) {
+            tumGruplar.get(0).simge = tamEkranSimge;
+        }
         final List<WidgetGrubu> gorunenGruplar = new ArrayList<WidgetGrubu>(tumGruplar);
         final List<EkranAraciOgesi> gorunenWidgetlar = new ArrayList<EkranAraciOgesi>();
         final WidgetGrubu[] seciliGrup = new WidgetGrubu[1];
@@ -464,14 +522,21 @@ public class WidgetYoneticisi {
                     simgeView.setImageDrawable(grup.simge);
                     baslikView.setText(grup.uygulamaAdi);
                     altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
-                    altBaslikView.setText(grup.widgetlar.size() + " ekran aracı");
+                    altBaslikView.setText(grup.dahiliGrup
+                            ? (grup.widgetlar.size() + " ekran aracı • Dahili")
+                            : (grup.widgetlar.size() + " ekran aracı"));
                     okView.setVisibility(View.VISIBLE);
                 } else {
                     EkranAraciOgesi item = gorunenWidgetlar.get(position);
                     simgeView.setImageDrawable(item.simge);
                     baslikView.setText(item.aracAdi);
-                    altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
-                    altBaslikView.setText("Boyut: " + item.boyutMetni);
+                    if (item.dahiliArac != null && item.aciklama != null && item.aciklama.length() > 0) {
+                        altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                        altBaslikView.setText(item.boyutMetni + " • " + item.aciklama);
+                    } else {
+                        altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
+                        altBaslikView.setText("Boyut: " + item.boyutMetni);
+                    }
                     okView.setVisibility(View.GONE);
                 }
                 return layout;
@@ -554,7 +619,16 @@ public class WidgetYoneticisi {
                 } else {
                     EkranAraciOgesi secilen = gorunenWidgetlar.get(position);
                     diyalog.dismiss();
-                    ekranAraciSecildi(activity, secilen.info, sayfa, dinleyici);
+                    if (secilen.dahiliArac != null) {
+                        HizliAraclarYoneticisi.araciMasaustuneEkle(activity, sayfa, secilen.dahiliArac, new Runnable() {
+                            @Override
+                            public void run() {
+                                if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+                            }
+                        });
+                    } else {
+                        ekranAraciSecildi(activity, secilen.info, sayfa, dinleyici);
+                    }
                 }
             }
         });

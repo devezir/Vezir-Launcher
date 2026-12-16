@@ -16,8 +16,7 @@ public final class MasaustuMenuYardimcisi {
 
         CharSequence[] secenekler = new CharSequence[]{
             activity.getString(R.string.duvar_kagidi_sec),
-            "🧩 Ekran Aracı Ekle (Sistem/Uygulama)",
-            "⚡ Tam Ekran Araçları (Widget & Kontroller)",
+            "🧩 Ekran Aracı Ekle",
             "🔗 Sistem Kısayolu Ekle",
             "📐 Canlı Düzen Stüdyosu",
             "📐 Güvenli Alan / Kenar Kırpma",
@@ -29,7 +28,7 @@ public final class MasaustuMenuYardimcisi {
         AyarDiyalogYardimcisi.listeSecimDiyalogu(activity, activity.getString(R.string.uygulama_adi), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
             @Override
             public void onSecildi(int which) {
-                if (which >= 1 && which <= 5 && ArayuzYardimcisi.kilitliMiVeUyar(activity)) {
+                if (which >= 1 && which <= 4 && ArayuzYardimcisi.kilitliMiVeUyar(activity)) {
                     return;
                 }
                 switch (which) {
@@ -47,23 +46,15 @@ public final class MasaustuMenuYardimcisi {
                         }
                         break;
                     case 2:
-                        HizliAraclarYoneticisi.aracSecimDiyaloguGoster(activity, activity.getAktifSayfa(), new Runnable() {
-                            @Override
-                            public void run() {
-                                activity.masaustuSayfalariniTazele();
-                            }
-                        });
-                        break;
-                    case 3:
                         KisayolYoneticisi.kisayolEkleIstegiBaslat(activity);
                         break;
-                    case 4:
+                    case 3:
                         IzgaraKalibratoru.goster(activity, IzgaraKalibratoru.MOD_MASAUSTU);
                         break;
-                    case 5:
+                    case 4:
                         GuvenliAlanKalibratoru.goster(activity);
                         break;
-                    case 6:
+                    case 5:
                         KullanimRaporuDiyalogu.goster(activity, activity.getTumUygulamalarListesi(), new Runnable() {
                             @Override
                             public void run() {
@@ -71,10 +62,10 @@ public final class MasaustuMenuYardimcisi {
                             }
                         });
                         break;
-                    case 7:
+                    case 6:
                         EkranKilitleyici.kilitle(activity);
                         break;
-                    case 8:
+                    case 7:
                         activity.startActivity(new Intent(activity, AyarlarActivity.class));
                         break;
                 }
