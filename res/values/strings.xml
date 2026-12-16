@@ -135,4 +135,40 @@
     <string name="kisayol_ekle_soru">%1$s kısayolu masaüstüne eklensin mi?</string>
     <string name="ekle">Ekle</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ Uygulama Kısayolları</string>
+
+    <!-- Mobil Ağ Modu Widget'ı (2G/3G/4G/5G & Çift SIM) -->
+    <string name="ag_widget_kompakt_etiket">Mobil Ağ Modu (1×1)</string>
+    <string name="ag_widget_serit_etiket">Mobil Ağ Şeridi (4×1)</string>
+    <string name="ag_widget_otomatik_sim">Otomatik SIM</string>
+    <string name="ag_widget_ayar_baslik">Mobil Ağ Widget Ayarları</string>
+    <string name="ag_widget_ayar_alt_baslik">Geçiş yapılacak ağ nesillerini ve hedef SIM hattını seçin.</string>
+    <string name="ag_widget_hazir_secimler">Hızlı Önayarlar</string>
+    <string name="ag_widget_hazir_tumu">Tümü (2G–5G)</string>
+    <string name="ag_widget_serbest_modlar">Geçiş Yapılacak Modlar (En az 2)</string>
+    <string name="ag_widget_en_az_iki_mod">En az 2 ağ modu seçmelisiniz.</string>
+    <string name="ag_widget_sim_baslik">Hedef SIM Hattı (Çift SIM)</string>
+    <string name="ag_widget_sim_otomatik_secenek">Varsayılan Mobil Veri SIM\'i (Otomatik)</string>
+    <string name="ag_widget_sim_algila_btn">SIM Hatlarını Algıla (İsteğe Bağlı İzin)</string>
+    <string name="ag_widget_sim_izin_aciklama">SIM 1 / SIM 2 operatör adlarını ve ayrı hat seçimini gösterebilmek için yalnızca cihaz içinde telefon durumu izni kullanılır; hiçbir veri paylaşılmaz.</string>
+    <string name="ag_widget_sim_izin_reddedildi">İzin verilmedi; widget Varsayılan Veri SIM\'i ile çalışmaya devam eder.</string>
+    <string name="ag_widget_sim_bulunamadi">Aktif SIM hattı bulunamadı; Varsayılan Veri SIM\'i kullanılacak.</string>
+    <string name="ag_widget_acilis_baslik">Dokununca Açılacak Sistem Ekranı</string>
+    <string name="ag_widget_acilis_standart">Standart Mobil Ağ Ayarları</string>
+    <string name="ag_widget_acilis_radyo">Hızlı Telefon Bilgisi (RadioInfo / Desteklenmezse Ayarlar)</string>
+    <string name="ag_widget_ipucu_anahtar">Açılırken hedef mod ipucu göster</string>
+    <string name="ag_widget_kaydet">Kaydet</string>
+    <string name="ag_widget_kaydedildi">Mobil ağ widget ayarları kaydedildi.</string>
+    <string name="ag_widget_mevcut_widgetlar">Ana Ekrandaki Ağ Widget\'ları</string>
+    <string name="ag_widget_duzenlenen_etiket">Düzenlenen: %1$s</string>
+    <string name="ag_widget_varsayilan_profil">Yeni Widget Varsayılanı</string>
+    <string name="ag_widget_kompakt_kisa">Kompakt #%1$d</string>
+    <string name="ag_widget_serit_kisa">Şerit #%1$d</string>
+    <string name="ag_widget_ayar_acilamadi">Mobil ağ ayarları ekranı açılamadı.</string>
+    <string name="ag_widget_ipucu_bicim">%1$sHedef: %2$s (%3$s)</string>
+    <string name="ag_widget_hedef_2g_aciklama">Yalnızca 2G / GSM</string>
+    <string name="ag_widget_hedef_3g_aciklama">3G / WCDMA</string>
+    <string name="ag_widget_hedef_4g_aciklama">4G / LTE</string>
+    <string name="ag_widget_hedef_5g_aciklama">5G / LTE / Otomatik</string>
+    <string name="ayar_ag_widget_yonet">📶 Mobil Ağ Modu Widget Ayarları (2G/3G/4G/5G)</string>
+    <string name="ag_widget_ayar_aciklama_buton">Widget ayarları</string>
 </resources>

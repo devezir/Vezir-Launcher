@@ -120,4 +120,40 @@
     <string name="kisayol_ekle_soru">Add %1$s shortcut to your desktop?</string>
     <string name="ekle">Add</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ App Shortcuts</string>
+
+    <!-- Mobile Network Mode Widget (2G/3G/4G/5G & Dual SIM) -->
+    <string name="ag_widget_kompakt_etiket">Mobile Network Mode (1×1)</string>
+    <string name="ag_widget_serit_etiket">Mobile Network Bar (4×1)</string>
+    <string name="ag_widget_otomatik_sim">Auto SIM</string>
+    <string name="ag_widget_ayar_baslik">Mobile Network Widget Settings</string>
+    <string name="ag_widget_ayar_alt_baslik">Choose network generations to switch and target SIM line.</string>
+    <string name="ag_widget_hazir_secimler">Quick Presets</string>
+    <string name="ag_widget_hazir_tumu">All (2G–5G)</string>
+    <string name="ag_widget_serbest_modlar">Modes to Switch (At least 2)</string>
+    <string name="ag_widget_en_az_iki_mod">Please select at least 2 network modes.</string>
+    <string name="ag_widget_sim_baslik">Target SIM Card (Dual SIM)</string>
+    <string name="ag_widget_sim_otomatik_secenek">Default Mobile Data SIM (Automatic)</string>
+    <string name="ag_widget_sim_algila_btn">Detect SIM Cards (Optional Permission)</string>
+    <string name="ag_widget_sim_izin_aciklama">Phone state permission is used solely on-device to show SIM 1 / SIM 2 carrier names and per-SIM selection; no data is shared.</string>
+    <string name="ag_widget_sim_izin_reddedildi">Permission denied; widget continues working with Default Data SIM.</string>
+    <string name="ag_widget_sim_bulunamadi">No active SIM found; Default Data SIM will be used.</string>
+    <string name="ag_widget_acilis_baslik">System Screen on Tap</string>
+    <string name="ag_widget_acilis_standart">Standard Mobile Network Settings</string>
+    <string name="ag_widget_acilis_radyo">Quick Phone Info (RadioInfo / Fallback to Settings)</string>
+    <string name="ag_widget_ipucu_anahtar">Show target mode hint on tap</string>
+    <string name="ag_widget_kaydet">Save</string>
+    <string name="ag_widget_kaydedildi">Mobile network widget settings saved.</string>
+    <string name="ag_widget_mevcut_widgetlar">Active Network Widgets</string>
+    <string name="ag_widget_duzenlenen_etiket">Editing: %1$s</string>
+    <string name="ag_widget_varsayilan_profil">New Widget Defaults</string>
+    <string name="ag_widget_kompakt_kisa">Compact #%1$d</string>
+    <string name="ag_widget_serit_kisa">Bar #%1$d</string>
+    <string name="ag_widget_ayar_acilamadi">Could not open mobile network settings.</string>
+    <string name="ag_widget_ipucu_bicim">%1$sTarget: %2$s (%3$s)</string>
+    <string name="ag_widget_hedef_2g_aciklama">2G Only / GSM</string>
+    <string name="ag_widget_hedef_3g_aciklama">3G / WCDMA preferred</string>
+    <string name="ag_widget_hedef_4g_aciklama">4G / LTE preferred</string>
+    <string name="ag_widget_hedef_5g_aciklama">5G / LTE / Auto</string>
+    <string name="ayar_ag_widget_yonet">📶 Mobile Network Mode Widget Settings (2G/3G/4G/5G)</string>
+    <string name="ag_widget_ayar_aciklama_buton">Widget settings</string>
 </resources>

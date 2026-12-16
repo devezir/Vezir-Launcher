@@ -1,6 +1,6 @@
 # Tam Ekran: Eksiksiz Ana Arayüz — Gizlilik Politikası / Privacy Policy
 
-**Son Güncelleme:** 2026-12-06  
+**Son Güncelleme:** 2026-12-16  
 **Geliştirici:** devezir (`https://github.com/devezir/tam-ekran`)
 
 ---
@@ -15,6 +15,7 @@
    - **Erişilebilirlik Servisi (`AccessibilityService`):** Yalnızca isteğe bağlı "çift dokunmayla ekranı kilitleme" ve sistem eylemleri için kullanılır; ekran içeriğiniz okunmaz veya kaydedilmez.
    - **Bildirim Erişimi (`NotificationListenerService`):** Yalnızca isteğe bağlı olarak uygulama simgelerinde okunmamış bildirim rozeti (nokta/sayı) göstermek için kullanılır; bildirim metinleri okunmaz ve saklanmaz.
    - **Kullanım İstatistikleri (`PACKAGE_USAGE_STATS`):** Yalnızca isteğe bağlı olarak cihaz içi Kullanım Raporu ekranında gösterilir; dışarıya aktarılmaz.
+   - **Telefon Durumu (`READ_PHONE_STATE`):** Yalnızca isteğe bağlı olarak Mobil Ağ Modu widget'ında Çift SIM (SIM 1 / SIM 2) operatör adını göstermek ve aktif ağ neslini (2G/3G/4G/5G) yerel olarak okumak için kullanılır; telefon numarası, arama kaydı veya cihaz kimliği toplanmaz ve dışarı aktarılmaz.
 
 ---
 
@@ -28,3 +29,4 @@
    - **`AccessibilityService`:** Optional, used solely for double-tap screen lock and system actions; screen content is never read or recorded.
    - **`NotificationListenerService`:** Optional, used solely to display unread notification badges on app icons; notification contents are never read or stored.
    - **`PACKAGE_USAGE_STATS`:** Optional, used solely to display local device usage statistics inside the Usage Report dialog.
+   - **`READ_PHONE_STATE`:** Optional, used solely on-device by the Mobile Network Mode widget to detect Dual SIM (SIM 1 / SIM 2) carrier labels and current mobile network generation (2G/3G/4G/5G); no phone number, call log, or identifier is collected or transmitted.
