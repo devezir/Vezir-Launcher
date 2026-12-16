@@ -1,14 +1,20 @@
 {
-  "versionCode": 17,
-  "versionName": "1.0.16",
+  "versionCode": 18,
+  "versionName": "1.0.17",
   "appName": "Tam Ekran: Eksiksiz Ana Arayüz",
   "packageName": "com.tamekran.launcher",
-  "apkName": "TamEkran_v1.0.16_vc17.apk",
-  "releaseDate": "2026-12-06",
+  "apkName": "TamEkran_v1.0.17_vc18.apk",
+  "releaseDate": "2026-12-16",
   "githubRepo": "devezir/tam-ekran",
   "downloadUrl": "https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk",
-  "changelog": "Dil kapsami TR+EN'e sabitlendi; Play Store targetSdk 36 ve build/test kapilari saglamlastirildi.",
+  "changelog": "Tek simge kuculmesi duzeltmesi (Drawable sinir korumasi + cift normalizasyon engeli), bellek baskisi yonetimi (onTrimMemory/onLowMemory) ve uzun basma menusunde API 25+ uygulama kisayollari (324 test)",
   "history": [
+    {
+      "versionCode": 18,
+      "versionName": "1.0.17",
+      "date": "2026-12-16",
+      "changes": "Tek simge kuculmesi duzeltmesi (Drawable sinir korumasi + cift normalizasyon engeli), bellek baskisi yonetimi (onTrimMemory/onLowMemory) ve uzun basma menusunde API 25+ uygulama kisayollari (324 test)"
+    },
     {
       "versionCode": 17,
       "versionName": "1.0.16",
@@ -112,5 +118,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "23118be9ba1817af5d65ac8f8a7e575c9286e42b42b3c0d649890bced1fdb7a7"
+  "apkSha256": "3a9c50975268a0181b0904413bcf8df52d4f10b0c332ea4fa13d3fd248fb44a1"
 }
