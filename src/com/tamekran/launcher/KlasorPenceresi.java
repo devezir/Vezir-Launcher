@@ -28,6 +28,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,8 +41,8 @@ public class KlasorPenceresi {
 
     public static final int SAYFA_BASINA_OGE = 12; // 4 sütun x 3 satır ızgara standardı
 
-    private static ViewGroup aktifBackdrop = null;
-    private static Runnable aktifOnKapatildi = null;
+    private static WeakReference<ViewGroup> aktifBackdropRef = null;
+    private static WeakReference<Runnable> aktifOnKapatildiRef = null;
     private static Handler klasorHandler = null;
     private static Runnable bekleyenCikisKapatma = null;
 
@@ -53,21 +54,23 @@ public class KlasorPenceresi {
     }
 
     public static boolean acikMi() {
-        return aktifBackdrop != null && aktifBackdrop.getParent() != null;
+        ViewGroup backdrop = aktifBackdropRef != null ? aktifBackdropRef.get() : null;
+        return backdrop != null && backdrop.getParent() != null;
     }
 
     public static void kapat() {
         cikisZamanlayicisiniIptalEt();
-        if (aktifBackdrop != null) {
-            ViewGroup parent = (ViewGroup) aktifBackdrop.getParent();
+        ViewGroup backdrop = aktifBackdropRef != null ? aktifBackdropRef.get() : null;
+        aktifBackdropRef = null;
+        if (backdrop != null) {
+            ViewGroup parent = (ViewGroup) backdrop.getParent();
             if (parent != null) {
-                parent.removeView(aktifBackdrop);
+                parent.removeView(backdrop);
             }
-            aktifBackdrop = null;
         }
-        if (aktifOnKapatildi != null) {
-            Runnable cb = aktifOnKapatildi;
-            aktifOnKapatildi = null;
+        Runnable cb = aktifOnKapatildiRef != null ? aktifOnKapatildiRef.get() : null;
+        aktifOnKapatildiRef = null;
+        if (cb != null) {
             cb.run();
         }
     }
@@ -549,8 +552,13 @@ public class KlasorPenceresi {
             }
         });
 
-        aktifBackdrop = backdrop;
-        aktifOnKapatildi = onKapatildi;
+        aktifBackdropRef = new WeakReference<ViewGroup>(backdrop);
+        if (onKapatildi != null) {
+            backdrop.setTag(onKapatildi);
+            aktifOnKapatildiRef = new WeakReference<Runnable>(onKapatildi);
+        } else {
+            aktifOnKapatildiRef = null;
+        }
         kokDuzeni.addView(backdrop, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         backdrop.bringToFront();
     }

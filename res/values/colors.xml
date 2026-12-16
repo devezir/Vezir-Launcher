@@ -9,4 +9,14 @@
     <color name="renk_yazi_ikincil">#B0BEC5</color>
     <color name="renk_arama_arkaplan">#28FFFFFF</color>
     <color name="renk_ayirici">#1FFFFFFF</color>
+    <color name="renk_uyari_turuncu">#FFB74D</color>
+    <color name="renk_tehlike_kirmizi">#FF5252</color>
+    <color name="renk_tehlike_acik">#FF8A80</color>
+    <color name="renk_tehlike_silik">#E57373</color>
+    <color name="renk_bilgi_mavi">#80D8FF</color>
+    <color name="renk_basari_yesil">#69F0AE</color>
+    <color name="renk_panel_yuzen">#F01C1F26</color>
+    <color name="renk_panel_ikincil">#1E1E1E</color>
+    <color name="renk_kenar_ince">#33FFFFFF</color>
+    <color name="renk_ayirici_ince">#26FFFFFF</color>
 </resources>

@@ -231,9 +231,7 @@ public final class WidgetSeciciDiyalogu {
             public void afterTextChanged(Editable s) {}
         });
 
-        final AlertDialog diyalog = new AlertDialog.Builder(activity)
-                .setView(kok)
-                .create();
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, kok);
 
         btnGeri.setOnClickListener(new View.OnClickListener() {
             @Override

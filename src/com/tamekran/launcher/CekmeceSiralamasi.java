@@ -49,7 +49,7 @@ public class CekmeceSiralamasi {
         if (context == null || liste == null || liste.size() <= 1) return;
 
         int tur = getSiralamaTuru(context);
-        final Collator trCollator = Collator.getInstance(new Locale("tr", "TR"));
+        final Collator trCollator = Collator.getInstance(MetinYardimcisi.TR_LOCALE);
 
         if (tur == SIRALAMA_A_TO_Z) {
             Collections.sort(liste, new Comparator<UygulamaBilgisi>() {

@@ -181,12 +181,51 @@ def run_static_guards():
             rel = os.path.relpath(java_path, base_dir)
             hatalar.append(f"[Koyu Diyalog Ihlali] {rel}:{lineno} -> AyarDiyalogYardimcisi kullanin")
 
+    # 8. UyumYardimcisi Guard: Eski getResources().getColor/getDrawable yasagi
+    eski_res_pattern = re.compile(r'\bgetResources\(\)\.(?:getColor|getDrawable)\s*\(')
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        if os.path.basename(java_path) == "UyumYardimcisi.java":
+            continue
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        for m in eski_res_pattern.finditer(icerik):
+            lineno = icerik[:m.start()].count("\n") + 1
+            rel = os.path.relpath(java_path, base_dir)
+            hatalar.append(f"[Eski Kaynak Erisimi] {rel}:{lineno} -> UyumYardimcisi.renkAl/drawableAl kullanin")
+
+    # 9. Thread Havuzu Guard: ArkaPlanHavuzu disinda ham Thread olusturma yasagi
+    thread_pattern = re.compile(r'\bnew\s+Thread\s*\(')
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        if os.path.basename(java_path) == "ArkaPlanHavuzu.java":
+            continue
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        for m in thread_pattern.finditer(icerik):
+            lineno = icerik[:m.start()].count("\n") + 1
+            rel = os.path.relpath(java_path, base_dir)
+            hatalar.append(f"[Ham Thread Yasagi] {rel}:{lineno} -> ArkaPlanHavuzu.calistir kullanin")
+
+    # 10. V2 Tek Yazici Guard: Canli UI/alici siniflarinda dogrudan V1 masaustu yazicisi yasagi
+    v1_writer_pattern = re.compile(
+        r'\bMasaustuYoneticisi\.(?:sayfayaOgeEkle|sayfayaUygulamaEkle|masaustundenKaldir|sayfalariKaydet|bostaHucreyeVeyaYeniSayfayaEkle|sayfadaOgeDegistir)\s*\('
+    )
+    v1_muaf = {"MasaustuYoneticisi.java", "KlasorYoneticisi.java", "MasaustuModelGocYoneticisi.java"}
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        if os.path.basename(java_path) in v1_muaf:
+            continue
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        for m in v1_writer_pattern.finditer(icerik):
+            lineno = icerik[:m.start()].count("\n") + 1
+            rel = os.path.relpath(java_path, base_dir)
+            hatalar.append(f"[V1 Yazici Ihlali] {rel}:{lineno} -> MasaustuModelDeposu V2 Tek Yazici kullanin")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil + Play Store Guvenlik + OgeTuru + Koyu Diyalog).")
+    print("[*] 10/10 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici).")
 
 
 run_static_guards()

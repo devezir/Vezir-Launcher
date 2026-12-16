@@ -152,9 +152,7 @@ public class UygulamaDetayDiyalogu {
         btnKapat.setLayoutParams(lpKapat);
         layout.addView(btnKapat);
 
-        final AlertDialog diyalog = new AlertDialog.Builder(activity)
-            .setView(layout)
-            .create();
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, layout);
 
         btnKapat.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -222,7 +222,7 @@ public class KategoriYoneticisi {
 
         // 3. Akıllı Heuristic Kural Tespiti (Android 2.2 - Android 17 evrensel)
         String p = app.paketAdi.toLowerCase(Locale.US);
-        String e = app.etiket != null ? app.etiket.toLowerCase(new Locale("tr", "TR")) : "";
+        String e = MetinYardimcisi.kucult(app.etiket);
 
         if (p.contains("whatsapp") || p.contains("telegram") || p.contains("instagram") ||
             p.contains("twitter") || p.contains("facebook") || p.contains("discord") ||

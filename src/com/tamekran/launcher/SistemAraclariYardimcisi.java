@@ -125,7 +125,7 @@ public final class SistemAraclariYardimcisi {
             }
         }
 
-        ArayuzYardimcisi.toast(context, "Takvim veya Saat uygulaması bulunamadı.");
+        ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_takvim_saat_yok));
     }
 
     private static void paketKilitliMiKontrolEtVeCalistir(Context context, String[] adayPaketler, Runnable gorev) {
@@ -167,7 +167,7 @@ public final class SistemAraclariYardimcisi {
             if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, "Hesap makinesi bulunamadı.");
+            ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_hesap_makinesi_yok));
         }
     }
 
@@ -188,7 +188,7 @@ public final class SistemAraclariYardimcisi {
                 if (!(context instanceof Activity)) ses.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(ses);
             } catch (Throwable t2) {
-                ArayuzYardimcisi.toast(context, "Sesli arama motoru bulunamadı.");
+                ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_sesli_arama_yok));
             }
         }
     }
@@ -205,7 +205,7 @@ public final class SistemAraclariYardimcisi {
             if (!(context instanceof Activity)) niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(niyet);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, "Uygulama bilgisi açılamadı: " + t.getMessage());
+            ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_uygulama_bilgisi_hata, t.getMessage()));
         }
     }
 
@@ -234,7 +234,7 @@ public final class SistemAraclariYardimcisi {
             boolean sistemUygulamasi = (ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0;
             boolean guncellenmisSistem = (ai.flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
             if (sistemUygulamasi && !guncellenmisSistem) {
-                ArayuzYardimcisi.toast(context, "Sistem uygulaması kaldırılamaz; uygulama ayarları açılıyor.");
+                ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_uygulamasi_silinemez));
                 uygulamaBilgisiAc(context, safPaket);
                 return;
             }
@@ -259,7 +259,7 @@ public final class SistemAraclariYardimcisi {
             }
         }
 
-        ArayuzYardimcisi.toast(context, "Kaldırma penceresi açılamadı; uygulama bilgileri açılıyor.");
+        ArayuzYardimcisi.toast(context, context.getString(R.string.sistem_kaldirma_acilamadi));
         uygulamaBilgisiAc(context, safPaket);
     }
 
@@ -273,7 +273,7 @@ public final class SistemAraclariYardimcisi {
             Intent niyet = new Intent(Intent.ACTION_SET_WALLPAPER);
             activity.startActivity(Intent.createChooser(niyet, activity.getString(R.string.duvar_kagidi_sec)));
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(activity, "Duvar kağıdı seçici bulunamadı.");
+            ArayuzYardimcisi.toast(activity, contextGetStringFallback(activity, R.string.sistem_duvar_kagidi_yok));
         }
     }
 
@@ -317,7 +317,7 @@ public final class SistemAraclariYardimcisi {
                         activity.startActivityForResult(roleIntent, REQUEST_VARSAYILAN_BASLATICI);
                         return;
                     } else {
-                        ArayuzYardimcisi.toast(activity, "Tam Ekran zaten varsayılan ana ekran.");
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.sistem_zaten_varsayilan));
                         return;
                     }
                 }
@@ -335,7 +335,7 @@ public final class SistemAraclariYardimcisi {
                 Intent miuiIntent = new Intent("miui.intent.action.PREFERRED_APP_SETTINGS");
                 miuiIntent.addCategory(Intent.CATEGORY_DEFAULT);
                 activity.startActivity(miuiIntent);
-                ArayuzYardimcisi.toastUzun(activity, "Lütfen 'Başlatıcı' listesinden Tam Ekran'ı seçin.");
+                ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_miui_baslatici_sec));
                 return;
             } catch (Throwable t) {
                 LauncherLog.d("SistemAraclari", "MIUI Intent 1 basarisiz: " + t.getMessage());
@@ -345,7 +345,7 @@ public final class SistemAraclariYardimcisi {
                 Intent miuiIntent2 = new Intent();
                 miuiIntent2.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.appmanager.ApplicationsDetailsActivity"));
                 activity.startActivity(miuiIntent2);
-                ArayuzYardimcisi.toastUzun(activity, "Lütfen Güvenlik > Varsayılan Uygulamalar bölümünden Tam Ekran'ı seçin.");
+                ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_miui_varsayilan_sec));
                 return;
             } catch (Throwable t) {
                 LauncherLog.d("SistemAraclari", "MIUI Intent 2 basarisiz: " + t.getMessage());
@@ -375,7 +375,7 @@ public final class SistemAraclariYardimcisi {
             Intent homeChooser = new Intent(Intent.ACTION_MAIN);
             homeChooser.addCategory(Intent.CATEGORY_HOME);
             homeChooser.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            activity.startActivity(Intent.createChooser(homeChooser, "Varsayılan Başlatıcıyı Seçin"));
+            activity.startActivity(Intent.createChooser(homeChooser, activity.getString(R.string.sistem_varsayilan_baslatici_sec)));
             return;
         } catch (Throwable t) {
             LauncherLog.d("SistemAraclari", "createChooser basarisiz: " + t.getMessage());
@@ -386,7 +386,7 @@ public final class SistemAraclariYardimcisi {
             Intent detailsIntent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
             detailsIntent.setData(Uri.fromParts("package", activity.getPackageName(), null));
             activity.startActivity(detailsIntent);
-            ArayuzYardimcisi.toastUzun(activity, "Lütfen bu sayfadaki 'Varsayılan Olarak Aç' veya 'Ana Ekran' seçeneğinden Tam Ekran'ı belirleyin.");
+            ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_detaydan_varsayilan_sec));
             return;
         } catch (Throwable t) {
             LauncherLog.d("SistemAraclari", "APPLICATION_DETAILS_SETTINGS basarisiz: " + t.getMessage());
@@ -395,7 +395,7 @@ public final class SistemAraclariYardimcisi {
         // 7. Genel Sistem Ayarları Son Çare
         try {
             activity.startActivity(new Intent(Settings.ACTION_SETTINGS));
-            ArayuzYardimcisi.toastUzun(activity, "Lütfen Uygulamalar > Varsayılan Uygulamalar menüsünden Tam Ekran'ı seçin.");
+            ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_ayarlardan_varsayilan_sec));
         } catch (Throwable t) {
             LauncherLog.w("SistemAraclari", "Genel ayarlar dahi acilamadi", t);
         }
@@ -456,27 +456,16 @@ public final class SistemAraclariYardimcisi {
                 || marka.contains("huawei") || marka.contains("honor");
 
         StringBuilder mesaj = new StringBuilder();
-        mesaj.append(sinirsiz
-                ? "Durum: Pil Kısıtlaması Sınırsız (Korunuyor)\n\n"
-                : "Durum: Pil Kısıtlı (Arka planda Erişilebilirlik izni düşebilir!)\n\n");
+        mesaj.append(activity.getString(sinirsiz ? R.string.pil_durum_sinirsiz : R.string.pil_durum_kisitli));
 
         if (marka.contains("xiaomi") || marka.contains("redmi") || marka.contains("poco")) {
-            mesaj.append("Xiaomi / HyperOS / MIUI Adımları:\n")
-                 .append("1. Pil Tasarrufu -> 'Kısıtlama yok' seçin.\n")
-                 .append("2. 'Otomatik Başlatma' anahtarını açın.\n")
-                 .append("3. Son Uygulamalar'da Tam Ekran kartını aşağı çekip/basılı tutup kilitleyin.");
+            mesaj.append(activity.getString(R.string.pil_adim_xiaomi));
         } else if (marka.contains("samsung")) {
-            mesaj.append("Samsung OneUI Adımları:\n")
-                 .append("1. Pil Ayarları -> Tam Ekran -> 'Sınırsız' seçin.\n")
-                 .append("2. Pil -> Arka Plan Kullanım Sınırları -> 'Hiçbir zaman uyutulmayan uygulamalar'a ekleyin.");
+            mesaj.append(activity.getString(R.string.pil_adim_samsung));
         } else if (ozelUretici) {
-            mesaj.append("Üretici Pil Koruması Adımları:\n")
-                 .append("1. Uygulama Bilgisi -> Pil -> Arka plan etkinliğine izin verin / Kısıtlamayı kaldırın.\n")
-                 .append("2. Otomatik Başlatma (Autostart) iznini açın.");
+            mesaj.append(activity.getString(R.string.pil_adim_uretici));
         } else {
-            mesaj.append("Android Pil Koruması Adımları:\n")
-                 .append("1. Pil Optimizasyonu listesinden Tam Ekran'ı bulup 'Optimize etme / Sınırsız' yapın.\n")
-                 .append("2. Ardından Erişilebilirlik iznini tekrar kontrol edin.");
+            mesaj.append(activity.getString(R.string.pil_adim_standart));
         }
 
         Runnable pilAyariAc = new Runnable() {
@@ -486,7 +475,7 @@ public final class SistemAraclariYardimcisi {
                     try {
                         Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
                         activity.startActivity(intent);
-                        ArayuzYardimcisi.toastUzun(activity, "Listeden 'Tam Ekran'ı bulup Sınırsız / Optimize Etme seçin.");
+                        ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.pil_listeden_sec_ipucu));
                         return;
                     } catch (Throwable t) {
                         LauncherLog.d("SistemAraclari", "ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS basarisiz: " + t.getMessage());
@@ -546,6 +535,10 @@ public final class SistemAraclariYardimcisi {
             }
         }
         uygulamaBilgisiAc(activity, activity.getPackageName());
-        ArayuzYardimcisi.toastUzun(activity, "Açılan Uygulama Bilgisi sayfasından Pil & Otomatik Başlatma ayarını açın.");
+        ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.pil_otomatik_baslatma_ipucu));
+    }
+
+    private static String contextGetStringFallback(Activity activity, int resId) {
+        return activity.getString(resId);
     }
 }

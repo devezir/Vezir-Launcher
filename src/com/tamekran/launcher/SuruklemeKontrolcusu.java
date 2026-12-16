@@ -304,7 +304,7 @@ public class SuruklemeKontrolcusu {
                                     }
                                     if (!islendi && veri.kaynakTuru == SuruklemeVerisi.KAYNAK_CEKMECE) {
                                         int aktifSayfa = workspace.getAktifSayfa();
-                                        MasaustuYoneticisi.sayfayaUygulamaEkle(aktivite, aktifSayfa, veri.app.getBilesenKimligi());
+                                        MasaustuModelDeposu.masaustuneOgeEkle(aktivite, aktifSayfa, veri.app.getBilesenKimligi(), veri.spanX, veri.spanY);
                                         if (dinleyici != null) dinleyici.onMasaustuGuncelle();
                                     }
                                 }

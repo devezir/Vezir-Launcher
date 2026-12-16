@@ -18,7 +18,7 @@ public class UygulamaBilgisi implements Comparable<UygulamaBilgisi> {
     public Drawable simge;
     public Intent baslatmaNiyeti;
 
-    private static final Collator TURKCE_KARSILASTIRICI = Collator.getInstance(new Locale("tr", "TR"));
+    private static final Collator TURKCE_KARSILASTIRICI = Collator.getInstance(MetinYardimcisi.TR_LOCALE);
 
     public UygulamaBilgisi(String etiket, String paketAdi, String etkinlikAdi, Drawable simge) {
         this.etiket = etiket != null ? etiket : "";

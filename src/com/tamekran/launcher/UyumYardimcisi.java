@@ -31,13 +31,22 @@ public final class UyumYardimcisi {
             int kenarRengi,
             int kenarDp,
             int koseYaricapDp) {
+        return yuvarlakArkaplanOlustur(context, dolguRengi, kenarRengi, (float) kenarDp, koseYaricapDp);
+    }
+
+    public static GradientDrawable yuvarlakArkaplanOlustur(
+            Context context,
+            int dolguRengi,
+            int kenarRengi,
+            float kenarDp,
+            int koseYaricapDp) {
         GradientDrawable gd = new GradientDrawable();
         gd.setShape(GradientDrawable.RECTANGLE);
         if (context != null) {
             if (koseYaricapDp > 0) {
                 gd.setCornerRadius(ArayuzYardimcisi.dpToPx(context, koseYaricapDp));
             }
-            if (kenarDp > 0) {
+            if (kenarDp > 0f) {
                 gd.setStroke(ArayuzYardimcisi.dpToPx(context, kenarDp), kenarRengi);
             }
         }

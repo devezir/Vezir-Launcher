@@ -65,16 +65,16 @@ public class KullanimRaporuDiyalogu {
         LinearLayout anaLayout = new LinearLayout(activity);
         anaLayout.setOrientation(LinearLayout.VERTICAL);
         anaLayout.setPadding(pad, pad, pad, pad);
-        anaLayout.setBackgroundColor(0xFF1A1A1A);
+        anaLayout.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel));
 
         // Üst Başlık & İstatistik Kartı
         LinearLayout kartOzet = new LinearLayout(activity);
         kartOzet.setOrientation(LinearLayout.VERTICAL);
-        kartOzet.setBackgroundColor(0xFF262626);
+        kartOzet.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel_yuzen));
         kartOzet.setPadding(pad, pad, pad, pad);
 
         TextView yaziToplam = new TextView(activity);
-        yaziToplam.setText("📊 Toplam Başlatma: " + toplamAcilis + " kez");
+        yaziToplam.setText(activity.getString(R.string.rapor_toplam_baslatma, toplamAcilis));
         yaziToplam.setTextSize(16);
         yaziToplam.setTypeface(null, android.graphics.Typeface.BOLD);
         yaziToplam.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_vurgu));
@@ -82,16 +82,16 @@ public class KullanimRaporuDiyalogu {
 
         TextView yaziAciklama = new TextView(activity);
         String sureOzet = toplamSureMs > 0L
-                ? (" • Son 7 gün: " + KullanimSayaci.sureBicimlendir(toplamSureMs))
+                ? activity.getString(R.string.rapor_son_7_gun_ek, KullanimSayaci.sureBicimlendir(toplamSureMs))
                 : "";
-        yaziAciklama.setText(siraliListe.size() + " uygulama" + sureOzet + " • %0 batarya, çevrimdışı");
+        yaziAciklama.setText(activity.getString(R.string.rapor_ozet_alt, siraliListe.size(), sureOzet));
         yaziAciklama.setTextSize(12);
         yaziAciklama.setTextColor(Color.LTGRAY);
         kartOzet.addView(yaziAciklama);
 
         if (android.os.Build.VERSION.SDK_INT >= 21 && !KullanimSayaci.ekranSuresiIzniVarMi(activity)) {
             Button btnSureIzni = new Button(activity);
-            btnSureIzni.setText("⏱️ Ekran Süresi (Saat/Dk) İçin İzin Ver");
+            btnSureIzni.setText(R.string.rapor_ekran_suresi_izin_btn);
             btnSureIzni.setTextSize(11);
             btnSureIzni.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_vurgu));
             btnSureIzni.setBackgroundResource(R.drawable.kart_arkaplan);
@@ -103,9 +103,9 @@ public class KullanimRaporuDiyalogu {
                 public void onClick(View v) {
                     try {
                         activity.startActivity(new android.content.Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
-                        ArayuzYardimcisi.toastUzun(activity, "Lütfen listeden 'Tam Ekran' için Kullanım Erişimi iznini açın.");
+                        ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.rapor_izin_rehber));
                     } catch (Throwable t) {
-                        ArayuzYardimcisi.toast(activity, "Kullanım erişimi ayarları açılamadı.");
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.rapor_izin_acilamadi));
                     }
                 }
             });
@@ -125,7 +125,7 @@ public class KullanimRaporuDiyalogu {
 
         if (siraliListe.isEmpty()) {
             TextView bosYazi = new TextView(activity);
-            bosYazi.setText("Henüz kullanım verisi oluşmadı.\nUygulama açtıkça burada listelenecektir.");
+            bosYazi.setText(R.string.rapor_veri_yok);
             bosYazi.setGravity(Gravity.CENTER);
             bosYazi.setPadding(0, pad * 2, 0, pad * 2);
             bosYazi.setTextColor(Color.GRAY);
@@ -184,7 +184,7 @@ public class KullanimRaporuDiyalogu {
                 String sureMetin = (sureMs != null && sureMs > 0L)
                         ? (" • " + KullanimSayaci.sureBicimlendir(sureMs))
                         : "";
-                sayac.setText(sayi + " kez" + sureMetin + " (%" + yuzde + ")");
+                sayac.setText(activity.getString(R.string.rapor_oge_sayac, sayi, sureMetin, yuzde));
                 sayac.setTextSize(12);
                 sayac.setTextColor(Color.LTGRAY);
                 baslikSatiri.addView(sayac);
@@ -210,18 +210,16 @@ public class KullanimRaporuDiyalogu {
         // Alt Butonlar (Tasarım Felsefesi: AkisSatiriLayout + Sabit Yükseklik Yok)
         AkisSatiriLayout altBar = new AkisSatiriLayout(activity);
 
-        Button btnSifirla = ArayuzYardimcisi.dugmeOlustur(activity, "🗑️ Sıfırla", R.color.renk_yazi_ana, false);
-        btnSifirla.setTextColor(0xFFE57373);
+        Button btnSifirla = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.rapor_sifirla_btn), R.color.renk_yazi_ana, false);
+        btnSifirla.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_tehlike_silik));
         altBar.addView(btnSifirla);
 
-        Button btnKapat = ArayuzYardimcisi.dugmeOlustur(activity, "Kapat", R.color.renk_yazi_ana, false);
+        Button btnKapat = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.kapat), R.color.renk_yazi_ana, false);
         altBar.addView(btnKapat);
 
         anaLayout.addView(altBar);
 
-        final AlertDialog diyalog = new AlertDialog.Builder(activity)
-            .setView(anaLayout)
-            .create();
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, anaLayout);
 
         btnKapat.setOnClickListener(new View.OnClickListener() {
             @Override

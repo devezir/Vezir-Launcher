@@ -628,7 +628,7 @@ public class WidgetYoneticisi {
         aksiyonBar.addView(btnIptal);
         kok.addView(aksiyonBar);
 
-        final AlertDialog diyalog = new AlertDialog.Builder(activity).setView(kok).create();
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, kok);
 
         if (btnBoyut != null) {
             btnBoyut.setOnClickListener(new View.OnClickListener() {

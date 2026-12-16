@@ -80,8 +80,12 @@ public final class AyarDiyalogYardimcisi {
         return sv;
     }
 
+    public static AlertDialog koyuPencereOlustur(Context context, View kok) {
+        return new AlertDialog.Builder(context).setView(kok).create();
+    }
+
     private static AlertDialog koyuDiyalogGoster(Context context, View kok) {
-        AlertDialog diyalog = new AlertDialog.Builder(context).setView(kok).create();
+        AlertDialog diyalog = koyuPencereOlustur(context, kok);
         diyalog.show();
         return diyalog;
     }

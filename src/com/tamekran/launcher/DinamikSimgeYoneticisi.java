@@ -77,8 +77,8 @@ public class DinamikSimgeYoneticisi {
         boyaYaziBaslik.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         boyaYaziBaslik.setTextAlign(Paint.Align.CENTER);
 
-        SimpleDateFormat ayBicimi = new SimpleDateFormat("MMM", new Locale("tr", "TR"));
-        String ayAdi = ayBicimi.format(new Date()).toUpperCase(new Locale("tr", "TR"));
+        SimpleDateFormat ayBicimi = new SimpleDateFormat("MMM", MetinYardimcisi.TR_LOCALE);
+        String ayAdi = MetinYardimcisi.buyut(ayBicimi.format(new Date()));
         canvas.drawText(ayAdi, boyut / 2.0f, baslikYukseklik * 0.72f, boyaYaziBaslik);
 
         // Gün Numarası (Örn: 21)
