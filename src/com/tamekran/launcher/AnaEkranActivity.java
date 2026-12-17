@@ -235,6 +235,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         @Override public void setAktifDurum(int yeniDurum) { AnaEkranActivity.this.setAktifDurum(yeniDurum); }
         @Override public long getSonOgeUzunBasmaZamani() { return sonOgeUzunBasmaZamani; }
         @Override public void bosAlanMenusuGoster() { AnaEkranActivity.this.bosAlanMenusuGoster(); }
+        @Override public void cekmeceyiAc() { AnaEkranActivity.this.cekmeceyiAc(); }
         @Override public void cekmeceyiKapat() { AnaEkranActivity.this.cekmeceyiKapat(); }
     };
 
@@ -799,6 +800,9 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
                 w.getDecorView().setSystemUiVisibility(flags);
+            }
+            if (Build.VERSION.SDK_INT >= 27) {
+                DuvarKagidiKontrastYardimcisi.uygula(this, w);
             }
             if (Build.VERSION.SDK_INT >= 28) {
                 WindowManager.LayoutParams lp = w.getAttributes();
@@ -1476,6 +1480,51 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
             SimgeOnbellegi.tumunuTemizle();
             KlasorSimgeUretici.onbellegiTemizle();
             DinamikSimgeYoneticisi.onbellegiTemizle();
+        }
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, android.view.KeyEvent event) {
+        if (AnaEkranHareketVeTusYoneticisi.tusBasildiIsle(this, keyCode, hareketHost)) {
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @android.annotation.TargetApi(27)
+    private static final class DuvarKagidiKontrastYardimcisi {
+        @SuppressWarnings("deprecation")
+        static void uygula(Context context, android.view.Window w) {
+            if (context == null || w == null || Build.VERSION.SDK_INT < 27) return;
+            try {
+                android.app.WallpaperManager wm = android.app.WallpaperManager.getInstance(context);
+                android.app.WallpaperColors renkler = (wm != null)
+                        ? wm.getWallpaperColors(android.app.WallpaperManager.FLAG_SYSTEM)
+                        : null;
+                boolean koyuMetin = renkler != null
+                        && (renkler.getColorHints() & android.app.WallpaperColors.HINT_SUPPORTS_DARK_TEXT) != 0;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.view.WindowInsetsController ctrl = w.getInsetsController();
+                    if (ctrl != null) {
+                        ctrl.setSystemBarsAppearance(
+                                koyuMetin ? android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0,
+                                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                    }
+                } else {
+                    View decor = w.getDecorView();
+                    if (decor != null) {
+                        int vis = decor.getSystemUiVisibility();
+                        if (koyuMetin) {
+                            vis |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        } else {
+                            vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        }
+                        decor.setSystemUiVisibility(vis);
+                    }
+                }
+            } catch (Throwable t) {
+                LauncherLog.d("AnaEkranActivity", "WallpaperColors alinamadi: " + t.getMessage());
+            }
         }
     }
 

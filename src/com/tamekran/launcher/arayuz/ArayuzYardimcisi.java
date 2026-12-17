@@ -356,6 +356,28 @@ public final class ArayuzYardimcisi {
             return;
         }
 
+        if (app.isProfiliMi && app.kullaniciProfili != null && android.os.Build.VERSION.SDK_INT >= 21) {
+            final Runnable workBaslatmaGorevi = new Runnable() {
+                @Override
+                public void run() {
+                    if (IsProfiliYardimcisi.isProfiliUygulamasiniBaslat(activity, app)) {
+                        KullanimSayaci.uygulamayiBaslatti(activity, app.paketAdi);
+                        if (onBaslatildi != null) {
+                            onBaslatildi.run();
+                        }
+                    } else {
+                        toast(activity, activity.getString(R.string.baslatici_bulunamadi));
+                    }
+                }
+            };
+            if (UygulamaKilidiYoneticisi.kilitliMi(activity, app.paketAdi)) {
+                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, workBaslatmaGorevi);
+            } else {
+                workBaslatmaGorevi.run();
+            }
+            return;
+        }
+
         Intent niyet = app.baslatmaNiyeti;
         if (niyet == null && app.paketAdi != null) {
             try {

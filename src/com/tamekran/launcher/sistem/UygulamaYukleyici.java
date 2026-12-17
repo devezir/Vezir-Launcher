@@ -73,6 +73,10 @@ public final class UygulamaYukleyici {
             }
         }
 
+        if (Build.VERSION.SDK_INT >= 21) {
+            sonuc.addAll(IsProfiliYardimcisi.isProfiliUygulamalariniYukle(context, kendiPaketimiz, gizliListesi));
+        }
+
         CekmeceSiralamasi.sirala(context, sonuc);
         return sonuc;
     }

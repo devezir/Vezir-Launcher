@@ -174,6 +174,7 @@ public class DockArayuzKontrolcusu {
             }
             dockSimge.setClickable(true);
             dockSimge.setFocusable(true);
+            dockSimge.setBackgroundResource(R.drawable.odak_secici);
 
             final SuruklemeVerisi dockVerisi = new SuruklemeVerisi(app, SuruklemeVerisi.KAYNAK_DOCK, 0, dockPozisyon).withItemId(dockItemId);
             final Activity aktivite = (context instanceof Activity) ? (Activity) context : null;

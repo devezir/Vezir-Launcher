@@ -288,6 +288,28 @@ public final class GuvenlikVeAltyapiTestleri {
             MasaustuKaydi ksKayit = serpDurum.masaustundeBul(1, "kisayol:test_1");
             d.dogrula("MasaustuModelDeposu V2: masaustuneOgeEkleBellek hedef koordinata yerleştirir",
                     koordinatEklendi && ksKayit != null && ksKayit.cellX == 1 && ksKayit.cellY == 1);
+
+            // 11. Faz E Work Profile (#work) bileşen kimliği ve eşleme izolasyonu
+            UygulamaBilgisi kisiselMail = new UygulamaBilgisi("Posta", "com.corp.mail", "Main", null);
+            UygulamaBilgisi isMail = new UygulamaBilgisi("Posta (İş)", "com.corp.mail", "Main", null);
+            isMail.isProfiliMi = true;
+            d.dogrula("Work Profile: Bileşen kimliği #work sonekiyle ayrılır",
+                    "com.corp.mail/Main".equals(kisiselMail.getBilesenKimligi())
+                            && "com.corp.mail/Main#work".equals(isMail.getBilesenKimligi()));
+            d.dogrula("Work Profile: Kişisel ve iş kopyası aynı bileşen sayılmaz",
+                    !UygulamaBilgisi.bilesenEslesiyorMu("com.corp.mail/Main", "com.corp.mail/Main#work")
+                            && UygulamaBilgisi.bilesenEslesiyorMu("com.corp.mail/Main#work", "com.corp.mail/Main#work")
+                            && UygulamaBilgisi.bilesenEslesiyorMu("com.corp.mail/Main#work", "com.corp.mail"));
+
+            List<UygulamaBilgisi> karmaListe = Arrays.asList(kisiselMail, isMail);
+            UygulamaBilgisi cozulenKisisel = UygulamaBilgisi.bilesenBul(karmaListe, "com.corp.mail/Main");
+            UygulamaBilgisi cozulenIs = UygulamaBilgisi.bilesenBul(karmaListe, "com.corp.mail/Main#work");
+            UygulamaBilgisi cozulenYedekIs = UygulamaBilgisi.bilesenBul(karmaListe, "com.corp.mail/Other#work");
+            d.dogrula("Work Profile: bilesenBul ve BilesenCozumleyici doğru profili seçer",
+                    cozulenKisisel != null && !cozulenKisisel.isProfiliMi
+                            && cozulenIs != null && cozulenIs.isProfiliMi
+                            && cozulenYedekIs != null && cozulenYedekIs.isProfiliMi
+                            && BilesenCozumleyici.kimliktenCozumle(null, "com.corp.mail/Main#work", karmaListe, null) == null);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             silTempDizini(gecici);
