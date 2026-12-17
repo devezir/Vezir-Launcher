@@ -1,26 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.AlfabeIndeksYardimcisi;
-import com.tamekran.launcher.AramaMotoruYoneticisi;
-import com.tamekran.launcher.AyarBankasi;
-import com.tamekran.launcher.BasitMetinDinleyici;
-import com.tamekran.launcher.CekmeceSiralamasi;
-import com.tamekran.launcher.DilYoneticisi;
-import com.tamekran.launcher.DinamikSimgeYoneticisi;
-import com.tamekran.launcher.DockArkaPlanYoneticisi;
-import com.tamekran.launcher.DosyaSaglayici;
-import com.tamekran.launcher.HareketYoneticisi;
-import com.tamekran.launcher.KategoriYoneticisi;
-import com.tamekran.launcher.KlasorYoneticisi;
-import com.tamekran.launcher.KullanimSayaci;
-import com.tamekran.launcher.MasaustuModelDeposu;
-import com.tamekran.launcher.MetinYardimcisi;
-import com.tamekran.launcher.OzellikBayraklari;
-import com.tamekran.launcher.OzelEtiketYoneticisi;
-import com.tamekran.launcher.OzelSimgeYoneticisi;
-import com.tamekran.launcher.SallamaAlgilayici;
-import com.tamekran.launcher.UygulamaBilgisi;
-import com.tamekran.launcher.YaziStiliYoneticisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import java.io.File;
 import java.util.ArrayList;

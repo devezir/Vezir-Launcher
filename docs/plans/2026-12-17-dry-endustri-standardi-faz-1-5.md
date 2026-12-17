@@ -1,7 +1,7 @@
 # DRY ve Endüstri Standardı İyileştirmeleri (Faz 1–5)
 - **Tarih:** 2026-12-17
 - **Dal:** `feat/dry-endustri-standardi-faz-1-5`
-- **Durum:** Onaylandı
+- **Durum:** Tamamlandı
 
 ## 1. Amaç ve Kapsam
 Tam Ekran Başlatıcısı'nda kalan DRY tekrarlarını, XML/Java çoklu dil (i18n) sızıntılarını, sabit `32dp` yükseklik ve sabit `#hex` renk kalıntılarını, V1/V2 klasör yazıcı split-brain yapısını, statik yaşam döngüsü alanlarını, erişilebilirlik/RTL/test kapsamı eksiklerini gidermek ve sınıfları mantıksal alt paketlere ayırarak hafif CI test akışını etkinleştirmek.
@@ -19,5 +19,5 @@ Tam Ekran Başlatıcısı'nda kalan DRY tekrarlarını, XML/Java çoklu dil (i18
 - [x] Faz 2: Kalibratör XML DRY + `AyarDiyalogYardimcisi` DRY + `BasitMetinDinleyici` + `AyarBolumBaglayici` (`build.py` + `test.py`)
 - [x] Faz 3: V1/V2 split-brain kapanışı + statik `Handler`/`BitmapDrawable` güvenliği (`build.py` + `test.py`)
 - [x] Faz 4: TalkBack `setContentDescription` + RTL + `onSaveInstanceState` + `GuvenlikVeAltyapiTestleri` (`build.py` + `test.py`)
-- [ ] Faz 5: 5 alt paket katmanlaması + `.github/workflows/build.yml` hafif CI testi (`build.py` + `test.py`)
-- [ ] Final doğrulama ve `main` dalına `--no-ff` birleştirme
+- [x] Faz 5: 5 alt paket katmanlaması + `.github/workflows/build.yml` hafif CI testi (`build.py` + `test.py`)
+- [x] Final doğrulama ve `main` dalına `--no-ff` birleştirme

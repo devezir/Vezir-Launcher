@@ -1,10 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.AyarBankasi;
-import com.tamekran.launcher.JsonYardimcisi;
-import com.tamekran.launcher.MasaustuKaydi;
-import com.tamekran.launcher.MasaustuModelDeposu;
-import com.tamekran.launcher.PaketDegisimAlicisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -73,7 +74,7 @@ public final class JsonKalicilikTestleri {
         MasaustuModelDeposu.klasoreUygulamaEkleBellek(kaynak, kId, "com.bank.b");
         MasaustuModelDeposu.dockaOgeTasiBellek(
                 kaynak, null, "com.android.dialer",
-                com.tamekran.launcher.SuruklemeVerisi.KAYNAK_CEKMECE, 0, null, 0);
+                SuruklemeVerisi.KAYNAK_CEKMECE, 0, null, 0);
 
         String jsonMetin = MasaustuModelDeposu.durumdanJsonMetni(kaynak);
         MasaustuModelDeposu.ModelDurumu yuklenen = MasaustuModelDeposu.jsonMetnindenDurum(jsonMetin, 4, 6, 2, false);

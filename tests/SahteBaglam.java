@@ -1,7 +1,12 @@
 package tests;
 
 import android.content.SharedPreferences;
-import com.tamekran.launcher.AyarBankasi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import java.io.File;
 import java.util.HashMap;

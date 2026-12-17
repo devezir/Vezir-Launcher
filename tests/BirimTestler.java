@@ -1,25 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.AyarBankasi;
-import com.tamekran.launcher.ArayuzYardimcisi;
-import com.tamekran.launcher.AyarlarActivity;
-import com.tamekran.launcher.DosyaSaglayici;
-import com.tamekran.launcher.GeriAlYoneticisi;
-import com.tamekran.launcher.GuncellemeYoneticisi;
-import com.tamekran.launcher.KlasorYoneticisi;
-import com.tamekran.launcher.LauncherDurumu;
-import com.tamekran.launcher.MasaustuButunlukDenetleyici;
-import com.tamekran.launcher.MasaustuYoneticisi;
-import com.tamekran.launcher.SuruklemeVerisi;
-import com.tamekran.launcher.YedeklemeYoneticisi;
-import com.tamekran.launcher.DockYoneticisi;
-import com.tamekran.launcher.HizliAraclarYoneticisi;
-import com.tamekran.launcher.IzgaraKalibratoru;
-import com.tamekran.launcher.OzelEtiketYoneticisi;
-import com.tamekran.launcher.SimgeOnbellegi;
-import com.tamekran.launcher.KlasorPenceresi;
-import com.tamekran.launcher.PaketDegisimAlicisi;
-import com.tamekran.launcher.UygulamaBilgisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import android.content.Context;
 import java.util.ArrayList;
@@ -176,17 +162,17 @@ public class BirimTestler {
         dogrula("Widget Çakışması: Çakışan simge alt satıra (y >= 1) kaydırıldı", liste4.get(1).cellY >= 1);
 
         // Test 5: 5'li Şerit Widget Sürükleme Verisi Doğrulaması
-        com.tamekran.launcher.UygulamaBilgisi seritApp = new com.tamekran.launcher.UygulamaBilgisi("⚡ Güç Denetimi Şeridi", com.tamekran.launcher.HizliAraclarYoneticisi.ARAC_SERIT_GUC, (android.graphics.drawable.Drawable) null, (android.content.Intent) null);
-        com.tamekran.launcher.SuruklemeVerisi vSerit = new com.tamekran.launcher.SuruklemeVerisi(seritApp, com.tamekran.launcher.SuruklemeVerisi.KAYNAK_MASAUSTU, 0, 0, 4, 4, 1);
+        UygulamaBilgisi seritApp = new UygulamaBilgisi("⚡ Güç Denetimi Şeridi", HizliAraclarYoneticisi.ARAC_SERIT_GUC, (android.graphics.drawable.Drawable) null, (android.content.Intent) null);
+        SuruklemeVerisi vSerit = new SuruklemeVerisi(seritApp, SuruklemeVerisi.KAYNAK_MASAUSTU, 0, 0, 4, 4, 1);
         dogrula("Şerit Sürükleme Verisi: spanX == 4", vSerit.spanX == 4);
         dogrula("Şerit Sürükleme Verisi: spanY == 1", vSerit.spanY == 1);
         dogrula("Şerit Sürükleme Verisi: kaynakSayfa == 0", vSerit.kaynakSayfa == 0);
         dogrula("Şerit Sürükleme Verisi: kaynakCellY == 4", vSerit.kaynakCellY == 4);
 
         // Test 5b: Hızlı Arama & Ayarlar Şeridi Widget Kimliği ve Sürükleme Doğrulaması
-        dogrula("Arama Widget Tanımı: ARAC_SERIT_ARAMA tanımlı", "arac:serit_arama".equals(com.tamekran.launcher.HizliAraclarYoneticisi.ARAC_SERIT_ARAMA));
-        com.tamekran.launcher.UygulamaBilgisi aramaApp = new com.tamekran.launcher.UygulamaBilgisi("🔍 Hızlı Arama & Ayarlar", com.tamekran.launcher.HizliAraclarYoneticisi.ARAC_SERIT_ARAMA, (android.graphics.drawable.Drawable) null, (android.content.Intent) null);
-        com.tamekran.launcher.SuruklemeVerisi vArama = new com.tamekran.launcher.SuruklemeVerisi(aramaApp, com.tamekran.launcher.SuruklemeVerisi.KAYNAK_MASAUSTU, 0, 0, 0, 4, 1);
+        dogrula("Arama Widget Tanımı: ARAC_SERIT_ARAMA tanımlı", "arac:serit_arama".equals(HizliAraclarYoneticisi.ARAC_SERIT_ARAMA));
+        UygulamaBilgisi aramaApp = new UygulamaBilgisi("🔍 Hızlı Arama & Ayarlar", HizliAraclarYoneticisi.ARAC_SERIT_ARAMA, (android.graphics.drawable.Drawable) null, (android.content.Intent) null);
+        SuruklemeVerisi vArama = new SuruklemeVerisi(aramaApp, SuruklemeVerisi.KAYNAK_MASAUSTU, 0, 0, 0, 4, 1);
         dogrula("Arama Şerit Sürükleme: spanX == 4", vArama.spanX == 4);
         dogrula("Arama Şerit Sürükleme: spanY == 1", vArama.spanY == 1);
         dogrula("Arama Şerit Sürükleme: paketAdi arac:serit_arama", "arac:serit_arama".equals(vArama.app.paketAdi));
@@ -228,23 +214,23 @@ public class BirimTestler {
         dogrula("Boş Klasör Temizleme: Değişiklik bayrağı true", degisti0);
 
         // Test 8: Telefon vs Kişiler Bileşen Kimliği ve Hassas Arama Doğrulaması (Kullanıcı Talebi)
-        com.tamekran.launcher.UygulamaBilgisi appKisiler = new com.tamekran.launcher.UygulamaBilgisi("Kişiler", "com.android.contacts", "com.android.contacts.activities.PeopleActivity", (android.graphics.drawable.Drawable) null);
-        com.tamekran.launcher.UygulamaBilgisi appTelefon = new com.tamekran.launcher.UygulamaBilgisi("Telefon", "com.android.contacts", "com.android.contacts.DialtactsActivity", (android.graphics.drawable.Drawable) null);
+        UygulamaBilgisi appKisiler = new UygulamaBilgisi("Kişiler", "com.android.contacts", "com.android.contacts.activities.PeopleActivity", (android.graphics.drawable.Drawable) null);
+        UygulamaBilgisi appTelefon = new UygulamaBilgisi("Telefon", "com.android.contacts", "com.android.contacts.DialtactsActivity", (android.graphics.drawable.Drawable) null);
 
         dogrula("Bileşen Kimliği: Telefon FQCN doğru", "com.android.contacts/com.android.contacts.DialtactsActivity".equals(appTelefon.getBilesenKimligi()));
         dogrula("Bileşen Kimliği: Kişiler FQCN doğru", "com.android.contacts/com.android.contacts.activities.PeopleActivity".equals(appKisiler.getBilesenKimligi()));
 
-        List<com.tamekran.launcher.UygulamaBilgisi> karmaListe = new ArrayList<com.tamekran.launcher.UygulamaBilgisi>();
+        List<UygulamaBilgisi> karmaListe = new ArrayList<UygulamaBilgisi>();
         karmaListe.add(appKisiler); // Alfabetik olarak Kişiler önce
         karmaListe.add(appTelefon); // Telefon sonra
 
-        com.tamekran.launcher.UygulamaBilgisi bulunanTelefon = com.tamekran.launcher.UygulamaBilgisi.bilesenBul(karmaListe, "com.android.contacts/com.android.contacts.DialtactsActivity");
+        UygulamaBilgisi bulunanTelefon = UygulamaBilgisi.bilesenBul(karmaListe, "com.android.contacts/com.android.contacts.DialtactsActivity");
         dogrula("Bileşen Bulucu: Telefon arandığında Kişiler yerine Telefon bulundu", bulunanTelefon != null && "Telefon".equals(bulunanTelefon.etiket));
 
-        dogrula("Bileşen Eşleme: Telefon ile Kişiler farklı aktiviteler eşleşmez", !com.tamekran.launcher.DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appKisiler.getBilesenKimligi()));
-        dogrula("Bileşen Eşleme: Telefon tam kimliği kendisiyle eşleşir", com.tamekran.launcher.DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appTelefon.getBilesenKimligi()));
-        dogrula("Bileşen Eşleme: Paket bazlı silme (uninstall) desteği", com.tamekran.launcher.DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), "com.android.contacts"));
-        dogrula("Bileşen Eşleme: Eski yalın kayıt uyumluluğu", com.tamekran.launcher.DockYoneticisi.bilesenEslesiyorMu("com.android.contacts", appTelefon.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Telefon ile Kişiler farklı aktiviteler eşleşmez", !DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appKisiler.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Telefon tam kimliği kendisiyle eşleşir", DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appTelefon.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Paket bazlı silme (uninstall) desteği", DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), "com.android.contacts"));
+        dogrula("Bileşen Eşleme: Eski yalın kayıt uyumluluğu", DockYoneticisi.bilesenEslesiyorMu("com.android.contacts", appTelefon.getBilesenKimligi()));
     }
 
     // =========================================================================
@@ -576,33 +562,33 @@ public class BirimTestler {
     private static void testGuncellemeVeDinamikAracOnbellegi() {
         System.out.println("\n[18/18] Güncelleme Bütünlük Doğrulaması ve Dinamik Araç Önbellek Testleri:");
 
-        String dondurmeKey = com.tamekran.launcher.AracSimgeCizici.onbellekAnahtariOlustur(
+        String dondurmeKey = AracSimgeCizici.onbellekAnahtariOlustur(
                 null, HizliAraclarYoneticisi.ARAC_DONDURME);
         dogrula("AracSimgeCizici: Döndürme önbellek anahtarı durum eki içerir",
                 "arac:dondurme_true".equals(dondurmeKey));
 
-        String wifiKey = com.tamekran.launcher.AracSimgeCizici.onbellekAnahtariOlustur(
+        String wifiKey = AracSimgeCizici.onbellekAnahtariOlustur(
                 null, HizliAraclarYoneticisi.ARAC_WIFI);
         dogrula("AracSimgeCizici: Wi-Fi önbellek anahtarı durum eki içerir",
                 "arac:wifi_false".equals(wifiKey));
 
-        String btKey = com.tamekran.launcher.AracSimgeCizici.onbellekAnahtariOlustur(
+        String btKey = AracSimgeCizici.onbellekAnahtariOlustur(
                 null, HizliAraclarYoneticisi.ARAC_BLUETOOTH);
         dogrula("AracSimgeCizici: Bluetooth önbellek anahtarı durum eki içerir",
                 "arac:bluetooth_false".equals(btKey));
 
         dogrula("GuncellemeYoneticisi: Null APK geçersiz sayılır",
-                !com.tamekran.launcher.GuncellemeYoneticisi.apkGecerliMi(null, null));
+                !GuncellemeYoneticisi.apkGecerliMi(null, null));
         dogrula("GuncellemeYoneticisi: Mevcut olmayan APK geçersiz sayılır",
-                !com.tamekran.launcher.GuncellemeYoneticisi.apkGecerliMi(null, new java.io.File("olmayan_guncelleme.apk")));
+                !GuncellemeYoneticisi.apkGecerliMi(null, new java.io.File("olmayan_guncelleme.apk")));
 
-        dogrula("IzgaraKalibratoru: MOD_MASAUSTU == 0", com.tamekran.launcher.IzgaraKalibratoru.MOD_MASAUSTU == 0);
-        dogrula("IzgaraKalibratoru: MOD_CEKMECE == 1", com.tamekran.launcher.IzgaraKalibratoru.MOD_CEKMECE == 1);
-        dogrula("IzgaraKalibratoru: MOD_DOCK == 2", com.tamekran.launcher.IzgaraKalibratoru.MOD_DOCK == 2);
-        dogrula("DockArkaPlanYoneticisi: 4 arka plan stili tanımlı", com.tamekran.launcher.DockArkaPlanYoneticisi.STIL_ISIMLERI.length == 4);
+        dogrula("IzgaraKalibratoru: MOD_MASAUSTU == 0", IzgaraKalibratoru.MOD_MASAUSTU == 0);
+        dogrula("IzgaraKalibratoru: MOD_CEKMECE == 1", IzgaraKalibratoru.MOD_CEKMECE == 1);
+        dogrula("IzgaraKalibratoru: MOD_DOCK == 2", IzgaraKalibratoru.MOD_DOCK == 2);
+        dogrula("DockArkaPlanYoneticisi: 4 arka plan stili tanımlı", DockArkaPlanYoneticisi.STIL_ISIMLERI.length == 4);
 
-        com.tamekran.launcher.GuvenliAlanYoneticisi.sistemInsetleriniGuncelle(0, 84, 0, 126);
-        com.tamekran.launcher.GuvenliAlanYoneticisi.uygula(null);
+        GuvenliAlanYoneticisi.sistemInsetleriniGuncelle(0, 84, 0, 126);
+        GuvenliAlanYoneticisi.uygula(null);
         dogrula("GuvenliAlanYoneticisi: Null aktivite ile sistem inset güncellemesi güvenli", true);
     }
 
@@ -704,20 +690,20 @@ public class BirimTestler {
                         && klasorVerisi.kaynakPozisyon == 2);
         dogrula("KlasorPenceresi: Başlangıçta overlay kapalıdır", !KlasorPenceresi.acikMi());
         dogrula("HizliEylemlerDiyalogu: Başlangıçta Nova popup kapalıdır",
-                !com.tamekran.launcher.HizliEylemlerDiyalogu.aktifPopupAcikMi());
+                !HizliEylemlerDiyalogu.aktifPopupAcikMi());
 
         // 8. Android 2.2 - 17 Kısayol Sabitleme (Pinned & Legacy Shortcut) Testleri
         dogrula("EskiKisayolAlicisi: INSTALL_SHORTCUT aksiyon sabiti doğru",
                 "com.android.launcher.action.INSTALL_SHORTCUT".equals(com.tamekran.launcher.EskiKisayolAlicisi.ACTION_INSTALL_SHORTCUT));
-        com.tamekran.launcher.KisayolYoneticisi.KisayolBilgisi pinnedKb = new com.tamekran.launcher.KisayolYoneticisi.KisayolBilgisi();
+        KisayolYoneticisi.KisayolBilgisi pinnedKb = new KisayolYoneticisi.KisayolBilgisi();
         pinnedKb.shortcutPaket = "com.google.android.apps.docs";
         pinnedKb.shortcutId = "drive_folder_1";
         dogrula("KisayolBilgisi: Pinned shortcut paket ve ID alanları tutulur",
                 "com.google.android.apps.docs".equals(pinnedKb.shortcutPaket)
                         && "drive_folder_1".equals(pinnedKb.shortcutId));
         dogrula("KisayolYoneticisi: Null context kisayolBaslat güvenliği",
-                !com.tamekran.launcher.KisayolYoneticisi.kisayolBaslat(null, "kisayol:1"));
+                !KisayolYoneticisi.kisayolBaslat(null, "kisayol:1"));
         dogrula("PinKisayolYardimcisi: Null context baslatPinnedShortcut güvenliği",
-                !com.tamekran.launcher.PinKisayolYardimcisi.baslatPinnedShortcut(null, "com.google.android.apps.docs", "id"));
+                !PinKisayolYardimcisi.baslatPinnedShortcut(null, "com.google.android.apps.docs", "id"));
     }
 }

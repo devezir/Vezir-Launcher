@@ -1,11 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.AyarBankasi;
-import com.tamekran.launcher.DockYoneticisi;
-import com.tamekran.launcher.IzgaraKalibratoru;
-import com.tamekran.launcher.KlasorPenceresi;
-import com.tamekran.launcher.SimgeOnbellegi;
-import com.tamekran.launcher.UygulamaBilgisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import java.util.ArrayList;
 import java.util.List;

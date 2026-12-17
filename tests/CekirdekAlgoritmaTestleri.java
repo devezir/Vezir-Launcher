@@ -1,8 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.HesapAramaYardimcisi;
-import com.tamekran.launcher.MasaustuYoneticisi;
-import com.tamekran.launcher.T9AramaYardimcisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 /**
  * Tam Ekran - Çekirdek Algoritma Birim Testleri
