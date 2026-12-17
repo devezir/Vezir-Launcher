@@ -1,4 +1,4 @@
-# Tam Ekran — Tasarım ve Uygulama Planları (`docs/plans/`)
+# Vezir Launcher — Tasarım ve Uygulama Planları (`docs/plans/`)
 
 Büyük özellikler, mimari değişiklikler ve çok adımlı refaktörler için kalıcı karar arşivi.
 

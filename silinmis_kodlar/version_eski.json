@@ -1,0 +1,181 @@
+{
+  "versionCode": 28,
+  "versionName": "1.0.27",
+  "appName": "Vezir Launcher",
+  "packageName": "com.vezir.launcher",
+  "apkName": "VezirLauncher_v1.0.27_vc28.apk",
+  "aabName": "VezirLauncher_v1.0.27_vc28.aab",
+  "releaseDate": "2026-12-17",
+  "changelog": "Play Store yayin hazirligi: 11 dil, GitHub Pages gizlilik politikasi, Vezir ic adlandirma, DRY ve mimari iyilestirmeler",
+  "history": [
+    {
+      "versionCode": 28,
+      "versionName": "1.0.27",
+      "date": "2026-12-17",
+      "changes": "Play Store yayin hazirligi: 11 dil, GitHub Pages gizlilik politikasi, Vezir ic adlandirma, DRY ve mimari iyilestirmeler"
+    },
+    {
+      "versionCode": 27,
+      "versionName": "1.0.26",
+      "date": "2026-12-17",
+      "changes": "Saf Kanonik Model (Sifir V1): Versiyonlu JSON zarf (schemaVersion), tek Repository okuma/yazma, 5 eski V1 sinifi kaldirildi, Guard #10 siki V1 yasagi"
+    },
+    {
+      "versionCode": 26,
+      "versionName": "1.0.25",
+      "date": "2026-12-17",
+      "changes": "DRY ve endustri standardi Tur 2 (Faz A-E): Edge-to-Edge WindowInsets, 16/16 katman DAG guard, v3 PIN KDF, V2 tek yazici kapanisi, Work Profile (API 21+), WallpaperColors kontrasti ve D-Pad odagi"
+    },
+    {
+      "versionCode": 25,
+      "versionName": "1.0.24",
+      "date": "2026-12-17",
+      "changes": "DRY ve endustri standardi Faz 1-5: Tam i18n, 14 statik guard, V1/V2 split-brain kapanisi, TalkBack/RTL, 5 alt paket mimarisi ve CI testi"
+    },
+    {
+      "versionCode": 24,
+      "versionName": "1.0.23",
+      "date": "2026-12-17",
+      "changes": "Mimari olgunlastirma: Asenkron yukleme, XML stil DRY, tam coklu dil (TR/EN), SRP sinif bolunmeleri ve gercek JSON JVM testleri"
+    },
+    {
+      "versionCode": 23,
+      "versionName": "1.0.22",
+      "date": "2026-12-16",
+      "changes": "Mimari olgunlastirma: V2 tek yazici kapanisi, WeakReference sizinti guvenligi, MetinYardimcisi DRY, tam TR/EN i18n, renk tokenlari ve 10/10 statik mimari guard"
+    },
+    {
+      "versionCode": 22,
+      "versionName": "1.0.21",
+      "date": "2026-12-16",
+      "changes": "DRY ve endustri standardi refaktoru: koyu diyalog standardi ve Guard #7, tek yazici V2 kapanisi, ArkaPlanHavuzu ortak is havuzu, UyumYardimcisi, WidgetSeciciDiyalogu ayristirmasi ve 44 yeni TR+EN dil kaynagi (353 test)."
+    },
+    {
+      "versionCode": 21,
+      "versionName": "1.0.20",
+      "date": "2026-12-16",
+      "changes": "OgeTuru merkezi tip/yetenek mimarisi, V2 tek yazici butunluk denetimi (widget silinme hatasi kokten giderildi), dolu sayfada otomatik sonraki/yeni sayfa yerlesimi ve widget uzun basma menusune Yapilandir dugmesi."
+    },
+    {
+      "versionCode": 20,
+      "versionName": "1.0.19",
+      "date": "2026-12-16",
+      "changes": "Ekran Araci Ekle ve Tam Ekran Araclari tek menude birlestirildi; Tam Ekran (15 dahili arac + 2 sistem widgeti) alfabetik siradan bagimsiz olarak her zaman en ustte sabitlenir."
+    },
+    {
+      "versionCode": 19,
+      "versionName": "1.0.18",
+      "date": "2026-12-16",
+      "changes": "Play Store uyumlu 2G/3G/4G/5G Cift SIM sistem widgetlari (1x1 Kompakt ve 4x1 Yatay Serit), kullanici ozellestirmeli mod secimi ve Play Store guvenlik guardi (345 test)"
+    },
+    {
+      "versionCode": 18,
+      "versionName": "1.0.17",
+      "date": "2026-12-16",
+      "changes": "Tek simge kuculmesi duzeltmesi (Drawable sinir korumasi + cift normalizasyon engeli), bellek baskisi yonetimi (onTrimMemory/onLowMemory) ve uzun basma menusunde API 25+ uygulama kisayollari (324 test)"
+    },
+    {
+      "versionCode": 17,
+      "versionName": "1.0.16",
+      "date": "2026-12-06",
+      "changes": "Dil kapsami TR+EN'e sabitlendi; Play Store targetSdk 36 ve build/test kapilari saglamlastirildi."
+    },
+    {
+      "versionCode": 16,
+      "versionName": "1.0.15",
+      "date": "2026-12-06",
+      "changes": "Endustri standardi widget surukleme (uzun bas + oynat = aninda surukle, sabit birak = Boyutlandir/Kaldir menusu)"
+    },
+    {
+      "versionCode": 15,
+      "versionName": "1.0.14",
+      "date": "2026-12-06",
+      "changes": "Sistem widgetlari icin CellLayout izgarasi, uzun basma yakalama, tasima ve 4 kenarli boyutlandirma cercevesi (321 test)"
+    },
+    {
+      "versionCode": 14,
+      "versionName": "1.0.13",
+      "date": "2026-12-06",
+      "changes": "Surukleme kaldirma hissi (eski hucre gizleme, 1.08x golge olcegi) ve 320 birim testi"
+    },
+    {
+      "versionCode": 13,
+      "versionName": "1.0.12",
+      "date": "2026-12-06",
+      "changes": "Uygulama bazli 2 asamali koyu widget secici, canli arama filtresi ve 319 birim testi"
+    },
+    {
+      "versionCode": 12,
+      "versionName": "1.0.11",
+      "date": "2026-12-05",
+      "changes": "Canli surukleme hedef onizlemesi (klasor halkasi, bos hucre cercevesi, widget engeli) ve 316 birim testi"
+    },
+    {
+      "versionCode": 11,
+      "versionName": "1.0.10",
+      "date": "2026-12-04",
+      "changes": "Dolu sayfada yeni uygulama eklerken sonraki/yeni sayfa akisi, klasor cozulme hucre devri duzeltmesi ve genisletilmis masaustu butunluk testleri (312 test)"
+    },
+    {
+      "versionCode": 10,
+      "versionName": "1.0.9",
+      "date": "2026-11-27",
+      "changes": "Esnek tasarim felsefesi (AkisSatiriLayout, merkezi dimens/styles), tum buton ve diyaloglarda kesintisiz gorunum ve Sistem dugmesi duzenlemesi"
+    },
+    {
+      "versionCode": 9,
+      "versionName": "1.0.8",
+      "date": "2026-11-27",
+      "changes": "Ana Sayfa ve Cekmece uzun basma menusu ayri ozellestirme ve popup basliginda hizli duzenle ikonu"
+    },
+    {
+      "versionCode": 8,
+      "versionName": "1.0.7",
+      "date": "2026-11-27",
+      "changes": "Canli pil kisitlamasi durumu, markaya ozel pil kisitlama kaldirma rehberi ve EkranKilitleyici entegrasyonu"
+    },
+    {
+      "versionCode": 7,
+      "versionName": "1.0.6",
+      "date": "2026-11-27",
+      "changes": "Sistem ayarlarina kendini APK olarak paylas ve Indirilenlere kaydet secenegi eklendi"
+    },
+    {
+      "versionCode": 6,
+      "versionName": "1.0.5",
+      "date": "2026-11-27",
+      "changes": "Kalan DRY refaktoru: kisayol adlandirma, MasaustuModelDeposu transaction sablonu, klasorSayfasiniBul ve tumSayfalardanOgeSil"
+    },
+    {
+      "versionCode": 5,
+      "versionName": "1.0.4",
+      "date": "2026-11-27",
+      "changes": "DRY refaktor: HizliEylemlerDiyalogu, rozetGorunumuBagla, SistemAraclariYardimcisi, MasaustuModelDeposu ve MasaustuYoneticisi tekrarlarinin kaldirilmasi"
+    },
+    {
+      "versionCode": 4,
+      "versionName": "1.0.3",
+      "date": "2026-11-27",
+      "changes": "Canli Duzen Studyosuna Cekmece Sekmeleri (Gorunur/Gizli) canli onizlemeli ayari eklendi"
+    },
+    {
+      "versionCode": 3,
+      "versionName": "1.0.2",
+      "date": "2026-11-27",
+      "changes": "Cekmece sik kullanilanlar canli onizleme ve boyut esitlemesi, masaustu/cekmece uzun basma ayrimi ve ozellestirme, PIN aciklari, ekran suresi (UsageStats), V2 klasor duzeltmesi, cekmece sekmeleri ayari ve galeriden ozel simge secimi"
+    },
+    {
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "date": "2026-11-25",
+      "changes": "Sistem ayarlarina tek tikla Tam Ekran Uygulama Bilgisi (kisitli ayarlara izin ver) kisayolu eklendi"
+    },
+    {
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "date": "2026-11-25",
+      "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
+    }
+  ],
+  "apkSha256": "bd0a04bba0fbfc779bc185436ebc145aa3095d6e23793802cf5682177ea4e604"
+}

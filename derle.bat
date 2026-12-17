@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ========================================================
-echo     Tam Ekran: Eksiksiz Ana Arayüz - Derleme Betiği
+echo     Vezir Launcher - Derleme Betiği
 echo ========================================================
 python "%~dp0build.py" %*
 if %ERRORLEVEL% NEQ 0 (

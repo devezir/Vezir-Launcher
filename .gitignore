@@ -15,8 +15,6 @@
 !tests/**
 !tests_json/
 !tests_json/**
-!github-upload/
-!github-upload/**
 !AndroidManifest.xml
 !build.py
 !derle.bat
@@ -25,7 +23,6 @@
 !version.json
 !README.md
 !SPEC.md
-!GELISIM_LISTESI.md
 !LICENSE
 !PRIVACY.md
 !docs/

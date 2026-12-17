@@ -1,13 +1,16 @@
 # Vezir Launcher (`com.vezir.launcher`) 🚀
 
+[![CI](https://github.com/devezir/Vezir-Launcher/actions/workflows/build.yml/badge.svg)](https://github.com/devezir/Vezir-Launcher/actions/workflows/build.yml)
 [![AAB Boyutu](https://img.shields.io/badge/AAB%20Boyutu-~518%20KB-00E5FF?style=flat-square)](releases/)
-[![Sürüm](https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.0.27-00C853?style=flat-square)](version.json)
+[![Sürüm](https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.0.0-00C853?style=flat-square)](version.json)
 [![Uyumluluk](https://img.shields.io/badge/Android-2.2%20--%2017-brightgreen?style=flat-square)](releases/)
 [![Bağımlılık](https://img.shields.io/badge/Bağımlılık-SIFIR%20(Pure%20Java)-orange?style=flat-square)](src/)
 [![Reklam](https://img.shields.io/badge/Reklam-YOK%20(%250)-red?style=flat-square)](src/)
 [![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 > **"Gereksiz her şeyden arındırılmış, Nova Launcher seviyesinde işlev odaklı, %100 çevrimdışı ve tüy gibi hafif Android başlatıcısı."**
+
+🌐 [Web / GitHub Pages](https://devezir.github.io/Vezir-Launcher/) · 🔒 [Gizlilik Politikası / Privacy Policy](https://devezir.github.io/Vezir-Launcher/privacy.html) · 📦 [Releases](https://github.com/devezir/Vezir-Launcher/releases)
 
 ---
 
@@ -17,7 +20,7 @@ Piyasadaki popüler başlatıcılar (Nova Launcher, Microsoft Launcher vb.) onla
 
 ---
 
-## 🛠️ Özellik Listesi (`v1.0.27`)
+## 🛠️ Özellik Listesi (`v1.0.0`)
 
 - **📐 Canlı Düzen Stüdyosu (`IzgaraKalibratoru`):** Masaüstü, Çekmece ve Alt Bar (Dock) kontrollerini tek 3 sekmeli yüzen pencerede birleştirir; satır/sütun (3–12), bağımsız simge boyutları (%50–%150), dock yüksekliği (48–96 dp), dock yuva sayısı (1–9), kaydırılabilir dock, dock arka plan stilleri, kenar boşluğu, klasör şekli, geçiş efektleri, çekmece saydamlığı, sık kullanılanlar ve sıralama anlık canlı önizlenir.
 - **📱 Edge-to-Edge & 4 Yönlü Güvenli Alan (`GuvenliAlanYoneticisi`):** API 21+ şeffaf durum/gezinme çubuğu, API 28+ çentik (`DisplayCutout`), API 30+ `WindowInsets` desteği yanında kullanıcının dilediği 4 yönden (Üst, Alt, Sol, Sağ) kırpma yapabilme kontrolü.
@@ -34,7 +37,7 @@ Piyasadaki popüler başlatıcılar (Nova Launcher, Microsoft Launcher vb.) onla
 
 ## 📊 Karşılaştırma
 
-| Özellik | Ağır Başlatıcılar | **Vezir Launcher (`v1.0.27`)** |
+| Özellik | Ağır Başlatıcılar | **Vezir Launcher (`v1.0.0`)** |
 | :--- | :--- | :--- |
 | **Paket Boyutu** | 30–60 MB | **~518 KB AAB (~1,1 MB APK)** |
 | **Harici Kütüphane / Reklam** | Çoklu SDK & İzleyici | **0 kütüphane, %0 reklam/telemetri (`INTERNET` yok)** |
