@@ -355,7 +355,7 @@ public class HizliEylemlerDiyalogu {
             }
 
             if (!docktaMi && !masaustuKilitli && AyarBankasi.uzunBasmaOgesiAktifMi(aktivite, masaustuBaglami, "dock")) {
-                final boolean docktaVar = DockYoneticisi.docktaVarMi(aktivite, app.getBilesenKimligi());
+                final boolean docktaVar = MasaustuModelDeposu.docktaVarMi(aktivite, app.getBilesenKimligi());
                 novaSatiriEkle(aktivite, listeKutusu, popup, aktivite.getString(
                         docktaVar ? R.string.popup_alt_bardan_kaldir : R.string.popup_alt_bara_sabitle), Color.WHITE, new Runnable() {
                     @Override
@@ -477,13 +477,10 @@ public class HizliEylemlerDiyalogu {
             KisayolYoneticisi.kisayolSil(aktivite, kisayolId);
         } else if (app.paketAdi != null && OgeTuru.klasorMu(app.paketAdi)) {
             String kId = OgeTuru.onektenArindir(app.paketAdi);
-            List<KlasorYoneticisi.KlasorBilgisi> kList = KlasorYoneticisi.klasorleriYukle(aktivite);
-            for (KlasorYoneticisi.KlasorBilgisi kb : kList) {
-                if (kb.id.equals(kId)) {
-                    klasorAdi = kb.ad;
-                    klasorPaketleri = new ArrayList<String>(kb.paketler);
-                    break;
-                }
+            KlasorOzet kb = MasaustuModelDeposu.yukle(aktivite).klasorOzetiBul(kId);
+            if (kb != null) {
+                klasorAdi = kb.ad;
+                klasorPaketleri = new ArrayList<String>(kb.paketler);
             }
             if (veri.kaynakTuru != SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakTuru != SuruklemeVerisi.KAYNAK_DOCK) {
                 MasaustuModelDeposu.klasorSil(aktivite, kId);

@@ -163,20 +163,20 @@ def run_static_guards():
             rel = os.path.relpath(java_path, base_dir)
             hatalar.append(f"[Ham Thread Yasagi] {rel}:{lineno} -> ArkaPlanHavuzu.calistir kullanin")
 
-    # 10. V2 Tek Yazici Guard: Canli UI/alici siniflarinda dogrudan V1 masaustu yazicisi yasagi
-    v1_writer_pattern = re.compile(
-        r'\bMasaustuYoneticisi\.(?:sayfayaOgeEkle|sayfayaUygulamaEkle|masaustundenKaldir|sayfalariKaydet|bostaHucreyeVeyaYeniSayfayaEkle|sayfadaOgeDegistir|sayfayaOgeYerlestir|izgaraSinirlariniUyarla|tumUygulamalariMasaustuneSerp|tekKatmanSenkronizeEt)\s*\('
+    # 10. Saf Kanonik Model Guard: Eski V1 siniflari ve V1 anahtarlarinin kullanimi kesin yasak
+    v1_yasak_pattern = re.compile(
+        r'\b(?:MasaustuYoneticisi|KlasorYoneticisi|DockYoneticisi|MasaustuModelGocYoneticisi|MasaustuButunlukDenetleyici)\b'
+        r'|"(?:masaustu_sayfalari_json|masaustu_tek_katman_sayfalari_json|tamekran_klasorler_json|dock_uygulamalari_json|masaustu_widgetlar_json)"'
     )
-    v1_muaf = {"MasaustuYoneticisi.java", "MasaustuModelGocYoneticisi.java"}
     for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
-        if os.path.basename(java_path) in v1_muaf:
-            continue
         with open(java_path, "r", encoding="utf-8", errors="replace") as f:
-            icerik = f.read()
-        for m in v1_writer_pattern.finditer(icerik):
+            ham = f.read()
+        icerik = re.sub(r'//.*', '', ham)
+        icerik = re.sub(r'/\*.*?\*/', '', icerik, flags=re.S)
+        for m in v1_yasak_pattern.finditer(icerik):
             lineno = icerik[:m.start()].count("\n") + 1
             rel = os.path.relpath(java_path, base_dir)
-            hatalar.append(f"[V1 Yazici Ihlali] {rel}:{lineno} -> MasaustuModelDeposu V2 Tek Yazici kullanin")
+            hatalar.append(f"[V1 Yasak Guard] {rel}:{lineno} -> Eski V1 sinifi/anahtari kaldirildi, MasaustuModelDeposu veya AyarBankasi kullanin")
 
     # 11. Handler Yasam Dongusu Guard: Anonim tek kullanimlik new Handler(Looper.getMainLooper()).post* yasagi
     anon_handler_pattern = re.compile(

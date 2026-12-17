@@ -58,23 +58,12 @@ public class WidgetYoneticisi {
     public static final int REQUEST_CREATE_WIDGET = 3002;
     public static final int REQUEST_BIND_WIDGET = 3003;
 
-    private static final String PREF_WIDGETLAR_JSON = "masaustu_widgetlar_json";
     private static final String STATE_BEKLEYEN_SAYFA = "widget_bekleyen_sayfa";
     private static final String STATE_BEKLEYEN_ID = "widget_bekleyen_id";
     private static final String STATE_BEKLEYEN_PROVIDER = "widget_bekleyen_provider";
 
     public interface WidgetIslemDinleyici {
         void onWidgetlerGuncellendi();
-    }
-
-    public static class WidgetKaydi {
-        public int sayfa;
-        public int widgetId;
-
-        public WidgetKaydi(int sayfa, int widgetId) {
-            this.sayfa = sayfa;
-            this.widgetId = widgetId;
-        }
     }
 
     public static class EkranAraciOgesi {
@@ -448,17 +437,6 @@ public class WidgetYoneticisi {
         }
     }
 
-    public List<WidgetKaydi> getSayfaWidgetleri(int sayfa) {
-        List<WidgetKaydi> tumu = tumWidgetleriYukle(context);
-        List<WidgetKaydi> sayfaListesi = new ArrayList<WidgetKaydi>();
-        for (WidgetKaydi w : tumu) {
-            if (w.sayfa == sayfa) {
-                sayfaListesi.add(w);
-            }
-        }
-        return sayfaListesi;
-    }
-
     public View widgetGorunumuOlustur(
             final Activity activity,
             final int widgetId,
@@ -632,11 +610,8 @@ public class WidgetYoneticisi {
             @Override
             public void onClick(View v) {
                 diyalog.dismiss();
-                if (kayit != null) {
-                    MasaustuModelDeposu.ogeKaldir(activity, kayit.id, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, "widget:" + widgetId);
-                } else {
-                    widgetSil(context, widgetId);
-                }
+                String silId = (kayit != null) ? kayit.id : null;
+                MasaustuModelDeposu.ogeKaldir(activity, silId, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, "widget:" + widgetId);
                 if (host != null) {
                     try { host.deleteAppWidgetId(widgetId); } catch (Throwable t) { LauncherLog.d("WidgetYoneticisi", "Widget host silinemedi"); }
                 }
@@ -653,64 +628,6 @@ public class WidgetYoneticisi {
         });
 
         diyalog.show();
-    }
-
-    public static List<WidgetKaydi> tumWidgetleriYukle(Context context) {
-        List<WidgetKaydi> liste = new ArrayList<WidgetKaydi>();
-        SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        String hamJson = sp.getString(PREF_WIDGETLAR_JSON, "[]");
-
-        try {
-            JSONArray arr = new JSONArray(hamJson);
-            for (int i = 0; i < arr.length(); i++) {
-                JSONObject obj = arr.getJSONObject(i);
-                liste.add(new WidgetKaydi(obj.getInt("sayfa"), obj.getInt("widgetId")));
-            }
-        } catch (Throwable t) {
-            LauncherLog.w("WidgetYoneticisi", "tumWidgetleriYukle JSON okuma hatası", t);
-        }
-        return liste;
-    }
-
-    public static void widgetleriKaydet(Context context, List<WidgetKaydi> liste) {
-        try {
-            JSONArray arr = new JSONArray();
-            for (WidgetKaydi w : liste) {
-                JSONObject obj = new JSONObject();
-                obj.put("sayfa", w.sayfa);
-                obj.put("widgetId", w.widgetId);
-                arr.put(obj);
-            }
-            SharedPreferences sp = AyarBankasi.getAyarlar(context);
-            AyarBankasi.editorKaydet(sp.edit().putString(PREF_WIDGETLAR_JSON, arr.toString()));
-        } catch (Throwable t) {
-            LauncherLog.e("WidgetYoneticisi", "widgetleriKaydet JSON yazma hatası", t);
-        }
-    }
-
-    /**
-     * Eski PREF_WIDGETLAR_JSON kayıtlarını tek seferde MasaustuModelDeposu (widget:<id>) içine taşır.
-     */
-    public void migreEt(Context ctx) {
-        if (ctx == null) return;
-        List<WidgetKaydi> eski = tumWidgetleriYukle(ctx);
-        if (eski.isEmpty()) return;
-        for (WidgetKaydi wk : eski) {
-            String kimlik = "widget:" + wk.widgetId;
-            int[] span = varsayilanSpanAl(ctx, wk.widgetId);
-            MasaustuModelDeposu.ModelDurumu durum = MasaustuModelDeposu.yukle(ctx);
-            boolean varMi = false;
-            for (MasaustuKaydi k : durum.ogeler) {
-                if (kimlik.equals(k.bilesenKimligi)) {
-                    varMi = true;
-                    break;
-                }
-            }
-            if (!varMi) {
-                widgetModelineEkle(ctx, wk.sayfa, wk.widgetId, span[0], span[1]);
-            }
-        }
-        AyarBankasi.getAyarlar(ctx).edit().remove(PREF_WIDGETLAR_JSON).apply();
     }
 
     private int[] varsayilanSpanAl(Context ctx, int widgetId) {
@@ -836,17 +753,6 @@ public class WidgetYoneticisi {
         if (ctx == null) return;
         int[] span = varsayilanSpanAl(ctx, widgetId);
         widgetModelineEkle(ctx, sayfa, widgetId, span[0], span[1]);
-    }
-
-    public static void widgetSil(Context context, int widgetId) {
-        List<WidgetKaydi> tumu = tumWidgetleriYukle(context);
-        for (int i = 0; i < tumu.size(); i++) {
-            if (tumu.get(i).widgetId == widgetId) {
-                tumu.remove(i);
-                break;
-            }
-        }
-        widgetleriKaydet(context, tumu);
     }
 }
 

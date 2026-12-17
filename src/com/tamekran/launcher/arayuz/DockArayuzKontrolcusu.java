@@ -101,15 +101,16 @@ public class DockArayuzKontrolcusu {
             }
         }
 
-        List<String> dockPaketleri = DockYoneticisi.dockYukle(context);
-        if (!DockYoneticisi.isDockBaslatildi(context)) {
-            dockPaketleri = DockYoneticisi.varsayilanlariKur(context, tumUygulamalarListesi);
+        if (!MasaustuModelDeposu.isDockBaslatildi(context)) {
+            MasaustuModelDeposu.dockVarsayilanlariniKur(context, tumUygulamalarListesi);
         }
-        if (geciciYuvaSayisi > 0 && !kaydirilabilir && dockPaketleri.size() > geciciYuvaSayisi) {
-            dockPaketleri = new ArrayList<String>(dockPaketleri.subList(0, geciciYuvaSayisi));
+        MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(context);
+        List<MasaustuKaydi> dockKayitlari = model.dockOgeleri();
+        if (geciciYuvaSayisi > 0 && !kaydirilabilir && dockKayitlari.size() > geciciYuvaSayisi) {
+            dockKayitlari = new ArrayList<MasaustuKaydi>(dockKayitlari.subList(0, geciciYuvaSayisi));
         }
 
-        int dockAdedi = Math.max(1, dockPaketleri.size());
+        int dockAdedi = Math.max(1, dockKayitlari.size());
 
         // Dinamik simge ve yuva hesabı (Dock yüksekliği ve yuva sayısına bağlı ölçekleme)
         int dikeyPayDp = Math.max(28, dockYukseklikDp - 18);
@@ -136,19 +137,11 @@ public class DockArayuzKontrolcusu {
             }
         }
 
-        MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(context);
-        List<MasaustuKaydi> dockKayitlari = model.dockOgeleri();
-
-        for (int i = 0; i < dockPaketleri.size(); i++) {
+        for (int i = 0; i < dockKayitlari.size(); i++) {
             final int dockPozisyon = i;
-            String pkg = dockPaketleri.get(i);
-            String dockItemId = null;
-            for (MasaustuKaydi dk : dockKayitlari) {
-                if (DockYoneticisi.bilesenEslesiyorMu(dk.bilesenKimligi, pkg)) {
-                    dockItemId = dk.id;
-                    break;
-                }
-            }
+            MasaustuKaydi dk = dockKayitlari.get(i);
+            String pkg = dk.bilesenKimligi;
+            String dockItemId = dk.id;
             UygulamaBilgisi hedefApp = BilesenCozumleyici.kimliktenCozumle(context, pkg, tumUygulamalarListesi, null);
 
             if (hedefApp == null) continue;

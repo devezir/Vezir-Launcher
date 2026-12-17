@@ -41,7 +41,7 @@ public class PinKisayolOnayActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 26 && intent != null) {
             PinKisayolYardimcisi.PinIstegiBilgisi bilgi = PinKisayolYardimcisi.pinIsteginiOku(this, intent);
             if (bilgi != null) {
-                int hedefSayfa = MasaustuYoneticisi.getVarsayilanSayfa(this);
+                int hedefSayfa = AyarBankasi.getVarsayilanSayfa(this);
                 if (PinKisayolYardimcisi.pinIsteginiOnaylaVeKaydet(this, bilgi, hedefSayfa)) {
                     ArayuzYardimcisi.toast(this, getString(R.string.kisayol_eklendi));
                 }

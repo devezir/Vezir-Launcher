@@ -74,14 +74,14 @@ public class PaketDegisimAlicisi extends BroadcastReceiver {
         if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
 
         SharedPreferences ayarlar = AyarBankasi.getAyarlar(context);
-        if (MasaustuYoneticisi.isTekKatmanModu(context)) {
+        if (AyarBankasi.isTekKatmanModu(context)) {
             // Tek katman (iOS) modunda tüm yeni uygulamalar otomatik olarak masaüstüne eklenir
             MasaustuModelDeposu.masaustuneOgeEkle(context, 0, paketAdi, 1, 1);
         } else {
             boolean otoEkle = ayarlar.getBoolean(PREF_OTOMATIK_MASAUSTUNE_EKLE, true);
             if (otoEkle) {
                 // Varsayılan sayfaya veya sonraki boş hücreye V2 Tek Yazıcı ile ekle
-                int sayfa = MasaustuYoneticisi.getVarsayilanSayfa(context);
+                int sayfa = AyarBankasi.getVarsayilanSayfa(context);
                 MasaustuModelDeposu.masaustuneOgeEkle(context, sayfa, paketAdi, 1, 1);
             }
         }

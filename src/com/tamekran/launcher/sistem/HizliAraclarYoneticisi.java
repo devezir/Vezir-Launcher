@@ -246,7 +246,7 @@ public class HizliAraclarYoneticisi {
     /**
      * Çoklu Güç Denetimi Şeridi Görünümü Üretir (Sürükle-Bırak ve Çöp Kutusu Destekli)
      */
-    public static View seritGorunumuOlustur(final Activity activity, final int sayfaNo, final MasaustuYoneticisi.MasaustuOgesi oge, final View.OnLongClickListener longClickListener, final Runnable onGuncelle) {
+    public static View seritGorunumuOlustur(final Activity activity, final int sayfaNo, final MasaustuKaydi oge, final View.OnLongClickListener longClickListener, final Runnable onGuncelle) {
         if (activity == null) return new View(activity);
 
         final LinearLayout serit = new LinearLayout(activity);
@@ -335,14 +335,14 @@ public class HizliAraclarYoneticisi {
         return serit;
     }
 
-    public static View seritGorunumuOlustur(final Activity activity, final MasaustuYoneticisi.MasaustuOgesi oge, final Runnable onGuncelle) {
+    public static View seritGorunumuOlustur(final Activity activity, final MasaustuKaydi oge, final Runnable onGuncelle) {
         return seritGorunumuOlustur(activity, 0, oge, null, onGuncelle);
     }
 
     /**
      * Hızlı Arama & Ayarlar Şeridi Görünümü Üretir (Sürükle-Bırak, Arama, Ses ve Ayarlar Destekli)
      */
-    public static View aramaSeritGorunumuOlustur(final Activity activity, final int sayfaNo, final MasaustuYoneticisi.MasaustuOgesi oge, final View.OnLongClickListener longClickListener, final Runnable onAramaTiklandi, final Runnable onSesliAramaTiklandi) {
+    public static View aramaSeritGorunumuOlustur(final Activity activity, final int sayfaNo, final MasaustuKaydi oge, final View.OnLongClickListener longClickListener, final Runnable onAramaTiklandi, final Runnable onSesliAramaTiklandi) {
         if (activity == null) return new View(activity);
 
         final FrameLayout wrapper = new FrameLayout(activity);

@@ -55,6 +55,11 @@ public final class AyarBankasi {
     public static final String PREF_UZUN_BASMA_MASAUSTU = "uzun_basma_masaustu_devre_disi";
     public static final String PREF_UZUN_BASMA_CEKMECE = "uzun_basma_cekmece_devre_disi";
     public static final String PREF_MASAUSTU_MODU = "masaustu_modu";
+    public static final String PREF_SAYFA_SAYISI = "masaustu_sayfa_sayisi";
+    public static final String PREF_TEK_KATMAN_SAYFA_SAYISI = "masaustu_tek_katman_sayfa_sayisi";
+    public static final String PREF_VARSAYILAN_SAYFA = "masaustu_varsayilan_sayfa";
+    public static final String PREF_SONSUZ_KAYDIRMA = "masaustu_sonsuz_kaydirma";
+    public static final String PREF_DOCK_BASLATILDI = "dock_baslatildi_v2";
     public static final String PREF_DEGISTIRME_DAMGASI = "son_degisiklik_damgasi";
     public static final int MOD_KLASIK_CIFTE_KATMAN = 0;
     public static final int MOD_TEK_KATMAN_SERP = 1;
@@ -572,5 +577,42 @@ public final class AyarBankasi {
                 .remove(AG_K_SIM_ETIKET + widgetId)
                 .remove(AG_K_ACILIS_HEDEFI + widgetId)
                 .remove(AG_K_IPUCU_GOSTER + widgetId));
+    }
+
+    public static int getSayfaSayisi(Context context) {
+        if (isTekKatmanModu(context)) {
+            return Math.max(1, getInt(context, PREF_TEK_KATMAN_SAYFA_SAYISI, 1));
+        }
+        return getInt(context, PREF_SAYFA_SAYISI, 3);
+    }
+
+    public static void setSayfaSayisi(Context context, int sayisi) {
+        String key = isTekKatmanModu(context) ? PREF_TEK_KATMAN_SAYFA_SAYISI : PREF_SAYFA_SAYISI;
+        putInt(context, key, Math.max(1, sayisi));
+    }
+
+    public static int getVarsayilanSayfa(Context context) {
+        int def = getInt(context, PREF_VARSAYILAN_SAYFA, 0);
+        int max = getSayfaSayisi(context);
+        return (def >= max) ? 0 : def;
+    }
+
+    public static void setVarsayilanSayfa(Context context, int sayfa) {
+        putInt(context, PREF_VARSAYILAN_SAYFA, sayfa);
+    }
+
+    public static boolean getSonsuzKaydirma(Context context) {
+        return getBoolean(context, PREF_SONSUZ_KAYDIRMA, false);
+    }
+
+    public static void setSonsuzKaydirma(Context context, boolean acik) {
+        putBoolean(context, PREF_SONSUZ_KAYDIRMA, acik);
+    }
+
+    public static int getMaksimumDockSayisi(Context context) {
+        if (isDockKaydirilabilir(context)) {
+            return 25;
+        }
+        return getDockSimgeSayisi(context);
     }
 }

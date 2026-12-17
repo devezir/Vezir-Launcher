@@ -24,7 +24,7 @@ public class EskiKisayolAlicisi extends BroadcastReceiver {
         if (context == null || intent == null) return;
         if (!ACTION_INSTALL_SHORTCUT.equals(intent.getAction())) return;
 
-        int hedefSayfa = MasaustuYoneticisi.getVarsayilanSayfa(context);
+        int hedefSayfa = AyarBankasi.getVarsayilanSayfa(context);
         if (KisayolYoneticisi.kisayolSonucunuKaydet(context, intent, hedefSayfa)) {
             AyarBankasi.degisiklikDamgasiGuncelle(context);
             ArayuzYardimcisi.toast(context, context.getString(R.string.kisayol_eklendi));

@@ -127,39 +127,56 @@ public class BirimTestler {
         System.out.println("\n[4/7] Masaüstü Bütünlük ve Self-Healing Onarım Testleri:");
 
         // Test 1: Sınır Taşmasını Onarma (4x6 ızgarada 7, 8 koordinatı -> 3, 5'e çekilmeli)
-        List<MasaustuYoneticisi.MasaustuOgesi> liste1 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        liste1.add(new MasaustuYoneticisi.MasaustuOgesi("com.ornek.app", 7, 8, 1, 1));
-        MasaustuButunlukDenetleyici.OnarimSonucu r1 = MasaustuButunlukDenetleyici.hucreCakismalariniOnar(liste1, 4, 6);
-        dogrula("Sınır Taşması Onarımı: cellX 7 -> 3 oldu", liste1.get(0).cellX == 3);
-        dogrula("Sınır Taşması Onarımı: cellY 8 -> 5 oldu", liste1.get(0).cellY == 5);
-        dogrula("Sınır Taşması Onarımı: Degisiklik yapildi bayragi", r1.degisiklikYapildi && r1.onarilanOge == 1);
+        MasaustuModelDeposu.ModelDurumu m1 = new MasaustuModelDeposu.ModelDurumu();
+        m1.sutun = 4;
+        m1.satir = 6;
+        m1.ogeler.add(new MasaustuKaydi("t1", MasaustuKaydi.TUR_UYGULAMA, "com.ornek.app", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 7, 8, 1, 1));
+        boolean r1 = MasaustuModelOnarici.modeliDenetleVeOnarBellek(m1, null);
+        dogrula("Sınır Taşması Onarımı: cellX 7 -> 3 oldu", m1.ogeler.get(0).cellX == 3);
+        dogrula("Sınır Taşması Onarımı: cellY 8 -> 5 oldu", m1.ogeler.get(0).cellY == 5);
+        dogrula("Sınır Taşması Onarımı: Degisiklik yapildi bayragi", r1);
 
         // Test 2: Aynı Hücredeki İki Simgenin Çakışmasını Onarma (Overlapping Icons)
-        List<MasaustuYoneticisi.MasaustuOgesi> liste2 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        liste2.add(new MasaustuYoneticisi.MasaustuOgesi("com.app.bir", 1, 2, 1, 1));
-        liste2.add(new MasaustuYoneticisi.MasaustuOgesi("com.app.iki", 1, 2, 1, 1)); // Aynı koordinat!
-        MasaustuButunlukDenetleyici.OnarimSonucu r2 = MasaustuButunlukDenetleyici.hucreCakismalariniOnar(liste2, 4, 6);
-        dogrula("Çakışma Onarımı: İlk simge (1,2) konumunda kaldı", liste2.get(0).cellX == 1 && liste2.get(0).cellY == 2);
-        boolean oge2FarkliKonumda = (liste2.get(1).cellX != 1 || liste2.get(1).cellY != 2);
+        MasaustuModelDeposu.ModelDurumu m2 = new MasaustuModelDeposu.ModelDurumu();
+        m2.sutun = 4;
+        m2.satir = 6;
+        m2.ogeler.add(new MasaustuKaydi("u1", MasaustuKaydi.TUR_UYGULAMA, "com.app.bir", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 2, 1, 1));
+        m2.ogeler.add(new MasaustuKaydi("u2", MasaustuKaydi.TUR_UYGULAMA, "com.app.iki", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 2, 1, 1));
+        boolean r2 = MasaustuModelOnarici.modeliDenetleVeOnarBellek(m2, null);
+        dogrula("Çakışma Onarımı: İlk simge (1,2) konumunda kaldı", m2.ogeler.get(0).cellX == 1 && m2.ogeler.get(0).cellY == 2);
+        boolean oge2FarkliKonumda = (m2.ogeler.get(1).cellX != 1 || m2.ogeler.get(1).cellY != 2);
         dogrula("Çakışma Onarımı: İkinci simge boş bir hücreye taşındı", oge2FarkliKonumda);
-        dogrula("Çakışma Onarımı: Onarilan oge sayisi == 1", r2.onarilanOge == 1);
+        dogrula("Çakışma Onarımı: Onarim bayragi == true", r2);
 
         // Test 3: Bozuk / Boş Ögelerin Temizlenmesi
-        List<MasaustuYoneticisi.MasaustuOgesi> liste3 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        liste3.add(new MasaustuYoneticisi.MasaustuOgesi("com.gecerli.app", 0, 0));
-        liste3.add(new MasaustuYoneticisi.MasaustuOgesi("", 0, 1)); // Boş paket
-        liste3.add(new MasaustuYoneticisi.MasaustuOgesi(null, 0, 2)); // Null paket
-        MasaustuButunlukDenetleyici.OnarimSonucu r3 = MasaustuButunlukDenetleyici.hucreCakismalariniOnar(liste3, 4, 6);
-        dogrula("Bozuk Öğe Temizleme: Geçersiz 2 öğe silindi", r3.kaldirilanGecersizOge == 2);
-        dogrula("Bozuk Öğe Temizleme: Listede sadece 1 geçerli öğe kaldı", liste3.size() == 1);
+        MasaustuModelDeposu.ModelDurumu m3 = new MasaustuModelDeposu.ModelDurumu();
+        m3.sutun = 4;
+        m3.satir = 6;
+        m3.ogeler.add(new MasaustuKaydi("g1", MasaustuKaydi.TUR_UYGULAMA, "com.gecerli.app", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        m3.ogeler.add(new MasaustuKaydi("b1", MasaustuKaydi.TUR_UYGULAMA, "", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 1, 1, 1));
+        m3.ogeler.add(new MasaustuKaydi("b2", MasaustuKaydi.TUR_UYGULAMA, null, "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 2, 1, 1));
+        boolean r3 = MasaustuModelOnarici.modeliDenetleVeOnarBellek(m3, null);
+        dogrula("Bozuk Öğe Temizleme: Geçersiz 2 öğe silindi", r3 && m3.ogeler.size() == 1);
+        dogrula("Bozuk Öğe Temizleme: Listede sadece geçerli öğe kaldı", "com.gecerli.app".equals(m3.ogeler.get(0).bilesenKimligi));
 
         // Test 4: 4x1 Şerit Widget ile 1x1 Simge Çakışmasını Onarma
-        List<MasaustuYoneticisi.MasaustuOgesi> liste4 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        liste4.add(new MasaustuYoneticisi.MasaustuOgesi("arac:serit", 0, 0, 4, 1)); // 0. satır tamamen dolu (0,0) - (3,0)
-        liste4.add(new MasaustuYoneticisi.MasaustuOgesi("com.app.cakisan", 2, 0, 1, 1)); // Şeritle çakışıyor!
-        MasaustuButunlukDenetleyici.OnarimSonucu r4 = MasaustuButunlukDenetleyici.hucreCakismalariniOnar(liste4, 4, 6);
-        dogrula("Widget Çakışması: Şerit widget (0,0, 4x1) korundu", liste4.get(0).cellX == 0 && liste4.get(0).cellY == 0 && liste4.get(0).spanX == 4);
-        dogrula("Widget Çakışması: Çakışan simge alt satıra (y >= 1) kaydırıldı", liste4.get(1).cellY >= 1);
+        MasaustuModelDeposu.ModelDurumu m4 = new MasaustuModelDeposu.ModelDurumu();
+        m4.sutun = 4;
+        m4.satir = 6;
+        m4.ogeler.add(new MasaustuKaydi("w1", MasaustuKaydi.TUR_ARAC, "arac:serit", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 4, 1));
+        m4.ogeler.add(new MasaustuKaydi("a1", MasaustuKaydi.TUR_UYGULAMA, "com.app.cakisan", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 0, 1, 1));
+        MasaustuModelOnarici.modeliDenetleVeOnarBellek(m4, null);
+        dogrula("Widget Çakışması: Şerit widget (0,0, 4x1) korundu",
+                m4.ogeler.get(0).cellX == 0 && m4.ogeler.get(0).cellY == 0 && m4.ogeler.get(0).spanX == 4);
+        dogrula("Widget Çakışması: Çakışan simge alt satıra (y >= 1) kaydırıldı", m4.ogeler.get(1).cellY >= 1);
 
         // Test 5: 5'li Şerit Widget Sürükleme Verisi Doğrulaması
         UygulamaBilgisi seritApp = new UygulamaBilgisi("⚡ Güç Denetimi Şeridi", HizliAraclarYoneticisi.ARAC_SERIT_GUC, (android.graphics.drawable.Drawable) null, (android.content.Intent) null);
@@ -177,40 +194,29 @@ public class BirimTestler {
         dogrula("Arama Şerit Sürükleme: spanY == 1", vArama.spanY == 1);
         dogrula("Arama Şerit Sürükleme: paketAdi arac:serit_arama", "arac:serit_arama".equals(vArama.app.paketAdi));
 
-        // Test 6: Otomatik Klasör Çözülme (1 Ögeli Klasörün Tek Uygulamaya Dönüşmesi - Kullanıcı Ekranındaki Vaka)
-        List<KlasorYoneticisi.KlasorBilgisi> klasorler = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi kb1 = new KlasorYoneticisi.KlasorBilgisi("101", "Klasör");
-        kb1.paketler.add("com.android.contacts");
-        klasorler.add(kb1);
-
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> sayfalar = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> s0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        s0.add(new MasaustuYoneticisi.MasaustuOgesi("klasor:101", 0, 4));
-        sayfalar.put(0, s0);
-
-        List<String> dock = new ArrayList<String>();
-        boolean degisti = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, sayfalar, dock);
-        dogrula("Klasör Otomatik Çözülme: 1 ögeli klasör veritabanından kaldırıldı", klasorler.isEmpty());
-        dogrula("Klasör Otomatik Çözülme: Masaüstündeki slot 'com.android.contacts' oldu", "com.android.contacts".equals(sayfalar.get(0).get(0).paketAdi));
-        dogrula("Klasör Otomatik Çözülme: Koordinat (0, 4) korundu", sayfalar.get(0).get(0).cellX == 0 && sayfalar.get(0).get(0).cellY == 4);
+        // Test 6: Otomatik Klasör Çözülme (1 Ögeli Klasörün Tek Uygulamaya Dönüşmesi)
+        MasaustuModelDeposu.ModelDurumu kDurum1 = new MasaustuModelDeposu.ModelDurumu();
+        kDurum1.ogeler.add(new MasaustuKaydi("klasor:101", MasaustuKaydi.TUR_KLASOR, "klasor:101", "Klasör",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 4, 1, 1));
+        kDurum1.ogeler.add(new MasaustuKaydi("f1", MasaustuKaydi.TUR_UYGULAMA, "com.android.contacts", "",
+                "101", 0, 0, 0, 1, 1));
+        boolean degisti = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kDurum1, null);
+        dogrula("Klasör Otomatik Çözülme: 1 ögeli klasör veritabanından kaldırıldı", kDurum1.klasorKaydiBul("101") == null);
+        dogrula("Klasör Otomatik Çözülme: Masaüstündeki slot 'com.android.contacts' oldu",
+                kDurum1.masaustundeBul(0, "com.android.contacts") != null);
+        dogrula("Klasör Otomatik Çözülme: Koordinat (0, 4) korundu",
+                kDurum1.masaustundeBul(0, "com.android.contacts").cellX == 0
+                        && kDurum1.masaustundeBul(0, "com.android.contacts").cellY == 4);
         dogrula("Klasör Otomatik Çözülme: Değişiklik bayrağı true", degisti);
 
         // Test 7: Boş Klasör Temizliği (0 Ögeli Klasörün Silinmesi)
-        List<KlasorYoneticisi.KlasorBilgisi> bosKlasorler = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi kb0 = new KlasorYoneticisi.KlasorBilgisi("102", "Boş");
-        bosKlasorler.add(kb0);
-
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> sayfalar0 = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> s00 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        s00.add(new MasaustuYoneticisi.MasaustuOgesi("klasor:102", 1, 1));
-        sayfalar0.put(0, s00);
-
-        List<String> dock0 = new ArrayList<String>();
-        dock0.add("klasor:102");
-        boolean degisti0 = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(bosKlasorler, sayfalar0, dock0);
-        dogrula("Boş Klasör Temizleme: Klasörler listesi boşaldı", bosKlasorler.isEmpty());
-        dogrula("Boş Klasör Temizleme: Masaüstünden kaldırıldı", sayfalar0.get(0).isEmpty());
-        dogrula("Boş Klasör Temizleme: Docktan kaldırıldı", dock0.isEmpty());
+        MasaustuModelDeposu.ModelDurumu kDurum0 = new MasaustuModelDeposu.ModelDurumu();
+        kDurum0.ogeler.add(new MasaustuKaydi("klasor:102", MasaustuKaydi.TUR_KLASOR, "klasor:102", "Boş",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 1, 1, 1));
+        boolean degisti0 = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kDurum0, null);
+        dogrula("Boş Klasör Temizleme: Klasörler listesi boşaldı", kDurum0.klasorOzetleri().isEmpty());
+        dogrula("Boş Klasör Temizleme: Masaüstünden kaldırıldı", kDurum0.sayfaOgeleri(0).isEmpty());
+        dogrula("Boş Klasör Temizleme: Docktan kaldırıldı", kDurum0.dockOgeleri().isEmpty());
         dogrula("Boş Klasör Temizleme: Değişiklik bayrağı true", degisti0);
 
         // Test 8: Telefon vs Kişiler Bileşen Kimliği ve Hassas Arama Doğrulaması (Kullanıcı Talebi)
@@ -227,10 +233,10 @@ public class BirimTestler {
         UygulamaBilgisi bulunanTelefon = UygulamaBilgisi.bilesenBul(karmaListe, "com.android.contacts/com.android.contacts.DialtactsActivity");
         dogrula("Bileşen Bulucu: Telefon arandığında Kişiler yerine Telefon bulundu", bulunanTelefon != null && "Telefon".equals(bulunanTelefon.etiket));
 
-        dogrula("Bileşen Eşleme: Telefon ile Kişiler farklı aktiviteler eşleşmez", !DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appKisiler.getBilesenKimligi()));
-        dogrula("Bileşen Eşleme: Telefon tam kimliği kendisiyle eşleşir", DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appTelefon.getBilesenKimligi()));
-        dogrula("Bileşen Eşleme: Paket bazlı silme (uninstall) desteği", DockYoneticisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), "com.android.contacts"));
-        dogrula("Bileşen Eşleme: Eski yalın kayıt uyumluluğu", DockYoneticisi.bilesenEslesiyorMu("com.android.contacts", appTelefon.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Telefon ile Kişiler farklı aktiviteler eşleşmez", !UygulamaBilgisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appKisiler.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Telefon tam kimliği kendisiyle eşleşir", UygulamaBilgisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), appTelefon.getBilesenKimligi()));
+        dogrula("Bileşen Eşleme: Paket bazlı silme (uninstall) desteği", UygulamaBilgisi.bilesenEslesiyorMu(appTelefon.getBilesenKimligi(), "com.android.contacts"));
+        dogrula("Bileşen Eşleme: Eski yalın kayıt uyumluluğu", UygulamaBilgisi.bilesenEslesiyorMu("com.android.contacts", appTelefon.getBilesenKimligi()));
     }
 
     // =========================================================================
@@ -310,13 +316,13 @@ public class BirimTestler {
     private static void testMasaustuModuVeTekKatmanSerpme() {
         System.out.println("\n[10/10] Masaüstü Modları ve Tek Katman (iOS) Serpme Testleri:");
 
-        dogrula("Mod Sabiti: Klasik mod == 0", MasaustuYoneticisi.MOD_KLASIK_CIFTE_KATMAN == 0);
-        dogrula("Mod Sabiti: Tek katman modu == 1", MasaustuYoneticisi.MOD_TEK_KATMAN_SERP == 1);
-        dogrula("Pref Anahtarı: PREF_MASAUSTU_MODU tanımlı", "masaustu_modu".equals(MasaustuYoneticisi.PREF_MASAUSTU_MODU));
-        dogrula("Pref Anahtarı: PREF_TEK_KATMAN_SAYFALARI_JSON tanımlı", "masaustu_tek_katman_sayfalari_json".equals(MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFALARI_JSON));
-        dogrula("Dual Storage: Klasik ve Tek katman anahtarları farklı", !MasaustuYoneticisi.PREF_MASAUSTU_SAYFALARI_JSON.equals(MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFALARI_JSON));
+        dogrula("Mod Sabiti: Klasik mod == 0", AyarBankasi.MOD_KLASIK_CIFTE_KATMAN == 0);
+        dogrula("Mod Sabiti: Tek katman modu == 1", AyarBankasi.MOD_TEK_KATMAN_SERP == 1);
+        dogrula("Pref Anahtarı: PREF_MASAUSTU_MODU tanımlı", "masaustu_modu".equals(AyarBankasi.PREF_MASAUSTU_MODU));
+        dogrula("Pref Anahtarı: PREF_MODEL_V2_TEK_KATMAN tanımlı", "masaustu_tek_katman_model_v2_json".equals(MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN));
+        dogrula("Dual Storage: Klasik ve Tek katman anahtarları farklı", !MasaustuModelDeposu.PREF_MODEL_V2_KLASIK.equals(MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN));
 
-        dogrula("AyarBankasi: Null context modu Klasik (0) döner", AyarBankasi.getMasaustuModu(null) == MasaustuYoneticisi.MOD_KLASIK_CIFTE_KATMAN);
+        dogrula("AyarBankasi: Null context modu Klasik (0) döner", AyarBankasi.getMasaustuModu(null) == AyarBankasi.MOD_KLASIK_CIFTE_KATMAN);
         dogrula("AyarBankasi: Null context isTekKatmanModu false döner", !AyarBankasi.isTekKatmanModu(null));
 
         // Matematiksel Serpme Algoritması Simülasyonu
@@ -343,99 +349,105 @@ public class BirimTestler {
         System.out.println("\n[11/11] Masaüstü Mükerrer Öge Ayıklama ve Katı Tekillik Testleri:");
 
         // Test 1: Tek Katman Modunda Sayfalar Arası Mükerrer Öge Temizleme
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> haritaTekKatman = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> sayfa0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        sayfa0.add(new MasaustuYoneticisi.MasaustuOgesi("com.android.calculator2", 0, 0));
-        sayfa0.add(new MasaustuYoneticisi.MasaustuOgesi("com.whatsapp", 1, 0));
-        haritaTekKatman.put(0, sayfa0);
+        MasaustuModelDeposu.ModelDurumu tekDurum = new MasaustuModelDeposu.ModelDurumu();
+        tekDurum.tekKatmanModu = true;
+        tekDurum.toplamSayfa = 2;
+        tekDurum.ogeler.add(new MasaustuKaydi("t1", MasaustuKaydi.TUR_UYGULAMA, "com.android.calculator2", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        tekDurum.ogeler.add(new MasaustuKaydi("t2", MasaustuKaydi.TUR_UYGULAMA, "com.whatsapp", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1));
+        tekDurum.ogeler.add(new MasaustuKaydi("t3", MasaustuKaydi.TUR_UYGULAMA, "com.android.calculator2/com.android.calculator2.Calculator", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 1, 0, 0, 1, 1));
+        tekDurum.ogeler.add(new MasaustuKaydi("t4", MasaustuKaydi.TUR_UYGULAMA, "com.google.android.gm", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 1, 1, 0, 1, 1));
 
-        List<MasaustuYoneticisi.MasaustuOgesi> sayfa1 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        // Sayfa 1'de aynı hesap makinesi (bu sefer FQCN ile)
-        sayfa1.add(new MasaustuYoneticisi.MasaustuOgesi("com.android.calculator2/com.android.calculator2.Calculator", 0, 0));
-        sayfa1.add(new MasaustuYoneticisi.MasaustuOgesi("com.google.android.gm", 1, 0));
-        haritaTekKatman.put(1, sayfa1);
-
-        boolean tekKatmanTemizlendi = MasaustuButunlukDenetleyici.mukerrerOgeleriAyikla(haritaTekKatman, true);
+        boolean tekKatmanTemizlendi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(tekDurum, null);
         dogrula("Tek Katman Tekillik: Sayfalar arası mükerrer tespit edildi", tekKatmanTemizlendi);
-        dogrula("Tek Katman Tekillik: Sayfa 0'daki ilk kopya korundu", haritaTekKatman.get(0).size() == 2);
-        dogrula("Tek Katman Tekillik: Sayfa 1'deki kopya silindi", haritaTekKatman.get(1).size() == 1);
-        dogrula("Tek Katman Tekillik: Sayfa 1'de kalan öge Gmail", "com.google.android.gm".equals(haritaTekKatman.get(1).get(0).paketAdi));
+        dogrula("Tek Katman Tekillik: Sayfa 0'daki ilk kopya korundu", tekDurum.sayfaOgeleri(0).size() == 2);
+        dogrula("Tek Katman Tekillik: Sayfa 1'deki kopya silindi", tekDurum.sayfaOgeleri(1).size() == 1);
+        dogrula("Tek Katman Tekillik: Sayfa 1'de kalan öge Gmail", "com.google.android.gm".equals(tekDurum.sayfaOgeleri(1).get(0).bilesenKimligi));
 
         // Test 2: Klasördeki Ögenin Masaüstünde Mükerrer Olması (Auto-Eviction)
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> haritaKlasorle = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> s0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        s0.add(new MasaustuYoneticisi.MasaustuOgesi("com.instagram.android", 0, 0));
-        s0.add(new MasaustuYoneticisi.MasaustuOgesi("com.twitter.android", 1, 0));
-        haritaKlasorle.put(0, s0);
+        MasaustuModelDeposu.ModelDurumu kEvict = new MasaustuModelDeposu.ModelDurumu();
+        kEvict.tekKatmanModu = true;
+        kEvict.ogeler.add(new MasaustuKaydi("k1", MasaustuKaydi.TUR_UYGULAMA, "com.instagram.android", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        kEvict.ogeler.add(new MasaustuKaydi("k2", MasaustuKaydi.TUR_UYGULAMA, "com.twitter.android", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1));
+        kEvict.ogeler.add(new MasaustuKaydi("klasor:k9", MasaustuKaydi.TUR_KLASOR, "klasor:k9", "K",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 2, 0, 1, 1));
+        kEvict.ogeler.add(new MasaustuKaydi("kf1", MasaustuKaydi.TUR_UYGULAMA, "com.instagram.android", "",
+                "k9", 0, 0, 0, 1, 1));
+        kEvict.ogeler.add(new MasaustuKaydi("kf2", MasaustuKaydi.TUR_UYGULAMA, "com.facebook.katana", "",
+                "k9", 1, 0, 0, 1, 1));
 
-        List<String> klasordekiler = Arrays.asList("com.instagram.android");
-        boolean klasorMukerrerTemizlendi = MasaustuButunlukDenetleyici.mukerrerOgeleriAyikla(haritaKlasorle, true, klasordekiler);
+        boolean klasorMukerrerTemizlendi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kEvict, null);
         dogrula("Klasör Tekilliği: Klasördeki öge masaüstünden silindi", klasorMukerrerTemizlendi);
-        dogrula("Klasör Tekilliği: Masaüstünde sadece Twitter kaldı", haritaKlasorle.get(0).size() == 1 && "com.twitter.android".equals(haritaKlasorle.get(0).get(0).paketAdi));
+        dogrula("Klasör Tekilliği: Masaüstünde Instagram silinip Twitter ile klasör kaldı",
+                kEvict.masaustundeBul(0, "com.instagram.android") == null
+                        && kEvict.masaustundeBul(0, "com.twitter.android") != null);
 
         // Test 3: Klasik Modda Sayfa İçi Mükerrer Temizleme
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> haritaKlasik = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> ks0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        ks0.add(new MasaustuYoneticisi.MasaustuOgesi("com.spotify.music", 0, 0));
-        ks0.add(new MasaustuYoneticisi.MasaustuOgesi("com.spotify.music/com.spotify.music.MainActivity", 1, 0)); // Aynı sayfada mükerrer
-        haritaKlasik.put(0, ks0);
+        MasaustuModelDeposu.ModelDurumu klasikDurum = new MasaustuModelDeposu.ModelDurumu();
+        klasikDurum.tekKatmanModu = false;
+        klasikDurum.toplamSayfa = 2;
+        klasikDurum.ogeler.add(new MasaustuKaydi("c1", MasaustuKaydi.TUR_UYGULAMA, "com.spotify.music", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        klasikDurum.ogeler.add(new MasaustuKaydi("c2", MasaustuKaydi.TUR_UYGULAMA, "com.spotify.music/com.spotify.music.MainActivity", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1));
+        klasikDurum.ogeler.add(new MasaustuKaydi("c3", MasaustuKaydi.TUR_UYGULAMA, "com.spotify.music", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 1, 0, 0, 1, 1));
 
-        List<MasaustuYoneticisi.MasaustuOgesi> ks1 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        ks1.add(new MasaustuYoneticisi.MasaustuOgesi("com.spotify.music", 0, 0)); // Farklı sayfada (klasik modda izin verilir)
-        haritaKlasik.put(1, ks1);
-
-        boolean klasikTemizlendi = MasaustuButunlukDenetleyici.mukerrerOgeleriAyikla(haritaKlasik, false);
+        boolean klasikTemizlendi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(klasikDurum, null);
         dogrula("Klasik Mod: Sayfa içi mükerrer silindi", klasikTemizlendi);
-        dogrula("Klasik Mod: Sayfa 0'da 1 öge kaldı", haritaKlasik.get(0).size() == 1);
-        dogrula("Klasik Mod: Sayfa 1'deki ögeye dokunulmadı (bağımsız sayfa)", haritaKlasik.get(1).size() == 1);
+        dogrula("Klasik Mod: Sayfa 0'da 1 öge kaldı", klasikDurum.sayfaOgeleri(0).size() == 1);
+        dogrula("Klasik Mod: Sayfa 1'deki ögeye dokunulmadı (bağımsız sayfa)", klasikDurum.sayfaOgeleri(1).size() == 1);
 
         // Test 4: Araçlar (Widgets) Mükerrer Sayılmaz
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> haritaArac = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> as0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        as0.add(new MasaustuYoneticisi.MasaustuOgesi("arac:serit_arama", 0, 0, 4, 1));
-        as0.add(new MasaustuYoneticisi.MasaustuOgesi("arac:serit_arama", 0, 1, 4, 1));
-        haritaArac.put(0, as0);
+        MasaustuModelDeposu.ModelDurumu aracDurum = new MasaustuModelDeposu.ModelDurumu();
+        aracDurum.tekKatmanModu = true;
+        aracDurum.ogeler.add(new MasaustuKaydi("a1", MasaustuKaydi.TUR_ARAC, "arac:serit_arama", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 4, 1));
+        aracDurum.ogeler.add(new MasaustuKaydi("a2", MasaustuKaydi.TUR_ARAC, "arac:serit_arama", "",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 1, 4, 1));
 
-        boolean aracTemizlendi = MasaustuButunlukDenetleyici.mukerrerOgeleriAyikla(haritaArac, true);
-        dogrula("Araç İstisnası: Çoklu araçlar mükerrer olarak silinmez", !aracTemizlendi && haritaArac.get(0).size() == 2);
+        boolean aracTemizlendi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(aracDurum, null);
+        dogrula("Araç İstisnası: Çoklu araçlar mükerrer olarak silinmez", !aracTemizlendi && aracDurum.sayfaOgeleri(0).size() == 2);
     }
 
     private static void testKlasorKonteynerVeBilesenCozulme() {
         System.out.println("\n[12/12] Klasör Konteyner Transferi ve Otomatik Çözülme Testleri:");
 
         // Test 1: Klasör içi FQCN mükerrerlik temizliği
-        List<KlasorYoneticisi.KlasorBilgisi> klasorler = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi kb1 = new KlasorYoneticisi.KlasorBilgisi("101", "Araçlar");
-        kb1.paketler.add("com.google.android.calculator");
-        kb1.paketler.add("com.google.android.calculator/com.android.calculator2.Calculator"); // FQCN mükerrer
-        kb1.paketler.add("com.android.deskclock");
-        klasorler.add(kb1);
+        MasaustuModelDeposu.ModelDurumu kd = new MasaustuModelDeposu.ModelDurumu();
+        kd.ogeler.add(new MasaustuKaydi("klasor:101", MasaustuKaydi.TUR_KLASOR, "klasor:101", "Araçlar",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        kd.ogeler.add(new MasaustuKaydi("kf1", MasaustuKaydi.TUR_UYGULAMA, "com.google.android.calculator", "",
+                "101", 0, 0, 0, 1, 1));
+        kd.ogeler.add(new MasaustuKaydi("kf2", MasaustuKaydi.TUR_UYGULAMA, "com.google.android.calculator/com.android.calculator2.Calculator", "",
+                "101", 1, 0, 0, 1, 1));
+        kd.ogeler.add(new MasaustuKaydi("kf3", MasaustuKaydi.TUR_UYGULAMA, "com.android.deskclock", "",
+                "101", 2, 0, 0, 1, 1));
 
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> harita = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> s0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        s0.add(new MasaustuYoneticisi.MasaustuOgesi("klasor:101", 0, 0));
-        harita.put(0, s0);
-        List<String> dock = new ArrayList<String>();
-
-        boolean onarildi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, harita, dock);
+        boolean onarildi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kd, null);
         dogrula("Klasör İçi Mükerrer: FQCN mükerrer tespit edildi ve onarıldı", onarildi);
-        dogrula("Klasör İçi Mükerrer: Klasörde tam 2 tekil paket kaldı", kb1.paketler.size() == 2);
+        dogrula("Klasör İçi Mükerrer: Klasörde tam 2 tekil paket kaldı", kd.klasorOgeleri("101").size() == 2);
 
         // Test 2: Klasör 1 öğeye düşürüldüğünde Otomatik Çözülme (Auto-Unfold)
-        kb1.paketler.remove(0); // 1 öğe kaldı: com.android.deskclock
-        boolean cozuldu = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, harita, dock);
+        kd.ogeler.remove(kd.idIleBul("kf1"));
+        boolean cozuldu = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kd, null);
         dogrula("Otomatik Çözülme: 1 öğeye düşen klasör çözüldü", cozuldu);
-        dogrula("Otomatik Çözülme: Klasör listesi boşaldı", klasorler.isEmpty());
-        dogrula("Otomatik Çözülme: Masaüstü hücresinde kalan tek paket yer aldı", "com.android.deskclock".equals(harita.get(0).get(0).paketAdi));
-        dogrula("Otomatik Çözülme: Masaüstü hücresi koordinatı korundu (0, 0)", harita.get(0).get(0).cellX == 0 && harita.get(0).get(0).cellY == 0);
+        dogrula("Otomatik Çözülme: Klasör listesi boşaldı", kd.klasorOzetleri().isEmpty());
+        dogrula("Otomatik Çözülme: Masaüstü hücresinde kalan tek paket yer aldı", kd.masaustundeBul(0, "com.android.deskclock") != null);
+        dogrula("Otomatik Çözülme: Masaüstü hücresi koordinatı korundu (0, 0)",
+                kd.masaustundeBul(0, "com.android.deskclock").cellX == 0 && kd.masaustundeBul(0, "com.android.deskclock").cellY == 0);
 
         // Test 3: Boşalan (0 öğeli) klasörün temizlenmesi
-        KlasorYoneticisi.KlasorBilgisi kb2 = new KlasorYoneticisi.KlasorBilgisi("102", "Boş");
-        klasorler.add(kb2);
-        harita.get(0).add(new MasaustuYoneticisi.MasaustuOgesi("klasor:102", 1, 0));
-        boolean bosKlasorSilindi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, harita, dock);
-        dogrula("Boş Klasör: 0 öğeli klasör silindi", bosKlasorSilindi && klasorler.isEmpty());
-        dogrula("Boş Klasör: Masaüstünden kaldırıldı", harita.get(0).size() == 1);
+        kd.ogeler.add(new MasaustuKaydi("klasor:102", MasaustuKaydi.TUR_KLASOR, "klasor:102", "Boş",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1));
+        boolean bosKlasorSilindi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(kd, null);
+        dogrula("Boş Klasör: 0 öğeli klasör silindi", bosKlasorSilindi && kd.klasorOzetleri().isEmpty());
+        dogrula("Boş Klasör: Masaüstünden kaldırıldı", kd.sayfaOgeleri(0).size() == 1);
     }
 
     private static void testHayaletPaketTemizligiVeDondurmeWidgeti() {
@@ -453,55 +465,45 @@ public class BirimTestler {
         PaketDegisimAlicisi.paketDegisikligiOldu = false;
 
         // 3. Klasörden Silinen (Hayalet) Uygulama Temizliği ve Otomatik Çözülme (Auto-Unfold) Testi
-        List<KlasorYoneticisi.KlasorBilgisi> klasorler = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi k = new KlasorYoneticisi.KlasorBilgisi("k_test_1", "Test Klasör");
-        k.paketler.add("com.whatsapp");
-        k.paketler.add("com.deleted.afteroid.app");
-        klasorler.add(k);
+        MasaustuModelDeposu.ModelDurumu hp1 = new MasaustuModelDeposu.ModelDurumu();
+        hp1.ogeler.add(new MasaustuKaydi("klasor:k_test_1", MasaustuKaydi.TUR_KLASOR, "klasor:k_test_1", "Test Klasör",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        hp1.ogeler.add(new MasaustuKaydi("h1", MasaustuKaydi.TUR_UYGULAMA, "com.whatsapp", "",
+                "k_test_1", 0, 0, 0, 1, 1));
+        hp1.ogeler.add(new MasaustuKaydi("h2", MasaustuKaydi.TUR_UYGULAMA, "com.deleted.afteroid.app", "",
+                "k_test_1", 1, 0, 0, 1, 1));
 
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> sayfalar = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> sayfa0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        sayfa0.add(new MasaustuYoneticisi.MasaustuOgesi("klasor:k_test_1", 0, 0, 1, 1));
-        sayfalar.put(0, sayfa0);
-
-        List<String> dock = new ArrayList<String>();
-
-        // Cihazda kurulu paketler kümesi (com.deleted.afteroid.app kurulu DEĞİL)
         Set<String> yukluPaketler = new HashSet<String>();
         yukluPaketler.add("com.whatsapp");
         yukluPaketler.add("com.android.settings");
 
-        boolean onarildi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, sayfalar, dock, yukluPaketler);
+        boolean onarildi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(hp1, yukluPaketler);
         dogrula("Hayalet Paket Onarımı: Değişiklik yapıldı bayrağı true", onarildi);
-        dogrula("Hayalet Paket Onarımı: Silinen paket klasörden atıldı ve 1 ögeye düşen klasör çözüldü (liste boş)", klasorler.isEmpty());
-        dogrula("Hayalet Paket Onarımı: Masaüstündeki slot 'com.whatsapp' oldu", "com.whatsapp".equals(sayfa0.get(0).paketAdi));
+        dogrula("Hayalet Paket Onarımı: Silinen paket klasörden atıldı ve 1 ögeye düşen klasör çözüldü", hp1.klasorOzetleri().isEmpty());
+        dogrula("Hayalet Paket Onarımı: Masaüstündeki slot 'com.whatsapp' oldu", hp1.masaustundeBul(0, "com.whatsapp") != null);
 
         // 4. Boşalan Klasörün Tamamen Yok Edilmesi Testi
-        List<KlasorYoneticisi.KlasorBilgisi> tekHayaletKlasor = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi k2 = new KlasorYoneticisi.KlasorBilgisi("k_test_2", "Sadece Hayalet");
-        k2.paketler.add("com.completely.removed.app");
-        tekHayaletKlasor.add(k2);
+        MasaustuModelDeposu.ModelDurumu hp2 = new MasaustuModelDeposu.ModelDurumu();
+        hp2.ogeler.add(new MasaustuKaydi("klasor:k_test_2", MasaustuKaydi.TUR_KLASOR, "klasor:k_test_2", "Sadece Hayalet",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 1, 1, 1));
+        hp2.ogeler.add(new MasaustuKaydi("h3", MasaustuKaydi.TUR_UYGULAMA, "com.completely.removed.app", "",
+                "k_test_2", 0, 0, 0, 1, 1));
 
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> sayfalar2 = new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-        List<MasaustuYoneticisi.MasaustuOgesi> sayfaBos = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-        sayfaBos.add(new MasaustuYoneticisi.MasaustuOgesi("klasor:k_test_2", 1, 1, 1, 1));
-        sayfalar2.put(0, sayfaBos);
-
-        boolean bosaltildi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(tekHayaletKlasor, sayfalar2, dock, yukluPaketler);
-        dogrula("Hayalet Paket Onarımı: 0 ögeye düşen klasör yok edildi", tekHayaletKlasor.isEmpty());
-        dogrula("Hayalet Paket Onarımı: Masaüstünden klasör slotu tamamen silindi", sayfaBos.isEmpty());
+        boolean bosaltildi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(hp2, yukluPaketler);
+        dogrula("Hayalet Paket Onarımı: 0 ögeye düşen klasör yok edildi", bosaltildi && hp2.klasorOzetleri().isEmpty());
+        dogrula("Hayalet Paket Onarımı: Masaüstünden klasör slotu tamamen silindi", hp2.sayfaOgeleri(0).isEmpty());
 
         // 5. Araç ve Kısayolların Korunması Testi
-        List<KlasorYoneticisi.KlasorBilgisi> karisikKlasor = new ArrayList<KlasorYoneticisi.KlasorBilgisi>();
-        KlasorYoneticisi.KlasorBilgisi k3 = new KlasorYoneticisi.KlasorBilgisi("k_test_3", "Karışık");
-        k3.paketler.add("arac:cekmece");
-        k3.paketler.add("kisayol:12345");
-        k3.paketler.add("com.whatsapp");
-        karisikKlasor.add(k3);
+        MasaustuModelDeposu.ModelDurumu hp3 = new MasaustuModelDeposu.ModelDurumu();
+        hp3.ogeler.add(new MasaustuKaydi("klasor:k_test_3", MasaustuKaydi.TUR_KLASOR, "klasor:k_test_3", "Karışık",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+        hp3.ogeler.add(new MasaustuKaydi("a1", MasaustuKaydi.TUR_ARAC, "arac:cekmece", "", "k_test_3", 0, 0, 0, 1, 1));
+        hp3.ogeler.add(new MasaustuKaydi("a2", MasaustuKaydi.TUR_KISAYOL, "kisayol:12345", "", "k_test_3", 1, 0, 0, 1, 1));
+        hp3.ogeler.add(new MasaustuKaydi("a3", MasaustuKaydi.TUR_UYGULAMA, "com.whatsapp", "", "k_test_3", 2, 0, 0, 1, 1));
 
-        boolean karisikOnarildi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(karisikKlasor, sayfalar, dock, yukluPaketler);
+        boolean karisikOnarildi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(hp3, yukluPaketler);
         dogrula("Araç ve Kısayol Koruma: Kurulu olmayanlar arasında kısayol ve araçlar silinmez", !karisikOnarildi);
-        dogrula("Araç ve Kısayol Koruma: Klasör 3 ögesini de korudu", karisikKlasor.get(0).paketler.size() == 3);
+        dogrula("Araç ve Kısayol Koruma: Klasör 3 ögesini de korudu", hp3.klasorOgeleri("k_test_3").size() == 3);
     }
 
     private static void testYeniSimgeBoyutlariVeDockStudyoMimarisi() {
@@ -596,19 +598,19 @@ public class BirimTestler {
         System.out.println("\n[19/19] Tam Mimari Sağlıklaştırma, Güvenlik ve Eşzamanlılık Testleri:");
 
         // 1. Veri Kaybı ve Bozuk JSON Koruması (Karantina Bayrağı)
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> bosHarita = MasaustuYoneticisi.sayfalariJsonAnalizEt(null, 3, 4);
-        dogrula("MasaustuYoneticisi: Null JSON ilk kurulum durumu döner",
-                bosHarita.size() == 3 && !MasaustuYoneticisi.sonVeriBozukMu()
-                        && MasaustuYoneticisi.getSonYuklemeDurumu() == MasaustuYoneticisi.VERI_DURUMU_ILK_KURULUM);
+        MasaustuModelDeposu.ModelDurumu bosDurum = MasaustuModelDeposu.jsonMetnindenDurum(null, 4, 6, 3, false);
+        dogrula("MasaustuModelDeposu: Null JSON ilk kurulum durumu döner",
+                bosDurum.toplamSayfa == 3 && !MasaustuModelDeposu.sonVeriBozukMu()
+                        && MasaustuModelDeposu.getSonYuklemeDurumu() == MasaustuModelDeposu.VERI_DURUMU_ILK_KURULUM);
 
-        MasaustuYoneticisi.sayfalariJsonAnalizEt("bozuk_veri_kesintisi", 3, 4);
-        dogrula("MasaustuYoneticisi: Geçersiz/bozuk veri VERI_DURUMU_BOZUK bayrağını açar",
-                MasaustuYoneticisi.sonVeriBozukMu()
-                        && MasaustuYoneticisi.getSonYuklemeDurumu() == MasaustuYoneticisi.VERI_DURUMU_BOZUK);
+        MasaustuModelDeposu.jsonMetnindenDurum("bozuk_veri_kesintisi", 4, 6, 3, false);
+        dogrula("MasaustuModelDeposu: Geçersiz/bozuk veri VERI_DURUMU_BOZUK bayrağını açar",
+                MasaustuModelDeposu.sonVeriBozukMu()
+                        && MasaustuModelDeposu.getSonYuklemeDurumu() == MasaustuModelDeposu.VERI_DURUMU_BOZUK);
 
-        MasaustuYoneticisi.sayfalariJsonAnalizEt("", 3, 4);
-        dogrula("MasaustuYoneticisi: Boş metin sonrası sonVeriBozukMu sıfırlanır",
-                !MasaustuYoneticisi.sonVeriBozukMu());
+        MasaustuModelDeposu.jsonMetnindenDurum("", 4, 6, 3, false);
+        dogrula("MasaustuModelDeposu: Boş metin sonrası sonVeriBozukMu sıfırlanır",
+                !MasaustuModelDeposu.sonVeriBozukMu());
 
         // 2. DosyaSaglayici Path-Traversal Engelleme Testleri
         dogrula("DosyaSaglayici: '..' içeren yol reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("../secret.json"));
@@ -660,8 +662,8 @@ public class BirimTestler {
         SimgeOnbellegi.tumunuTemizle();
 
         // 5. AyarBankasi Kanonsal SSOT ve Sınır Garantileri
-        dogrula("AyarBankasi: PREF_MASAUSTU_MODU MasaustuYoneticisi ile SSOT",
-                AyarBankasi.PREF_MASAUSTU_MODU.equals(MasaustuYoneticisi.PREF_MASAUSTU_MODU));
+        dogrula("AyarBankasi: PREF_MASAUSTU_MODU tanımlı",
+                "masaustu_modu".equals(AyarBankasi.PREF_MASAUSTU_MODU));
         dogrula("AyarBankasi: Varsayılan masaüstü sütun 4, satır 6",
                 AyarBankasi.getMasaustuSutun(null) == 4 && AyarBankasi.getMasaustuSatir(null) == 6);
         dogrula("AyarBankasi: Varsayılan çekmece sütun 4, satır 6",

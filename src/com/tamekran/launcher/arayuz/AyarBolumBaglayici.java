@@ -62,7 +62,7 @@ public final class AyarBolumBaglayici {
                         activity.getString(R.string.ayar_duzen_klasik_secenek),
                         activity.getString(R.string.ayar_duzen_tek_katman_secenek)
                 };
-                int aktif = MasaustuYoneticisi.getMasaustuModu(activity);
+                int aktif = AyarBankasi.getMasaustuModu(activity);
                 AyarDiyalogYardimcisi.tekliSecimDiyalogu(
                         activity,
                         activity.getString(R.string.ayar_ana_ekran_duzeni_baslik),
@@ -71,12 +71,12 @@ public final class AyarBolumBaglayici {
                         new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                             @Override
                             public void onSecildi(int which) {
-                                if (which != MasaustuYoneticisi.getMasaustuModu(activity)) {
-                                    MasaustuYoneticisi.setMasaustuModu(activity, which);
+                                if (which != AyarBankasi.getMasaustuModu(activity)) {
+                                    AyarBankasi.setMasaustuModu(activity, which);
                                     AyarBankasi.degisiklikDamgasiGuncelle(activity);
                                     onDurumGuncelle.run();
                                     ArayuzYardimcisi.toastUzun(activity, activity.getString(
-                                            which == MasaustuYoneticisi.MOD_TEK_KATMAN_SERP
+                                            which == AyarBankasi.MOD_TEK_KATMAN_SERP
                                                     ? R.string.ayar_duzen_tek_katman_bildirim
                                                     : R.string.ayar_duzen_klasik_bildirim));
                                 }
@@ -100,7 +100,7 @@ public final class AyarBolumBaglayici {
                         new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                             @Override
                             public void onSecildi(int which) {
-                                MasaustuYoneticisi.setSayfaSayisi(activity, degerler[which]);
+                                AyarBankasi.setSayfaSayisi(activity, degerler[which]);
                                 onDurumGuncelle.run();
                                 ArayuzYardimcisi.toast(activity, activity.getString(R.string.ayar_sayfa_sayisi_guncellendi, degerler[which]));
                             }
@@ -108,7 +108,7 @@ public final class AyarBolumBaglayici {
             }
         });
 
-        toggleBagla(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false, onDurumGuncelle);
+        toggleBagla(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, AyarBankasi.PREF_SONSUZ_KAYDIRMA, false, onDurumGuncelle);
         secimBagla(activity, R.id.dugme_arama_motoru, activity.getString(R.string.ayar_arama_saglayici_baslik), AramaMotoruYoneticisi.getMotorIsimleri(activity), new SecimAksiyonu() {
             @Override public void secildi(int which) { AramaMotoruYoneticisi.setAktifMotor(activity, which); }
         }, onDurumGuncelle);
@@ -439,16 +439,16 @@ public final class AyarBolumBaglayici {
         tiklamaBagla(activity, R.id.dugme_varsayilan_sayfa, new Runnable() {
             @Override
             public void run() {
-                int toplam = Math.max(1, MasaustuYoneticisi.getSayfaSayisi(activity));
+                int toplam = Math.max(1, AyarBankasi.getSayfaSayisi(activity));
                 String[] secenekler = new String[toplam];
                 for (int i = 0; i < toplam; i++) {
                     secenekler[i] = activity.getString(R.string.ayar_sayfa_sira_oge, i + 1);
                 }
-                int aktif = Math.max(0, Math.min(toplam - 1, MasaustuYoneticisi.getVarsayilanSayfa(activity)));
+                int aktif = Math.max(0, Math.min(toplam - 1, AyarBankasi.getVarsayilanSayfa(activity)));
                 AyarDiyalogYardimcisi.tekliSecimDiyalogu(activity, activity.getString(R.string.ayar_varsayilan_sayfa_baslik), secenekler, aktif, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                     @Override
                     public void onSecildi(int which) {
-                        MasaustuYoneticisi.setVarsayilanSayfa(activity, which);
+                        AyarBankasi.setVarsayilanSayfa(activity, which);
                         onDurumGuncelle.run();
                         ArayuzYardimcisi.toast(activity, activity.getString(R.string.ayar_varsayilan_sayfa_bildirim, which + 1));
                     }

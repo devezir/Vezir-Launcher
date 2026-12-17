@@ -2,6 +2,7 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.model.MasaustuKaydi;
 import com.tamekran.launcher.model.OgeTuru;
+import com.tamekran.launcher.model.UygulamaBilgisi;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
@@ -12,6 +13,11 @@ import java.util.concurrent.atomic.AtomicLong;
  * yeniden adlandırma ve silme/dökme algoritmalarını izole eder.
  */
 public final class MasaustuKlasorDeposu {
+
+    public static final int CIKARIM_BASARISIZ = 0;
+    public static final int CIKARIM_NORMAL = 1;
+    public static final int CIKARIM_VE_COZULDU = 2;
+    public static final int CIKARIM_VE_SILINDI = 3;
 
     private static final AtomicLong KLASOR_ID_SAYACI = new AtomicLong(1L);
 
@@ -33,7 +39,7 @@ public final class MasaustuKlasorDeposu {
             String kaynakKlasorId,
             String klasorAdi) {
         if (durum == null || suruklenenKimlik == null || hedefKimlik == null) return null;
-        if (DockYoneticisi.bilesenEslesiyorMu(suruklenenKimlik, hedefKimlik)) return null;
+        if (UygulamaBilgisi.bilesenEslesiyorMu(suruklenenKimlik, hedefKimlik)) return null;
         if (!OgeTuru.kimliktenCoz(suruklenenKimlik).klasorlenebilirMi()
                 || !OgeTuru.kimliktenCoz(hedefKimlik).klasorlenebilirMi()) return null;
 
@@ -237,12 +243,12 @@ public final class MasaustuKlasorDeposu {
             String klasorId,
             String bilesenKimligi) {
         if (durum == null || klasorId == null || bilesenKimligi == null) {
-            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+            return CIKARIM_BASARISIZ;
         }
         MasaustuKaydi klasor = durum.klasorKaydiBul(klasorId);
         MasaustuKaydi hedef = durum.klasordeBul(klasorId, bilesenKimligi);
         if (hedef == null) {
-            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+            return CIKARIM_BASARISIZ;
         }
 
         int hedefSayfa = (klasor != null && klasor.masaustundeMi()) ? Math.max(0, klasor.sayfa) : 0;
@@ -280,9 +286,9 @@ public final class MasaustuKlasorDeposu {
         klasorKucultmeKontrolu(durum, klasorId);
         MasaustuModelOnarici.butunlukDogrulaVeOnar(durum);
 
-        if (kalanSayi == 1) return KlasorYoneticisi.CIKARIM_VE_COZULDU;
-        if (kalanSayi == 0) return KlasorYoneticisi.CIKARIM_VE_SILINDI;
-        return KlasorYoneticisi.CIKARIM_NORMAL;
+        if (kalanSayi == 1) return CIKARIM_VE_COZULDU;
+        if (kalanSayi == 0) return CIKARIM_VE_SILINDI;
+        return CIKARIM_NORMAL;
     }
 
     public static String klasorOlusturVeCokluEkleBellek(

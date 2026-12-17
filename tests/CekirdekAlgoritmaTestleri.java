@@ -66,18 +66,19 @@ public final class CekirdekAlgoritmaTestleri {
         System.out.println("\n[3/7] 2D AABB Çoklu Hücre Çakışma ve Matris Testleri:");
 
         d.dogrula("AABB Çakışma: (0,0, 4x1) ile (2,0, 1x1) çakışmalı",
-                MasaustuYoneticisi.hucrelerCakisiyorMu(0, 0, 4, 1, 2, 0, 1, 1));
+                MasaustuModelOnarici.hucrelerCakisiyorMu(0, 0, 4, 1, 2, 0, 1, 1));
 
         d.dogrula("AABB Komşu Ayrımı: (0,0, 2x1) ile (2,0, 2x1) çakışmamalı",
-                !MasaustuYoneticisi.hucrelerCakisiyorMu(0, 0, 2, 1, 2, 0, 2, 1));
+                !MasaustuModelOnarici.hucrelerCakisiyorMu(0, 0, 2, 1, 2, 0, 2, 1));
 
         d.dogrula("AABB Farklı Satır: (1,0, 2x1) ile (1,1, 2x1) çakışmamalı",
-                !MasaustuYoneticisi.hucrelerCakisiyorMu(1, 0, 2, 1, 1, 1, 2, 1));
+                !MasaustuModelOnarici.hucrelerCakisiyorMu(1, 0, 2, 1, 1, 1, 2, 1));
 
-        MasaustuYoneticisi.MasaustuOgesi oge = new MasaustuYoneticisi.MasaustuOgesi("arac:serit", 0, 1, 4, 1);
+        MasaustuKaydi oge = new MasaustuKaydi("t_serit", MasaustuKaydi.TUR_ARAC, "arac:serit", "Şerit",
+                MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 1, 4, 1);
         d.dogrula("Hücre Kapsama: Şerit (0,1, 4x1) (2,1) hücresini kapsar",
-                MasaustuYoneticisi.hucreyiKapsiyorMu(oge, 2, 1));
+                MasaustuModelOnarici.hucreyiKapsiyorMu(oge, 2, 1));
         d.dogrula("Hücre Kapsama Dışı: Şerit (0,1, 4x1) (2,2) hücresini kapsamaz",
-                !MasaustuYoneticisi.hucreyiKapsiyorMu(oge, 2, 2));
+                !MasaustuModelOnarici.hucreyiKapsiyorMu(oge, 2, 2));
     }
 }

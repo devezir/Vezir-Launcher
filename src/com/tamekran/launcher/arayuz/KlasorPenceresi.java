@@ -112,7 +112,7 @@ public class KlasorPenceresi {
 
     public static void ac(
         final Activity activity,
-        final KlasorYoneticisi.KlasorBilgisi klasor,
+        final KlasorOzet klasor,
         final List<UygulamaBilgisi> tumUygulamalar,
         final KlasorGuncellemeDinleyicisi dinleyici
     ) {
@@ -121,7 +121,7 @@ public class KlasorPenceresi {
 
     public static void ac(
         final Activity activity,
-        final KlasorYoneticisi.KlasorBilgisi klasor,
+        final KlasorOzet klasor,
         final List<UygulamaBilgisi> tumUygulamalar,
         final KlasorGuncellemeDinleyicisi dinleyici,
         final Runnable onKapatildi
@@ -474,7 +474,7 @@ public class KlasorPenceresi {
                     String kimlik = app.getBilesenKimligi();
                     boolean zatenVar = false;
                     for (String p : klasor.paketler) {
-                        if (DockYoneticisi.bilesenEslesiyorMu(p, kimlik)) {
+                        if (UygulamaBilgisi.bilesenEslesiyorMu(p, kimlik)) {
                             zatenVar = true;
                             break;
                         }
@@ -570,7 +570,7 @@ public class KlasorPenceresi {
 
     private static void klasordenCikarIsle(
         final Activity activity,
-        final KlasorYoneticisi.KlasorBilgisi klasor,
+        final KlasorOzet klasor,
         final UygulamaBilgisi secilen,
         final List<UygulamaBilgisi> klasorUygulamalari,
         final Runnable sayfaGuncelleyici,
@@ -583,22 +583,22 @@ public class KlasorPenceresi {
         String secilenKimlik = secilen.getBilesenKimligi();
         int sonuc = MasaustuModelDeposu.klasordenUygulamaCikar(activity, klasor.id, secilenKimlik);
 
-        if (sonuc == KlasorYoneticisi.CIKARIM_BASARISIZ) {
+        if (sonuc == MasaustuKlasorDeposu.CIKARIM_BASARISIZ) {
             ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarilamadi));
             return;
         }
 
         klasorUygulamalari.remove(secilen);
 
-        if (sonuc == KlasorYoneticisi.CIKARIM_VE_COZULDU) {
+        if (sonuc == MasaustuKlasorDeposu.CIKARIM_VE_COZULDU) {
             kapat();
             ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarildi_cozuldu, secilen.etiket));
-        } else if (sonuc == KlasorYoneticisi.CIKARIM_VE_SILINDI) {
+        } else if (sonuc == MasaustuKlasorDeposu.CIKARIM_VE_SILINDI) {
             kapat();
             ArayuzYardimcisi.toast(activity, activity.getString(R.string.klasor_cikarildi_silindi, secilen.etiket));
         } else {
             for (int i = klasor.paketler.size() - 1; i >= 0; i--) {
-                if (DockYoneticisi.bilesenEslesiyorMu(klasor.paketler.get(i), secilenKimlik)) {
+                if (UygulamaBilgisi.bilesenEslesiyorMu(klasor.paketler.get(i), secilenKimlik)) {
                     klasor.paketler.remove(i);
                 }
             }

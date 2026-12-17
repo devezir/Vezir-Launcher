@@ -71,7 +71,7 @@ public final class AyarDurumGuncelleyici {
         }
 
         if (dugmeMasaustuModu != null) {
-            boolean tekKatman = MasaustuYoneticisi.isTekKatmanModu(activity);
+            boolean tekKatman = AyarBankasi.isTekKatmanModu(activity);
             dugmeMasaustuModu.setText(activity.getString(R.string.ayar_ana_ekran_duzeni_baslik) + ": "
                     + activity.getString(tekKatman
                             ? R.string.ayar_duzen_tek_katman_kisa
@@ -80,20 +80,20 @@ public final class AyarDurumGuncelleyici {
 
         Button bSayfa = (Button) activity.findViewById(R.id.dugme_sayfa_sayisi);
         if (bSayfa != null) {
-            int sayfaSayisi = MasaustuYoneticisi.getSayfaSayisi(activity);
+            int sayfaSayisi = AyarBankasi.getSayfaSayisi(activity);
             bSayfa.setText(activity.getString(R.string.ayar_sayfa_sayisi_durum,
                     activity.getString(R.string.ayar_sayfa_sayisi_oge, sayfaSayisi)));
         }
 
         Button bVarsayilanSayfa = (Button) activity.findViewById(R.id.dugme_varsayilan_sayfa);
         if (bVarsayilanSayfa != null) {
-            int toplam = Math.max(1, MasaustuYoneticisi.getSayfaSayisi(activity));
-            int vs = Math.max(0, Math.min(toplam - 1, MasaustuYoneticisi.getVarsayilanSayfa(activity)));
+            int toplam = Math.max(1, AyarBankasi.getSayfaSayisi(activity));
+            int vs = Math.max(0, Math.min(toplam - 1, AyarBankasi.getVarsayilanSayfa(activity)));
             bVarsayilanSayfa.setText(activity.getString(R.string.ayar_varsayilan_sayfa_durum,
                     activity.getString(R.string.ayar_sayfa_sira_oge, vs + 1)));
         }
 
-        guncelleToggle(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false,
+        guncelleToggle(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, AyarBankasi.PREF_SONSUZ_KAYDIRMA, false,
                 activity.getString(R.string.ayar_sonsuz_kaydirma_baslik), durumAcik, durumKapali);
         guncelleSecim(activity, R.id.dugme_arama_motoru, activity.getString(R.string.ayar_arama_saglayici_baslik),
                 AramaMotoruYoneticisi.getMotorIsimleri(activity), AramaMotoruYoneticisi.getAktifMotor(activity));

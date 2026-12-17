@@ -210,7 +210,7 @@ public class SuruklemeKontrolcusu {
                                     SurukleBirakYardimcisi.titresim(aktivite, 40);
 
                                     int genislik = v.getWidth();
-                                    int maxSlot = DockYoneticisi.getMaksimumDockSayisi(aktivite);
+                                    int maxSlot = AyarBankasi.getMaksimumDockSayisi(aktivite);
                                     int hedefPozisyon = -1;
                                     if (genislik > 0 && maxSlot > 0) {
                                         hedefPozisyon = (int) ((event.getX() / (float) genislik) * maxSlot);
