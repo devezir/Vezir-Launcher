@@ -46,30 +46,23 @@ java = JAVA
 version_file = os.path.join(base_dir, "version.json")
 manifest_file = os.path.join(base_dir, "AndroidManifest.xml")
 releases_dir = os.path.join(base_dir, "releases")
-keystore_file = os.path.join(base_dir, "keystore", "tamekran-release.jks")
-signing_props_file = os.path.join(base_dir, "keystore", "signing.properties")
-playstore_mode = "--playstore" in sys.argv
-if playstore_mode:
-    # Play derlemesi yanlis anahtarla imzalanip magazaya yuklenmesin: fail-closed.
-    ps_keystore = os.path.join(base_dir, "keystore", "vezir-android.jks")
-    if not os.path.exists(ps_keystore):
-        print(f"[HATA] Play Store keystore bulunamadi: {ps_keystore}")
-        sys.exit(1)
-    keystore_file = ps_keystore
-    ps_props = os.path.join(base_dir, "keystore", "playstore_signing.properties")
-    if os.path.exists(ps_props):
-        signing_props_file = ps_props
+debug_mode = "--debug" in sys.argv
+
+keystore_file = os.path.join(base_dir, "keystore", "vezir-android.jks")
+signing_props_file = os.path.join(base_dir, "keystore", "playstore_signing.properties")
+if not os.path.exists(signing_props_file):
+    signing_props_file = os.path.join(base_dir, "keystore", "signing.properties")
 
 os.makedirs(releases_dir, exist_ok=True)
 
 
 def load_signing_config():
     cfg = {
-        "ksAlias": os.environ.get("TAMEKRAN_KS_ALIAS", "tamekran"),
-        "ksPass": os.environ.get("TAMEKRAN_KS_PASS", ""),
-        "ksKeyPass": os.environ.get("TAMEKRAN_KS_KEY_PASS", "")
+        "ksAlias": os.environ.get("VEZIR_KS_ALIAS") or os.environ.get("TAMEKRAN_KS_ALIAS", "vezir"),
+        "ksPass": os.environ.get("VEZIR_KS_PASS") or os.environ.get("TAMEKRAN_KS_PASS", ""),
+        "ksKeyPass": os.environ.get("VEZIR_KS_KEY_PASS") or os.environ.get("TAMEKRAN_KS_KEY_PASS", "")
     }
-    if not cfg["ksPass"] and os.path.exists(signing_props_file):
+    if os.path.exists(signing_props_file):
         with open(signing_props_file, "r", encoding="utf-8") as pf:
             for line in pf:
                 line = line.strip()
@@ -78,18 +71,10 @@ def load_signing_config():
                 k, v = line.split("=", 1)
                 k = k.strip()
                 v = v.strip()
-                if k in cfg and not cfg[k]:
+                if k in cfg and v:
                     cfg[k] = v
     if not cfg["ksKeyPass"]:
         cfg["ksKeyPass"] = cfg["ksPass"]
-    if playstore_mode and os.path.exists(os.path.join(base_dir, "keystore", "playstore_signing.properties")):
-        with open(os.path.join(base_dir, "keystore", "playstore_signing.properties"), "r", encoding="utf-8") as pf:
-            for line in pf:
-                line = line.strip()
-                if line and "=" in line:
-                    k, v = line.split("=", 1)
-                    if k.strip() in cfg:
-                        cfg[k.strip()] = v.strip()
     return cfg
 
 
@@ -114,25 +99,6 @@ with open(version_file, "r", encoding="utf-8") as f:
 
 cur_vc = ver_data.get("versionCode", 1)
 cur_vn = ver_data.get("versionName", "1.0.0")
-manifest_for_link = "AndroidManifest.xml"
-bayrak_file = os.path.join(base_dir, "src", "com", "tamekran", "launcher", "OzellikBayraklari.java")
-
-if playstore_mode:
-    import atexit
-    print(f"[*] PLAY STORE MODU AKTIF: v{cur_vn} (vc{cur_vc}), targetSdk=36, REQUEST_INSTALL_PACKAGES ve OTA kapali.")
-    if os.path.exists(bayrak_file):
-        with open(bayrak_file, "r", encoding="utf-8") as f:
-            orig_bayrak = f.read()
-        # Onceki yarim kalan Play derlemesinden true kalmis olabilecek bayragi temizle.
-        temiz_bayrak = orig_bayrak.replace("PLAY_STORE_MODU = true;", "PLAY_STORE_MODU = false;")
-        with open(bayrak_file, "w", encoding="utf-8") as f:
-            f.write(temiz_bayrak.replace("PLAY_STORE_MODU = false;", "PLAY_STORE_MODU = true;", 1))
-
-        def _bayragi_geri_yukle():
-            with open(bayrak_file, "w", encoding="utf-8") as bf:
-                bf.write(temiz_bayrak)
-
-        atexit.register(_bayragi_geri_yukle)
 
 if "--bump" in sys.argv:
     bump_idx = sys.argv.index("--bump")
@@ -159,8 +125,8 @@ if "--bump" in sys.argv:
 
     ver_data["versionCode"] = cur_vc
     ver_data["versionName"] = cur_vn
-    ver_data["apkName"] = f"TamEkran_v{cur_vn}_vc{cur_vc}.apk"
-    # OTA diyalogu bu alani okur; yalnizca history guncellemek eski metni gosterirdi.
+    ver_data["apkName"] = f"VezirLauncher_v{cur_vn}_vc{cur_vc}.apk"
+    ver_data["aabName"] = f"VezirLauncher_v{cur_vn}_vc{cur_vc}.aab"
     ver_data["changelog"] = desc
     ver_data["history"].insert(0, {
         "versionCode": cur_vc,
@@ -177,30 +143,11 @@ if os.path.exists(manifest_file):
     with open(manifest_file, "r", encoding="utf-8") as f:
         manifest_content = f.read()
 
-    if playstore_mode:
-        ps_manifest = re.sub(r'\s*<uses-permission\s+android:name="android\.permission\.REQUEST_INSTALL_PACKAGES"\s*/>', '', manifest_content)
-        ps_manifest = re.sub(r'android:targetSdkVersion="\d+"', 'android:targetSdkVersion="36"', ps_manifest)
-        ps_manifest = re.sub(r'android:versionCode="\d+"', f'android:versionCode="{cur_vc}"', ps_manifest)
-        ps_manifest = re.sub(r'android:versionName="[^"]+"', f'android:versionName="{cur_vn}"', ps_manifest)
-        if "REQUEST_INSTALL_PACKAGES" in ps_manifest:
-            print("[HATA] Play manifestinden REQUEST_INSTALL_PACKAGES kaldirilamadi!")
-            sys.exit(1)
-        if 'android:targetSdkVersion="36"' not in ps_manifest:
-            print("[HATA] Play manifestinde targetSdkVersion=36 ayarlanamadi!")
-            sys.exit(1)
-        manifest_for_link = "AndroidManifest_playstore.xml"
-        ps_m_abs = os.path.join(base_dir, manifest_for_link)
-        with open(ps_m_abs, "w", encoding="utf-8") as f:
-            f.write(ps_manifest)
-        atexit.register(lambda: os.path.exists(ps_m_abs) and os.remove(ps_m_abs))
-    else:
-        manifest_content = re.sub(r'android:versionCode="\d+"', f'android:versionCode="{cur_vc}"', manifest_content)
-        manifest_content = re.sub(r'android:versionName="[^"]+"', f'android:versionName="{cur_vn}"', manifest_content)
-        with open(manifest_file, "w", encoding="utf-8") as f:
-            f.write(manifest_content)
-        print(f"[*] AndroidManifest.xml guncellendi: versionCode={cur_vc}, versionName={cur_vn}")
-
-# 2.5 Opsiyonel Kalite Kapisi (Artik 3/5 sonrasinda otomatik kosulur; atlamak icin --skip-tests)
+    manifest_content = re.sub(r'android:versionCode="\d+"', f'android:versionCode="{cur_vc}"', manifest_content)
+    manifest_content = re.sub(r'android:versionName="[^"]+"', f'android:versionName="{cur_vn}"', manifest_content)
+    with open(manifest_file, "w", encoding="utf-8") as f:
+        f.write(manifest_content)
+    print(f"[*] AndroidManifest.xml guncellendi: versionCode={cur_vc}, versionName={cur_vn}, targetSdk=36")
 
 os.chdir(base_dir)
 
@@ -230,7 +177,7 @@ os.makedirs(gen_dir, exist_ok=True)
 cmd_link = [
     aapt2, "link", res_zip,
     "-I", android_jar,
-    "--manifest", manifest_for_link,
+    "--manifest", "AndroidManifest.xml",
     "-o", base_apk,
     "--java", "gen",
     "--auto-add-overlay"
@@ -265,15 +212,15 @@ if res.returncode != 0:
     sys.exit(1)
 print("javac derleme basarili.")
 
-# 5.5 Zorunlu Birim Test Kapisi (Verification Before Completion)
-if "--skip-tests" in sys.argv and "--debug" not in sys.argv:
+# 5.5 Zorunlu Birim Test Kapisi
+if "--skip-tests" in sys.argv and not debug_mode:
     print("[HATA] Release derlemesinde '--skip-tests' kullanilamaz! Yalnizca '--debug' modunda test atlanabilir.")
     sys.exit(1)
 
 if "--skip-tests" not in sys.argv:
     print("[3.5/5] Birim testleri calistiriliyor (BirimTestler)...")
     if not compile_and_run_unit_tests(obj_dir, quiet=True, base_dir=base_dir):
-        print("[HATA] Birim testleri basarisiz oldu, APK uretimi durduruldu!")
+        print("[HATA] Birim testleri basarisiz oldu, derleme durduruldu!")
         sys.exit(1)
 
 # 6. DEX Donusumu (D8 - min-api 8 uyumlu)
@@ -307,9 +254,9 @@ print("D8 donusumu basarili.")
 
 dex_file = os.path.join(bin_dir, "classes.dex")
 
-# 7. Paketleme ve Fail-Closed Resmi Imzalama
-print("[5/5] Paketleme ve Imzalama yapiliyor...")
-unsigned_apk = os.path.join(base_dir, "TamEkran_unsigned.apk")
+# 7. Paketleme ve Fail-Closed Resmi Play Store Imzalama (APK + AAB)
+print("[5/5] APK ve Play Store AAB paketlenip imzalaniyor...")
+unsigned_apk = os.path.join(base_dir, "VezirLauncher_unsigned.apk")
 shutil.copy2(base_apk, unsigned_apk)
 
 with zipfile.ZipFile(unsigned_apk, "a") as z:
@@ -319,15 +266,13 @@ out_dir = os.path.join(base_dir, "out_sign")
 shutil.rmtree(out_dir, ignore_errors=True)
 os.makedirs(out_dir, exist_ok=True)
 
-debug_mode = "--debug" in sys.argv
 signing_cfg = load_signing_config()
-
 if not debug_mode:
     if not os.path.exists(keystore_file):
-        print(f"[HATA] Keystore bulunamadi ({keystore_file}). Debug derlemesi icin '--debug' kullanin.")
+        print(f"[HATA] Play Store keystore bulunamadi: {keystore_file}")
         sys.exit(1)
     if not signing_cfg["ksPass"]:
-        print("[HATA] TAMEKRAN_KS_PASS veya keystore/signing.properties bulunamadi! Fail-closed durduruldu.")
+        print("[HATA] Keystore parolasi (VEZIR_KS_PASS veya keystore/playstore_signing.properties) bulunamadi!")
         sys.exit(1)
 
 cmd_sign = [
@@ -336,7 +281,6 @@ cmd_sign = [
     "-o", out_dir,
     "--allowResign"
 ]
-
 if not debug_mode:
     cmd_sign += [
         "--ks", keystore_file,
@@ -344,7 +288,7 @@ if not debug_mode:
         "--ksPass", signing_cfg["ksPass"],
         "--ksKeyPass", signing_cfg["ksKeyPass"]
     ]
-    print("[*] Resmi Tam Ekran Keystore ile imzalaniyor...")
+    print(f"[*] Resmi Vezir Play Store Keystore ile imzalaniyor ({signing_cfg['ksAlias']})...")
 else:
     print("[*] UYARI: Debug sertifikasi ile imzalaniyor (--debug)...")
 
@@ -358,83 +302,79 @@ if not signed_apks:
     print("Hata: Imzali APK bulunamadi!")
     sys.exit(1)
 
-final_apk_name = f"TamEkran_PlayStore_v{cur_vn}_vc{cur_vc}.apk" if playstore_mode else f"TamEkran_v{cur_vn}_vc{cur_vc}.apk"
+final_apk_name = f"VezirLauncher_v{cur_vn}_vc{cur_vc}.apk"
 release_apk_path = os.path.join(releases_dir, final_apk_name)
-latest_apk_path = os.path.join(base_dir, "TamEkran.apk")
-
+latest_apk_path = os.path.join(base_dir, "VezirLauncher.apk")
 shutil.copy2(signed_apks[0], release_apk_path)
+shutil.copy2(signed_apks[0], latest_apk_path)
+
 aab_path = None
-if not playstore_mode:
-    shutil.copy2(signed_apks[0], latest_apk_path)
-else:
+if not debug_mode:
     bundletool_jar = os.path.join(tools_dir, "bundletool.jar")
-    if os.path.exists(bundletool_jar):
-        import zipfile
-        print("[*] Play Store AAB (Android App Bundle) olusturuluyor...")
-        proto_apk = os.path.join(bin_dir, "base_proto.apk")
-        r_proto = subprocess.run([
-            aapt2, "link", "--proto-format", "compiled_res.zip",
-            "-I", android_jar,
-            "--manifest", manifest_for_link,
-            "-o", proto_apk,
-            "--auto-add-overlay"
-        ], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r_proto.returncode != 0:
-            print("AAPT2 proto link hatasi:", r_proto.stderr)
-            sys.exit(1)
-
-        base_zip = os.path.join(bin_dir, "base.zip")
-        with zipfile.ZipFile(proto_apk, "r") as zin, zipfile.ZipFile(base_zip, "w", zipfile.ZIP_DEFLATED) as zout:
-            for item in zin.infolist():
-                data = zin.read(item.filename)
-                if item.filename == "AndroidManifest.xml":
-                    zout.writestr("manifest/AndroidManifest.xml", data)
-                elif item.filename == "resources.pb" or item.filename.startswith("res/"):
-                    zout.writestr(item.filename, data)
-            zout.write(os.path.join(bin_dir, "classes.dex"), "dex/classes.dex")
-
-        aab_path = os.path.join(releases_dir, f"TamEkran_PlayStore_v{cur_vn}_vc{cur_vc}.aab")
-        if os.path.exists(aab_path):
-            os.remove(aab_path)
-        r_aab = subprocess.run([
-            os.path.join(jdk_bin, "java.exe" if os.name == "nt" else "java"),
-            "-jar", bundletool_jar, "build-bundle",
-            f"--modules={base_zip}", f"--output={aab_path}"
-        ], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r_aab.returncode != 0:
-            print("Bundletool hatasi:", r_aab.stderr)
-            sys.exit(1)
-
-        jarsigner = os.path.join(jdk_bin, "jarsigner.exe" if os.name == "nt" else "jarsigner")
-        r_js = subprocess.run([
-            jarsigner, "-keystore", keystore_file,
-            "-storepass", signing_cfg["ksPass"], "-keypass", signing_cfg["ksKeyPass"],
-            aab_path, signing_cfg["ksAlias"]
-        ], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r_js.returncode != 0:
-            print("Jarsigner hatasi:", r_js.stderr)
-            sys.exit(1)
-        print(f"[*] Imzali AAB hazir: {aab_path}")
-        print("[*] AAB dogrulaniyor (bundletool validate)...")
-        r_val = subprocess.run([
-            java, "-jar", bundletool_jar, "validate", f"--bundle={aab_path}"
-        ], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r_val.returncode != 0:
-            print("AAB dogrulama hatasi:", r_val.stderr)
-            sys.exit(1)
-        print("[*] AAB dogrulamasi basarili.")
-    else:
-        print(f"[HATA] Play Store derlemesi icin bundletool.jar bulunamadi: {bundletool_jar}")
+    if not os.path.exists(bundletool_jar):
+        print(f"[HATA] Play Store AAB icin bundletool.jar bulunamadi: {bundletool_jar}")
         sys.exit(1)
 
-if not playstore_mode:
-    apk_sha256 = compute_sha256(latest_apk_path)
-    ver_data["apkSha256"] = apk_sha256
-    with open(version_file, "w", encoding="utf-8") as f:
-        json.dump(ver_data, f, indent=2, ensure_ascii=False)
-else:
-    # Play modunda TamEkran.apk guncellenmedigi icin OTA hash'ini ezmiyoruz.
-    apk_sha256 = None
+    print("[*] Play Store AAB (Android App Bundle) olusturuluyor...")
+    proto_apk = os.path.join(bin_dir, "base_proto.apk")
+    r_proto = subprocess.run([
+        aapt2, "link", "--proto-format", "compiled_res.zip",
+        "-I", android_jar,
+        "--manifest", "AndroidManifest.xml",
+        "-o", proto_apk,
+        "--auto-add-overlay"
+    ], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r_proto.returncode != 0:
+        print("AAPT2 proto link hatasi:", r_proto.stderr)
+        sys.exit(1)
+
+    base_zip = os.path.join(bin_dir, "base.zip")
+    with zipfile.ZipFile(proto_apk, "r") as zin, zipfile.ZipFile(base_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "AndroidManifest.xml":
+                zout.writestr("manifest/AndroidManifest.xml", data)
+            elif item.filename == "resources.pb" or item.filename.startswith("res/"):
+                zout.writestr(item.filename, data)
+        zout.write(dex_file, "dex/classes.dex")
+
+    aab_path = os.path.join(releases_dir, f"VezirLauncher_v{cur_vn}_vc{cur_vc}.aab")
+    if os.path.exists(aab_path):
+        os.remove(aab_path)
+    r_aab = subprocess.run([
+        java, "-jar", bundletool_jar, "build-bundle",
+        f"--modules={base_zip}", f"--output={aab_path}"
+    ], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r_aab.returncode != 0:
+        print("Bundletool hatasi:", r_aab.stderr)
+        sys.exit(1)
+
+    r_js = subprocess.run([
+        JARSIGNER, "-keystore", keystore_file,
+        "-storepass", signing_cfg["ksPass"], "-keypass", signing_cfg["ksKeyPass"],
+        aab_path, signing_cfg["ksAlias"]
+    ], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r_js.returncode != 0:
+        print("Jarsigner hatasi:", r_js.stderr)
+        sys.exit(1)
+
+    print("[*] AAB dogrulaniyor (bundletool validate)...")
+    r_val = subprocess.run([
+        java, "-jar", bundletool_jar, "validate", f"--bundle={aab_path}"
+    ], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r_val.returncode != 0:
+        print("AAB dogrulama hatasi:", r_val.stderr)
+        sys.exit(1)
+    print("[*] AAB dogrulamasi basarili.")
+
+apk_sha256 = compute_sha256(latest_apk_path)
+ver_data["apkSha256"] = apk_sha256
+ver_data["appName"] = "Vezir Launcher"
+ver_data["packageName"] = "com.vezir.launcher"
+ver_data["apkName"] = final_apk_name
+ver_data["aabName"] = f"VezirLauncher_v{cur_vn}_vc{cur_vc}.aab"
+with open(version_file, "w", encoding="utf-8") as f:
+    json.dump(ver_data, f, indent=2, ensure_ascii=False)
 
 # Temizlik
 if os.path.exists(unsigned_apk):
@@ -444,18 +384,16 @@ if os.path.exists(base_apk):
 shutil.rmtree(out_dir, ignore_errors=True)
 
 apk_size_kb = os.path.getsize(release_apk_path) / 1024.0
-imza_etiketi = "Debug Key (--debug)" if debug_mode else "Resmi Release Key (V1, V2, V3 onayli)"
+imza_etiketi = "Debug Key (--debug)" if debug_mode else "Resmi Play Store Key (vezir-android.jks)"
 print("\n" + "="*50)
-print("DERLEME VE IMZALAMA BASARIYLA TAMAMLANDI!")
-if playstore_mode:
-    print(f"Play Store APK:   {release_apk_path}")
-    print(f"Play Store AAB:   {aab_path}")
-    print(f"APK Boyutu:       {apk_size_kb:.1f} KB")
-else:
-    print(f"Son Cikti:        {latest_apk_path}")
-    print(f"Surum Arsivi:     {release_apk_path}")
-    print(f"APK Boyutu:       {apk_size_kb:.1f} KB (Tuy gibi hafif!)")
-    print(f"APK SHA-256:      {apk_sha256}")
+print("VEZIR LAUNCHER DERLEME VE IMZALAMA TAMAMLANDI!")
+print(f"Yerel Test APK:   {latest_apk_path}")
+print(f"Surum Arsivi APK: {release_apk_path}")
+if aab_path:
+    aab_size_kb = os.path.getsize(aab_path) / 1024.0
+    print(f"Play Store AAB:   {aab_path} ({aab_size_kb:.1f} KB)")
+print(f"APK Boyutu:       {apk_size_kb:.1f} KB")
+print(f"APK SHA-256:      {apk_sha256}")
 print(f"Uyumluluk:        Android 2.2 (API 8) -> Android 17 (API 36+)")
 print(f"Imza Durumu:      {imza_etiketi}")
 print("="*50)

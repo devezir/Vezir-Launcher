@@ -1,12 +1,11 @@
 {
   "versionCode": 27,
   "versionName": "1.0.26",
-  "appName": "Tam Ekran: Eksiksiz Ana Arayüz",
-  "packageName": "com.tamekran.launcher",
-  "apkName": "TamEkran_v1.0.26_vc27.apk",
+  "appName": "Vezir Launcher",
+  "packageName": "com.vezir.launcher",
+  "apkName": "VezirLauncher_v1.0.26_vc27.apk",
+  "aabName": "VezirLauncher_v1.0.26_vc27.aab",
   "releaseDate": "2026-12-17",
-  "githubRepo": "devezir/tam-ekran",
-  "downloadUrl": "https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk",
   "changelog": "Saf Kanonik Model (Sifir V1): Versiyonlu JSON zarf (schemaVersion), tek Repository okuma/yazma, 5 eski V1 sinifi kaldirildi, Guard #10 siki V1 yasagi",
   "history": [
     {
@@ -172,5 +171,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "43693b6e4e0c2ce0fcb236454f3134dbd6c08649765907016dc20f25b2eb4635"
+  "apkSha256": "2ed47e71ba3435821c501a29ff63d30f29d28d038d44df4bfc56bf43999a7e7c"
 }

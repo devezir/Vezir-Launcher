@@ -1,11 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.model.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
-import com.tamekran.launcher.*;
+import com.vezir.launcher.arayuz.*;
+import com.vezir.launcher.depo.*;
+import com.vezir.launcher.model.*;
+import com.vezir.launcher.sistem.*;
+import com.vezir.launcher.yardimci.*;
+import com.vezir.launcher.*;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -266,18 +266,18 @@ public final class KalicilikVeGocTestleri {
             WidgetYoneticisi.EkranAraciOgesi pAlarmA = new WidgetYoneticisi.EkranAraciOgesi();
             pAlarmA.paketAdi = "com.alarm"; pAlarmA.uygulamaAdi = "Alarmlar"; pAlarmA.aracAdi = "Alpha Alarm";
             WidgetYoneticisi.EkranAraciOgesi pTe1 = new WidgetYoneticisi.EkranAraciOgesi();
-            pTe1.paketAdi = "com.tamekran.launcher"; pTe1.uygulamaAdi = "Tam Ekran"; pTe1.aracAdi = "Zebra Aracı";
+            pTe1.paketAdi = "com.vezir.launcher"; pTe1.uygulamaAdi = "Tam Ekran"; pTe1.aracAdi = "Zebra Aracı";
             WidgetYoneticisi.EkranAraciOgesi pTe2 = new WidgetYoneticisi.EkranAraciOgesi();
-            pTe2.paketAdi = "com.tamekran.launcher"; pTe2.uygulamaAdi = "Tam Ekran"; pTe2.aracAdi = "El Feneri";
+            pTe2.paketAdi = "com.vezir.launcher"; pTe2.uygulamaAdi = "Tam Ekran"; pTe2.aracAdi = "El Feneri";
             pOgeler.add(pZaman);
             pOgeler.add(pAlarmB);
             pOgeler.add(pAlarmA);
             pOgeler.add(pTe1);
             pOgeler.add(pTe2);
-            List<WidgetYoneticisi.WidgetGrubu> pGruplar = WidgetYoneticisi.gruplaVeSirala(pOgeler, "com.tamekran.launcher");
+            List<WidgetYoneticisi.WidgetGrubu> pGruplar = WidgetYoneticisi.gruplaVeSirala(pOgeler, "com.vezir.launcher");
             d.dogrula("Widget Öncelikli Sabitleme: Tam Ekran (0) -> Alarmlar (1) -> Zaman (2) ve iç sıralama korunur",
                     pGruplar.size() == 3
-                    && "com.tamekran.launcher".equals(pGruplar.get(0).paketAdi)
+                    && "com.vezir.launcher".equals(pGruplar.get(0).paketAdi)
                     && pGruplar.get(0).dahiliGrup
                     && "Zebra Aracı".equals(pGruplar.get(0).widgetlar.get(0).aracAdi)
                     && "Alarmlar".equals(pGruplar.get(1).uygulamaAdi)
@@ -286,7 +286,7 @@ public final class KalicilikVeGocTestleri {
                     && "Zaman".equals(pGruplar.get(2).uygulamaAdi));
             List<WidgetYoneticisi.WidgetGrubu> pArama = WidgetYoneticisi.filtreleGruplar(pGruplar, "fener");
             d.dogrula("Widget Öncelikli Arama: Dahili araç adıyla Tam Ekran grubu bulunur",
-                    pArama.size() == 1 && "com.tamekran.launcher".equals(pArama.get(0).paketAdi));
+                    pArama.size() == 1 && "com.vezir.launcher".equals(pArama.get(0).paketAdi));
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

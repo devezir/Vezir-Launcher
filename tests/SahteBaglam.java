@@ -1,12 +1,12 @@
 package tests;
 
 import android.content.SharedPreferences;
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.model.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
-import com.tamekran.launcher.*;
+import com.vezir.launcher.arayuz.*;
+import com.vezir.launcher.depo.*;
+import com.vezir.launcher.model.*;
+import com.vezir.launcher.sistem.*;
+import com.vezir.launcher.yardimci.*;
+import com.vezir.launcher.*;
 
 import java.io.File;
 import java.util.HashMap;

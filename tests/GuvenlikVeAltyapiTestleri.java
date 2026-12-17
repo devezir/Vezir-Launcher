@@ -1,16 +1,18 @@
 package tests;
 
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.model.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
-import com.tamekran.launcher.*;
+import com.vezir.launcher.arayuz.*;
+import com.vezir.launcher.depo.*;
+import com.vezir.launcher.model.*;
+import com.vezir.launcher.sistem.*;
+import com.vezir.launcher.yardimci.*;
+import com.vezir.launcher.*;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Faz 4: Güvenlik sınırları, yardımcı altyapı sınıfları, ayar yöneticileri ve V2 klasör yaşam döngüsü testleri.
@@ -22,16 +24,7 @@ public final class GuvenlikVeAltyapiTestleri {
     public static void calistir(KalicilikVeGocTestleri.Dogrulayici d) {
         System.out.println("\n[24/24] Güvenlik, Altyapı ve Yöneticiler Testleri:");
 
-        // 1. DosyaSaglayici path traversal koruması
-        d.dogrula("DosyaSaglayici: Geçerli APK adı onaylanır", DosyaSaglayici.dosyaAdiGecerliMi("TamEkran_v1.0.23.apk"));
-        d.dogrula("DosyaSaglayici: Null reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi(null));
-        d.dogrula("DosyaSaglayici: Boş metin reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("   "));
-        d.dogrula("DosyaSaglayici: '..' dizin geçişi engellenir", !DosyaSaglayici.dosyaAdiGecerliMi("../secret.json"));
-        d.dogrula("DosyaSaglayici: '/' ayracı engellenir", !DosyaSaglayici.dosyaAdiGecerliMi("alt/dosya.json"));
-        d.dogrula("DosyaSaglayici: '\\' ayracı engellenir", !DosyaSaglayici.dosyaAdiGecerliMi("alt\\dosya.json"));
-        d.dogrula("DosyaSaglayici: Null baytı '\\0' engellenir", !DosyaSaglayici.dosyaAdiGecerliMi("yedek.json\0.txt"));
-
-        // 2. BasitMetinDinleyici null güvenliği ve çağrım akışı
+        // 1. BasitMetinDinleyici null güvenliği ve çağrım akışı
         final String[] yakalanan = new String[1];
         BasitMetinDinleyici dinleyici = new BasitMetinDinleyici() {
             @Override
@@ -44,8 +37,7 @@ public final class GuvenlikVeAltyapiTestleri {
         dinleyici.afterTextChanged(null);
         d.dogrula("BasitMetinDinleyici: null Editable -> boş String", "".equals(yakalanan[0]));
 
-        // 3. OzellikBayraklari & DilYoneticisi & MetinYardimcisi & AlfabeIndeksYardimcisi
-        d.dogrula("OzellikBayraklari: Varsayılan kaynak ağacı Play Store modunda değil", !OzellikBayraklari.PLAY_STORE_MODU);
+        // 2. DilYoneticisi & MetinYardimcisi & AlfabeIndeksYardimcisi
         d.dogrula("DilYoneticisi: 'en' -> English locale", "en".equals(DilYoneticisi.localeOlustur("en").getLanguage()));
         d.dogrula("DilYoneticisi: 'tr' -> Türkçe locale", "tr".equals(DilYoneticisi.localeOlustur("tr").getLanguage()));
         d.dogrula("DilYoneticisi: Sistem dili boşsa null locale döner", DilYoneticisi.localeOlustur("") == null);
@@ -312,6 +304,41 @@ public final class GuvenlikVeAltyapiTestleri {
                             && cozulenIs != null && cozulenIs.isProfiliMi
                             && cozulenYedekIs != null && cozulenYedekIs.isProfiliMi
                             && BilesenCozumleyici.kimliktenCozumle(null, "com.corp.mail/Main#work", karmaListe, null) == null);
+
+            // 12. Vezir Launcher Yedek Adlandirma, Uygulama Sagligi, Dil ve Niyet Guvenligi Testleri
+            d.dogrula("YedeklemeYoneticisi: uygulamaDosyaOneki 'Vezir Launcher' -> 'VezirLauncher'",
+                    "VezirLauncher".equals(YedeklemeYoneticisi.uygulamaDosyaOneki("Vezir Launcher"))
+                            && "VezirLauncher".equals(YedeklemeYoneticisi.uygulamaDosyaOneki(null)));
+
+            Set<String> mevcutYedekler = new HashSet<String>(Arrays.asList(
+                    "VezirLauncher-20261217-01.json", "VezirLauncher-20261217-02.json"));
+            d.dogrula("YedeklemeYoneticisi: yedekDosyaAdiOlustur ilk bos sirayi (-03) secer",
+                    "VezirLauncher-20261217-03.json".equals(
+                            YedeklemeYoneticisi.yedekDosyaAdiOlustur("Vezir Launcher", "20261217", mevcutYedekler))
+                            && "VezirLauncher-20261217-01.json".equals(
+                                    YedeklemeYoneticisi.yedekDosyaAdiOlustur("Vezir Launcher", "20261217", null)));
+
+            d.dogrula("UygulamaSagligiDiyalogu: temelSaglikPuani 0..3 arasi hesaplar",
+                    UygulamaSagligiDiyalogu.temelSaglikPuani(false, false, false) == 0
+                            && UygulamaSagligiDiyalogu.temelSaglikPuani(true, false, true) == 2
+                            && UygulamaSagligiDiyalogu.temelSaglikPuani(true, true, true) == 3
+                            && UygulamaSagligiDiyalogu.getTemelSaglikPuani(null) == 0);
+
+            d.dogrula("DilYoneticisi: Null baglamda getDilAdlari ve getDilAdi guvenli",
+                    DilYoneticisi.getDilAdlari(null).length == 3
+                            && DilYoneticisi.getDilAdi(null, "") != null
+                            && "English".equals(DilYoneticisi.getDilAdi(null, "en")));
+
+            d.dogrula("GuvenliNiyetYardimcisi: Null baglam/niyet ile baslat guvenle false doner",
+                    !GuvenliNiyetYardimcisi.baslat(null, null)
+                            && !GuvenliNiyetYardimcisi.baslat(null, null, 0));
+
+            int[] parseKodu = new int[1];
+            MasaustuModelDeposu.ModelDurumu ayrisan = MasaustuJsonDepoYardimcisi.jsonMetnindenDurum(
+                    MasaustuJsonDepoYardimcisi.durumdanJsonMetni(serpDurum), 4, 6, 2, true, parseKodu);
+            d.dogrula("MasaustuJsonDepoYardimcisi: Zarf JSON donusumunu korur",
+                    parseKodu[0] == MasaustuModelDeposu.VERI_DURUMU_GECERLI
+                            && ayrisan.ogeler.size() == serpDurum.ogeler.size());
         } finally {
             AyarBankasi.setTestSaglayici(null);
             silTempDizini(gecici);

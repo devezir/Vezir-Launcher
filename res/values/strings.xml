@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Uygulama Kimliği -->
-    <string name="uygulama_adi">Tam Ekran</string>
+    <string name="uygulama_adi">Vezir Launcher</string>
 
     <!-- Ana Ekran & Menü -->
     <string name="arama_ipucu">Uygulama ara...</string>
@@ -28,37 +28,21 @@
 
     <!-- Yedekleme & Sistem -->
     <string name="ayar_yedekle_ozet">Başlatıcı düzeninizi JSON olarak kaydedin ve geri yükleyin</string>
-    <string name="ayar_guncelleme">Güncellemeleri Denetle</string>
-    <string name="ayar_guncelleme_ozet">Yeni sürüm kontrolü ve doğrudan kurulum</string>
-    <string name="ayar_sistem_uygulama_bilgisi">⚙️ Tam Ekran Sistem Ayarları (Kısıtlı Ayarlara İzin Ver)</string>
-    <string name="ayar_kendini_apk_paylas">📦 Tam Ekran APK\'sını Paylaş / Kaydet</string>
-    <string name="ayar_kendini_apk_paylas_baslik">Tam Ekran APK İşlemi</string>
-    <string name="ayar_kisitli_izin_rehber">Açılan sayfada sağ üstteki ⋮ (3 nokta) menüsünden \"Kısıtlı ayarlara izin ver\" seçeneğini açabilirsiniz.</string>
     <string name="ayar_dil_sistem">Sistem Dili (Otomatik)</string>
     <string name="ayar_uygulama_dili">🌐 Uygulama Dili</string>
     <string name="ayar_geri_bildirim">✉️ Geri Bildirim</string>
     <string name="ayar_play_degerlendir">⭐ Değerlendir</string>
     <string name="ayar_gizlilik_politikasi">🔒 Gizlilik Politikası</string>
-    <string name="destek_eposta">devezir@gmail.com</string>
+    <string name="destek_eposta">devezir88@gmail.com</string>
 
     <!-- Servisler ve İletişimler -->
-    <string name="kilit_servis_aciklama">Tam Ekran - Çift dokunuşla ekranı kilitleme servisi</string>
+    <string name="kilit_servis_aciklama">Vezir Launcher - Çift dokunuşla ekranı kilitleme servisi</string>
     <string name="varsayilan_simgeler">Varsayılan Sistem Simgeleri</string>
-    <string name="yedek_alindi">Ayarlar ve masaüstü düzeni başarıyla yedeklendi!</string>
-    <string name="yedek_yuklendi">Ayarlar başarıyla geri yüklendi!</string>
-    <string name="yedek_bulunamadi">Kaydedilmiş bir yedek dosyası bulunamadı.</string>
-    <string name="guncelleme_denetleniyor">Yeni sürüm denetleniyor...</string>
-    <string name="guncelleme_guncel">Harika! En güncel sürümü (v%1$s) kullanıyorsunuz.</string>
-    <string name="guncelleme_indiriliyor">Yeni sürüm indiriliyor... Lütfen bekleyin.</string>
-    <string name="guncelleme_hata">Güncelleme denetlenirken hata oluştu: %1$s</string>
-    <string name="guncelleme_indir_ve_kur">İndir ve Kur</string>
     <string name="iptal">Vazgeç</string>
     <string name="tamam">Tamam</string>
     <string name="izin_ver">İzin Ver</string>
 
     <!-- Bilinmeyen Kaynaklar Uyarısı -->
-    <string name="bilinmeyen_kaynak_baslik">Yükleme İzni Gerekli</string>
-    <string name="bilinmeyen_kaynak_mesaj">Güncellemeyi doğrudan kurabilmek için "Bilinmeyen Uygulamaları Yükleme" izni gereklidir. Lütfen açılacak ekranda Tam Ekran uygulamasına bu izni verin.</string>
 
     <!-- Genel Uyarılar ve Aksiyon Mesajları (Ana Dil: Türkçe) -->
     <string name="uyari_masaustu_kilitli">Masaüstü kilitli. Değişiklik yapmak için Ayarlar\'dan kilidi açın.</string>
@@ -66,7 +50,7 @@
     <string name="baslatici_bulunamadi">Uygulama başlatılamıyor: Başlatıcı bulunamadı.</string>
     <string name="acilamadi_hata">Açılamadı: %1$s</string>
     <string name="varsayilan_baslatici_baslik">Varsayılan Başlatıcı</string>
-    <string name="varsayilan_baslatici_ayarlandi">Tam Ekran varsayılan başlatıcı olarak ayarlandı!</string>
+    <string name="varsayilan_baslatici_ayarlandi">%1$s varsayılan başlatıcı olarak ayarlandı!</string>
     <string name="kisayol_eklendi">Kısayol masaüstüne eklendi.</string>
     <string name="klasor_silindi_mesaj">Klasör silindi, uygulamalar masaüstüne çıkarıldı.</string>
     <string name="klasore_eklendi_mesaj">%1$s, %2$s klasörüne eklendi.</string>
@@ -77,14 +61,6 @@
     <string name="duzen_studyosu_kaydedildi">Düzen stüdyosu ayarları kaydedildi.</string>
     <string name="duzen_studyosu_sifirlandi">Aktif sekme varsayılanlara sıfırlandı.</string>
     <string name="duzen_studyosu_baslik">📐 Canlı Düzen Stüdyosu</string>
-    <string name="guncelleme_yeni_surum_baslik">Yeni Sürüm Mevcut (v%1$s)</string>
-    <string name="guncelleme_indiriliyor_baslik">Tam Ekran Güncelleniyor</string>
-    <string name="guncelleme_adres_yok">İndirme adresi bulunamadı.</string>
-    <string name="guncelleme_imza_uyumsuz">Güvenlik uyarısı: APK imzası mevcut uygulamayla eşleşmiyor.</string>
-    <string name="guncelleme_guvensiz_adres">Güvenlik uyarısı: Geçersiz veya izin verilmeyen indirme adresi.</string>
-    <string name="guncelleme_hash_uyumsuz">Güvenlik uyarısı: Dosya SHA-256 doğrulamasından geçemedi.</string>
-    <string name="guncelleme_basarisiz">İndirme başarısız: %1$s</string>
-    <string name="guncelleme_yukleyici_acilamadi">Paket yükleyici açılamadı: %1$s</string>
     <string name="sekme_tumu_degismez">\'Tümü\' ana sekmedir, değiştirilemez.</string>
     <string name="tarayici_acilamadi">Tarayıcı açılamadı: %1$s</string>
     <string name="yedek_gecersiz">Yedek dosyası okunamadı veya geçersiz.</string>
@@ -112,12 +88,11 @@
     <string name="menu_guvenli_alan">📐 Güvenli Alan / Kenar Kırpma</string>
     <string name="menu_kullanim_raporu">📊 Kullanım Raporu</string>
     <string name="menu_ekrani_kilitle">🔒 Ekranı Kilitle</string>
-    <string name="varsayilan_baslatici_mesaj">Tam Ekran\'ı telefonunuzun varsayılan ana ekranı olarak ayarlamak ister misiniz?</string>
+    <string name="varsayilan_baslatici_mesaj">%1$s uygulamasını telefonunuzun varsayılan ana ekranı olarak ayarlamak ister misiniz?</string>
     <string name="varsayilan_yap">Varsayılan Yap</string>
     <string name="simdi_degil">Şimdi Değil</string>
     <string name="ekran_kilit_izin_baslik">Ekran Kilitleme İzni</string>
     <string name="ekran_kilit_sec_1">1. Erişilebilirlik İzni Ver (Önerilen)</string>
-    <string name="ekran_kilit_sec_2">2. Kısıtlı Ayarları Aç (Uygulama Bilgisi)</string>
     <string name="ekran_kilit_sec_3">3. Cihaz Yöneticisi (Klasik Hızlı Kilit)</string>
     <string name="ekran_kilit_sec_4">4. Pil Kısıtlamasını Kaldır (İzin Düşmesini Önle)</string>
     <string name="pil_rehber_baslik">🔋 Pil Kısıtlama Kaldırma Rehberi</string>
@@ -176,11 +151,8 @@
     <!-- Genel ve Mimari Arayüz Metinleri -->
     <string name="sil">Sil</string>
     <string name="kaydet">Kaydet</string>
-    <string name="oto_yedek_bulunamadi">Kayıtlı otomatik yedek bulunamadı.</string>
     <string name="oto_yedek_oge_bicim">Yedek %1$d (%2$s)</string>
-    <string name="oto_yedek_baslik">Otomatik Yedekten Geri Yükle</string>
     <string name="oto_yedek_yuklendi">Otomatik yedek yüklendi!</string>
-    <string name="oto_yedek_yuklenemedi">Otomatik yedek geri yüklenemedi.</string>
     <string name="pin_belirlendi_bilgi">PIN belirlendi. Şimdi uygulamalara uzun basarak kilitleyebilirsiniz.</string>
     <string name="pin_degistir_secenek">✏️ PIN Kodunu Değiştir</string>
     <string name="pin_sifirla_secenek">🔓 PIN Korumasını ve Tüm Kilitleri Sıfırla (%1$d kilitli)</string>
@@ -379,14 +351,11 @@
     <string name="ayar_yedek_hata">Yedek alınırken hata oluştu.</string>
     <string name="ayar_yedek_dosya_sec">Yedek Dosyası Seçin (.json)</string>
     <string name="ayar_dosya_secici_acilamadi">Dosya seçici açılamadı.</string>
-    <string name="ayar_yedek_indirilenler_kaydedildi">Yedek İndirilenler klasörüne (TamEkran_Yedek.json) kaydedildi.</string>
-    <string name="ayar_yedek_indirilenler_hata">İndirilenler klasörüne kaydedilemedi.</string>
-    <string name="ayar_yedek_indirilenler_yuklendi">Yedek İndirilenler klasöründen yüklendi!</string>
-    <string name="ayar_yedek_indirilenler_yok">İndirilenler\'de \'TamEkran_Yedek.json\' bulunamadı.</string>
+    <string name="ayar_yedek_indirilenler_kaydedildi">✅ İndirilenler\'e kaydedildi: %1$s</string>
     <string name="ayar_hareket_eylemi_sec_baslik">Hareket Eylemi Seçin</string>
     <string name="ayar_hareket_eylemi_guncellendi">Hareket eylemi güncellendi.</string>
     <string name="ayar_yedek_yuklendi_kisa">Yedek başarıyla yüklendi!</string>
-    <string name="ayar_varsayilan_etkin_buton">🏠 Varsayılan Başlatıcı: Etkin (Tam Ekran)</string>
+    <string name="ayar_varsayilan_etkin_buton">🏠 Varsayılan Başlatıcı: Etkin (%1$s)</string>
     <string name="ayar_varsayilan_ayarla_buton">🏠 Varsayılan Başlatıcı Olarak Ayarla</string>
     <string name="ayar_sayfa_sayisi_durum">Masaüstü Sayfa Sayısı: %1$s</string>
     <string name="ayar_varsayilan_sayfa_durum">Varsayılan Ana Sayfa: %1$s</string>
@@ -462,7 +431,6 @@
     <string name="uzun_basma_opt_kilit">🔒 Uygulamayı Kilitle / Aç</string>
     <string name="uzun_basma_opt_kategori">🏷️ Menü Kategorisi Belirle</string>
     <string name="uzun_basma_opt_play">🛍️ Google Play\'de Göster</string>
-    <string name="uzun_basma_opt_apk">📦 APK Dosyasını Paylaş</string>
     <string name="uzun_basma_masaustu_baslik">🏠 Ana Sayfa Uzun Basma Menüsü</string>
     <string name="uzun_basma_cekmece_baslik">📱 Çekmece Uzun Basma Menüsü</string>
     <string name="uzun_basma_guncellendi">Uzun basma menüsü güncellendi.</string>
@@ -478,26 +446,26 @@
     <string name="sistem_uygulamasi_silinemez">Sistem uygulaması kaldırılamaz; uygulama ayarları açılıyor.</string>
     <string name="sistem_kaldirma_acilamadi">Kaldırma penceresi açılamadı; uygulama bilgileri açılıyor.</string>
     <string name="sistem_duvar_kagidi_yok">Duvar kağıdı seçici bulunamadı.</string>
-    <string name="sistem_zaten_varsayilan">Tam Ekran zaten varsayılan ana ekran.</string>
-    <string name="sistem_miui_baslatici_sec">Lütfen \'Başlatıcı\' listesinden Tam Ekran\'ı seçin.</string>
-    <string name="sistem_miui_varsayilan_sec">Lütfen Güvenlik &gt; Varsayılan Uygulamalar bölümünden Tam Ekran\'ı seçin.</string>
+    <string name="sistem_zaten_varsayilan">%1$s zaten varsayılan ana ekran.</string>
+    <string name="sistem_miui_baslatici_sec">Lütfen \'Başlatıcı\' listesinden %1$s\'ı seçin.</string>
+    <string name="sistem_miui_varsayilan_sec">Lütfen Güvenlik &gt; Varsayılan Uygulamalar bölümünden %1$s\'ı seçin.</string>
     <string name="sistem_varsayilan_baslatici_sec">Varsayılan Başlatıcıyı Seçin</string>
-    <string name="sistem_detaydan_varsayilan_sec">Lütfen bu sayfadaki \'Varsayılan Olarak Aç\' veya \'Ana Ekran\' seçeneğinden Tam Ekran\'ı belirleyin.</string>
-    <string name="sistem_ayarlardan_varsayilan_sec">Lütfen Uygulamalar &gt; Varsayılan Uygulamalar menüsünden Tam Ekran\'ı seçin.</string>
+    <string name="sistem_detaydan_varsayilan_sec">Lütfen bu sayfadaki \'Varsayılan Olarak Aç\' veya \'Ana Ekran\' seçeneğinden %1$s\'ı belirleyin.</string>
+    <string name="sistem_ayarlardan_varsayilan_sec">Lütfen Uygulamalar &gt; Varsayılan Uygulamalar menüsünden %1$s\'ı seçin.</string>
     <string name="pil_durum_sinirsiz">Durum: Pil Kısıtlaması Sınırsız (Korunuyor)\n\n</string>
     <string name="pil_durum_kisitli">Durum: Pil Kısıtlı (Arka planda Erişilebilirlik izni düşebilir!)\n\n</string>
-    <string name="pil_adim_xiaomi">Xiaomi / HyperOS / MIUI Adımları:\n1. Pil Tasarrufu -&gt; \'Kısıtlama yok\' seçin.\n2. \'Otomatik Başlatma\' anahtarını açın.\n3. Son Uygulamalar\'da Tam Ekran kartını aşağı çekip/basılı tutup kilitleyin.</string>
-    <string name="pil_adim_samsung">Samsung OneUI Adımları:\n1. Pil Ayarları -&gt; Tam Ekran -&gt; \'Sınırsız\' seçin.\n2. Pil -&gt; Arka Plan Kullanım Sınırları -&gt; \'Hiçbir zaman uyutulmayan uygulamalar\'a ekleyin.</string>
+    <string name="pil_adim_xiaomi">Xiaomi / HyperOS / MIUI Adımları:\n1. Pil Tasarrufu -&gt; \'Kısıtlama yok\' seçin.\n2. \'Otomatik Başlatma\' anahtarını açın.\n3. Son Uygulamalar\'da %1$s kartını aşağı çekip/basılı tutup kilitleyin.</string>
+    <string name="pil_adim_samsung">Samsung OneUI Adımları:\n1. Pil Ayarları -&gt; %1$s -&gt; \'Sınırsız\' seçin.\n2. Pil -&gt; Arka Plan Kullanım Sınırları -&gt; \'Hiçbir zaman uyutulmayan uygulamalar\'a ekleyin.</string>
     <string name="pil_adim_uretici">Üretici Pil Koruması Adımları:\n1. Uygulama Bilgisi -&gt; Pil -&gt; Arka plan etkinliğine izin verin / Kısıtlamayı kaldırın.\n2. Otomatik Başlatma (Autostart) iznini açın.</string>
-    <string name="pil_adim_standart">Android Pil Koruması Adımları:\n1. Pil Optimizasyonu listesinden Tam Ekran\'ı bulup \'Optimize etme / Sınırsız\' yapın.\n2. Ardından Erişilebilirlik iznini tekrar kontrol edin.</string>
-    <string name="pil_listeden_sec_ipucu">Listeden \'Tam Ekran\'ı bulup Sınırsız / Optimize Etme seçin.</string>
+    <string name="pil_adim_standart">Android Pil Koruması Adımları:\n1. Pil Optimizasyonu listesinden %1$s\'ı bulup \'Optimize etme / Sınırsız\' yapın.\n2. Ardından Erişilebilirlik iznini tekrar kontrol edin.</string>
+    <string name="pil_listeden_sec_ipucu">Listeden \'%1$s\'ı bulup Sınırsız / Optimize Etme seçin.</string>
     <string name="pil_otomatik_baslatma_ipucu">Açılan Uygulama Bilgisi sayfasından Pil &amp; Otomatik Başlatma ayarını açın.</string>
 
     <string name="rapor_toplam_baslatma">📊 Toplam Başlatma: %1$d kez</string>
     <string name="rapor_son_7_gun_ek"> • Son 7 gün: %1$s</string>
     <string name="rapor_ozet_alt">%1$d uygulama%2$s • %%0 batarya, çevrimdışı</string>
     <string name="rapor_ekran_suresi_izin_btn">⏱️ Ekran Süresi (Saat/Dk) İçin İzin Ver</string>
-    <string name="rapor_izin_rehber">Lütfen listeden \'Tam Ekran\' için Kullanım Erişimi iznini açın.</string>
+    <string name="rapor_izin_rehber">Lütfen listeden \'%1$s\' için Kullanım Erişimi iznini açın.</string>
     <string name="rapor_izin_acilamadi">Kullanım erişimi ayarları açılamadı.</string>
     <string name="rapor_veri_yok">Henüz kullanım verisi oluşmadı.\nUygulama açtıkça burada listelenecektir.</string>
     <string name="rapor_oge_sayac">%1$d kez%2$s (%%%3$d)</string>
@@ -517,7 +485,6 @@
     <string name="ayar_sayac_6">6 ayar</string>
     <string name="ayar_sayac_8">8 ayar</string>
     <string name="ayar_sayac_2">2 ayar</string>
-    <string name="ayar_sayac_7_islem">7 işlem</string>
     <string name="ayar_varsayilan_masaustu_modu">Ana Ekran Düzeni: Klasik (Çekmeceli)</string>
     <string name="ayar_varsayilan_sayfa_sayisi">Masaüstü Sayfa Sayısı: 3 Sayfa</string>
     <string name="ayar_varsayilan_ana_sayfa">Varsayılan Ana Sayfa: 1. Sayfa</string>
@@ -568,13 +535,7 @@
     <string name="ayar_kullanim_raporu_buton">📊 Kullanım İstatistikleri &amp; Süre Raporu</string>
     <string name="ayar_yedek_al_buton">Yedek Al</string>
     <string name="ayar_yedek_yukle_buton">Yedeği Yükle</string>
-    <string name="ayar_yedek_paylas_buton">📤 Yedeği Paylaş (WhatsApp, Drive...)</string>
-    <string name="ayar_yedek_dosya_ice_aktar_buton">📥 Dosyadan Yedek İçe Aktar...</string>
-    <string name="ayar_yedek_indirilenler_kaydet_buton">💾 İndirilenler\'e Kaydet</string>
-    <string name="ayar_yedek_indirilenler_yukle_buton">📂 İndirilenler\'den Yükle</string>
-    <string name="ayar_oto_yedek_yukle_buton">🔄 Otomatik Yedekten Geri Yükle (Son 3 Yedek)...</string>
-    <string name="ayar_guncelleme_simdi_denetle_buton">Güncellemeleri Şimdi Denetle</string>
-    <string name="ayar_hakkinda_tam_ekran_baslik">Tam Ekran: Eksiksiz Ana Arayüz</string>
+    <string name="ayar_hakkinda_tam_ekran_baslik">Vezir Launcher: Eksiksiz Ana Arayüz</string>
     <string name="ayar_hakkinda_surum_varsayilan">Sürüm 1.0.0 (API 8 - API 36+)</string>
     <string name="ayar_hakkinda_alt_bilgi">Sıfır Reklam • Sıfır İzleyici • Tüy Kadar Hafif • Açık Kaynak\nGeliştirici: Vezir (GitHub: devezir)</string>
     <string name="cekmece_sesli_arama_aciklama">Sesli Arama</string>
@@ -714,18 +675,6 @@
     <string name="pin_yeni_ipucu">Yeni PIN (en az 4 hane)</string>
     <string name="pin_tekrar_ipucu">PIN\'i Tekrar Girin</string>
 
-    <string name="apk_sec_paylas">📤 Paylaş (WhatsApp, Bluetooth, Drive...)</string>
-    <string name="apk_sec_indirilenler">💾 İndirilenler (Downloads) Klasörüne Kaydet</string>
-    <string name="apk_kaydediliyor">💾 %1$s kaydediliyor...</string>
-    <string name="apk_kaynak_yok">APK kaynak dosyası bulunamadı.</string>
-    <string name="apk_indirilenler_yazilamadi">İndirilenler klasörüne yazılamadı.</string>
-    <string name="apk_cikti_acilamadi">Çıktı akışı açılamadı.</string>
-    <string name="apk_indirilenlere_kaydedildi">✅ İndirilenler\'e kaydedildi: %1$s</string>
-    <string name="apk_kaydedilemedi">APK kaydedilemedi: %1$s</string>
-    <string name="apk_hazirlaniyor">📦 %1$s APK hazırlanıyor...</string>
-    <string name="apk_paylas_baslik">%1$s APK Dosyasını Paylaş</string>
-    <string name="apk_paylasim_baslatilamadi">Paylaşım başlatılamadı: %1$s</string>
-    <string name="apk_cikarilamadi">APK çıkarılamadı: %1$s</string>
 
     <string name="fener_acildi">🔦 Fener Açıldı</string>
     <string name="fener_kapatildi">🔦 Fener Kapatıldı</string>
@@ -750,32 +699,14 @@
     <string name="detay_pin_acik">Açık (Korumasız)</string>
     <string name="detay_btn_sistem">⚙️ Sistem</string>
     <string name="detay_btn_play">🛍️ Play Store Sayfası</string>
-    <string name="detay_btn_apk_paylas">📦 APK Paylaş</string>
 
-    <string name="kilit_erisilebilirlik_ipucu">Lütfen listeden \'Tam Ekran\'ı bulun ve etkinleştirin.</string>
+    <string name="kilit_erisilebilirlik_ipucu">Lütfen listeden \'%1$s\'ı bulun ve etkinleştirin.</string>
     <string name="kilit_erisilebilirlik_acilamadi">Erişilebilirlik ayarları açılamadı.</string>
-    <string name="kilit_dpm_aciklama">Tam Ekran: Çift dokunuşla ekranı kilitlemek için kullanılır.</string>
+    <string name="kilit_dpm_aciklama">%1$s: Çift dokunuşla ekranı kilitlemek için kullanılır.</string>
     <string name="kilit_dpm_acilamadi">Cihaz yöneticisi açılamadı.</string>
 
-    <string name="guncelleme_guvenlik_acilamadi">Güvenlik ayarları açılamadı. Lütfen Ayarlar &gt; Güvenlik menüsünü kontrol edin.</string>
-    <string name="guncelleme_izin_gerekli">Güncelleme için yükleme izni gerekiyor.</string>
-    <string name="guncelleme_sunucu_kod_hata">Sunucuya bağlanılamadı (Kod: %1$d)</string>
-    <string name="guncelleme_yeni_hazir_kisa">Yeni sürüm hazır: v%1$s</string>
-    <string name="guncelleme_yukle_soru">%1$s\n\nŞimdi indirilip kurulsun mu?</string>
-    <string name="guncelleme_en_guncel_durum">En güncel sürümü (v%1$s) kullanıyorsunuz.</string>
-    <string name="guncelleme_baglanti_kurulamadi">Bağlantı kurulamadı.</string>
-    <string name="guncelleme_yarim_kaldi">İndirme yarım kaldı (%1$d/%2$d bayt)</string>
-    <string name="guncelleme_dosya_gecersiz">İndirilen dosya geçersiz (%1$d bayt)</string>
-    <string name="guncelleme_dosya_hazirlanamadi">APK dosyası hazırlanamadı.</string>
-    <string name="guncelleme_indirme_basarisiz">İndirme başarısız.</string>
-    <string name="guncelleme_kurulum_gecersiz">Kurulum paketi geçersiz veya eksik, lütfen tekrar deneyin.</string>
     <string name="klasor_adi_ipucu">Klasör Adı (Örn: Sosyal)</string>
 
-    <string name="yedek_olusturulamadi">Yedek dosyası oluşturulamadı.</string>
-    <string name="yedek_paylas_dosya_yok">Yedek dosyası bulunamadı.</string>
-    <string name="yedek_paylas_konu">Tam Ekran Başlatıcı Yedeği</string>
-    <string name="yedek_paylas_metin">Tam Ekran başlatıcı yedek dosyam (TamEkran_Yedek.json).</string>
-    <string name="yedek_paylas_secici">Yedek Dosyasını Paylaş</string>
 
     <string name="widget_kimlik_alinamadi">Ekran aracı kimliği alınamadı: %1$s</string>
     <string name="widget_varsayilan_etiket">Ekran Aracı</string>
@@ -789,7 +720,7 @@
     <string name="arac_etiket_dondurme_kilitli">Döndürme: Kilitli</string>
 
     <!-- Faz 1 DRY & Endüstri Standardı i18n -->
-    <string name="bildirim_erisim_servis_adi">Tam Ekran Bildirim Erişimi</string>
+    <string name="bildirim_erisim_servis_adi">Vezir Launcher Bildirim Erişimi</string>
     <string name="kalibrator_uste_al">📌 Üste Al</string>
     <string name="kalibrator_alta_al">📌 Alta Al</string>
     <string name="kalibrator_konum_btn">📌 Konum (Üst/Alt)</string>
@@ -831,7 +762,52 @@
     <string name="klasore_ekle_baslik_bicim">Klasöre Ekle: %1$s</string>
     <string name="ozel_simge_secici_baslik">Simge Görseli Seç</string>
     <string name="ozel_simge_galeri_hata">Galeri açılırken hata oluştu.</string>
-    <string name="bildirim_kisitli_ayar_ipucu">Kısıtlı ayar uyarısı alırsanız: Ayarlar &gt; Sistem &gt; Tam Ekran Sistem Ayarları üzerinden izin verin.</string>
-    <string name="guncelleme_varsayilan_aciklama">Performans ve kararlılık iyileştirmeleri.</string>
+    <string name="bildirim_kisitli_ayar_ipucu">Bildirim rozetleri için sistem listesinden %1$s\'a bildirim erişimi verin.</string>
     <string name="hareket_bildirim_acilamadi">Bildirim paneli açılamadı.</string>
+
+    <!-- Yedekleme 2-Buton, Erisilebilirlik Acik Onay ve Uygulama Sagligi -->
+    <string name="ayar_sayac_2_islem">2 işlem</string>
+    <string name="ayar_yedek_yukle_baslik">Yedeği Yükle</string>
+    <string name="ayar_yedek_baska_dosya_sec">📂 Başka dosyadan seç...</string>
+    <string name="ayar_uygulama_sagligi_buton">🩺 Uygulama Sağlığı ve İzinler</string>
+    <string name="ayar_uygulama_sagligi_durum">🩺 Uygulama Sağlığı ve İzinler (%1$d/%2$d)</string>
+
+    <string name="kilit_erisilebilirlik_onay_baslik">Erişilebilirlik Servisi Açık Bilgilendirmesi</string>
+    <string name="kilit_erisilebilirlik_onay_metin">%1$s, Android\'in Erişilebilirlik Servisi\'ni YALNIZCA çift dokunuşla ekranı kilitlemek için kullanır (parmak izi ve yüz tanıma kilidini bozmadan kilitler).\n\n• Ekran içeriğiniz, yazılarınız veya şifreleriniz KESİNLİKLE okunmaz ve kaydedilmez.\n• Uygulama %%100 çevrimdışıdır; hiçbir veri toplanmaz veya paylaşılmaz.\n• Bu izni dilediğiniz zaman sistem ayarlarından kapatabilirsiniz.</string>
+    <string name="kilit_erisilebilirlik_onay_kabul">Kabul Et ve Ayarı Aç</string>
+
+    <string name="saglik_baslik">🩺 Uygulama Sağlığı ve İzinler</string>
+    <string name="saglik_ozet_bicim">Temel Sağlık Puanı: %1$d/%2$d (İsteğe bağlı izinler kapalıyken de tam çalışır)</string>
+    <string name="saglik_rozet_aktif">✅ Etkin</string>
+    <string name="saglik_rozet_oneri">⚠️ Önerilen</string>
+    <string name="saglik_rozet_istege_bagli">⚪ İsteğe Bağlı</string>
+    <string name="saglik_durum_etkin">Etkin (Ayarlara Git)</string>
+    <string name="saglik_durum_manuel">ℹ️ Kontrol Et</string>
+    <string name="saglik_btn_ayarla">Ayarla</string>
+    <string name="saglik_btn_ac_onayla">Bilgilendirmeyi Oku ve Aç</string>
+    <string name="saglik_btn_etkinlestir">Etkinleştir</string>
+    <string name="saglik_btn_duzelt">Düzelt</string>
+    <string name="saglik_btn_detay">Rehberi Aç</string>
+    <string name="saglik_btn_kontrol_et">Otomatik Başlatmayı Aç</string>
+    <string name="saglik_btn_uygulama_bilgisi">⚙️ Sistem Uygulama Bilgisi</string>
+
+    <string name="saglik_varsayilan_baslik">1. Varsayılan Ana Ekran</string>
+    <string name="saglik_varsayilan_aciklama">Ana ekran tuşuna bastığınızda %1$s açılması için gereklidir.</string>
+    <string name="saglik_erisilebilirlik_baslik">2. Erişilebilirlik Servisi (Çift Tıkla Kilit — Android 9+)</string>
+    <string name="saglik_erisilebilirlik_aciklama">Çift dokunmayla parmak izini bozmadan ekranı kilitler. Ekran içeriği okunmaz; yalnızca Android 9+ için önerilir.</string>
+    <string name="saglik_erisilebilirlik_eski_surum">Bu cihaz Android 9 altı olduğu için Erişilebilirlik kilit yolu kullanılmaz; alttaki Cihaz Yöneticisi yeterlidir.</string>
+    <string name="saglik_dpm_baslik">3. Cihaz Yöneticisi (Yedek / Android 2.2–8.1 Kilit)</string>
+    <string name="saglik_dpm_aciklama">Erişilebilirlik kullanmadan veya Android 8.1 ve altında ekranı kilitlemek için alternatif resmi yoldur.</string>
+    <string name="saglik_pil_baslik">4. Pil Kısıtlaması Koruması</string>
+    <string name="saglik_pil_aciklama">Kısıtlanmamış pil modu, sistemin arka planda widget ve erişilebilirlik hizmetini kapatmasını önler.</string>
+    <string name="saglik_oto_baslat_baslik">5. Otomatik Başlatma (OEM Koruması)</string>
+    <string name="saglik_oto_baslat_aciklama">Xiaomi/OPPO/Huawei/Samsung cihazlarda yeniden başlatma sonrası başlatıcının arka planda kapanmaması için cihaz ayarından kontrol edilir.</string>
+    <string name="saglik_bildirim_baslik">6. Bildirim Rozetleri (İsteğe Bağlı)</string>
+    <string name="saglik_bildirim_aciklama">Yalnızca simgelerde okunmamış nokta/sayı gösterir; bildirim içerikleri okunmaz ve saklanmaz.</string>
+    <string name="saglik_kullanim_baslik">7. Kullanım İstatistikleri (İsteğe Bağlı)</string>
+    <string name="saglik_kullanim_aciklama">Yalnızca cihaz içi Kullanım Raporu ekranında süre göstermek için kullanılır; dışarı aktarılmaz.</string>
+    <string name="saglik_sim_baslik">8. Mobil Ağ / Çift SIM (İsteğe Bağlı)</string>
+    <string name="saglik_sim_aciklama">Yalnızca 2G/3G/4G/5G widget\'ında SIM1/SIM2 operatör adı ve ağ nesli okumak için kullanılır.</string>
+    <string name="saglik_yazma_baslik">9. Sistem Ayarları Yazma (İsteğe Bağlı)</string>
+    <string name="saglik_yazma_aciklama">Hızlı araçlardaki parlaklık ayarı düğmesi için yalnızca siz bastığınızda kullanılır.</string>
 </resources>

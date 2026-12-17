@@ -1,0 +1,35 @@
+Durum Özeti
+Çalışma ağacında iki büyük iş yarım durumda: uygulama içi dil seçici ve Play Store (--playstore) derleme modu. Doğrulama sonuçları:
+
+python test.py → 322/322 test geçiyor, statik guardlar yeşil.
+python build.py → düz PowerShell'de çöküyor; PYTHONIOENCODING=utf-8 ile başarılı (565.9 KB APK).
+Mevcut Play AAB → bundletool validate OK, jarsigner -verify OK (280 KB).
+Kritik Bulgular
+1. Dil özelliği fiilen çalışmıyor (en önemli bulgu)
+
+10 dil klasörünün her birinde 118 anahtar var ama 108'i Türkçe ile birebir aynı. Sadece 10 string çevrilmiş (slogan, arama ipucu, "Tüm Uygulamalar", ayar başlığı, 4 yeni buton, "İptal").
+sik_kullanilanlar 10 dilde de İngilizce ("Frequently Used") kalmış.
+Üstelik uygulamanın tamamı 118 string'den ibaret değil: layout'larda 150+ sabit Türkçe metin, Java'da yüzlerce sabit metin var (AyarlarActivity 174, SistemAraclariYardimcisi 113 string literal). Yani dil değiştirince ayarlar ekranının büyük kısmı Türkçe kalıyor.
+test.py yalnızca "anahtar eksik mi" kontrol ediyor; aynı değer/çevrilmemiş metin kontrolü olmadığı için yanlış yeşil veriyor.
+2. Derleme kapısı Windows'ta kırık
+
+build.py:265 test çıktısını cp1254 konsola basarken UnicodeEncodeError: '\ufffd' ile düşüyor. AGENTS'taki "0 hata" kuralı düz terminalde sağlanmıyor; derle.bat/chcp 65001 bu ortamda da çözmedi.
+3. Play Store engelleri
+
+--playstore her seferinde versionCode=1 / versionName=1.0.0 üretiyor; ikinci yükleme Play tarafından reddedilir.
+Temiz klonda --playstore çöker: compute_sha256(TamEkran.apk) (build.py:398) dosyası *.apk ignore olduğu için yok.
+AAB, bundletool.jar yoksa sessizce atlanıyor, script yine "başarılı" diyor.
+targetSdk=35 sadece Play derlemesinde zorlanıyor, normal derleme 34; Android 15 edge-to-edge davranışı test edilmemiş.
+İmza stratejisi kritik: yeni Play uygulamalarında Play App Signing zorunlu. GitHub APK'sı kendi anahtarınla, Play sürümü Google anahtarıyla imzalanırsa aynı pakette kanallar arası geçiş imkânsız olur. Ayrı paket (com.tamekran.launcher.play) veya mevcut anahtarı app signing key olarak yükleme kararı gerekli.
+Politika riskleri: QUERY_ALL_PACKAGES beyanı, ekran kilidi için AccessibilityService (yüksek red riski), bildirim dinleyici ve Device Admin beyanları, WRITE_SETTINGS, Data Safety formu.
+4. Gizlilik butonu 404
+
+PRIVACY.md .gitignore allowlist'inde olmadığı için commit edilmemiş; raw.githubusercontent.com/devezir/tam-ekran/main/PRIVACY.md 404. Hem yeni buton kırık hem Play'in gizlilik URL'si şartı karşılanmıyor.
+5. Dil/uyumluluk detayları
+
+supportsRtl yok, marginLeft/Right yaygın → Arapça düz LTR görünecek.
+attachBaseContext yalnızca 2 Activity'de; servis/bildirim etiketi sabit Türkçe; ana ekran dil değişimini yeniden başlayana kadar göstermiyor.
+AyarlarActivity.recreate() API 11+; minSdk 8 olduğu için Android 2.3'te NoSuchMethodError riski.
+6. Süreç
+
+Büyük WIP doğrudan main üzerinde, plan dokümanı ve feat/ dalı yok (AGENTS kural 1–2). Sürüm bump edilmemiş; AAB yalnızca ignore'lu releases/ içinde.

@@ -1,11 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.model.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
-import com.tamekran.launcher.*;
+import com.vezir.launcher.arayuz.*;
+import com.vezir.launcher.depo.*;
+import com.vezir.launcher.model.*;
+import com.vezir.launcher.sistem.*;
+import com.vezir.launcher.yardimci.*;
+import com.vezir.launcher.*;
 
 import android.content.Context;
 import java.util.ArrayList;
@@ -531,7 +531,7 @@ public class BirimTestler {
                 AyarBankasi.getDockSimgeBoyutu(null) == 100);
 
         dogrula("Intent: EXTRA_AC_DOCK_KALIBRATORU tanımlı",
-                "ekstra_ac_dock_kalibratoru".equals(com.tamekran.launcher.AnaEkranActivity.EXTRA_AC_DOCK_KALIBRATORU));
+                "ekstra_ac_dock_kalibratoru".equals(com.vezir.launcher.AnaEkranActivity.EXTRA_AC_DOCK_KALIBRATORU));
 
         // SimgeOnbellegi etiketGüncelle ve anlık geçersiz kılma testi
         SimgeOnbellegi.tumunuTemizle();
@@ -579,16 +579,6 @@ public class BirimTestler {
         dogrula("AracSimgeCizici: Bluetooth önbellek anahtarı durum eki içerir",
                 "arac:bluetooth_false".equals(btKey));
 
-        dogrula("GuncellemeYoneticisi: Null APK geçersiz sayılır",
-                !GuncellemeYoneticisi.apkGecerliMi(null, null));
-        dogrula("GuncellemeYoneticisi: Mevcut olmayan APK geçersiz sayılır",
-                !GuncellemeYoneticisi.apkGecerliMi(null, new java.io.File("olmayan_guncelleme.apk")));
-
-        dogrula("IzgaraKalibratoru: MOD_MASAUSTU == 0", IzgaraKalibratoru.MOD_MASAUSTU == 0);
-        dogrula("IzgaraKalibratoru: MOD_CEKMECE == 1", IzgaraKalibratoru.MOD_CEKMECE == 1);
-        dogrula("IzgaraKalibratoru: MOD_DOCK == 2", IzgaraKalibratoru.MOD_DOCK == 2);
-        dogrula("DockArkaPlanYoneticisi: 4 arka plan stili tanımlı", DockArkaPlanYoneticisi.STIL_ISIMLERI.length == 4);
-
         GuvenliAlanYoneticisi.sistemInsetleriniGuncelle(0, 84, 0, 126);
         GuvenliAlanYoneticisi.uygula(null);
         dogrula("GuvenliAlanYoneticisi: Null aktivite ile sistem inset güncellemesi güvenli", true);
@@ -612,41 +602,7 @@ public class BirimTestler {
         dogrula("MasaustuModelDeposu: Boş metin sonrası sonVeriBozukMu sıfırlanır",
                 !MasaustuModelDeposu.sonVeriBozukMu());
 
-        // 2. DosyaSaglayici Path-Traversal Engelleme Testleri
-        dogrula("DosyaSaglayici: '..' içeren yol reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("../secret.json"));
-        dogrula("DosyaSaglayici: '/' içeren yol reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("alt/yedek.json"));
-        dogrula("DosyaSaglayici: '\\\\' içeren yol reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("alt\\yedek.json"));
-        dogrula("DosyaSaglayici: Boş dosya adı reddedilir", !DosyaSaglayici.dosyaAdiGecerliMi("   "));
-        dogrula("DosyaSaglayici: Geçerli APK dosya adı onaylanır", DosyaSaglayici.dosyaAdiGecerliMi("TamEkran_v2.9.25.apk"));
-
-        // 3. OTA HTTPS / Alan Adı Beyaz Listesi ve Gerçek SHA-256 Hesaplama Testleri
-        dogrula("GuncellemeYoneticisi: Güvensiz HTTP reddedilir",
-                !GuncellemeYoneticisi.isGuvenliIndirmeAdresi("http://github.com/devezir/tam-ekran/releases/download/v2.9.25/TamEkran.apk"));
-        dogrula("GuncellemeYoneticisi: Yetkisiz alan adı reddedilir",
-                !GuncellemeYoneticisi.isGuvenliIndirmeAdresi("https://evil.example.com/TamEkran.apk"));
-        dogrula("GuncellemeYoneticisi: GitHub HTTPS release adresi onaylanır",
-                GuncellemeYoneticisi.isGuvenliIndirmeAdresi("https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk"));
-        dogrula("GuncellemeYoneticisi: GitHub Objects CDN HTTPS onaylanır",
-                GuncellemeYoneticisi.isGuvenliIndirmeAdresi("https://objects.githubusercontent.com/github-production-release-asset/TamEkran.apk"));
-
-        java.io.File tempHashDosya = null;
-        try {
-            tempHashDosya = java.io.File.createTempFile("tamekran_sha_", ".tmp");
-            java.io.FileOutputStream fos = new java.io.FileOutputStream(tempHashDosya);
-            fos.write("abc".getBytes("UTF-8"));
-            fos.close();
-            String sha = GuncellemeYoneticisi.hesaplaSha256(tempHashDosya);
-            dogrula("GuncellemeYoneticisi: Gerçek SHA-256 özeti NIST vektörüyle eşleşir",
-                    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad".equals(sha));
-        } catch (Exception e) {
-            dogrula("GuncellemeYoneticisi: SHA-256 test dosyası yazılabildi (" + e.getMessage() + ")", false);
-        } finally {
-            if (tempHashDosya != null && tempHashDosya.exists()) {
-                tempHashDosya.delete();
-            }
-        }
-
-        // 4. SimgeOnbellegi Üst Sınırlı (160) Gerçek LRU Tahliye Testi
+        // 2. SimgeOnbellegi Üst Sınırlı (160) Gerçek LRU Tahliye Testi
         SimgeOnbellegi.tumunuTemizle();
         dogrula("SimgeOnbellegi: MAX_ONBELLEK == 160", SimgeOnbellegi.MAX_ONBELLEK == 160);
         for (int i = 0; i < SimgeOnbellegi.MAX_ONBELLEK; i++) {
@@ -696,7 +652,7 @@ public class BirimTestler {
 
         // 8. Android 2.2 - 17 Kısayol Sabitleme (Pinned & Legacy Shortcut) Testleri
         dogrula("EskiKisayolAlicisi: INSTALL_SHORTCUT aksiyon sabiti doğru",
-                "com.android.launcher.action.INSTALL_SHORTCUT".equals(com.tamekran.launcher.EskiKisayolAlicisi.ACTION_INSTALL_SHORTCUT));
+                "com.android.launcher.action.INSTALL_SHORTCUT".equals(com.vezir.launcher.EskiKisayolAlicisi.ACTION_INSTALL_SHORTCUT));
         KisayolYoneticisi.KisayolBilgisi pinnedKb = new KisayolYoneticisi.KisayolBilgisi();
         pinnedKb.shortcutPaket = "com.google.android.apps.docs";
         pinnedKb.shortcutId = "drive_folder_1";
