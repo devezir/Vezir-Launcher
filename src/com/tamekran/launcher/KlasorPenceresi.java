@@ -386,11 +386,10 @@ public class KlasorPenceresi {
         AkisSatiriLayout altBar = new AkisSatiriLayout(activity);
         altBar.setPadding(0, pad / 2, 0, 0);
 
-        Button dugmeEkle = ArayuzYardimcisi.dugmeOlustur(activity, "+ Uygulama Ekle", R.color.renk_vurgu, false);
+        Button dugmeEkle = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.klasor_uygulama_ekle_dugme), R.color.renk_vurgu, false);
         altBar.addView(dugmeEkle);
 
-        Button dugmeSil = ArayuzYardimcisi.dugmeOlustur(activity, "🗑️ Klasörü Sil", R.color.renk_yazi_ana, false);
-        dugmeSil.setTextColor(0xFFE57373);
+        Button dugmeSil = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.klasor_sil_dugme), R.color.renk_tehlike_silik, false);
         altBar.addView(dugmeSil);
 
         kok.addView(altBar);

@@ -814,7 +814,7 @@ public class AyarlarActivity extends Activity {
         if (yaziSurum != null) {
             try {
                 PackageInfo pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-                yaziSurum.setText("Sürüm " + pInfo.versionName + " (API 8 - API 36+)");
+                yaziSurum.setText(getString(R.string.ayar_surum_bicimi, pInfo.versionName));
             } catch (Throwable t) {
                 LauncherLog.d("AyarlarActivity", "Surum bilgisi alinamadi: " + t.getMessage());
             }

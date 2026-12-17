@@ -278,7 +278,7 @@
         android:layout_marginLeft="16dp"
         android:layout_marginRight="16dp"
         android:layout_marginBottom="24dp"
-        android:background="#E6212121"
+        android:background="@color/renk_geri_al_arkaplan"
         android:orientation="horizontal"
         android:paddingLeft="16dp"
         android:paddingRight="12dp"
@@ -293,7 +293,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/geri_al_bilgi_varsayilan"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/renk_yazi_ana"
             android:textSize="14sp" />
 
         <TextView
@@ -305,7 +305,7 @@
             android:paddingTop="6dp"
             android:paddingBottom="6dp"
             android:text="@string/geri_al_eylem_metin"
-            android:textColor="#4CAF50"
+            android:textColor="@color/renk_basari_canli"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>

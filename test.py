@@ -19,14 +19,19 @@ def run_static_guards():
     """SPEC.md ve Tasarım Felsefesi statik mimari denetimleri."""
     hatalar = []
 
-    # 1. UI Tasarım Felsefesi Guard: res/layout/*.xml icinde sabit 36-44dp yukseklik yasagi
+    # 1. UI Tasarım Felsefesi Guard: res/layout/*.xml icinde metinli kontrollerde ve butonlarda sabit 20-56dp yukseklik yasagi
     layout_pattern = re.compile(r'android:layout_height="(36|38|40|42|44)dp"')
+    ctrl_height_pattern = re.compile(r'<(?:Button|TextView|EditText)\b[^>]*android:layout_height="(2\d|3\d|4\d|5[0-6])dp"', re.S)
     for xml_path in glob.glob(os.path.join(base_dir, "res", "layout", "*.xml")):
         with open(xml_path, "r", encoding="utf-8", errors="replace") as f:
-            for lineno, line in enumerate(f, 1):
-                if layout_pattern.search(line):
-                    rel = os.path.relpath(xml_path, base_dir)
-                    hatalar.append(f"[UI Felsefe Ihlali] {rel}:{lineno} -> {line.strip()}")
+            xml_content = f.read()
+        rel = os.path.relpath(xml_path, base_dir)
+        for lineno, line in enumerate(xml_content.splitlines(), 1):
+            if layout_pattern.search(line):
+                hatalar.append(f"[UI Felsefe Ihlali] {rel}:{lineno} -> {line.strip()}")
+        for m in ctrl_height_pattern.finditer(xml_content):
+            lineno = xml_content[:m.start()].count("\n") + 1
+            hatalar.append(f"[UI 48dp/Sabit Yukseklik Ihlali] {rel}:{lineno} -> wrap_content + minHeight kullanin")
 
     # 2. SPEC.md Kor catch yasagi: catch (Throwable/Exception ignored) {}
     catch_pattern = re.compile(r'catch\s*\(\s*(?:Throwable|Exception)\s+ignored\s*\)\s*\{\s*\}')
@@ -60,7 +65,7 @@ def run_static_guards():
 
     tr_sozluk = dil_sozlugu(os.path.join(base_dir, "res", "values", "strings.xml"))
     # Marka adi ve e-posta gibi cevrilmesi gerekmeyen anahtarlar
-    ceviri_muaf = {"uygulama_adi", "destek_eposta"}
+    ceviri_muaf = {"uygulama_adi", "destek_eposta", "ag_widget_sim1_varsayilan"}
     dil_klasorleri = sorted(
         d for d in glob.glob(os.path.join(base_dir, "res", "values-*")) if os.path.isdir(d)
     )
@@ -185,12 +190,44 @@ def run_static_guards():
             rel = os.path.relpath(java_path, base_dir)
             hatalar.append(f"[Anonim Handler Yasagi] {rel}:{lineno} -> Omru yonetilen Handler veya ArkaPlanHavuzu kullanin")
 
+    # 12. XML & Manifest i18n Guard: sabit cok harfli metin yasagi
+    xml_text_pattern = re.compile(r'android:(text|hint|label|contentDescription)="([^@"][^"]*)"')
+    harf_2plus = re.compile(r'[A-Za-zçğıöşüÇĞİÖŞÜ]{2,}')
+    for xml_path in glob.glob(os.path.join(base_dir, "res", "layout", "*.xml")) + [manifest_yolu]:
+        rel = os.path.relpath(xml_path, base_dir)
+        with open(xml_path, "r", encoding="utf-8", errors="replace") as f:
+            for lineno, line in enumerate(f, 1):
+                m = xml_text_pattern.search(line)
+                if m and harf_2plus.search(m.group(2)):
+                    hatalar.append(f"[XML/Manifest i18n Ihlali] {rel}:{lineno} -> @string kullanin: {m.group(2)}")
+
+    # 13. Olu Kaynak Guard: hic referanslanmayan strings.xml / colors.xml anahtari yasagi
+    tum_kaynak_kod = []
+    for p in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True) + glob.glob(os.path.join(base_dir, "res", "**", "*.xml"), recursive=True) + [manifest_yolu] + glob.glob(os.path.join(base_dir, "tests", "*.java")):
+        if os.path.basename(p) in ("strings.xml", "colors.xml"):
+            continue
+        with open(p, "r", encoding="utf-8", errors="replace") as f:
+            tum_kaynak_kod.append(f.read())
+    birlesik_kod = "\n".join(tum_kaynak_kod)
+    for k in sorted(tr_sozluk):
+        if f"R.string.{k}" not in birlesik_kod and f"@string/{k}" not in birlesik_kod:
+            hatalar.append(f"[Olu String Kaynagi] strings.xml -> {k}")
+    with open(os.path.join(base_dir, "res", "values", "colors.xml"), "r", encoding="utf-8", errors="replace") as f:
+        renk_anahtarlari = re.findall(r'<color\s+name="([^"]+)"', f.read())
+    for rk in sorted(renk_anahtarlari):
+        if f"R.color.{rk}" not in birlesik_kod and f"@color/{rk}" not in birlesik_kod:
+            hatalar.append(f"[Olu Renk Kaynagi] colors.xml -> {rk}")
+
+    # 14. Manifest Guvenlik Guard: android:allowBackup="false" zorunlulugu
+    if 'android:allowBackup="false"' not in manifest_icerik:
+        hatalar.append('[Manifest Guvenlik Ihlali] AndroidManifest.xml icinde android:allowBackup="false" eksik')
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] 11/11 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler).")
+    print("[*] 14/14 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest).")
 
 
 run_static_guards()

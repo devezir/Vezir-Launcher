@@ -252,13 +252,13 @@ public final class ArayuzYardimcisi {
      */
     public static void baglaKalibratorKonumDugmesi(final Dialog dialog, final Button dugmeKonum) {
         if (dugmeKonum == null || dialog == null) return;
-        dugmeKonum.setText(kalibratorKonumAltta ? "📌 Üste Al" : "📌 Alta Al");
+        dugmeKonum.setText(kalibratorKonumAltta ? R.string.kalibrator_uste_al : R.string.kalibrator_alta_al);
         dugmeKonum.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 kalibratorKonumAltta = !kalibratorKonumAltta;
                 kalibratorKonumGuncelle(dialog, kalibratorKonumAltta);
-                dugmeKonum.setText(kalibratorKonumAltta ? "📌 Üste Al" : "📌 Alta Al");
+                dugmeKonum.setText(kalibratorKonumAltta ? R.string.kalibrator_uste_al : R.string.kalibrator_alta_al);
             }
         });
     }

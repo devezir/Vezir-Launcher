@@ -20,21 +20,17 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="📐 Canlı Düzen Stüdyosu"
-            android:textColor="#FFFFFF"
+            android:text="@string/duzen_studyosu_baslik"
+            android:textColor="@color/renk_yazi_ana"
             android:textSize="15sp"
             android:textStyle="bold" />
 
         <Button
             android:id="@+id/dugme_konum"
-            android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:background="@drawable/kart_arkaplan"
-            android:text="📌 Üste Al"
-            android:textColor="#00E5FF"
-            android:textSize="11sp"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp" />
+            style="@style/TamEkran.Dugme.Kompakt"
+            android:text="@string/kalibrator_uste_al"
+            android:textColor="@color/renk_vurgu"
+            android:textSize="11sp" />
 
     </LinearLayout>
 
@@ -50,40 +46,23 @@
 
         <Button
             android:id="@+id/dugme_sekme_masaustu"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginRight="3dp"
-            android:background="@drawable/kart_arkaplan"
-            android:text="🏠 Masaüstü"
-            android:textColor="#00E5FF"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:text="@string/izgara_sekme_masaustu"
+            android:textColor="@color/renk_vurgu" />
 
         <Button
             android:id="@+id/dugme_sekme_cekmece"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginLeft="3dp"
             android:layout_marginRight="3dp"
-            android:background="@drawable/kart_arkaplan"
-            android:text="📱 Çekmece"
-            android:textColor="#888888"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:text="@string/izgara_sekme_cekmece" />
 
         <Button
             android:id="@+id/dugme_sekme_dock"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginLeft="3dp"
-            android:background="@drawable/kart_arkaplan"
-            android:text="⚓ Alt Bar"
-            android:textColor="#888888"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:text="@string/izgara_sekme_dock" />
 
     </LinearLayout>
 
@@ -103,13 +82,8 @@
             <!-- SLIDER 1: Satır Sayısı (Masaüstü/Çekmece) veya Yükseklik (Alt Bar) -->
             <TextView
                 android:id="@+id/yazi_etiket_satir"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="↕️ Satır Sayısı (Rows): 6"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                style="@style/TamEkran.KalibratorEtiket"
+                android:text="@string/izgara_satir_varsayilan" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -120,17 +94,8 @@
 
                 <Button
                     android:id="@+id/dugme_satir_eksi"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="−"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="−" />
 
                 <SeekBar
                     android:id="@+id/seekbar_satir"
@@ -144,30 +109,16 @@
 
                 <Button
                     android:id="@+id/dugme_satir_arti"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="+"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="+" />
 
             </LinearLayout>
 
             <!-- SLIDER 2: Sütun Sayısı (Masaüstü/Çekmece) veya Yuva Sayısı (Alt Bar) -->
             <TextView
                 android:id="@+id/yazi_etiket_sutun"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="↔️ Sütun Sayısı (Columns): 4"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                style="@style/TamEkran.KalibratorEtiket"
+                android:text="@string/izgara_sutun_varsayilan" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -178,17 +129,8 @@
 
                 <Button
                     android:id="@+id/dugme_sutun_eksi"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="−"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="−" />
 
                 <SeekBar
                     android:id="@+id/seekbar_sutun"
@@ -202,30 +144,16 @@
 
                 <Button
                     android:id="@+id/dugme_sutun_arti"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="+"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="+" />
 
             </LinearLayout>
 
             <!-- SLIDER 3: Simge Büyüklüğü (%50 - %150) - Tüm Sekmelerde Ortak -->
             <TextView
                 android:id="@+id/yazi_etiket_simge_boyutu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="✨ Simge Büyüklüğü: %100"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                style="@style/TamEkran.KalibratorEtiket"
+                android:text="@string/izgara_simge_varsayilan" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -236,17 +164,8 @@
 
                 <Button
                     android:id="@+id/dugme_simge_eksi"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="−"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="−" />
 
                 <SeekBar
                     android:id="@+id/seekbar_simge_boyutu"
@@ -260,17 +179,8 @@
 
                 <Button
                     android:id="@+id/dugme_simge_arti"
-                    android:layout_width="wrap_content"
-                    android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="+"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TamEkran.KalibratorAdimDugme"
+                    android:text="+" />
 
             </LinearLayout>
 
@@ -284,67 +194,30 @@
 
                 <Button
                     android:id="@+id/dugme_kilavuz"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="📐 Hücre Kılavuz Çizgileri: Açık"
-                    android:textColor="#00E5FF"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_kilavuz_acik"
+                    android:textColor="@color/renk_vurgu" />
 
                 <Button
                     android:id="@+id/dugme_etiket_goster_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="🏷️ Simge Yazıları: Açık"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_simge_yazi_acik" />
 
                 <Button
                     android:id="@+id/dugme_masaustu_dolgu_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="📏 Kenar Boşluğu: Standart"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_kenar_varsayilan" />
 
                 <Button
                     android:id="@+id/dugme_klasor_sekli_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="📁 Klasör Şekli: Squircle (Yuvarlatılmış)"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_klasor_varsayilan" />
 
                 <Button
                     android:id="@+id/dugme_gecis_efekti_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="✨ Geçiş Efekti: Standart"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/izgara_gecis_varsayilan" />
 
             </LinearLayout>
 
@@ -358,13 +231,8 @@
 
                 <TextView
                     android:id="@+id/yazi_etiket_saydamlik"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🎨 Çekmece Şeffaflığı: %100"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="4dp" />
+                    style="@style/TamEkran.KalibratorEtiket"
+                    android:text="@string/izgara_seffaflik_varsayilan" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -375,17 +243,8 @@
 
                     <Button
                         android:id="@+id/dugme_saydamlik_eksi"
-                        android:layout_width="wrap_content"
-                        android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                        android:layout_height="wrap_content"
-                        android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                        android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                        android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                        android:background="@drawable/kart_arkaplan"
-                        android:text="−"
-                        android:textColor="#FFFFFF"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        style="@style/TamEkran.KalibratorAdimDugme"
+                        android:text="−" />
 
                     <SeekBar
                         android:id="@+id/seekbar_saydamlik"
@@ -399,70 +258,32 @@
 
                     <Button
                         android:id="@+id/dugme_saydamlik_arti"
-                        android:layout_width="wrap_content"
-                        android:minWidth="@dimen/buton_kompakt_min_yukseklik"
-                        android:layout_height="wrap_content"
-                        android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                        android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                        android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                        android:background="@drawable/kart_arkaplan"
-                        android:text="+"
-                        android:textColor="#FFFFFF"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        style="@style/TamEkran.KalibratorAdimDugme"
+                        android:text="+" />
 
                 </LinearLayout>
 
                 <Button
                     android:id="@+id/dugme_kilavuz_cekmece"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="📐 Hücre Kılavuz Çizgileri: Açık"
-                    android:textColor="#00E5FF"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_kilavuz_acik"
+                    android:textColor="@color/renk_vurgu" />
 
                 <Button
                     android:id="@+id/dugme_sik_kullanilanlar_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="⭐ Sık Kullanılanlar Satırı: Açık"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_sik_kullanilanlar_acik" />
 
                 <Button
                     android:id="@+id/dugme_cekmece_sekmeleri_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="🏷️ Çekmece Sekmeleri: Görünür"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_cekmece_sekmeler_gorunur" />
 
                 <Button
                     android:id="@+id/dugme_siralama_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="🔤 Menü Sıralaması: A'dan Z'ye"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/izgara_siralama_varsayilan" />
 
             </LinearLayout>
 
@@ -476,42 +297,22 @@
 
                 <Button
                     android:id="@+id/dugme_dock_kaydirilabilir_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="🔒 Sabit Alt Bar: Kapalı"
-                    android:textColor="#FFA726"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_dock_kaydir_kapali"
+                    android:textColor="@color/renk_uyari_kehribar"
+                    android:textStyle="bold" />
 
                 <Button
                     android:id="@+id/dugme_dock_stili_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="🎨 Dock Arka Plan Stili: Kayan Yuvarlak Hap"
-                    android:textColor="#00E5FF"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="6dp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:text="@string/izgara_dock_stil_varsayilan"
+                    android:textColor="@color/renk_vurgu" />
 
                 <Button
                     android:id="@+id/dugme_dock_gorunur_canli"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-                    android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-                    android:background="@drawable/kart_arkaplan"
-                    android:text="👁️ Alt Bar Görünürlüğü: Görünür"
-                    android:textColor="#E0E0E0"
-                    android:textSize="12sp" />
+                    style="@style/TamEkran.KalibratorKontrolDugme"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/izgara_dock_gorunur" />
 
             </LinearLayout>
 
@@ -527,20 +328,20 @@
         <Button
             android:id="@+id/dugme_sifirla"
             style="@style/TamEkran.Dugme.Kompakt"
-            android:text="Sıfırla"
-            android:textColor="#FFA726" />
+            android:text="@string/sifirla_kisa"
+            android:textColor="@color/renk_uyari_kehribar" />
 
         <Button
             android:id="@+id/dugme_iptal"
             style="@style/TamEkran.Dugme.Kompakt"
-            android:text="İptal"
-            android:textColor="#FF5252" />
+            android:text="@string/iptal"
+            android:textColor="@color/renk_tehlike_kirmizi" />
 
         <Button
             android:id="@+id/dugme_kaydet"
             style="@style/TamEkran.Dugme.Kompakt"
-            android:text="Tamam / Kaydet"
-            android:textColor="#69F0AE"
+            android:text="@string/tamam_kaydet"
+            android:textColor="@color/renk_basari_yesil"
             android:textStyle="bold" />
 
     </com.tamekran.launcher.AkisSatiriLayout>

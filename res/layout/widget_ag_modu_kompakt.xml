@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="SIM 1"
+            android:text="@string/ag_widget_sim1_varsayilan"
             android:textColor="@color/renk_yazi_ikincil"
             android:textSize="9sp"
             android:visibility="gone" />

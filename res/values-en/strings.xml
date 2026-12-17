@@ -1,36 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="uygulama_adi">Tam Ekran</string>
-    <string name="uygulama_slogan">Complete Home Interface</string>
     <string name="arama_ipucu">Search apps...</string>
-    <string name="tum_uygulamalar">All Apps</string>
     <string name="sik_kullanilanlar">Frequently Used</string>
-    <string name="uygulamalar_yukleniyor">Loading apps...</string>
-    <string name="uygulama_bulunamadi">No apps found.</string>
-    <string name="masaustune_ekle">Add to Home</string>
-    <string name="masaustunden_kaldir">Remove from Home</string>
     <string name="duvar_kagidi_sec">Change Wallpaper</string>
-    <string name="uygulama_bilgisi">App Info</string>
-    <string name="uygulamayi_kaldir">Uninstall</string>
     <string name="yeniden_adlandir">Rename</string>
     <string name="klasore_ekle">Add to Folder</string>
     <string name="klasor_olustur">New Folder</string>
     <string name="klasor_sil">Delete Folder</string>
     <string name="ayar_baslik">Launcher Settings</string>
-    <string name="ayar_kategori_genel">Look &amp; Icons</string>
     <string name="ayar_izgara">Desktop Grid Layout</string>
-    <string name="ayar_izgara_ozet">Rows and columns icon density</string>
     <string name="ayar_simge_paketi">Icon Pack</string>
-    <string name="ayar_simge_paketi_ozet">Apply Nova / ADW compatible icon packs</string>
     <string name="ayar_uygulamalari_gizle">Hide Apps</string>
     <string name="ayar_uygulamalari_gizle_ozet">Select apps to hide from the app list</string>
-    <string name="ayar_simge_etiketleri">Icon Labels</string>
-    <string name="ayar_simge_etiketleri_ozet">Show or hide app titles below icons</string>
-    <string name="ayar_tam_ekran_modu">Hide Status Bar</string>
-    <string name="ayar_tam_ekran_modu_ozet">Hide notification/clock bar for true full screen</string>
     <string name="ayar_sik_kullanilanlar">Frequent Apps Row</string>
-    <string name="ayar_sik_kullanilanlar_ozet">Show most launched apps at the top of drawer</string>
-    <string name="ayar_kategori_hareketler">Customizable Gestures</string>
     <string name="ayar_hareket_asagi">Swipe Down</string>
     <string name="ayar_hareket_yukari">Swipe Up</string>
     <string name="ayar_hareket_cift_tik">Double Tap</string>
@@ -39,7 +22,6 @@
     <string name="ayar_hareket_ana_ekran">Home Button (On Default Page)</string>
     <string name="ayar_hareket_geri_tusu">Back Button (On Default Page)</string>
     <string name="ayar_ara_ipucu">Search settings (e.g. dock, badge, lock)...</string>
-    <string name="ayar_kategori_sistem">System &amp; Backup</string>
     <string name="ayar_yedekle">Backup &amp; Restore</string>
     <string name="ayar_yedekle_ozet">Export or restore your layout to JSON</string>
     <string name="ayar_guncelleme">Check for Updates</string>
@@ -49,7 +31,6 @@
     <string name="ayar_kendini_apk_paylas_baslik">Tam Ekran APK Action</string>
     <string name="ayar_kisitli_izin_rehber">On the opened App Info page, tap the top-right ⋮ menu and select \"Allow restricted settings\".</string>
     <string name="ayar_hakkinda">About</string>
-    <string name="ayar_hakkinda_ozet">Tam Ekran v%1$s • Zero Ads • Open Source</string>
     <string name="ayar_dil_sistem">System Language (Automatic)</string>
     <string name="ayar_uygulama_dili">🌐 App Language</string>
     <string name="ayar_geri_bildirim">✉️ Feedback</string>
@@ -63,7 +44,6 @@
     <string name="yedek_bulunamadi">No saved backup file found.</string>
     <string name="guncelleme_denetleniyor">Checking for updates...</string>
     <string name="guncelleme_guncel">Great! You are using the latest version (v%1$s).</string>
-    <string name="guncelleme_yeni_surum_bulundu">New Version Available: v%1$s</string>
     <string name="guncelleme_indiriliyor">Downloading new version... Please wait.</string>
     <string name="guncelleme_hata">Error checking update: %1$s</string>
     <string name="guncelleme_indir_ve_kur">Download &amp; Install</string>
@@ -79,17 +59,11 @@
     <string name="varsayilan_baslatici_baslik">Default Launcher</string>
     <string name="varsayilan_baslatici_ayarlandi">Tam Ekran set as default launcher!</string>
     <string name="kisayol_eklendi">Shortcut added to desktop.</string>
-    <string name="ogesi_klasore_eklendi">%1$s added to folder.</string>
-    <string name="klasor_yeni_olusturuldu">Created new folder with %1$s.</string>
     <string name="klasor_olusturuldu">Folder %1$s created.</string>
-    <string name="konum_guncellendi">%1$s position updated.</string>
-    <string name="sayfaya_tasindi">%1$s moved to Page %2$d.</string>
-    <string name="sayfaya_eklendi">%1$s added to Page %2$d.</string>
     <string name="klasor_silindi_mesaj">Folder deleted, apps moved back to desktop.</string>
     <string name="klasore_eklendi_mesaj">%1$s added to %2$s.</string>
     <string name="uygulama_adi_guncellendi">App name updated.</string>
     <string name="simge_guncellendi">Icon updated.</string>
-    <string name="oge_geri_yuklendi">Item restored.</string>
     <string name="guvenli_alan_sifirlandi">Safe area reset.</string>
     <string name="guvenli_alan_kaydedildi">Safe area settings saved.</string>
     <string name="duzen_studyosu_kaydedildi">Layout studio settings saved.</string>
@@ -98,27 +72,17 @@
     <string name="guncelleme_yeni_surum_baslik">New Version Available (v%1$s)</string>
     <string name="guncelleme_indiriliyor_baslik">Updating Tam Ekran</string>
     <string name="guncelleme_adres_yok">Download URL not found.</string>
-    <string name="guncelleme_paket_gecersiz">Install package is invalid, corrupt, or signature mismatched.</string>
     <string name="guncelleme_imza_uyumsuz">Security warning: APK signature does not match current app.</string>
     <string name="guncelleme_guvensiz_adres">Security warning: Disallowed or insecure download URL.</string>
     <string name="guncelleme_hash_uyumsuz">Security warning: SHA-256 checksum verification failed.</string>
     <string name="guncelleme_basarisiz">Download failed: %1$s</string>
     <string name="guncelleme_yukleyici_acilamadi">Could not open package installer: %1$s</string>
-    <string name="guncelleme_izin_ayari_acilamadi">Could not open security settings. Please check Settings &gt; Security.</string>
-    <string name="guncelleme_izin_gerekiyor">Install permission required for updates.</string>
-    <string name="ekran_kilit_izni_baslik">Screen Lock Permission Required</string>
     <string name="sekme_tumu_degismez">\'All\' is the main tab and cannot be modified.</string>
-    <string name="pano_kopyalandi">Result copied to clipboard: %1$s</string>
-    <string name="pano_kopyalanamadi">Could not copy.</string>
     <string name="tarayici_acilamadi">Could not open browser: %1$s</string>
     <string name="yedek_gecersiz">Could not read backup file or invalid format.</string>
     <string name="pin_belirlendi">PIN set. Long press apps to lock them.</string>
-    <string name="pin_sifirlandi">App lock and PIN reset.</string>
     <string name="simge_paketi_uygulandi">Icon pack applied.</string>
     <string name="veri_karantina_uyarisi">Corrupt desktop layout data detected and quarantined.</string>
-    <string name="kisayol_ekle_baslik">Add to Home Screen</string>
-    <string name="kisayol_ekle_soru">Add %1$s shortcut to your desktop?</string>
-    <string name="ekle">Add</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ App Shortcuts</string>
     <string name="widget_yapilandir">⚙ Configure</string>
     <string name="widget_sec_baslik">Select Widget (%d apps)</string>
@@ -817,4 +781,38 @@
     <string name="arac_etiket_fener_acik">Torch: On</string>
     <string name="arac_etiket_dondurme_acik">Rotate: Auto</string>
     <string name="arac_etiket_dondurme_kilitli">Rotate: Locked</string>
+
+    <!-- Phase 1 DRY & Industry Standard i18n -->
+    <string name="bildirim_erisim_servis_adi">Tam Ekran Notification Access</string>
+    <string name="kalibrator_uste_al">📌 Move to Top</string>
+    <string name="kalibrator_alta_al">📌 Move to Bottom</string>
+    <string name="kalibrator_konum_btn">📌 Position (Top/Bottom)</string>
+    <string name="ayar_surum_bicimi">Version %1$s (API 8 - API 36+)</string>
+    <string name="geri_al_kaldirildi_bicimi">%1$s removed</string>
+    <string name="klasor_uygulama_ekle_dugme">+ Add Apps</string>
+    <string name="klasor_sil_dugme">🗑️ Delete Folder</string>
+    <string name="guvenli_alan_baslik">📐 Safe Area Calibration</string>
+    <string name="guvenli_alan_alt_baslik">Adjust screen cutout padding while previewing the desktop live.</string>
+    <string name="guvenli_ust_varsayilan">⬆️ Top Padding: 0 dp</string>
+    <string name="guvenli_alt_varsayilan">⬇️ Bottom Padding: 0 dp</string>
+    <string name="guvenli_sol_varsayilan">⬅️ Left Padding: 0 dp</string>
+    <string name="guvenli_sag_varsayilan">➡️ Right Padding: 0 dp</string>
+    <string name="guvenli_sifirla_btn">🔄 Reset</string>
+    <string name="guvenli_iptal_btn">❌ Cancel</string>
+    <string name="guvenli_kaydet_btn">💾 Save</string>
+    <string name="izgara_sekme_masaustu">🏠 Desktop</string>
+    <string name="izgara_sekme_cekmece">📱 Drawer</string>
+    <string name="izgara_sekme_dock">⚓ Dock</string>
+    <string name="izgara_satir_varsayilan">↕️ Rows: 6</string>
+    <string name="izgara_sutun_varsayilan">↔️ Columns: 4</string>
+    <string name="izgara_simge_varsayilan" formatted="false">✨ Icon Size: 100%</string>
+    <string name="izgara_kenar_varsayilan">📏 Edge Padding: Standard</string>
+    <string name="izgara_klasor_varsayilan">📁 Folder Shape: Squircle (Rounded)</string>
+    <string name="izgara_gecis_varsayilan">✨ Transition Effect: Standard</string>
+    <string name="izgara_seffaflik_varsayilan" formatted="false">🎨 Drawer Opacity: 100%</string>
+    <string name="izgara_siralama_varsayilan">🔤 Sort Order: A to Z</string>
+    <string name="izgara_dock_stil_varsayilan">🎨 Dock Style: Floating Pill</string>
+    <string name="sifirla_kisa">Reset</string>
+    <string name="tamam_kaydet">OK / Save</string>
+    <string name="ag_widget_sim1_varsayilan">SIM 1</string>
 </resources>

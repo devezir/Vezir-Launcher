@@ -26,7 +26,7 @@ public class GeriAlKontrolcusu {
     public void goster(String ogeEtiketi) {
         if (barGeriAl == null) return;
         if (yaziGeriAlBilgi != null) {
-            yaziGeriAlBilgi.setText(ogeEtiketi + " kaldırıldı");
+            yaziGeriAlBilgi.setText(activity.getString(R.string.geri_al_kaldirildi_bicimi, ogeEtiketi));
         }
         barGeriAl.bringToFront();
         barGeriAl.setVisibility(View.VISIBLE);
