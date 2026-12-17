@@ -53,7 +53,8 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:label="@string/uygulama_adi"
-        android:icon="@drawable/simge_varsayilan"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Tema.Vezir"
         android:hardwareAccelerated="true">
 
