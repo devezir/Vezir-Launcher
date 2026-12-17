@@ -3,6 +3,7 @@ package com.vezir.launcher.sistem;
 import com.vezir.launcher.yardimci.ArayuzTemelYardimcisi;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.BildirimDinleyiciServisi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
 
@@ -54,20 +55,14 @@ public class BildirimYoneticisi {
 
     public static void izinEkraniAc(Context context) {
         if (Build.VERSION.SDK_INT >= 18) {
-            try {
-                Intent niyet = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
-                context.startActivity(niyet);
+            Intent niyet = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
+            if (GuvenliNiyetYardimcisi.baslat(context, niyet)) {
                 if (Build.VERSION.SDK_INT >= 33 && !izinVerildiMi(context)) {
                     ArayuzTemelYardimcisi.toastUzun(context, context.getString(R.string.bildirim_kisitli_ayar_ipucu, context.getString(R.string.uygulama_adi)));
                 }
-            } catch (Throwable t) {
-                try {
-                    Intent niyet = new Intent(Settings.ACTION_SETTINGS);
-                    context.startActivity(niyet);
-                } catch (Throwable t2) {
-                    LauncherLog.w("BildirimYoneticisi", "Bildirim ayari acilamadi", t2);
-                }
+                return;
             }
+            GuvenliNiyetYardimcisi.baslat(context, new Intent(Settings.ACTION_SETTINGS));
         }
     }
 

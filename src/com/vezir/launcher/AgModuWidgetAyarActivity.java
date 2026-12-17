@@ -5,6 +5,7 @@ import com.vezir.launcher.sistem.AgNesliCozucu;
 import com.vezir.launcher.arayuz.ArayuzYardimcisi;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.sistem.CiftSimAgYardimcisi;
+import com.vezir.launcher.yardimci.DilYoneticisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.yardimci.UyumYardimcisi;
 
@@ -16,6 +17,7 @@ import android.annotation.TargetApi;
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
@@ -68,6 +70,11 @@ public class AgModuWidgetAyarActivity extends Activity {
     private Button dugmeAcilisStandart;
     private Button dugmeAcilisRadyo;
     private CheckBox onayIpucuGoster;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DilYoneticisi.uygula(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

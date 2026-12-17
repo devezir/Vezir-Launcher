@@ -7,6 +7,7 @@ import com.vezir.launcher.yardimci.DilYoneticisi;
 import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.yardimci.MetinYardimcisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 import com.vezir.launcher.depo.OtomatikYedeklemeYoneticisi;
 import com.vezir.launcher.R;
 import com.vezir.launcher.sistem.SimgePaketiYoneticisi;
@@ -145,7 +146,7 @@ public final class AyarlarOzelDiyaloglar {
         if (aktivite == null) return;
         String surum = "1.0.0";
         try {
-            PackageInfo pi = aktivite.getPackageManager().getPackageInfo(aktivite.getPackageName(), 0);
+            PackageInfo pi = UyumYardimcisi.paketBilgisiAl(aktivite.getPackageManager(), aktivite.getPackageName());
             if (pi != null && pi.versionName != null) surum = pi.versionName;
         } catch (Exception e) {
             LauncherLog.d("AyarlarOzelDiyaloglar", "Surum alinamadi: " + e.getMessage());
@@ -154,9 +155,7 @@ public final class AyarlarOzelDiyaloglar {
         mail.setData(Uri.parse("mailto:" + aktivite.getString(R.string.destek_eposta)));
         mail.putExtra(Intent.EXTRA_SUBJECT, aktivite.getString(R.string.uygulama_adi)
                 + " v" + surum + " (Android " + android.os.Build.VERSION.RELEASE + ")");
-        try {
-            aktivite.startActivity(Intent.createChooser(mail, aktivite.getString(R.string.ayar_geri_bildirim)));
-        } catch (Exception e) {
+        if (!GuvenliNiyetYardimcisi.baslat(aktivite, Intent.createChooser(mail, aktivite.getString(R.string.ayar_geri_bildirim)))) {
             ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.destek_eposta));
         }
     }
@@ -164,7 +163,7 @@ public final class AyarlarOzelDiyaloglar {
     public static void gizlilikPolitikasiAc(Activity aktivite) {
         if (aktivite == null) return;
         GuvenliNiyetYardimcisi.baslat(aktivite, new Intent(Intent.ACTION_VIEW,
-                Uri.parse("https://github.com/devezir/tam-ekran/blob/main/PRIVACY.md")));
+                Uri.parse("https://devezir.github.io/vezir-launcher/privacy.html")));
     }
 
     public static void akordeonlariVeAramayiAyarla(final Activity aktivite) {

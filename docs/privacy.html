@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vezir Launcher — Gizlilik Politikası / Privacy Policy</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0f1115;
+            --card: #181c23;
+            --border: #2a313d;
+            --text: #eef2f7;
+            --muted: #aab4c3;
+            --accent: #4da3ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px 16px 48px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+        }
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        h1, h2 { margin-top: 0; line-height: 1.3; }
+        h1 { font-size: 1.6rem; }
+        h2 { font-size: 1.25rem; color: var(--accent); margin-bottom: 12px; }
+        .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+        ul { padding-left: 20px; margin: 10px 0 0; }
+        li { margin-bottom: 10px; }
+        code {
+            background: #232934;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .nav { margin-bottom: 16px; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+<main>
+    <div class="nav">
+        <a href="./index.html">← Vezir Launcher</a> &nbsp;·&nbsp; <a href="#tr">Türkçe</a> &nbsp;·&nbsp; <a href="#en">English</a>
+    </div>
+
+    <section class="card">
+        <h1>Vezir Launcher — Gizlilik Politikası / Privacy Policy</h1>
+        <p class="meta">
+            <strong>Son Güncelleme / Last Updated:</strong> 2026-12-17<br />
+            <strong>Paket Kimliği / Package Name:</strong> <code>com.vezir.launcher</code><br />
+            <strong>Geliştirici İletişim / Developer Contact:</strong> <a href="mailto:devezir88@gmail.com">devezir88@gmail.com</a>
+        </p>
+    </section>
+
+    <section class="card" id="tr">
+        <h2>Türkçe</h2>
+        <p><strong>Vezir Launcher</strong>, cihazınızda <strong>%100 çevrimdışı</strong> çalışan (<code>INTERNET</code> izni yoktur), sıfır reklam, sıfır analitik ve sıfır veri toplama ilkesine sahip bir Android başlatıcısıdır (launcher).</p>
+        <p><strong>1. Toplanan ve Aktarılan Veriler:</strong> Vezir Launcher hiçbir kişisel verinizi, konumunuzu, kişilerinizi, ekran içeriğinizi, kullanım geçmişinizi veya cihaz kimliğinizi <strong>toplamaz, saklamaz ve üçüncü taraflarla paylaşmaz</strong>. Uygulamanın internet erişim izni (<code>INTERNET</code>) bulunmadığından veriler cihazınızdan dışarı aktarılamaz. Tüm ayarlarınız ve masaüstü düzeniniz yalnızca kendi cihazınızda (<code>SharedPreferences</code>) ve isteğe bağlı olarak kendi seçiminizle <code>Download/</code> klasörüne aldığınız yerel JSON yedeklerinde tutulur.</p>
+        <p><strong>2. İzinlerin Kullanım Amaçları:</strong></p>
+        <ul>
+            <li><strong>Tüm Paketleri Sorgulama (<code>QUERY_ALL_PACKAGES</code>):</strong> Ana ekran, uygulama çekmecesi ve yerel aramada yüklü uygulamalarınızı listelemek ve başlatmak için kullanılır (başlatıcının temel işlevi).</li>
+            <li><strong>Erişilebilirlik Servisi (<code>AccessibilityService</code> — İsteğe Bağlı):</strong> Yalnızca kullanıcı açık rızasıyla etkinleştirildiğinde "çift dokunmayla ekranı kilitleme" (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) eylemini gerçekleştirir (Android 9+ cihazlarda parmak izini bozmaz). Ekran içeriği, tuş vuruşları veya bildirimler kesinlikle okunmaz ve kaydedilmez (<code>canRetrieveWindowContent="false"</code>).</li>
+            <li><strong>Cihaz Yöneticisi (<code>DevicePolicyManager</code> — İsteğe Bağlı):</strong> Android 2.2–8.1 cihazlarda veya Erişilebilirlik yerine yedek kilit yöntemi olarak ekran kilitleme için kullanıcı onayıyla kullanılır.</li>
+            <li><strong>Bildirim Erişimi (<code>NotificationListenerService</code> — İsteğe Bağlı):</strong> Yalnızca uygulama simgelerinde okunmamış bildirim rozeti (nokta/sayı) göstermek için kullanılır; bildirim metinleri okunmaz ve saklanmaz.</li>
+            <li><strong>Kullanım İstatistikleri (<code>PACKAGE_USAGE_STATS</code> — İsteğe Bağlı):</strong> Yalnızca cihaz içi Kullanım Raporu ekranında gösterilir; dışarıya aktarılmaz.</li>
+            <li><strong>Telefon Durumu (<code>READ_PHONE_STATE</code> — İsteğe Bağlı):</strong> Yalnızca Mobil Ağ Modu widget'ında Çift SIM (SIM 1 / SIM 2) operatör etiketini ve aktif ağ neslini (2G/3G/4G/5G) cihaz içinde okumak için kullanılır; telefon numarası, arama kaydı veya cihaz kimliği toplanmaz.</li>
+            <li><strong>Sistem Ayarları Yazma (<code>WRITE_SETTINGS</code> — İsteğe Bağlı):</strong> Hızlı araçlardaki ekran parlaklığı kısayolu için yalnızca kullanıcı dokunduğunda kullanılır.</li>
+            <li><strong>Bluetooth Bağlantısı (<code>BLUETOOTH_CONNECT</code> — İsteğe Bağlı, Android 12+):</strong> Hızlı araçlardaki Bluetooth düğmesi durum göstergesi ve Bluetooth ayar geçişi için kullanılır; Android 2.2–11 için <code>BLUETOOTH</code>/<code>BLUETOOTH_ADMIN</code> <code>maxSdkVersion="30"</code> ile sınırlandırılmıştır.</li>
+            <li><strong>Kamera (<code>CAMERA</code>, <code>maxSdkVersion="22"</code>):</strong> Yalnızca Android 2.2–5.1 cihazlarda El Feneri donanımını açıp kapatmak için kullanılır; Android 6.0 ve üzeri cihazlarda kamera izni talep edilmez ve fotoğraf/video çekilmez.</li>
+            <li><strong>Uygulama Kaldırma (<code>REQUEST_DELETE_PACKAGES</code>):</strong> Yalnızca kullanıcı bir uygulama için "Kaldır" eylemini seçtiğinde Android sistem kaldırma penceresini açar.</li>
+        </ul>
+        <p><strong>3. Destek ve İletişim:</strong> Gizlilik, hata bildirimi veya önerileriniz için <a href="mailto:devezir88@gmail.com">devezir88@gmail.com</a> adresinden doğrudan geliştiriciyle iletişime geçebilirsiniz.</p>
+    </section>
+
+    <section class="card" id="en">
+        <h2>English</h2>
+        <p><strong>Vezir Launcher</strong> is a <strong>100% offline</strong> Android launcher (it does <strong>not</strong> declare the <code>INTERNET</code> permission) with zero ads, zero analytics, and zero data collection.</p>
+        <p><strong>1. Data Collection &amp; Sharing:</strong> Vezir Launcher does <strong>not</strong> collect, store, transmit, or share any personal data, location, contacts, screen content, usage history, or device identifiers. Because the app has no <code>INTERNET</code> permission, no data can leave your device. All preferences and home screen layouts stay strictly on your device (<code>SharedPreferences</code>) and in user-initiated local JSON backups saved to your <code>Download/</code> folder.</p>
+        <p><strong>2. Permissions &amp; Purpose:</strong></p>
+        <ul>
+            <li><strong><code>QUERY_ALL_PACKAGES</code>:</strong> Core launcher functionality to list and launch installed apps on the home screen, app drawer, and local search.</li>
+            <li><strong><code>AccessibilityService</code> (Optional, with explicit in-app disclosure &amp; consent):</strong> Used exclusively when enabled by the user to perform double-tap screen lock (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) without breaking biometric unlock on Android 9+. Screen contents and keystrokes are never read or stored (<code>canRetrieveWindowContent="false"</code>).</li>
+            <li><strong><code>DevicePolicyManager</code> (Optional):</strong> Used on Android 2.2–8.1 or as an alternative screen lock method upon user confirmation.</li>
+            <li><strong><code>NotificationListenerService</code> (Optional):</strong> Used solely to show unread badge counts/dots on app icons; notification text is never read or stored.</li>
+            <li><strong><code>PACKAGE_USAGE_STATS</code> (Optional):</strong> Used solely on-device inside the Usage Report screen; never exported.</li>
+            <li><strong><code>READ_PHONE_STATE</code> (Optional):</strong> Used solely on-device by the Mobile Network Mode widget to read Dual SIM (SIM 1 / SIM 2) labels and network generation (2G/3G/4G/5G); phone numbers, call logs, and identifiers are never collected.</li>
+            <li><strong><code>WRITE_SETTINGS</code> (Optional):</strong> Used only upon user action for quick brightness adjustments.</li>
+            <li><strong><code>BLUETOOTH_CONNECT</code> (Optional, Android 12+):</strong> Used for the Bluetooth quick-tool status and toggle flow; legacy <code>BLUETOOTH</code>/<code>BLUETOOTH_ADMIN</code> are restricted with <code>maxSdkVersion="30"</code>.</li>
+            <li><strong><code>CAMERA</code> (<code>maxSdkVersion="22"</code>):</strong> Used exclusively on legacy Android 2.2–5.1 devices to toggle the flashlight; not requested on Android 6.0+ and no photos/videos are ever captured.</li>
+            <li><strong><code>REQUEST_DELETE_PACKAGES</code>:</strong> Invokes the Android system uninstall prompt only when the user taps "Uninstall" on an app.</li>
+        </ul>
+        <p><strong>3. Contact:</strong> For any privacy questions or support requests, email <a href="mailto:devezir88@gmail.com">devezir88@gmail.com</a>.</p>
+    </section>
+</main>
+</body>
+</html>

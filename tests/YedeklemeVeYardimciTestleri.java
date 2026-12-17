@@ -104,7 +104,7 @@ public final class YedeklemeVeYardimciTestleri {
     private static void testDryMimarisiVeYardimcilari(KalicilikVeGocTestleri.Dogrulayici d) {
         System.out.println("\n[8/8] DRY Mimarisi (AyarBankasi ve ArayuzYardimcisi) Testleri:");
 
-        d.dogrula("AyarBankasi: Pref adı eşleşmesi", "tamekran_ayarlar".equals(AyarBankasi.AYARLAR_PREF));
+        d.dogrula("AyarBankasi: Pref adı eşleşmesi", "vezir_ayarlar".equals(AyarBankasi.AYARLAR_PREF));
         d.dogrula("AyarBankasi: Masaüstü kilit anahtarı SSOT", YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI.equals(AyarBankasi.PREF_MASAUSTU_KILITLI));
         d.dogrula("AyarBankasi: Simge boyutu anahtarı SSOT", YedeklemeYoneticisi.PREF_SIMGE_BOYUTU.equals(AyarBankasi.PREF_SIMGE_BOYUTU));
         d.dogrula("AyarBankasi: Izgara sütun anahtarı SSOT", AyarlarActivity.ANAHTAR_IZGARA_SUTUN.equals(AyarBankasi.ANAHTAR_IZGARA_SUTUN));

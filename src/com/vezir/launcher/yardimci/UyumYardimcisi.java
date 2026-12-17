@@ -3,6 +3,8 @@ package com.vezir.launcher.yardimci;
 
 import android.annotation.TargetApi;
 import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -79,6 +81,21 @@ public final class UyumYardimcisi {
         return context.getResources().getDrawable(drawableId);
     }
 
+    /**
+     * API 8-36+ uyumlu PackageInfo cozumleyici (API 33+ PackageInfoFlags.of(0)).
+     */
+    @SuppressWarnings("deprecation")
+    public static PackageInfo paketBilgisiAl(PackageManager pm, String paketAdi)
+            throws PackageManager.NameNotFoundException {
+        if (pm == null || paketAdi == null) {
+            throw new PackageManager.NameNotFoundException(String.valueOf(paketAdi));
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            return Api33Yardimcisi.paketBilgisiAl(pm, paketAdi);
+        }
+        return pm.getPackageInfo(paketAdi, 0);
+    }
+
     @TargetApi(16)
     private static final class Api16Yardimcisi {
         static void arkaplanAyarla(View view, Drawable drawable) {
@@ -97,6 +114,14 @@ public final class UyumYardimcisi {
     private static final class Api23Yardimcisi {
         static int renkAl(Context context, int renkId) {
             return context.getColor(renkId);
+        }
+    }
+
+    @TargetApi(33)
+    private static final class Api33Yardimcisi {
+        static PackageInfo paketBilgisiAl(PackageManager pm, String paketAdi)
+                throws PackageManager.NameNotFoundException {
+            return pm.getPackageInfo(paketAdi, PackageManager.PackageInfoFlags.of(0));
         }
     }
 }

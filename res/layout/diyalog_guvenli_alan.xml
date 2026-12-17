@@ -39,7 +39,7 @@
 
         <Button
             android:id="@+id/dugme_konum"
-            style="@style/TamEkran.Dugme.Kompakt"
+            style="@style/Vezir.Dugme.Kompakt"
             android:text="@string/kalibrator_konum_btn"
             android:textColor="@color/renk_bilgi_acik_mavi"
             android:textSize="11sp" />
@@ -55,7 +55,7 @@
 
         <TextView
             android:id="@+id/yazi_etiket_ust"
-            style="@style/TamEkran.KalibratorEtiket"
+            style="@style/Vezir.KalibratorEtiket"
             android:layout_marginBottom="0dp"
             android:text="@string/guvenli_ust_varsayilan"
             android:textColor="@color/renk_yazi_ana" />
@@ -68,18 +68,18 @@
 
             <Button
                 android:id="@+id/dugme_ust_eksi"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="-" />
 
             <SeekBar
                 android:id="@+id/seekbar_ust"
-                style="@style/TamEkran.KalibratorSeekBar"
+                style="@style/Vezir.KalibratorSeekBar"
                 android:max="120"
                 android:progress="0" />
 
             <Button
                 android:id="@+id/dugme_ust_arti"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="+" />
         </LinearLayout>
     </LinearLayout>
@@ -94,7 +94,7 @@
 
         <TextView
             android:id="@+id/yazi_etiket_alt"
-            style="@style/TamEkran.KalibratorEtiket"
+            style="@style/Vezir.KalibratorEtiket"
             android:layout_marginBottom="0dp"
             android:text="@string/guvenli_alt_varsayilan"
             android:textColor="@color/renk_yazi_ana" />
@@ -107,18 +107,18 @@
 
             <Button
                 android:id="@+id/dugme_alt_eksi"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="-" />
 
             <SeekBar
                 android:id="@+id/seekbar_alt"
-                style="@style/TamEkran.KalibratorSeekBar"
+                style="@style/Vezir.KalibratorSeekBar"
                 android:max="120"
                 android:progress="0" />
 
             <Button
                 android:id="@+id/dugme_alt_arti"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="+" />
         </LinearLayout>
     </LinearLayout>
@@ -133,7 +133,7 @@
 
         <TextView
             android:id="@+id/yazi_etiket_sol"
-            style="@style/TamEkran.KalibratorEtiket"
+            style="@style/Vezir.KalibratorEtiket"
             android:layout_marginBottom="0dp"
             android:text="@string/guvenli_sol_varsayilan"
             android:textColor="@color/renk_yazi_ana" />
@@ -146,18 +146,18 @@
 
             <Button
                 android:id="@+id/dugme_sol_eksi"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="-" />
 
             <SeekBar
                 android:id="@+id/seekbar_sol"
-                style="@style/TamEkran.KalibratorSeekBar"
+                style="@style/Vezir.KalibratorSeekBar"
                 android:max="100"
                 android:progress="0" />
 
             <Button
                 android:id="@+id/dugme_sol_arti"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="+" />
         </LinearLayout>
     </LinearLayout>
@@ -172,7 +172,7 @@
 
         <TextView
             android:id="@+id/yazi_etiket_sag"
-            style="@style/TamEkran.KalibratorEtiket"
+            style="@style/Vezir.KalibratorEtiket"
             android:layout_marginBottom="0dp"
             android:text="@string/guvenli_sag_varsayilan"
             android:textColor="@color/renk_yazi_ana" />
@@ -185,18 +185,18 @@
 
             <Button
                 android:id="@+id/dugme_sag_eksi"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="-" />
 
             <SeekBar
                 android:id="@+id/seekbar_sag"
-                style="@style/TamEkran.KalibratorSeekBar"
+                style="@style/Vezir.KalibratorSeekBar"
                 android:max="100"
                 android:progress="0" />
 
             <Button
                 android:id="@+id/dugme_sag_arti"
-                style="@style/TamEkran.KalibratorAdimDugme"
+                style="@style/Vezir.KalibratorAdimDugme"
                 android:text="+" />
         </LinearLayout>
     </LinearLayout>
@@ -209,19 +209,19 @@
 
         <Button
             android:id="@+id/dugme_sifirla"
-            style="@style/TamEkran.Dugme.Kompakt"
+            style="@style/Vezir.Dugme.Kompakt"
             android:text="@string/guvenli_sifirla_btn"
             android:textColor="@color/renk_uyari_turuncu" />
 
         <Button
             android:id="@+id/dugme_iptal"
-            style="@style/TamEkran.Dugme.Kompakt"
+            style="@style/Vezir.Dugme.Kompakt"
             android:text="@string/guvenli_iptal_btn"
             android:textColor="@color/renk_yazi_acik" />
 
         <Button
             android:id="@+id/dugme_kaydet"
-            style="@style/TamEkran.Dugme.Kompakt"
+            style="@style/Vezir.Dugme.Kompakt"
             android:text="@string/guvenli_kaydet_btn"
             android:textColor="@color/renk_bilgi_acik_mavi"
             android:textStyle="bold" />

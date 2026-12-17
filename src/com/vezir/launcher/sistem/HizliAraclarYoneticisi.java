@@ -435,7 +435,7 @@ public class HizliAraclarYoneticisi {
         btnAyar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                activity.startActivity(new Intent(activity, AyarlarActivity.class));
+                GuvenliNiyetYardimcisi.aktiviteAc(activity, AyarlarActivity.class);
             }
         });
 
@@ -554,7 +554,7 @@ public class HizliAraclarYoneticisi {
                 Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
                 intent.setData(Uri.parse("package:" + activity.getPackageName()));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                activity.startActivity(intent);
+                GuvenliNiyetYardimcisi.baslat(activity, intent);
                 return;
             }
             int cur = Settings.System.getInt(activity.getContentResolver(), Settings.System.ACCELEROMETER_ROTATION, 1);
@@ -562,11 +562,7 @@ public class HizliAraclarYoneticisi {
             Settings.System.putInt(activity.getContentResolver(), Settings.System.ACCELEROMETER_ROTATION, yeni);
             ArayuzTemelYardimcisi.toast(activity, activity.getString(yeni == 1 ? R.string.arac_dondurme_acik : R.string.arac_dondurme_kilitli));
         } catch (Throwable t) {
-            try {
-                activity.startActivity(new Intent(Settings.ACTION_DISPLAY_SETTINGS));
-            } catch (Throwable t2) {
-                LauncherLog.d("HizliAraclar", "Ekran ayarlari acilamadi: " + t2.getMessage());
-            }
+            GuvenliNiyetYardimcisi.baslat(activity, new Intent(Settings.ACTION_DISPLAY_SETTINGS));
         }
     }
 

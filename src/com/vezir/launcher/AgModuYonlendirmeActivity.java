@@ -5,11 +5,13 @@ import com.vezir.launcher.sistem.AgNesliCozucu;
 import com.vezir.launcher.arayuz.ArayuzYardimcisi;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.sistem.CiftSimAgYardimcisi;
+import com.vezir.launcher.yardimci.DilYoneticisi;
 
 
 
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -23,6 +25,11 @@ public class AgModuYonlendirmeActivity extends Activity {
 
     public static final String EXTRA_WIDGET_ID = "ag_widget_id";
     public static final String EXTRA_HEDEF_MOD = "ag_hedef_mod";
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DilYoneticisi.uygula(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

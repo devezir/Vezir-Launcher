@@ -2,6 +2,7 @@ package com.vezir.launcher.sistem;
 
 import com.vezir.launcher.yardimci.ArayuzTemelYardimcisi;
 import com.vezir.launcher.depo.AyarBankasi;
+import com.vezir.launcher.depo.MasaustuModelDeposu;
 import com.vezir.launcher.model.KlasorOzet;
 import com.vezir.launcher.R;
 import com.vezir.launcher.model.UygulamaBilgisi;
@@ -50,6 +51,19 @@ public class KlasorSimgeUretici {
     }
 
     private static final Map<String, Drawable> simgeOnbellegi = new HashMap<String, Drawable>();
+
+    static {
+        kopruyiKaydet();
+    }
+
+    public static void kopruyiKaydet() {
+        MasaustuModelDeposu.setKlasorOnbellekTemizleyici(new Runnable() {
+            @Override
+            public void run() {
+                onbellegiTemizle();
+            }
+        });
+    }
 
     public static void onbellegiTemizle() {
         simgeOnbellegi.clear();

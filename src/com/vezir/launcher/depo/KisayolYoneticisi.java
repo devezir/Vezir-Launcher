@@ -1,8 +1,8 @@
 package com.vezir.launcher.depo;
 
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.model.OgeTuru;
-import com.vezir.launcher.sistem.PinKisayolYardimcisi;
 import com.vezir.launcher.R;
 import com.vezir.launcher.model.UygulamaBilgisi;
 import com.vezir.launcher.yardimci.UyumYardimcisi;
@@ -37,7 +37,17 @@ import java.util.List;
 public class KisayolYoneticisi {
 
     public static final int KOD_KISAYOL_SEC = 2001;
-    public static final String PREF_KISAYOLLAR = "tamekran_kisayollar_json";
+    public static final String PREF_KISAYOLLAR = "vezir_kisayollar_json";
+
+    public interface PinnedShortcutBaslatici {
+        boolean baslat(Context context, String paketAdi, String shortcutId);
+    }
+
+    private static volatile PinnedShortcutBaslatici pinnedBaslatici;
+
+    public static void setPinnedShortcutBaslatici(PinnedShortcutBaslatici baslatici) {
+        pinnedBaslatici = baslatici;
+    }
 
     public static class KisayolBilgisi {
         public String id;
@@ -199,18 +209,17 @@ public class KisayolYoneticisi {
         for (KisayolBilgisi kb : list) {
             if (kb.id.equals(kId)) {
                 if (kb.shortcutPaket != null && kb.shortcutId != null && android.os.Build.VERSION.SDK_INT >= 25) {
-                    if (PinKisayolYardimcisi.baslatPinnedShortcut(context, kb.shortcutPaket, kb.shortcutId)) {
+                    PinnedShortcutBaslatici ps = pinnedBaslatici;
+                    if (ps != null && ps.baslat(context, kb.shortcutPaket, kb.shortcutId)) {
                         return true;
                     }
                 }
                 if (kb.intentUri != null && kb.intentUri.length() > 0) {
                     try {
                         Intent niyet = Intent.parseUri(kb.intentUri, Intent.URI_INTENT_SCHEME);
-                        if (!(context instanceof Activity)) {
-                            niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        if (GuvenliNiyetYardimcisi.baslat(context, niyet)) {
+                            return true;
                         }
-                        context.startActivity(niyet);
-                        return true;
                     } catch (Exception e) {
                         LauncherLog.w("KisayolYoneticisi", "kisayolBaslat intent hatasi", e);
                     }

@@ -107,7 +107,7 @@
 
             <Button
                 android:id="@+id/dugme_cekmece_sesli_arama"
-                style="@style/TamEkran.Dugme.Kompakt"
+                style="@style/Vezir.Dugme.Kompakt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="@dimen/buton_min_yukseklik"
@@ -120,7 +120,7 @@
 
             <Button
                 android:id="@+id/dugme_cekmece_kapat"
-                style="@style/TamEkran.Dugme.Vurgu"
+                style="@style/Vezir.Dugme.Vurgu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
@@ -143,13 +143,13 @@
 
             <Button
                 android:id="@+id/dugme_ara_google"
-                style="@style/TamEkran.Dugme.Kompakt"
+                style="@style/Vezir.Dugme.Kompakt"
                 android:text="@string/cekmece_google_ara_buton"
                 android:textSize="11sp" />
 
             <Button
                 android:id="@+id/dugme_ara_play_store"
-                style="@style/TamEkran.Dugme.Kompakt"
+                style="@style/Vezir.Dugme.Kompakt"
                 android:text="@string/cekmece_play_store_ara_buton"
                 android:textColor="@color/renk_vurgu"
                 android:textSize="11sp" />
@@ -189,7 +189,7 @@
 
             <Button
                 android:id="@+id/dugme_hesap_kopyala"
-                style="@style/TamEkran.Dugme.Kompakt"
+                style="@style/Vezir.Dugme.Kompakt"
                 android:text="@string/cekmece_hesap_kopyala"
                 android:textSize="11sp" />
         </LinearLayout>

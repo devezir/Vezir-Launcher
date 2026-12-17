@@ -2,6 +2,7 @@ package com.vezir.launcher.arayuz;
 
 import com.vezir.launcher.R;
 import com.vezir.launcher.depo.UygulamaKilidiYoneticisi;
+import com.vezir.launcher.sistem.SistemAraclariYardimcisi;
 
 
 
@@ -22,6 +23,19 @@ import android.widget.TextView;
 public final class UygulamaKilidiDiyalogu {
 
     private UygulamaKilidiDiyalogu() {}
+
+    static {
+        kopruyiKaydet();
+    }
+
+    public static void kopruyiKaydet() {
+        SistemAraclariYardimcisi.setPinOnayIsteyici(new SistemAraclariYardimcisi.PinOnayIsteyici() {
+            @Override
+            public void iste(Activity activity, Runnable onBasarili) {
+                pinSorgulaVeCalistir(activity, onBasarili);
+            }
+        });
+    }
 
     /**
      * Kilitli bir uygulama açılırken PIN sorar ve doğrulanırsa eylemi çalıştırır.

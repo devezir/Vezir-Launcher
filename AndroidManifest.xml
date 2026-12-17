@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.vezir.launcher"
-    android:versionCode="27"
-    android:versionName="1.0.26">
+    android:versionCode="28"
+    android:versionName="1.0.27">
 
     <uses-sdk
         android:minSdkVersion="8"
@@ -16,13 +16,14 @@
     <uses-permission
         android:name="android.permission.CAMERA"
         android:maxSdkVersion="22" />
-    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
     <!-- Hızlı Kontrol Araçları İzinleri (Wi-Fi, Bluetooth, Ayarlar) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission
+        android:name="android.permission.CHANGE_WIFI_STATE"
+        android:maxSdkVersion="28" />
     <uses-permission
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
@@ -51,7 +52,7 @@
         android:supportsRtl="true"
         android:label="@string/uygulama_adi"
         android:icon="@drawable/simge_varsayilan"
-        android:theme="@style/Tema.TamEkran"
+        android:theme="@style/Tema.Vezir"
         android:hardwareAccelerated="true">
 
         <!-- Ana Ekran (Home) Etkinliği -->
@@ -80,7 +81,7 @@
         <activity
             android:name=".AyarlarActivity"
             android:label="@string/ayar_baslik"
-            android:theme="@style/Tema.TamEkran.Ayarlar"
+            android:theme="@style/Tema.Vezir.Ayarlar"
             android:exported="false" />
 
         <!-- Android 8.0+ Anında Pinned Shortcut Onay Etkinliği (Google Drive, Chrome vb.) -->
@@ -165,7 +166,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.vezir.launcher.ACTION_AG_WIDGET_YENILE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -178,7 +178,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.vezir.launcher.ACTION_AG_WIDGET_YENILE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -188,7 +187,7 @@
         <activity
             android:name=".AgModuWidgetAyarActivity"
             android:label="@string/ag_widget_ayar_baslik"
-            android:theme="@style/Tema.TamEkran.Ayarlar"
+            android:theme="@style/Tema.Vezir.Ayarlar"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />

@@ -26,7 +26,7 @@
 
             <Button
                 android:id="@+id/dugme_geri"
-                style="@style/TamEkran.Dugme.Kompakt"
+                style="@style/Vezir.Dugme.Kompakt"
                 android:text="@string/ayar_geri_dugme"
                 android:textColor="@color/renk_vurgu"
                 android:paddingLeft="12dp"
@@ -69,20 +69,20 @@
 
         <!-- HIZLI İŞLEM: Varsayılan Başlatıcı ve Uygulama Sağlığı -->
         <LinearLayout
-            style="@style/TamEkran.AkordeonKart"
+            style="@style/Vezir.AkordeonKart"
             android:padding="10dp"
             android:layout_marginBottom="14dp">
 
             <Button
                 android:id="@+id/dugme_varsayilan_baslatici"
-                style="@style/TamEkran.AyarDugme.Vurgu"
+                style="@style/Vezir.AyarDugme.Vurgu"
                 android:layout_marginBottom="8dp"
                 android:textSize="13sp"
                 android:text="@string/ayar_varsayilan_ayarla_buton" />
 
             <Button
                 android:id="@+id/dugme_uygulama_sagligi"
-                style="@style/TamEkran.AyarDugme"
+                style="@style/Vezir.AyarDugme"
                 android:layout_marginBottom="0dp"
                 android:textSize="13sp"
                 android:text="@string/ayar_uygulama_sagligi_buton" />
@@ -91,87 +91,87 @@
         <!-- AKORDEON 1: Masaüstü ve Sayfalar -->
         <LinearLayout
             android:id="@+id/kart_akordeon_1"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_1"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_1_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_13" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_1"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_1"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_masaustu_modu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_masaustu_modu" />
 
                 <Button
                     android:id="@+id/dugme_masaustu_izgara_canli"
-                    style="@style/TamEkran.AyarDugme.Vurgu"
+                    style="@style/Vezir.AyarDugme.Vurgu"
                     android:text="@string/ayar_varsayilan_masaustu_izgara_canli" />
 
                 <Button
                     android:id="@+id/dugme_sayfa_sayisi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_sayfa_sayisi" />
 
                 <Button
                     android:id="@+id/dugme_varsayilan_sayfa"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_ana_sayfa" />
 
                 <Button
                     android:id="@+id/dugme_sonsuz_kaydirma"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_sonsuz_kaydirma" />
 
                 <Button
                     android:id="@+id/dugme_gecis_efekti"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_gecis_efekti" />
 
                 <Button
                     android:id="@+id/dugme_masaustu_dolgu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_masaustu_dolgu" />
 
                 <Button
                     android:id="@+id/dugme_guvenli_alan"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_guvenli_alan" />
 
                 <Button
                     android:id="@+id/dugme_duvar_kagidi_kaydirma"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_duvar_kagidi_kaydirma" />
 
                 <Button
                     android:id="@+id/dugme_otomatik_masaustune_ekle"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_otomatik_ekle" />
 
                 <Button
                     android:id="@+id/dugme_masaustu_kilit"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_masaustu_kilit" />
 
                 <Button
                     android:id="@+id/dugme_ag_widget_ayarlari"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/ayar_ag_widget_yonet" />
             </LinearLayout>
@@ -180,57 +180,57 @@
         <!-- AKORDEON 2: Alt Çubuk (Dock) ve Klasörler -->
         <LinearLayout
             android:id="@+id/kart_akordeon_2"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_2"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_2_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_6" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_2"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_2"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_dock_gorunurluk"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_dock_gorunurluk" />
 
                 <Button
                     android:id="@+id/dugme_dock_yuksekligi"
-                    style="@style/TamEkran.AyarDugme.Vurgu"
+                    style="@style/Vezir.AyarDugme.Vurgu"
                     android:text="@string/ayar_canli_alt_bar_studyosu" />
 
                 <Button
                     android:id="@+id/dugme_dock_sayisi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_dock_sayisi" />
 
                 <Button
                     android:id="@+id/dugme_dock_stili"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_dock_stili" />
 
                 <Button
                     android:id="@+id/dugme_klasor_sekli"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_klasor_sekli" />
 
                 <Button
                     android:id="@+id/dugme_klasor_kapak_modu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/ayar_varsayilan_klasor_kapak" />
             </LinearLayout>
@@ -239,57 +239,57 @@
         <!-- AKORDEON 3: Uygulama Çekmecesi ve Arama -->
         <LinearLayout
             android:id="@+id/kart_akordeon_3"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_3"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_3_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_8" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_3"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_3"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_cekmece_izgara_canli"
-                    style="@style/TamEkran.AyarDugme.Vurgu"
+                    style="@style/Vezir.AyarDugme.Vurgu"
                     android:text="@string/ayar_cekmece_izgara_canli_buton" />
 
                 <Button
                     android:id="@+id/dugme_cekmece_siralamasi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_cekmece_siralama" />
 
                 <Button
                     android:id="@+id/dugme_sik_kullanilanlar_modu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_sik_kullanilanlar" />
 
                 <Button
                     android:id="@+id/dugme_cekmece_sekmeleri_goster"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_cekmece_sekmeleri" />
 
                 <Button
                     android:id="@+id/dugme_sekmeleri_yonet"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_sekmeleri_yonet_buton" />
 
                 <Button
                     android:id="@+id/dugme_cekmece_saydamlik"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_cekmece_saydamlik" />
 
                 <LinearLayout
@@ -300,7 +300,7 @@
 
                     <Button
                         android:id="@+id/dugme_uygulamalari_gizle"
-                        style="@style/TamEkran.AyarDugme"
+                        style="@style/Vezir.AyarDugme"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_uygulamalari_gizle_buton" />
 
@@ -316,7 +316,7 @@
 
                 <Button
                     android:id="@+id/dugme_arama_motoru"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/ayar_varsayilan_arama_motoru" />
             </LinearLayout>
@@ -325,37 +325,37 @@
         <!-- AKORDEON 4: Tema, Simgeler ve Bildirimler -->
         <LinearLayout
             android:id="@+id/kart_akordeon_4"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_4"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_4_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_13" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_4"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_4"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_tema_rengi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_tema_rengi" />
 
                 <Button
                     android:id="@+id/dugme_tam_ekran_modu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_durum_cubugu" />
 
                 <LinearLayout
@@ -365,7 +365,7 @@
                     android:layout_marginBottom="8dp">
 
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_simge_paketi" />
 
                     <TextView
@@ -380,49 +380,49 @@
 
                     <Button
                         android:id="@+id/dugme_simge_paketi"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_simge_paketi_sec_buton" />
                 </LinearLayout>
 
                 <Button
                     android:id="@+id/dugme_simge_boyutu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_simge_boyutu" />
 
                 <Button
                     android:id="@+id/dugme_simge_normalizasyonu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_simge_normalizasyon" />
 
                 <Button
                     android:id="@+id/dugme_simge_sekli"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_simge_sekli" />
 
                 <Button
                     android:id="@+id/dugme_simge_etiketleri_degistir"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_simge_yazilari" />
 
                 <Button
                     android:id="@+id/dugme_yazi_stili"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_yazi_stili" />
 
                 <Button
                     android:id="@+id/dugme_simge_yazi_boyutu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_simge_yazi_boyut" />
 
                 <Button
                     android:id="@+id/dugme_metin_golgesi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_metin_golgesi" />
 
                 <Button
                     android:id="@+id/dugme_bildirim_rozetleri"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/ayar_varsayilan_bildirim_rozetleri" />
             </LinearLayout>
@@ -431,47 +431,47 @@
         <!-- AKORDEON 5: Hareketler, Tuşlar ve Ekran Kilidi -->
         <LinearLayout
             android:id="@+id/kart_akordeon_5"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_5"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_5_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_13" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_5"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_5"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_kilit_yetkisi"
-                    style="@style/TamEkran.AyarDugme.Vurgu"
+                    style="@style/Vezir.AyarDugme.Vurgu"
                     android:text="@string/ayar_kilit_izin_denetle_buton" />
 
                 <Button
                     android:id="@+id/dugme_pil_kisitlamasi"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_pil_kisitlama_buton" />
 
                 <Button
                     android:id="@+id/dugme_uzun_basma_masaustu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_uzun_basma_masaustu_buton" />
 
                 <Button
                     android:id="@+id/dugme_uzun_basma_cekmece"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="10dp"
                     android:text="@string/ayar_uzun_basma_cekmece_buton" />
 
@@ -482,11 +482,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_ana_ekran" />
                     <Button
                         android:id="@+id/dugme_hareket_ana_ekran"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_hicbir_sey" />
@@ -499,11 +499,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_geri_tusu" />
                     <Button
                         android:id="@+id/dugme_hareket_geri_tusu"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_hicbir_sey" />
@@ -516,11 +516,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_asagi" />
                     <Button
                         android:id="@+id/dugme_hareket_asagi"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_bildirim_ac" />
@@ -533,11 +533,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_yukari" />
                     <Button
                         android:id="@+id/dugme_hareket_yukari"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_cekmece_ac" />
@@ -550,11 +550,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_cift_tik" />
                     <Button
                         android:id="@+id/dugme_hareket_cift_tik"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_ekran_kilitle" />
@@ -567,11 +567,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_iki_asagi" />
                     <Button
                         android:id="@+id/dugme_hareket_iki_asagi"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_hizli_ayarlar_ac" />
@@ -584,11 +584,11 @@
                     android:orientation="vertical"
                     android:layout_marginBottom="10dp">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_iki_yukari" />
                     <Button
                         android:id="@+id/dugme_hareket_iki_yukari"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_baslatici_ayarlar" />
@@ -600,11 +600,11 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
+                        style="@style/Vezir.AyarGrupEtiket"
                         android:text="@string/ayar_hareket_sallama_baslik" />
                     <Button
                         android:id="@+id/dugme_hareket_sallama"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_varsayilan_sallama_kapali" />
@@ -615,37 +615,37 @@
         <!-- AKORDEON 6: Güvenlik, Gizlilik ve Dijital Denge -->
         <LinearLayout
             android:id="@+id/kart_akordeon_6"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_6"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_6_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_2" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_6"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_6"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <Button
                     android:id="@+id/dugme_uygulama_kilidi"
-                    style="@style/TamEkran.AyarDugme.Vurgu"
+                    style="@style/Vezir.AyarDugme.Vurgu"
                     android:text="@string/ayar_uygulama_kilidi_buton" />
 
                 <Button
                     android:id="@+id/dugme_kullanim_raporu"
-                    style="@style/TamEkran.AyarDugme"
+                    style="@style/Vezir.AyarDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/ayar_kullanim_raporu_buton" />
             </LinearLayout>
@@ -654,28 +654,28 @@
         <!-- AKORDEON 7: Yedekleme ve Geri Yükleme -->
         <LinearLayout
             android:id="@+id/kart_akordeon_7"
-            style="@style/TamEkran.AkordeonKart">
+            style="@style/Vezir.AkordeonKart">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_7"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_7_baslik" />
 
                 <TextView
-                    style="@style/TamEkran.AkordeonSayac"
+                    style="@style/Vezir.AkordeonSayac"
                     android:text="@string/ayar_sayac_2_islem" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_7"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_7"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -693,7 +693,7 @@
 
                     <Button
                         android:id="@+id/dugme_yedek_al"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginRight="6dp"
@@ -703,7 +703,7 @@
 
                     <Button
                         android:id="@+id/dugme_yedek_yukle"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
+                        style="@style/Vezir.AyarDugme.Kompakt"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginLeft="6dp"
@@ -717,25 +717,25 @@
         <!-- AKORDEON 8: Sistem, Güncelleme ve Hakkında -->
         <LinearLayout
             android:id="@+id/kart_akordeon_8"
-            style="@style/TamEkran.AkordeonKart"
+            style="@style/Vezir.AkordeonKart"
             android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:id="@+id/baslik_akordeon_8"
-                style="@style/TamEkran.AkordeonBaslik">
+                style="@style/Vezir.AkordeonBaslik">
 
                 <TextView
-                    style="@style/TamEkran.AkordeonBaslikYazi"
+                    style="@style/Vezir.AkordeonBaslikYazi"
                     android:text="@string/ayar_akordeon_8_baslik" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_8"
-                    style="@style/TamEkran.AkordeonOk" />
+                    style="@style/Vezir.AkordeonOk" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/icerik_akordeon_8"
-                style="@style/TamEkran.AkordeonIcerik">
+                style="@style/Vezir.AkordeonIcerik">
 
                 <!-- Hakkında -->
                 <LinearLayout
@@ -779,23 +779,23 @@
 
                         <Button
                             android:id="@+id/dugme_uygulama_dili"
-                            style="@style/TamEkran.Dugme.Kompakt"
+                            style="@style/Vezir.Dugme.Kompakt"
                             android:text="@string/ayar_uygulama_dili"
                             android:textColor="@color/renk_vurgu" />
 
                         <Button
                             android:id="@+id/dugme_geri_bildirim"
-                            style="@style/TamEkran.Dugme.Kompakt"
+                            style="@style/Vezir.Dugme.Kompakt"
                             android:text="@string/ayar_geri_bildirim" />
 
                         <Button
                             android:id="@+id/dugme_play_degerlendir"
-                            style="@style/TamEkran.Dugme.Kompakt"
+                            style="@style/Vezir.Dugme.Kompakt"
                             android:text="@string/ayar_play_degerlendir" />
 
                         <Button
                             android:id="@+id/dugme_gizlilik_politikasi"
-                            style="@style/TamEkran.Dugme.Kompakt"
+                            style="@style/Vezir.Dugme.Kompakt"
                             android:text="@string/ayar_gizlilik_politikasi" />
                     </com.vezir.launcher.AkisSatiriLayout>
                 </LinearLayout>

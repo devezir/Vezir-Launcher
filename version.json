@@ -1,13 +1,19 @@
 {
-  "versionCode": 27,
-  "versionName": "1.0.26",
+  "versionCode": 28,
+  "versionName": "1.0.27",
   "appName": "Vezir Launcher",
   "packageName": "com.vezir.launcher",
-  "apkName": "VezirLauncher_v1.0.26_vc27.apk",
-  "aabName": "VezirLauncher_v1.0.26_vc27.aab",
+  "apkName": "VezirLauncher_v1.0.27_vc28.apk",
+  "aabName": "VezirLauncher_v1.0.27_vc28.aab",
   "releaseDate": "2026-12-17",
-  "changelog": "Saf Kanonik Model (Sifir V1): Versiyonlu JSON zarf (schemaVersion), tek Repository okuma/yazma, 5 eski V1 sinifi kaldirildi, Guard #10 siki V1 yasagi",
+  "changelog": "Play Store yayin hazirligi: 11 dil, GitHub Pages gizlilik politikasi, Vezir ic adlandirma, DRY ve mimari iyilestirmeler",
   "history": [
+    {
+      "versionCode": 28,
+      "versionName": "1.0.27",
+      "date": "2026-12-17",
+      "changes": "Play Store yayin hazirligi: 11 dil, GitHub Pages gizlilik politikasi, Vezir ic adlandirma, DRY ve mimari iyilestirmeler"
+    },
     {
       "versionCode": 27,
       "versionName": "1.0.26",
@@ -171,5 +177,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "694659d9738f20aa987bf5a91b6a744cab14f454c4d20d68653a281a7322f506"
+  "apkSha256": "7eb92e6f2a3db9e0282e01bdbbdcdbf5be0675764f92efeedfc1b3902df8f5fc"
 }

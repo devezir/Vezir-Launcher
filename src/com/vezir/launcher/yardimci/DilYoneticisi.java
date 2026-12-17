@@ -16,24 +16,30 @@ import android.os.Build;
 import java.util.Locale;
 
 /**
- * Tam Ekran - Uygulama İçi Dil Yöneticisi (Sistem + TR + EN).
+ * Vezir Launcher - Uygulama İçi Dil Yöneticisi (Sistem + 11 Dil).
  * Android 2.2 (API 8) - Android 17 (API 36+) uyumlu, sıfır kütüphaneli Locale sarıcısı.
- *
- * Not: Diğer dillerin çeviri taslakları tamamlanana kadar derleme dışında tutulur
- * (bkz. docs/i18n-wip/README.md ve test.py dil guard'ı).
  */
 public final class DilYoneticisi {
 
     public static final String PREF_UYGULAMA_DILI = "uygulama_dili";
 
     public static final String[] DIL_KODLARI = {
-        "", "tr", "en"
+        "", "tr", "en", "ar", "de", "es", "fr", "hi", "ja", "pt", "ru", "zh-CN"
     };
 
     public static final String[] DIL_ADLARI = {
         "Sistem Dili (Otomatik)",
         "Türkçe",
-        "English"
+        "English",
+        "العربية",
+        "Deutsch",
+        "Español",
+        "Français",
+        "हिन्दी",
+        "日本語",
+        "Português",
+        "Русский",
+        "中文 (简体)"
     };
 
     private DilYoneticisi() {}
@@ -74,8 +80,18 @@ public final class DilYoneticisi {
     }
 
     public static Locale localeOlustur(String kod) {
-        if (kod == null || kod.trim().length() == 0) return null;
-        return new Locale(kod);
+        if (kod == null) return null;
+        String temiz = kod.trim();
+        if (temiz.length() == 0) return null;
+        String[] parcalar = temiz.replace('_', '-').split("-", 2);
+        if (parcalar.length == 2) {
+            String bolge = parcalar[1];
+            if (bolge.startsWith("r") && bolge.length() > 1) {
+                bolge = bolge.substring(1);
+            }
+            return new Locale(parcalar[0], bolge);
+        }
+        return new Locale(temiz);
     }
 
     /**
@@ -101,7 +117,7 @@ public final class DilYoneticisi {
         } else {
             Intent niyet = new Intent(activity, activity.getClass());
             activity.finish();
-            activity.startActivity(niyet);
+            GuvenliNiyetYardimcisi.baslat(activity, niyet);
         }
     }
 
@@ -117,6 +133,7 @@ public final class DilYoneticisi {
         Configuration config = new Configuration(res.getConfiguration());
         if (Build.VERSION.SDK_INT >= 17) {
             config.setLocale(hedef);
+            config.setLayoutDirection(hedef);
             return base.createConfigurationContext(config);
         } else {
             config.locale = hedef;
