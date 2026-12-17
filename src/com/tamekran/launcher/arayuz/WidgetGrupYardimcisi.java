@@ -122,7 +122,7 @@ public final class WidgetGrupYardimcisi {
                 boolean cakisma = false;
                 if (mevcutlar != null) {
                     for (MasaustuKaydi k : mevcutlar) {
-                        if (MasaustuYoneticisi.hucrelerCakisiyorMu(c, r, sx, sy, k.cellX, k.cellY, k.spanX, k.spanY)) {
+                        if (MasaustuModelOnarici.hucrelerCakisiyorMu(c, r, sx, sy, k.cellX, k.cellY, k.spanX, k.spanY)) {
                             cakisma = true;
                             break;
                         }

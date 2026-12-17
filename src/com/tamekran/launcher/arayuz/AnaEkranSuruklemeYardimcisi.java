@@ -45,7 +45,7 @@ public final class AnaEkranSuruklemeYardimcisi {
         View kaynakView = (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakSayfa == aktifSayfa)
                 ? cl.findChildAtCell(veri.kaynakCellX, veri.kaynakCellY) : null;
         boolean ayniOge = (existingChild != null && existingChild == kaynakView)
-                || (hedefApp != null && DockYoneticisi.bilesenEslesiyorMu(veri.app.getBilesenKimligi(), hedefApp.getBilesenKimligi())
+                || (hedefApp != null && UygulamaBilgisi.bilesenEslesiyorMu(veri.app.getBilesenKimligi(), hedefApp.getBilesenKimligi())
                 && veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakSayfa == aktifSayfa);
         boolean alanBos = cl.alanBosMu(clampedX, clampedY, spanX, spanY, kaynakView);
 
@@ -132,7 +132,7 @@ public final class AnaEkranSuruklemeYardimcisi {
             String suruklenenKimlik = suruklenenApp.getBilesenKimligi();
             String hedefKimlik = hedefApp.getBilesenKimligi();
 
-            if (DockYoneticisi.bilesenEslesiyorMu(suruklenenKimlik, hedefKimlik)) {
+            if (UygulamaBilgisi.bilesenEslesiyorMu(suruklenenKimlik, hedefKimlik)) {
                 return true;
             }
 

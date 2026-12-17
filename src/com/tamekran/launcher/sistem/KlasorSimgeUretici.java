@@ -65,7 +65,7 @@ public class KlasorSimgeUretici {
 
     public static Drawable klasorSimgesiOlustur(
         Context context,
-        KlasorYoneticisi.KlasorBilgisi klasor,
+        KlasorOzet klasor,
         List<UygulamaBilgisi> tumUygulamalar
     ) {
         if (context == null || klasor == null) {

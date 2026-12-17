@@ -110,7 +110,7 @@ public class SimgeOnbellegi {
         synchronized (ONBELLEK_KILIDI) {
             for (Map.Entry<String, OnbellekOgesi> entry : BELLEK_ONBELLEGI.entrySet()) {
                 String k = entry.getKey();
-                if (k.equals(bilesenKimlik) || DockYoneticisi.bilesenEslesiyorMu(k, safPaket)) {
+                if (k.equals(bilesenKimlik) || UygulamaBilgisi.bilesenEslesiyorMu(k, safPaket)) {
                     OnbellekOgesi eski = entry.getValue();
                     entry.setValue(new OnbellekOgesi(yeniEtiket, eski != null ? eski.simge : null));
                 }
@@ -127,7 +127,7 @@ public class SimgeOnbellegi {
             Iterator<Map.Entry<String, OnbellekOgesi>> it = BELLEK_ONBELLEGI.entrySet().iterator();
             while (it.hasNext()) {
                 String anahtar = it.next().getKey();
-                if (DockYoneticisi.bilesenEslesiyorMu(anahtar, paketAdi)) {
+                if (UygulamaBilgisi.bilesenEslesiyorMu(anahtar, paketAdi)) {
                     it.remove();
                 }
             }

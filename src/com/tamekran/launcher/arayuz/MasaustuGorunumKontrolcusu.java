@@ -190,13 +190,13 @@ public class MasaustuGorunumKontrolcusu {
             return;
         }
         MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(aktivite);
-        int toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
+        int toplamSayfa = AyarBankasi.getSayfaSayisi(aktivite);
         if (sayfaCellLayoutlari.size() != toplamSayfa) {
             masaustuSayfalariniTazele();
             return;
         }
 
-        List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler = KlasorYoneticisi.klasorleriYukle(aktivite);
+        List<KlasorOzet> tumKlasorler = model.klasorOzetleri();
         int sutun = AyarBankasi.getMasaustuSutun(aktivite);
         int satir = AyarBankasi.getMasaustuSatir(aktivite);
 
@@ -217,42 +217,30 @@ public class MasaustuGorunumKontrolcusu {
     public void masaustuSayfalariniTazele() {
         if (masaustuSayfaliGorunum == null) return;
 
-        int toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
-        Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> kaydedilmisSayfalar = MasaustuYoneticisi.sayfalariYukle(aktivite);
-        List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler = KlasorYoneticisi.klasorleriYukle(aktivite);
-
+        MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(aktivite);
         int sutun = AyarBankasi.getMasaustuSutun(aktivite);
         int satir = AyarBankasi.getMasaustuSatir(aktivite);
 
-        boolean hicUygulamaYok = true;
-        for (List<MasaustuYoneticisi.MasaustuOgesi> liste : kaydedilmisSayfalar.values()) {
-            if (liste != null && !liste.isEmpty()) {
-                hicUygulamaYok = false;
-                break;
-            }
-        }
-
-        if (hicUygulamaYok && !tumUygulamalarListesi.isEmpty()) {
-            if (MasaustuYoneticisi.sonVeriBozukMu()) {
+        if (model.masaustuBosMu() && !tumUygulamalarListesi.isEmpty()) {
+            if (MasaustuModelDeposu.sonVeriBozukMu()) {
                 LauncherLog.e("MasaustuGorunumKontrolcusu", "Bozuk masaustu JSON tespit edildi; otomatik ilk kurulum ezmesi engellendi.");
                 ArayuzYardimcisi.toastUzun(aktivite, aktivite.getString(R.string.veri_karantina_uyarisi));
-            } else if (MasaustuYoneticisi.isTekKatmanModu(aktivite)) {
+            } else if (AyarBankasi.isTekKatmanModu(aktivite)) {
                 MasaustuModelDeposu.tumUygulamalariMasaustuneSerp(aktivite, tumUygulamalarListesi);
-                kaydedilmisSayfalar = MasaustuYoneticisi.sayfalariYukle(aktivite);
-                toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
+                model = MasaustuModelDeposu.yukle(aktivite);
             } else {
                 final int limit = Math.min(8, tumUygulamalarListesi.size());
                 final int fSutun = sutun;
                 MasaustuModelDeposu.modelMutasyonuCalistir(aktivite, new MasaustuModelDeposu.ModelMutasyonu() {
                     @Override
                     public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
-                        if (!durum.ogeler.isEmpty()) return false;
+                        if (!durum.masaustuBosMu()) return false;
                         for (int i = 0; i < limit; i++) {
-                            String pkg = tumUygulamalarListesi.get(i).paketAdi;
+                            String kimlik = tumUygulamalarListesi.get(i).getBilesenKimligi();
                             durum.ogeler.add(new MasaustuKaydi(
                                     MasaustuModelDeposu.yeniIdUret("init"),
-                                    MasaustuKaydi.turBelirle(pkg),
-                                    pkg,
+                                    MasaustuKaydi.turBelirle(kimlik),
+                                    kimlik,
                                     "",
                                     MasaustuKaydi.CONTAINER_MASAUSTU,
                                     0, i % fSutun, i / fSutun, 1, 1));
@@ -261,25 +249,20 @@ public class MasaustuGorunumKontrolcusu {
                         return true;
                     }
                 });
+                model = MasaustuModelDeposu.yukle(aktivite);
             }
         }
+
+        int toplamSayfa = AyarBankasi.getSayfaSayisi(aktivite);
+        List<KlasorOzet> tumKlasorler = model.klasorOzetleri();
 
         masaustuSayfaliGorunum.removeAllViews();
         sayfaCellLayoutlari.clear();
 
-        WidgetYoneticisi widgetYoneticisi = aktivite.getWidgetYoneticisi();
-        this.aktifWidgetYoneticisi = widgetYoneticisi;
-        if (widgetYoneticisi != null) {
-            widgetYoneticisi.migreEt(aktivite);
-        }
-        MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(aktivite);
+        this.aktifWidgetYoneticisi = aktivite.getWidgetYoneticisi();
 
         for (int i = 0; i < toplamSayfa; i++) {
             final int sayfaNo = i;
-            List<MasaustuYoneticisi.MasaustuOgesi> ogeler = kaydedilmisSayfalar.get(i);
-            if (ogeler == null) {
-                ogeler = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-            }
 
             LinearLayout sayfaKapsayici = new LinearLayout(aktivite);
             sayfaKapsayici.setOrientation(LinearLayout.VERTICAL);
@@ -320,7 +303,7 @@ public class MasaustuGorunumKontrolcusu {
             CellLayout cl,
             final int sayfaNo,
             List<MasaustuKaydi> ogeler,
-            List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler,
+            List<KlasorOzet> tumKlasorler,
             int sutun,
             int satir) {
         if (cl == null) return;
@@ -375,7 +358,7 @@ public class MasaustuGorunumKontrolcusu {
             boolean zatenVar = false;
             if (ogeler != null) {
                 for (MasaustuKaydi o : ogeler) {
-                    if (DockYoneticisi.bilesenEslesiyorMu(o.bilesenKimligi, k.getBilesenKimligi())) {
+                    if (UygulamaBilgisi.bilesenEslesiyorMu(o.bilesenKimligi, k.getBilesenKimligi())) {
                         zatenVar = true;
                         break;
                     }
@@ -401,8 +384,6 @@ public class MasaustuGorunumKontrolcusu {
     }
 
     private void seritGorunumuBagla(CellLayout cl, final int sayfaNo, final MasaustuKaydi oge) {
-        final MasaustuYoneticisi.MasaustuOgesi buOge = new MasaustuYoneticisi.MasaustuOgesi(
-                oge.bilesenKimligi, oge.cellX, oge.cellY, oge.spanX, oge.spanY);
         final boolean gucSeridi = HizliAraclarYoneticisi.ARAC_SERIT_GUC.equals(oge.bilesenKimligi);
         String baslik = aktivite.getString(gucSeridi ? R.string.arac_serit_guc_baslik : R.string.arac_serit_arama_baslik);
         Drawable seritSimge = HizliAraclarYoneticisi.cizAracSimgesi(aktivite, oge.bilesenKimligi);
@@ -414,19 +395,19 @@ public class MasaustuGorunumKontrolcusu {
                 return aktivite.suruklemeBaslat(
                         v,
                         new SuruklemeVerisi(seritApp, SuruklemeVerisi.KAYNAK_MASAUSTU,
-                                sayfaNo, buOge.cellX, buOge.cellY, buOge.spanX, buOge.spanY).withItemId(oge.id)
+                                sayfaNo, oge.cellX, oge.cellY, oge.spanX, oge.spanY).withItemId(oge.id)
                 );
             }
         };
 
         View seritView = gucSeridi
-                ? HizliAraclarYoneticisi.seritGorunumuOlustur(aktivite, sayfaNo, buOge, uzunBasma, new Runnable() {
+                ? HizliAraclarYoneticisi.seritGorunumuOlustur(aktivite, sayfaNo, oge, uzunBasma, new Runnable() {
                     @Override
                     public void run() {
                         sayfayiArtirimliTazele(sayfaNo);
                     }
                 })
-                : HizliAraclarYoneticisi.aramaSeritGorunumuOlustur(aktivite, sayfaNo, buOge, uzunBasma, new Runnable() {
+                : HizliAraclarYoneticisi.aramaSeritGorunumuOlustur(aktivite, sayfaNo, oge, uzunBasma, new Runnable() {
                     @Override
                     public void run() {
                         aktivite.cekmeceyiAc();

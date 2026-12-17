@@ -611,8 +611,8 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
         // 3. Çok Sayfalı Masaüstü Yapılandırması ve Geçiş Efekti
         if (masaustuSayfaliGorunum != null) {
-            masaustuSayfaliGorunum.setSonsuzKaydirma(MasaustuYoneticisi.getSonsuzKaydirma(this));
-            masaustuSayfaliGorunum.setVarsayilanSayfa(MasaustuYoneticisi.getVarsayilanSayfa(this));
+            masaustuSayfaliGorunum.setSonsuzKaydirma(AyarBankasi.getSonsuzKaydirma(this));
+            masaustuSayfaliGorunum.setVarsayilanSayfa(AyarBankasi.getVarsayilanSayfa(this));
             int efekt = ayarlar.getInt(YedeklemeYoneticisi.PREF_GECIS_EFEKTI, SayfaliMasaustuGorunumu.EFEKT_STANDART);
             masaustuSayfaliGorunum.setGecisEfekti(efekt);
             boolean wpKaydirma = ayarlar.getBoolean(YedeklemeYoneticisi.PREF_DUVAR_KAGIDI_KAYDIRMA, true);
@@ -664,14 +664,16 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         AgModuWidgetTemelSaglayici.tumAgWidgetlariniGuncelle(this);
 
         // 11. Değişiklik Tespiti ve Akıllı Yenileme (Performans Darboğazı ve Donmayı Önleme)
-        int sayfaSayisi = MasaustuYoneticisi.getSayfaSayisi(this);
+        int sayfaSayisi = AyarBankasi.getSayfaSayisi(this);
         int siralama = CekmeceSiralamasi.getSiralamaTuru(this);
         int gizliHash = YedeklemeYoneticisi.gizlenenleriAl(this).hashCode();
         boolean etiketGoster = ayarlar.getBoolean(YedeklemeYoneticisi.PREF_ETIKETLERI_GOSTER, true);
         int simgeBoyutu = ayarlar.getInt(YedeklemeYoneticisi.PREF_SIMGE_BOYUTU, 100);
         int dockSayisi = ayarlar.getInt(YedeklemeYoneticisi.PREF_DOCK_SIMGE_SAYISI, 4);
-        int simdikiMod = MasaustuYoneticisi.getMasaustuModu(this);
-        String jsonKey = MasaustuYoneticisi.isTekKatmanModu(this) ? MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFALARI_JSON : MasaustuYoneticisi.PREF_MASAUSTU_SAYFALARI_JSON;
+        int simdikiMod = AyarBankasi.getMasaustuModu(this);
+        String jsonKey = AyarBankasi.isTekKatmanModu(this)
+                ? MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN
+                : MasaustuModelDeposu.PREF_MODEL_V2_KLASIK;
         String simdikiMasaustuJson = ayarlar.getString(jsonKey, "{}");
         int simdikiMasaustuHash = simdikiMasaustuJson.hashCode();
 
@@ -1198,7 +1200,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                     if (nesil != yuklemeNesli.get() || aktiviteKapatildiMi()) return;
 
                     // Masaüstü veri bütünlüğü ve çakışma denetimi (Arka planda sessizce onarır)
-                    MasaustuButunlukDenetleyici.denetleVeOnar(AnaEkranActivity.this);
+                    MasaustuModelOnarici.denetleVeOnar(AnaEkranActivity.this);
                     if (nesil != yuklemeNesli.get() || aktiviteKapatildiMi()) return;
 
                     runOnUiThread(new Runnable() {
@@ -1208,7 +1210,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                             tumUygulamalarListesi.clear();
                             tumUygulamalarListesi.addAll(gecici);
 
-                            if (MasaustuYoneticisi.isTekKatmanModu(AnaEkranActivity.this)) {
+                            if (AyarBankasi.isTekKatmanModu(AnaEkranActivity.this)) {
                                 MasaustuModelDeposu.tekKatmanSenkronizeEt(AnaEkranActivity.this, tumUygulamalarListesi);
                             }
 
@@ -1382,38 +1384,35 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     public void klasoruAc(String klasorPaketAdi, boolean zorlaPencereAc) {
         if (!OgeTuru.klasorMu(klasorPaketAdi)) return;
         String kId = OgeTuru.onektenArindir(klasorPaketAdi);
-        List<KlasorYoneticisi.KlasorBilgisi> list = KlasorYoneticisi.klasorleriYukle(this);
-        for (final KlasorYoneticisi.KlasorBilgisi kb : list) {
-            if (kb.id.equals(kId)) {
-                if (!zorlaPencereAc && KlasorKapakYoneticisi.isKlasorKapakModu(this, kId)
-                        && kb.paketler != null && !kb.paketler.isEmpty()) {
-                    String ilkPaket = kb.paketler.get(0);
-                    UygulamaBilgisi ilkApp = UygulamaBilgisi.bilesenBul(tumUygulamalarListesi, ilkPaket);
-                    if (ilkApp != null) {
-                        uygulamaBaslat(ilkApp);
-                        return;
+        final KlasorOzet kb = MasaustuModelDeposu.yukle(this).klasorOzetiBul(kId);
+        if (kb != null) {
+            if (!zorlaPencereAc && KlasorKapakYoneticisi.isKlasorKapakModu(this, kId)
+                    && kb.paketler != null && !kb.paketler.isEmpty()) {
+                String ilkPaket = kb.paketler.get(0);
+                UygulamaBilgisi ilkApp = UygulamaBilgisi.bilesenBul(tumUygulamalarListesi, ilkPaket);
+                if (ilkApp != null) {
+                    uygulamaBaslat(ilkApp);
+                    return;
+                }
+            }
+            setAktifDurum(LauncherDurumu.KLASOR);
+            KlasorPenceresi.ac(this, kb, tumUygulamalarListesi, new KlasorPenceresi.KlasorGuncellemeDinleyicisi() {
+                @Override
+                public void onKlasorGuncellendi() {
+                    masaustuSayfalariniTazele();
+                    dockYukle();
+                }
+            }, new Runnable() {
+                @Override
+                public void run() {
+                    if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
+                        String m = girdiArama != null ? girdiArama.getText().toString().trim() : "";
+                        setAktifDurum(m.length() > 0 ? LauncherDurumu.ARAMA : LauncherDurumu.CEKMECE);
+                    } else {
+                        setAktifDurum(LauncherDurumu.NORMAL);
                     }
                 }
-                setAktifDurum(LauncherDurumu.KLASOR);
-                KlasorPenceresi.ac(this, kb, tumUygulamalarListesi, new KlasorPenceresi.KlasorGuncellemeDinleyicisi() {
-                    @Override
-                    public void onKlasorGuncellendi() {
-                        masaustuSayfalariniTazele();
-                        dockYukle();
-                    }
-                }, new Runnable() {
-                    @Override
-                    public void run() {
-                        if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
-                            String m = girdiArama != null ? girdiArama.getText().toString().trim() : "";
-                            setAktifDurum(m.length() > 0 ? LauncherDurumu.ARAMA : LauncherDurumu.CEKMECE);
-                        } else {
-                            setAktifDurum(LauncherDurumu.NORMAL);
-                        }
-                    }
-                });
-                return;
-            }
+            });
         }
     }
 

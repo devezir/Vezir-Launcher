@@ -7,7 +7,12 @@ import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.provider.MediaStore;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -31,10 +36,29 @@ public class MasaustuModelDeposu {
 
     public static final String PREF_MODEL_V2_KLASIK = "masaustu_model_v2_json";
     public static final String PREF_MODEL_V2_TEK_KATMAN = "masaustu_tek_katman_model_v2_json";
-    private static final String PREF_KLASORLER = "tamekran_klasorler_json";
+    public static final int SCHEMA_VERSION = 2;
+
+    public static final int VERI_DURUMU_ILK_KURULUM = 0;
+    public static final int VERI_DURUMU_GECERLI = 1;
+    public static final int VERI_DURUMU_BOZUK = 2;
 
     private static final Object MODEL_KILIDI = new Object();
     private static final AtomicLong ID_SAYACI = new AtomicLong(1);
+    private static int sonYuklemeDurumu = VERI_DURUMU_ILK_KURULUM;
+
+    public static int getSonYuklemeDurumu() {
+        return sonYuklemeDurumu;
+    }
+
+    public static boolean sonVeriBozukMu() {
+        return sonYuklemeDurumu == VERI_DURUMU_BOZUK;
+    }
+
+    public static int parseDurumunuSifirla() {
+        int onceki = sonYuklemeDurumu;
+        sonYuklemeDurumu = VERI_DURUMU_ILK_KURULUM;
+        return onceki;
+    }
 
     /**
      * Bellekte tutulan ve birim testlerde doğrudan kullanılabilen tekil model durumu.
@@ -59,7 +83,7 @@ public class MasaustuModelDeposu {
             if (bilesenKimligi == null) return null;
             for (MasaustuKaydi k : ogeler) {
                 if (k.masaustundeMi() && k.sayfa == sayfa
-                        && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                        && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
                     return k;
                 }
             }
@@ -69,7 +93,7 @@ public class MasaustuModelDeposu {
         public MasaustuKaydi docktaBul(String bilesenKimligi) {
             if (bilesenKimligi == null) return null;
             for (MasaustuKaydi k : ogeler) {
-                if (k.docktaMi() && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                if (k.docktaMi() && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
                     return k;
                 }
             }
@@ -91,7 +115,7 @@ public class MasaustuModelDeposu {
             if (klasorId == null || bilesenKimligi == null) return null;
             for (MasaustuKaydi k : ogeler) {
                 if (klasorId.equals(k.container)
-                        && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                        && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
                     return k;
                 }
             }
@@ -140,6 +164,48 @@ public class MasaustuModelDeposu {
             });
             return sonuc;
         }
+
+        public boolean masaustuBosMu() {
+            for (MasaustuKaydi k : ogeler) {
+                if (k != null && k.masaustundeMi()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public List<KlasorOzet> klasorOzetleri() {
+            List<KlasorOzet> sonuc = new ArrayList<KlasorOzet>();
+            for (MasaustuKaydi k : ogeler) {
+                if (k != null && k.klasorMu()) {
+                    String kId = k.getKlasorId();
+                    String ad = (k.etiket != null && k.etiket.length() > 0) ? k.etiket : "Klasör";
+                    KlasorOzet ozet = new KlasorOzet(kId, ad);
+                    for (MasaustuKaydi ic : klasorOgeleri(kId)) {
+                        if (ic != null && ic.bilesenKimligi != null) {
+                            ozet.paketler.add(ic.bilesenKimligi);
+                        }
+                    }
+                    sonuc.add(ozet);
+                }
+            }
+            return sonuc;
+        }
+
+        public KlasorOzet klasorOzetiBul(String klasorId) {
+            if (klasorId == null) return null;
+            MasaustuKaydi klasor = klasorKaydiBul(klasorId);
+            if (klasor == null) return null;
+            String kId = klasor.getKlasorId();
+            String ad = (klasor.etiket != null && klasor.etiket.length() > 0) ? klasor.etiket : "Klasör";
+            KlasorOzet ozet = new KlasorOzet(kId, ad);
+            for (MasaustuKaydi ic : klasorOgeleri(kId)) {
+                if (ic != null && ic.bilesenKimligi != null) {
+                    ozet.paketler.add(ic.bilesenKimligi);
+                }
+            }
+            return ozet;
+        }
     }
 
     public static String yeniIdUret(String onek) {
@@ -166,52 +232,57 @@ public class MasaustuModelDeposu {
     public static ModelDurumu yukle(Context context) {
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = new ModelDurumu();
-            if (!AyarBankasi.baglamGecerliMi(context)) return durum;
+            if (!AyarBankasi.baglamGecerliMi(context)) {
+                sonYuklemeDurumu = VERI_DURUMU_ILK_KURULUM;
+                return durum;
+            }
 
-            durum.tekKatmanModu = MasaustuYoneticisi.isTekKatmanModu(context);
-            durum.toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(context);
+            durum.tekKatmanModu = AyarBankasi.isTekKatmanModu(context);
+            durum.toplamSayfa = AyarBankasi.getSayfaSayisi(context);
             durum.sutun = AyarBankasi.getMasaustuSutun(context);
             durum.satir = AyarBankasi.getMasaustuSatir(context);
-            durum.dockLimit = DockYoneticisi.getMaksimumDockSayisi(context);
+            durum.dockLimit = AyarBankasi.getMaksimumDockSayisi(context);
 
             SharedPreferences sp = AyarBankasi.getAyarlar(context);
             String modelKey = getModelPrefKey(durum.tekKatmanModu);
-            String hamV2 = sp.getString(modelKey, null);
+            String hamV2 = (sp != null) ? sp.getString(modelKey, null) : null;
 
-            if (hamV2 != null && hamV2.trim().startsWith("[")) {
-                ModelDurumu okunan = jsonMetnindenDurum(
-                        hamV2, durum.sutun, durum.satir, durum.toplamSayfa, durum.tekKatmanModu);
-                okunan.dockLimit = durum.dockLimit;
-                if (!okunan.ogeler.isEmpty()) {
-                    return okunan;
-                }
+            ModelDurumu okunan = jsonMetnindenDurum(
+                    hamV2, durum.sutun, durum.satir, durum.toplamSayfa, durum.tekKatmanModu);
+            okunan.dockLimit = durum.dockLimit;
+            if (sonYuklemeDurumu == VERI_DURUMU_BOZUK && sp != null && hamV2 != null) {
+                AyarBankasi.editorKaydet(sp.edit().putString("karantina_" + modelKey, hamV2));
             }
-
-            // Eski parçalı depolardan tek seferlik temiz göç
-            eskiDepolardanGocEt(context, durum);
-            if (!durum.ogeler.isEmpty()) {
-                kaydetDahili(context, durum);
-            }
-            return durum;
+            return okunan;
         }
     }
 
     /**
-     * ModelDurumu içindeki öğeleri kanonik V2 JSON dizi metnine serileştirir (DRY SSOT).
+     * ModelDurumu içindeki öğeleri versiyonlu JSON zarfına serileştirir (DRY SSOT).
      */
     public static String durumdanJsonMetni(ModelDurumu durum) {
-        if (durum == null) return "[]";
-        JSONArray v2Arr = new JSONArray();
-        for (MasaustuKaydi k : durum.ogeler) {
-            if (k != null) {
-                v2Arr.put(k.toJsonObject());
+        JSONObject zarf = new JSONObject();
+        try {
+            zarf.put("schemaVersion", SCHEMA_VERSION);
+            zarf.put("toplamSayfa", durum != null ? Math.max(1, durum.toplamSayfa) : 1);
+            JSONArray v2Arr = new JSONArray();
+            if (durum != null) {
+                for (MasaustuKaydi k : durum.ogeler) {
+                    if (k != null) {
+                        v2Arr.put(k.toJsonObject());
+                    }
+                }
             }
+            zarf.put("ogeler", v2Arr);
+        } catch (Exception e) {
+            LauncherLog.e("MasaustuModelDeposu", "durumdanJsonMetni serilestirme hatasi", e);
         }
-        return v2Arr.toString();
+        return zarf.toString();
     }
 
     /**
-     * Kanonik V2 JSON dizi metninden ModelDurumu üretir ve bütünlük onarımını uygular (DRY SSOT).
+     * Versiyonlu JSON zarfından ({"schemaVersion":2,...}) veya eski çıplak [...] V2 dizisinden
+     * ModelDurumu üretir ve bütünlük onarımını uygular. Bozuk JSON'da karantina durumu işaretler.
      */
     public static ModelDurumu jsonMetnindenDurum(
             String hamJson,
@@ -224,11 +295,28 @@ public class MasaustuModelDeposu {
         durum.satir = Math.max(1, satir);
         durum.toplamSayfa = Math.max(1, toplamSayfa);
         durum.tekKatmanModu = tekKatman;
-        if (hamJson == null || !hamJson.trim().startsWith("[")) {
+        if (hamJson == null || hamJson.trim().isEmpty()) {
+            sonYuklemeDurumu = VERI_DURUMU_ILK_KURULUM;
             return durum;
         }
+        String temiz = hamJson.trim();
         try {
-            JSONArray arr = new JSONArray(hamJson);
+            JSONArray arr;
+            if (temiz.startsWith("{")) {
+                JSONObject zarf = new JSONObject(temiz);
+                durum.toplamSayfa = Math.max(1, zarf.optInt("toplamSayfa", durum.toplamSayfa));
+                arr = zarf.optJSONArray("ogeler");
+                if (arr == null) {
+                    sonYuklemeDurumu = VERI_DURUMU_BOZUK;
+                    return durum;
+                }
+            } else if (temiz.startsWith("[")) {
+                // v1.0.25 çıplak V2 JSON dizisiyle geriye dönük sessiz uyumluluk
+                arr = new JSONArray(temiz);
+            } else {
+                sonYuklemeDurumu = VERI_DURUMU_BOZUK;
+                return durum;
+            }
             for (int i = 0; i < arr.length(); i++) {
                 MasaustuKaydi k = MasaustuKaydi.fromJsonObject(arr.optJSONObject(i));
                 if (k != null) {
@@ -241,18 +329,142 @@ public class MasaustuModelDeposu {
             if (!durum.ogeler.isEmpty()) {
                 butunlukDogrulaVeOnar(durum);
             }
+            sonYuklemeDurumu = VERI_DURUMU_GECERLI;
         } catch (Throwable t) {
-            LauncherLog.w("MasaustuModelDeposu", "V2 model JSON ayrıştırma hatası", t);
+            sonYuklemeDurumu = VERI_DURUMU_BOZUK;
+            LauncherLog.w("MasaustuModelDeposu", "Model JSON ayrıştırma hatası", t);
         }
         return durum;
     }
 
-    public static void eskiDepolardanGocEt(Context context, ModelDurumu durum) {
-        MasaustuModelGocYoneticisi.eskiDepolardanGocEt(context, durum);
+    private static void kaydetDahili(Context context, ModelDurumu durum) {
+        if (!AyarBankasi.baglamGecerliMi(context) || durum == null) return;
+        try {
+            int maxSayfa = Math.max(1, durum.toplamSayfa);
+            for (MasaustuKaydi k : durum.ogeler) {
+                if (k != null && k.masaustundeMi() && k.sayfa + 1 > maxSayfa) {
+                    maxSayfa = k.sayfa + 1;
+                }
+            }
+            durum.toplamSayfa = maxSayfa;
+            String modelKey = getModelPrefKey(durum.tekKatmanModu);
+            String sayfaSayisiKey = durum.tekKatmanModu
+                    ? AyarBankasi.PREF_TEK_KATMAN_SAYFA_SAYISI
+                    : AyarBankasi.PREF_SAYFA_SAYISI;
+
+            SharedPreferences sp = AyarBankasi.getAyarlar(context);
+            if (sp == null) return;
+            AyarBankasi.editorKaydet(sp.edit()
+                    .putString(modelKey, durumdanJsonMetni(durum))
+                    .putInt(sayfaSayisiKey, maxSayfa));
+        } catch (Exception t) {
+            LauncherLog.e("MasaustuModelDeposu", "kaydetDahili hatası", t);
+        }
     }
 
-    private static void kaydetDahili(Context context, ModelDurumu durum) {
-        MasaustuModelGocYoneticisi.kaydetDahili(context, durum);
+    public static boolean isDockBaslatildi(Context context) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
+        if (AyarBankasi.getBoolean(context, AyarBankasi.PREF_DOCK_BASLATILDI, false)) {
+            return true;
+        }
+        return !yukle(context).dockOgeleri().isEmpty();
+    }
+
+    public static boolean docktaVarMi(Context context, String bilesenKimligi) {
+        if (!AyarBankasi.baglamGecerliMi(context) || bilesenKimligi == null) return false;
+        return yukle(context).docktaBul(bilesenKimligi) != null;
+    }
+
+    public static boolean dockKaydet(Context context, final List<String> paketler) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
+        final int limit = AyarBankasi.getMaksimumDockSayisi(context);
+        boolean ok = modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
+                    if (durum.ogeler.get(i).docktaMi()) {
+                        durum.ogeler.remove(i);
+                    }
+                }
+                int sira = 0;
+                if (paketler != null) {
+                    for (String pkg : paketler) {
+                        if (sira >= limit) break;
+                        if (pkg == null || pkg.trim().isEmpty()) continue;
+                        durum.ogeler.add(new MasaustuKaydi(
+                                OgeTuru.klasorMu(pkg) ? pkg : yeniIdUret("h"),
+                                MasaustuKaydi.turBelirle(pkg),
+                                pkg,
+                                "",
+                                MasaustuKaydi.CONTAINER_DOCK,
+                                sira, sira, 0, 1, 1));
+                        sira++;
+                    }
+                }
+                dockSiralariniNormalizeEt(durum);
+                butunlukDogrulaVeOnar(durum);
+                return true;
+            }
+        });
+        AyarBankasi.putBoolean(context, AyarBankasi.PREF_DOCK_BASLATILDI, true);
+        return ok;
+    }
+
+    public static List<String> dockVarsayilanlariniKur(Context context, List<UygulamaBilgisi> tumUygulamalar) {
+        List<String> secilenler = new ArrayList<String>();
+        if (!AyarBankasi.baglamGecerliMi(context)) return secilenler;
+        if (context != null) {
+            PackageManager pm = context.getPackageManager();
+            int hedefAdet = AyarBankasi.getMaksimumDockSayisi(context);
+            ekleVarsayilanDockUygulamasi(pm, new Intent(Intent.ACTION_DIAL), secilenler);
+            ekleVarsayilanDockUygulamasi(pm, new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")), secilenler);
+            ekleVarsayilanDockUygulamasi(pm, new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com")), secilenler);
+            ekleVarsayilanDockUygulamasi(pm, new Intent(MediaStore.ACTION_IMAGE_CAPTURE), secilenler);
+
+            if (tumUygulamalar != null) {
+                for (UygulamaBilgisi app : tumUygulamalar) {
+                    if (secilenler.size() >= hedefAdet) break;
+                    if (app == null) continue;
+                    String k = app.getBilesenKimligi();
+                    boolean var = false;
+                    for (String sec : secilenler) {
+                        if (UygulamaBilgisi.bilesenEslesiyorMu(sec, k)) {
+                            var = true;
+                            break;
+                        }
+                    }
+                    if (!var) {
+                        secilenler.add(k);
+                    }
+                }
+            }
+        }
+        dockKaydet(context, secilenler);
+        return secilenler;
+    }
+
+    private static void ekleVarsayilanDockUygulamasi(PackageManager pm, Intent intent, List<String> liste) {
+        if (pm == null) return;
+        try {
+            ResolveInfo ri = pm.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
+            if (ri != null && ri.activityInfo != null && ri.activityInfo.packageName != null) {
+                String pkg = ri.activityInfo.packageName;
+                String cls = ri.activityInfo.name;
+                String kimlik = (cls != null && !cls.isEmpty()) ? (pkg + "/" + cls) : pkg;
+                boolean var = false;
+                for (String item : liste) {
+                    if (UygulamaBilgisi.bilesenEslesiyorMu(item, kimlik)) {
+                        var = true;
+                        break;
+                    }
+                }
+                if (!var) {
+                    liste.add(kimlik);
+                }
+            }
+        } catch (Exception t) {
+            LauncherLog.d("MasaustuModelDeposu", "ekleVarsayilanDockUygulamasi resolve hatasi: " + t.getMessage());
+        }
     }
 
     // =========================================================================
@@ -588,7 +800,7 @@ public class MasaustuModelDeposu {
 
         for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
             MasaustuKaydi k = durum.ogeler.get(i);
-            if (k != null && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, paketAdi)) {
+            if (k != null && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, paketAdi)) {
                 if (k.klasorIcindeMi()) {
                     etkilenenKlasorler.add(k.container);
                 }
@@ -713,7 +925,7 @@ public class MasaustuModelDeposu {
             if (ayniSayfa != null) return ayniSayfa;
             // Bayat kaynakSayfa durumunda tüm masaüstü sayfalarında ara (hayalet kalmasını önler)
             for (MasaustuKaydi k : durum.ogeler) {
-                if (k.masaustundeMi() && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                if (k.masaustundeMi() && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
                     return k;
                 }
             }
@@ -842,12 +1054,12 @@ public class MasaustuModelDeposu {
 
     public static int klasordenUygulamaCikar(Context context, final String klasorId, final String bilesenKimligi) {
         if (!AyarBankasi.baglamGecerliMi(context) || klasorId == null || bilesenKimligi == null) {
-            return KlasorYoneticisi.CIKARIM_BASARISIZ;
+            return MasaustuKlasorDeposu.CIKARIM_BASARISIZ;
         }
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             int sonuc = klasordenUygulamaCikarBellek(durum, klasorId, bilesenKimligi);
-            if (sonuc != KlasorYoneticisi.CIKARIM_BASARISIZ) {
+            if (sonuc != MasaustuKlasorDeposu.CIKARIM_BASARISIZ) {
                 kaydetDahili(context, durum);
                 KlasorSimgeUretici.onbellegiTemizle();
             }
@@ -1002,7 +1214,7 @@ public class MasaustuModelDeposu {
             MasaustuKaydi k = durum.ogeler.get(i);
             if (!k.masaustundeMi()) continue;
             if ((durum.tekKatmanModu || k.sayfa == hedefSayfa)
-                    && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                    && UygulamaBilgisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
                 durum.ogeler.remove(i);
             }
         }
@@ -1137,7 +1349,7 @@ public class MasaustuModelDeposu {
             Context context,
             final List<UygulamaBilgisi> tumUygulamalar) {
         if (!AyarBankasi.baglamGecerliMi(context)
-                || !MasaustuYoneticisi.isTekKatmanModu(context)
+                || !AyarBankasi.isTekKatmanModu(context)
                 || tumUygulamalar == null
                 || tumUygulamalar.isEmpty()) {
             return false;
@@ -1146,7 +1358,7 @@ public class MasaustuModelDeposu {
         return modelMutasyonuCalistir(context, new ModelMutasyonu() {
             @Override
             public boolean uygula(ModelDurumu durum) {
-                if (MasaustuYoneticisi.sonVeriBozukMu()) {
+                if (sonVeriBozukMu()) {
                     LauncherLog.w("MasaustuModelDeposu",
                             "tekKatmanSenkronizeEt: Bozuk veri algilandi, otomatik yeniden serpme atlandi.");
                     return false;
@@ -1189,8 +1401,8 @@ public class MasaustuModelDeposu {
             String kimlik = app.getBilesenKimligi();
             boolean varMi = false;
             for (String m : mevcutKimlikler) {
-                if (DockYoneticisi.bilesenEslesiyorMu(m, kimlik)
-                        || DockYoneticisi.bilesenEslesiyorMu(m, app.paketAdi)) {
+                if (UygulamaBilgisi.bilesenEslesiyorMu(m, kimlik)
+                        || UygulamaBilgisi.bilesenEslesiyorMu(m, app.paketAdi)) {
                     varMi = true;
                     break;
                 }

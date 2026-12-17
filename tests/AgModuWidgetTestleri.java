@@ -169,7 +169,7 @@ public final class AgModuWidgetTestleri {
                     MasaustuKaydi.CONTAINER_MASAUSTU, 0, 3, 0, 1, 1));
             boolean kompaktEklendi = WidgetYoneticisi.widgetModelineEkleBellek(durum, 0, 102, 1, 1);
             boolean seritEklendi = WidgetYoneticisi.widgetModelineEkleBellek(durum, 0, 101, 4, 1);
-            boolean onarildi = MasaustuButunlukDenetleyici.modeliDenetleVeOnarBellek(
+            boolean onarildi = MasaustuModelOnarici.modeliDenetleVeOnarBellek(
                     durum, Collections.singleton("com.valid.app"));
             d.dogrula("Widget Yaşam Döngüsü: Bütünlük denetimi sonrası widget:101 ve widget:102 korunur, hayalet paket silinir",
                     kompaktEklendi && seritEklendi && onarildi

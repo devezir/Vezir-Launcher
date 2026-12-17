@@ -138,15 +138,11 @@ public class YedeklemeYoneticisi {
             new YedekAnahtari(PREF_GECIS_EFEKTI, PREF_GECIS_EFEKTI, TIP_INT, SayfaliMasaustuGorunumu.EFEKT_STANDART),
             new YedekAnahtari(TemaYoneticisi.PREF_VURGU_RENGI, TemaYoneticisi.PREF_VURGU_RENGI, TIP_INT, TemaYoneticisi.RENK_KIRMIZI),
             new YedekAnahtari(BildirimYoneticisi.PREF_BILDIRIM_ROZETI_TURU, BildirimYoneticisi.PREF_BILDIRIM_ROZETI_TURU, TIP_INT, BildirimYoneticisi.ROZET_SAYI),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_SAYFA_SAYISI, MasaustuYoneticisi.PREF_SAYFA_SAYISI, TIP_INT, 3),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, TIP_BOOL, false),
+            new YedekAnahtari(AyarBankasi.PREF_SAYFA_SAYISI, AyarBankasi.PREF_SAYFA_SAYISI, TIP_INT, 3),
+            new YedekAnahtari(AyarBankasi.PREF_SONSUZ_KAYDIRMA, AyarBankasi.PREF_SONSUZ_KAYDIRMA, TIP_BOOL, false),
             new YedekAnahtari(PREF_GIZLENENLER_CSV, PREF_GIZLENENLER_CSV, TIP_STRING, ""),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_MASAUSTU_SAYFALARI_JSON, MasaustuYoneticisi.PREF_MASAUSTU_SAYFALARI_JSON, TIP_STRING, "{}"),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_MASAUSTU_MODU, MasaustuYoneticisi.PREF_MASAUSTU_MODU, TIP_INT, MasaustuYoneticisi.MOD_KLASIK_CIFTE_KATMAN),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFALARI_JSON, MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFALARI_JSON, TIP_STRING, "{}"),
-            new YedekAnahtari(MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFA_SAYISI, MasaustuYoneticisi.PREF_TEK_KATMAN_SAYFA_SAYISI, TIP_INT, 1),
-            new YedekAnahtari("masaustu_widgetlar_json", "masaustu_widgetlar_json", TIP_STRING, "[]"),
-            new YedekAnahtari("tamekran_klasorler_json", "tamekran_klasorler_json", TIP_STRING, "[]"),
+            new YedekAnahtari(AyarBankasi.PREF_MASAUSTU_MODU, AyarBankasi.PREF_MASAUSTU_MODU, TIP_INT, AyarBankasi.MOD_KLASIK_CIFTE_KATMAN),
+            new YedekAnahtari(AyarBankasi.PREF_TEK_KATMAN_SAYFA_SAYISI, AyarBankasi.PREF_TEK_KATMAN_SAYFA_SAYISI, TIP_INT, 1),
             new YedekAnahtari("ozel_simgeler_atamalari_json", "ozel_simgeler_atamalari_json", TIP_STRING, "{}"),
             new YedekAnahtari(PREF_DOCK_GORUNUR, PREF_DOCK_GORUNUR, TIP_BOOL, true),
             new YedekAnahtari(KisayolYoneticisi.PREF_KISAYOLLAR, KisayolYoneticisi.PREF_KISAYOLLAR, TIP_STRING, "[]"),
@@ -175,7 +171,7 @@ public class YedeklemeYoneticisi {
             new YedekAnahtari(AyarBankasi.PREF_KAYDIRMA_EYLEMLERI, AyarBankasi.PREF_KAYDIRMA_EYLEMLERI, TIP_STRING, "{}"),
             new YedekAnahtari("ozel_kategoriler_json", "ozel_kategoriler_json", TIP_STRING, "[]"),
             new YedekAnahtari("uygulama_kategori_atamalari_json", "uygulama_kategori_atamalari_json", TIP_STRING, "{}"),
-            new YedekAnahtari(DockYoneticisi.PREF_DOCK_UYGULAMALARI_JSON, DockYoneticisi.PREF_DOCK_UYGULAMALARI_JSON, TIP_STRING, "[]"),
+            new YedekAnahtari(AyarBankasi.PREF_DOCK_BASLATILDI, AyarBankasi.PREF_DOCK_BASLATILDI, TIP_BOOL, false),
             new YedekAnahtari(MasaustuModelDeposu.PREF_MODEL_V2_KLASIK, MasaustuModelDeposu.PREF_MODEL_V2_KLASIK, TIP_STRING, ""),
             new YedekAnahtari(MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN, MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN, TIP_STRING, ""),
             new YedekAnahtari(HareketYoneticisi.PREF_HAREKET_ANA_EKRAN, HareketYoneticisi.PREF_HAREKET_ANA_EKRAN, TIP_INT, HareketYoneticisi.EYLEM_YOK),
@@ -270,11 +266,6 @@ public class YedeklemeYoneticisi {
             if (json.has("oy") || json.length() >= 0) {
                 if (!editor.commit()) {
                     return false;
-                }
-                boolean v2Var = json.has(MasaustuModelDeposu.PREF_MODEL_V2_KLASIK)
-                        || json.has(MasaustuModelDeposu.PREF_MODEL_V2_TEK_KATMAN);
-                if (!v2Var) {
-                    MasaustuModelDeposu.v2ModeliniSifirla(context);
                 }
                 AyarBankasi.degisiklikDamgasiGuncelle(context);
             }

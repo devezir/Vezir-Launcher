@@ -97,7 +97,7 @@ public final class ArayuzVeOnbellekTestleri {
 
         d.dogrula("AyarBankasi Dock Yükseklik Varsayılan: 72 dp", AyarBankasi.getDockYuksekligi(null) == 72);
         d.dogrula("AyarBankasi Dock Kaydırılabilir Varsayılan: false", !AyarBankasi.isDockKaydirilabilir(null));
-        d.dogrula("Dock Sabit Mod Limit: Maksimum slot 4 döner", DockYoneticisi.getMaksimumDockSayisi(null) == 4);
+        d.dogrula("Dock Sabit Mod Limit: Maksimum slot 4 döner", AyarBankasi.getMaksimumDockSayisi(null) == 4);
         d.dogrula("Düzen Stüdyosu Sabiti: MOD_DOCK == 2", IzgaraKalibratoru.MOD_DOCK == 2);
 
         int testYukseklikDp = 72;

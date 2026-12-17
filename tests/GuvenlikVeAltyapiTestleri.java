@@ -122,7 +122,8 @@ public final class GuvenlikVeAltyapiTestleri {
                     null, 1, "Araçlar", Arrays.asList("com.util.a", "com.util.b", "com.util.c"));
             int cikarSonuc = MasaustuModelDeposu.klasordenUygulamaCikar(null, kId2, "com.util.a");
             d.dogrula("MasaustuModelDeposu V2: 3->2 öğe çıkarımı CIKARIM_NORMAL döner",
-                    cikarSonuc == KlasorYoneticisi.CIKARIM_NORMAL);
+                    cikarSonuc == MasaustuKlasorDeposu.CIKARIM_NORMAL
+                            && MasaustuModelDeposu.yukle(null).klasorOzetleri().size() == 1);
             boolean silindi = MasaustuModelDeposu.klasorSil(null, kId2);
             MasaustuModelDeposu.ModelDurumu silSonrasi = MasaustuModelDeposu.yukle(null);
             d.dogrula("MasaustuModelDeposu V2: klasorSil klasörü ve tüm içeriğini atomik siler",
@@ -205,10 +206,11 @@ public final class GuvenlikVeAltyapiTestleri {
                     kayBilgi.eylemTuru == SimgeKaydirmaYoneticisi.EYLEM_UYGULAMA
                             && "com.hedef".equals(kayBilgi.hedefPaket));
 
-            DockYoneticisi.dockKaydet(null, Arrays.asList("com.d1/Main", "com.d2/Main"));
-            d.dogrula("DockYoneticisi: Dock başlatılır ve öğeler kalıcı",
-                    DockYoneticisi.isDockBaslatildi(null)
-                            && DockYoneticisi.dockYukle(null).size() == 2);
+            MasaustuModelDeposu.dockKaydet(null, Arrays.asList("com.d1/Main", "com.d2/Main"));
+            d.dogrula("MasaustuModelDeposu: Dock başlatılır ve öğeler kalıcı",
+                    MasaustuModelDeposu.isDockBaslatildi(null)
+                            && MasaustuModelDeposu.docktaVarMi(null, "com.d1/Main")
+                            && MasaustuModelDeposu.yukle(null).dockOgeleri().size() == 2);
 
             boolean ksEklendi = KisayolYoneticisi.pinnedKisayolKaydet(
                     null, "com.sc", "id1", "Hızlı", "https://example.com", null, 0);

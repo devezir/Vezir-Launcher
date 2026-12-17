@@ -34,12 +34,34 @@ public final class KalicilikVeGocTestleri {
         SahteBaglam sahte = new SahteBaglam(geciciKlasor);
         AyarBankasi.setTestSaglayici(sahte);
         try {
-            // 1. DockYoneticisi kalıcı kayıt, ekleme ve silme
-            DockYoneticisi.dockKaydet(null, Arrays.asList("com.app.bir/Main", "com.app.iki/Main"));
-            List<String> yuklenenDock = DockYoneticisi.dockYukle(null);
+            // 1. Kanonik Repository Dock kalıcı kayıt, ekleme ve silme
+            MasaustuModelDeposu.dockKaydet(null, Arrays.asList("com.app.bir/Main", "com.app.iki/Main"));
+            List<MasaustuKaydi> yuklenenDock = MasaustuModelDeposu.yukle(null).dockOgeleri();
             d.dogrula("Kalıcılık Dock: 2 öğe kaydedilip geri okundu", yuklenenDock.size() == 2);
-            DockYoneticisi.docktanKaldir(null, "com.app.bir/Main");
-            d.dogrula("Kalıcılık Dock: Kaldırma sonrası 1 öğe kaldı", DockYoneticisi.dockYukle(null).size() == 1);
+            MasaustuModelDeposu.ogeKaldir(null, yuklenenDock.get(0).id, SuruklemeVerisi.KAYNAK_DOCK, 0, "com.app.bir/Main");
+            d.dogrula("Kalıcılık Dock: Kaldırma sonrası 1 öğe kaldı",
+                    MasaustuModelDeposu.yukle(null).dockOgeleri().size() == 1);
+
+            // 1b. Versiyonlu JSON Zarf (schemaVersion=2), v1.0.25 çıplak dizi uyumluluğu ve karantina
+            String zarfJson = MasaustuModelDeposu.durumdanJsonMetni(MasaustuModelDeposu.yukle(null));
+            d.dogrula("Versiyonlu Zarf: schemaVersion=2 formatında serileştirilir",
+                    zarfJson.contains("\"schemaVersion\":2") && zarfJson.contains("\"ogeler\":"));
+            MasaustuModelDeposu.ModelDurumu eskiCiplak = MasaustuModelDeposu.jsonMetnindenDurum(
+                    "[{\"id\":\"legacy_1\",\"pkg\":\"com.eski/Main\",\"x\":1,\"y\":2,\"sx\":1,\"sy\":1}]",
+                    4, 6, 3, false);
+            d.dogrula("Versiyonlu Zarf: v1.0.25 çıplak JSON dizisi sessizce okunur",
+                    MasaustuModelDeposu.getSonYuklemeDurumu() == MasaustuModelDeposu.VERI_DURUMU_GECERLI
+                            && !MasaustuModelDeposu.sonVeriBozukMu()
+                            && eskiCiplak.masaustundeBul(0, "com.eski/Main") != null);
+
+            AyarBankasi.putString(null, MasaustuModelDeposu.PREF_MODEL_V2_KLASIK, "bozuk_json_icerik");
+            MasaustuModelDeposu.yukle(null);
+            d.dogrula("Karantina Koruması: Bozuk JSON VERI_DURUMU_BOZUK işaretler ve karantinaya yedekler",
+                    MasaustuModelDeposu.sonVeriBozukMu()
+                            && "bozuk_json_icerik".equals(AyarBankasi.getString(
+                                    null, "karantina_" + MasaustuModelDeposu.PREF_MODEL_V2_KLASIK, null)));
+            MasaustuModelDeposu.v2ModeliniSifirla(null);
+            MasaustuModelDeposu.parseDurumunuSifirla();
 
             // 2. KlasorKapakYoneticisi kalıcı istisna önceliği
             KlasorKapakYoneticisi.setGenelKapakModu(null, true);
@@ -93,22 +115,31 @@ public final class KalicilikVeGocTestleri {
                     && doluDurum.sayfaOgeleri(1).size() == 1);
 
             // 5b. Çoklu hücreli Widget (2x1) varken dolu hücrelere simge yerleşemez
-            List<MasaustuYoneticisi.MasaustuOgesi> widgetSayfa = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-            widgetSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("arac:serit_arama", 0, 0, 2, 1));
-            widgetSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.cakisan/Main", 1, 0, 1, 1));
-            MasaustuButunlukDenetleyici.hucreCakismalariniOnar(widgetSayfa, 2, 2);
-            MasaustuYoneticisi.MasaustuOgesi onarilan = widgetSayfa.get(1);
+            MasaustuModelDeposu.ModelDurumu widgetDurum = new MasaustuModelDeposu.ModelDurumu();
+            widgetDurum.sutun = 2;
+            widgetDurum.satir = 2;
+            widgetDurum.toplamSayfa = 1;
+            widgetDurum.ogeler.add(new MasaustuKaydi("w_serit", MasaustuKaydi.TUR_ARAC, "arac:serit_arama", "",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 2, 1));
+            MasaustuKaydi cakisanOge = new MasaustuKaydi("app_cakisan", MasaustuKaydi.TUR_UYGULAMA, "com.cakisan/Main", "",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 1, 0, 1, 1);
+            widgetDurum.ogeler.add(cakisanOge);
+            MasaustuModelDeposu.butunlukDogrulaVeOnar(widgetDurum);
             d.dogrula("Widget Çarpışma Koruması: (1,0)'daki simge 2x1 widget altındaki boş satıra (y=1) kaydırılır",
-                    onarilan.cellY == 1);
+                    cakisanOge.cellY == 1);
 
-            // 5c. Izgara küçültme (4x4 -> 2x2) sonrası taşan öğeler yeni koordinatlara sığdırılır
-            List<MasaustuYoneticisi.MasaustuOgesi> kucultSayfa = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
-            kucultSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.s1/Main", 0, 0));
-            kucultSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.s2/Main", 3, 3));
-            MasaustuButunlukDenetleyici.hucreCakismalariniOnar(kucultSayfa, 2, 2);
-            MasaustuYoneticisi.MasaustuOgesi s2 = kucultSayfa.get(1);
-            d.dogrula("Izgara Küçültme: (3,3) koordinatındaki simge 2x2 sınırları içine (cx<2, cy<2) taşınır",
-                    s2.cellX >= 0 && s2.cellX < 2 && s2.cellY >= 0 && s2.cellY < 2);
+            // 5c. Izgara küçültme (4x4 -> 3x3) sonrası taşan öğeler yeni koordinatlara sığdırılır
+            MasaustuModelDeposu.ModelDurumu kucultDurum = new MasaustuModelDeposu.ModelDurumu();
+            kucultDurum.sutun = 4;
+            kucultDurum.satir = 4;
+            kucultDurum.ogeler.add(new MasaustuKaydi("s1", MasaustuKaydi.TUR_UYGULAMA, "com.s1/Main", "",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+            MasaustuKaydi s2 = new MasaustuKaydi("s2", MasaustuKaydi.TUR_UYGULAMA, "com.s2/Main", "",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 3, 3, 1, 1);
+            kucultDurum.ogeler.add(s2);
+            MasaustuModelDeposu.izgaraSinirlariniUyarlaBellek(kucultDurum, 3, 3);
+            d.dogrula("Izgara Küçültme: (3,3) koordinatındaki simge 3x3 sınırları içine (cx<3, cy<3) taşınır",
+                    s2.cellX >= 0 && s2.cellX < 3 && s2.cellY >= 0 && s2.cellY < 3);
 
             // 5d. İki katmanlı modda PREF_OTOMATIK_MASAUSTUNE_EKLE varsayılanı true, kapatıldığında kalıcı false olur
             boolean varsayilanOtoEkle = AyarBankasi.getBoolean(null, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true);
@@ -136,30 +167,33 @@ public final class KalicilikVeGocTestleri {
                     tasmaDurum.ogeler.size() == 10);
 
             // 5f. İki katmanlı modda varsayılan sayfa doluysa sonraki sayfada boş yer bulma (Senaryo 1)
-            Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> ikiKatmanHarita =
-                    new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
-            List<MasaustuYoneticisi.MasaustuOgesi> s0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
+            MasaustuModelDeposu.ModelDurumu ikiKatmanDurum = new MasaustuModelDeposu.ModelDurumu();
+            ikiKatmanDurum.sutun = 3;
+            ikiKatmanDurum.satir = 3;
+            ikiKatmanDurum.toplamSayfa = 2;
             for (int r = 0; r < 3; r++) {
                 for (int c = 0; c < 3; c++) {
-                    s0.add(new MasaustuYoneticisi.MasaustuOgesi("com.s0." + r + "." + c, c, r));
+                    ikiKatmanDurum.ogeler.add(new MasaustuKaydi("s0_" + r + "_" + c, MasaustuKaydi.TUR_UYGULAMA,
+                            "com.s0." + r + "." + c, "", MasaustuKaydi.CONTAINER_MASAUSTU, 0, c, r, 1, 1));
                 }
             }
-            ikiKatmanHarita.put(0, s0);
-            ikiKatmanHarita.put(1, new ArrayList<MasaustuYoneticisi.MasaustuOgesi>());
-            int[] sonuc1 = MasaustuYoneticisi.bosYerVeyaYeniSayfaBul(ikiKatmanHarita, 0, 2, 3, 3);
+            MasaustuModelDeposu.masaustuneOgeEkleBellek(ikiKatmanDurum, 0, "com.yeni.bir/Main", 1, 1);
+            MasaustuKaydi yeniBir = ikiKatmanDurum.masaustundeBul(1, "com.yeni.bir/Main");
             d.dogrula("Dolu Sayfa Sonraki Sayfaya Akış: Sayfa 0 doluysa Sayfa 1 (0,0) seçilir",
-                    sonuc1[0] == 1 && sonuc1[1] == 0 && sonuc1[2] == 0 && sonuc1[3] == 2);
+                    yeniBir != null && yeniBir.cellX == 0 && yeniBir.cellY == 0 && ikiKatmanDurum.toplamSayfa == 2);
 
             // 5g. İki katmanlı modda tüm sayfalar doluysa otomatik yeni sayfa açma (Senaryo 2)
-            List<MasaustuYoneticisi.MasaustuOgesi> s1 = ikiKatmanHarita.get(1);
             for (int r = 0; r < 3; r++) {
                 for (int c = 0; c < 3; c++) {
-                    s1.add(new MasaustuYoneticisi.MasaustuOgesi("com.s1." + r + "." + c, c, r));
+                    if (r == 0 && c == 0) continue;
+                    ikiKatmanDurum.ogeler.add(new MasaustuKaydi("s1_" + r + "_" + c, MasaustuKaydi.TUR_UYGULAMA,
+                            "com.s1." + r + "." + c, "", MasaustuKaydi.CONTAINER_MASAUSTU, 1, c, r, 1, 1));
                 }
             }
-            int[] sonuc2 = MasaustuYoneticisi.bosYerVeyaYeniSayfaBul(ikiKatmanHarita, 0, 2, 3, 3);
+            MasaustuModelDeposu.masaustuneOgeEkleBellek(ikiKatmanDurum, 0, "com.yeni.iki/Main", 1, 1);
+            MasaustuKaydi yeniIki = ikiKatmanDurum.masaustundeBul(2, "com.yeni.iki/Main");
             d.dogrula("Tüm Sayfalar Dolu Yeni Sayfa: Sayfa 2 (indeks 2) açılır ve toplam 3 sayfa olur",
-                    sonuc2[0] == 2 && sonuc2[1] == 0 && sonuc2[2] == 0 && sonuc2[3] == 3);
+                    yeniIki != null && yeniIki.cellX == 0 && yeniIki.cellY == 0 && ikiKatmanDurum.toplamSayfa == 3);
 
             // 5h. Sürükleme hedef modu kuralları (Klasörleme vs Widget Engeli)
             d.dogrula("Sürükleme Hedefi: Uygulama -> Uygulama klasörleme halkası (HEDEF_KLASOR)",

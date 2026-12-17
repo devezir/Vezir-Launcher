@@ -151,7 +151,7 @@ public final class HizliEylemAltDiyaloglari {
             final UygulamaBilgisi app,
             final SuruklemeVerisi veri,
             final HizliEylemlerDiyalogu.IslemDinleyici dinleyici) {
-        int toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
+        int toplamSayfa = AyarBankasi.getSayfaSayisi(aktivite);
         String[] sayfalar = new String[toplamSayfa];
         for (int i = 0; i < toplamSayfa; i++) {
             sayfalar[i] = aktivite.getString(R.string.sayfa_secim_oge_bicim, i + 1);
@@ -235,10 +235,10 @@ public final class HizliEylemAltDiyaloglari {
             final UygulamaBilgisi app,
             final SuruklemeVerisi veri,
             final HizliEylemlerDiyalogu.IslemDinleyici dinleyici) {
-        final List<KlasorYoneticisi.KlasorBilgisi> klasorler = KlasorYoneticisi.klasorleriYukle(aktivite);
+        final List<KlasorOzet> klasorler = MasaustuModelDeposu.yukle(aktivite).klasorOzetleri();
         List<String> basliklar = new ArrayList<String>();
         basliklar.add(aktivite.getString(R.string.yeni_klasor_olustur_oge));
-        for (KlasorYoneticisi.KlasorBilgisi k : klasorler) {
+        for (KlasorOzet k : klasorler) {
             basliklar.add(aktivite.getString(R.string.klasor_oge_sayisi_satir, k.ad, k.paketler.size()));
         }
 
@@ -266,7 +266,7 @@ public final class HizliEylemAltDiyaloglari {
                                 List<UygulamaBilgisi> adaylar = new ArrayList<UygulamaBilgisi>();
                                 if (aktivite instanceof AnaEkranActivity) {
                                     for (UygulamaBilgisi u : ((AnaEkranActivity) aktivite).getTumUygulamalarListesi()) {
-                                        if (u != null && !DockYoneticisi.bilesenEslesiyorMu(u.getBilesenKimligi(), appKimlik)) {
+                                        if (u != null && !UygulamaBilgisi.bilesenEslesiyorMu(u.getBilesenKimligi(), appKimlik)) {
                                             adaylar.add(u);
                                         }
                                     }
@@ -321,7 +321,7 @@ public final class HizliEylemAltDiyaloglari {
                             }
                         });
                     } else {
-                        KlasorYoneticisi.KlasorBilgisi secilen = klasorler.get(which - 1);
+                        KlasorOzet secilen = klasorler.get(which - 1);
                         boolean eklendi;
                         if (veri != null) {
                             eklendi = MasaustuModelDeposu.klasoreOgeTasi(aktivite, secilen.id, veri);

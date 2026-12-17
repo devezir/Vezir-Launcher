@@ -302,7 +302,7 @@ public final class BirlesikModelTestleri {
                 && kDurum.klasorOgeleri(kId).size() == 3);
         int cikarSonuc = MasaustuModelDeposu.klasordenUygulamaCikarBellek(kDurum, kId, "com.c/Main");
         d.dogrula("V2 Klasörden Tekil Çıkarma: CIKARIM_NORMAL döner ve 2 öğe kalır",
-                cikarSonuc == KlasorYoneticisi.CIKARIM_NORMAL
+                cikarSonuc == MasaustuKlasorDeposu.CIKARIM_NORMAL
                 && kDurum.klasorOgeleri(kId).size() == 2
                 && kDurum.masaustundeBul(0, "com.c/Main") != null);
         d.dogrula("V2 Klasör Silme: Klasör silindi ve kalan 2 uygulama masaüstüne döküldü",
