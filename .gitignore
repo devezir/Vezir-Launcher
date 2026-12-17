@@ -30,6 +30,8 @@
 !PRIVACY.md
 !docs/
 !docs/**
+!silinmis_kodlar/
+!silinmis_kodlar/**
 
 # Derleme Çıktıları ve Geçici Dosyalar
 bin/

@@ -310,7 +310,7 @@
     </ScrollView>
 
     <!-- 4. Esnek Aksiyon Butonları (Sıfırla, İptal, Kaydet) -->
-    <com.tamekran.launcher.AkisSatiriLayout
+    <com.vezir.launcher.AkisSatiriLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -333,6 +333,6 @@
             android:textColor="@color/renk_basari_yesil"
             android:textStyle="bold" />
 
-    </com.tamekran.launcher.AkisSatiriLayout>
+    </com.vezir.launcher.AkisSatiriLayout>
 
 </LinearLayout>

@@ -1,0 +1,769 @@
+package com.vezir.launcher.arayuz;
+
+import com.vezir.launcher.AkisSatiriLayout;
+import com.vezir.launcher.AnaEkranActivity;
+import com.vezir.launcher.yardimci.ArkaPlanHavuzu;
+import com.vezir.launcher.depo.AyarBankasi;
+import com.vezir.launcher.sistem.HizliAraclarYoneticisi;
+import com.vezir.launcher.yardimci.LauncherLog;
+import com.vezir.launcher.model.MasaustuKaydi;
+import com.vezir.launcher.depo.MasaustuModelDeposu;
+import com.vezir.launcher.model.OgeTuru;
+import com.vezir.launcher.R;
+import com.vezir.launcher.model.SuruklemeVerisi;
+import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.sistem.UygulamaYukleyici;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
+
+
+
+
+import android.annotation.TargetApi;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.appwidget.AppWidgetHost;
+import android.appwidget.AppWidgetHostView;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProviderInfo;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.BaseAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Tam Ekran - Ekran Aracı (Widget) Entegrasyon Motoru
+ * Nova Launcher benzeri yerel uygulama içi ekran aracı seçici, bağlama ve yönetim motoru.
+ * Xiaomi MIUI/HyperOS ve modern Android 11+ cihazlarda çökme yapmaz, saf Java AppWidgetHost desteği sunar.
+ */
+public class WidgetYoneticisi {
+
+    public static final int APPWIDGET_HOST_ID = 2026;
+    public static final int REQUEST_CREATE_WIDGET = 3002;
+    public static final int REQUEST_BIND_WIDGET = 3003;
+
+    private static final String STATE_BEKLEYEN_SAYFA = "widget_bekleyen_sayfa";
+    private static final String STATE_BEKLEYEN_ID = "widget_bekleyen_id";
+    private static final String STATE_BEKLEYEN_PROVIDER = "widget_bekleyen_provider";
+
+    public interface WidgetIslemDinleyici {
+        void onWidgetlerGuncellendi();
+    }
+
+    public static class EkranAraciOgesi {
+        public AppWidgetProviderInfo info;
+        public HizliAraclarYoneticisi.AracTanimi dahiliArac;
+        public String paketAdi;
+        public String uygulamaAdi;
+        public String aracAdi;
+        public String aciklama;
+        public Drawable simge;
+        public String boyutMetni;
+    }
+
+    public static class WidgetGrubu {
+        public String paketAdi;
+        public String uygulamaAdi;
+        public Drawable simge;
+        public boolean dahiliGrup;
+        public final List<EkranAraciOgesi> widgetlar = new ArrayList<EkranAraciOgesi>();
+    }
+
+    /**
+     * Ekran araçlarını uygulama/paket bazında gruplar; her grubun içini ve grupları alfabetik sıralar.
+     */
+    public static List<WidgetGrubu> gruplaVeSirala(List<EkranAraciOgesi> ogeler) {
+        return WidgetGrupYardimcisi.gruplaVeSirala(ogeler, null);
+    }
+
+    /**
+     * Ekran araçlarını uygulama/paket bazında gruplar. {@code oncelikliPaketAdi} verilirse
+     * o uygulama grubu alfabetik sıradan bağımsız olarak en üstte sabitlenir ve kendi iç sırası korunur.
+     */
+    public static List<WidgetGrubu> gruplaVeSirala(List<EkranAraciOgesi> ogeler, String oncelikliPaketAdi) {
+        return WidgetGrupYardimcisi.gruplaVeSirala(ogeler, oncelikliPaketAdi);
+    }
+
+    public static List<WidgetGrubu> filtreleGruplar(List<WidgetGrubu> gruplar, String sorgu) {
+        return WidgetGrupYardimcisi.filtreleGruplar(gruplar, sorgu);
+    }
+
+    public static List<EkranAraciOgesi> filtreleWidgetlar(List<EkranAraciOgesi> widgetlar, String sorgu) {
+        return WidgetGrupYardimcisi.filtreleWidgetlar(widgetlar, sorgu);
+    }
+
+    private Context context;
+    private AppWidgetManager manager;
+    private AppWidgetHost host;
+    private int bekleyenSayfa = 0;
+    private int bekleyenWidgetId = -1;
+    private AppWidgetProviderInfo bekleyenProviderInfo = null;
+    private WidgetIslemDinleyici bekleyenDinleyici = null;
+
+    public WidgetYoneticisi(Context context) {
+        this.context = context;
+        this.manager = AppWidgetManager.getInstance(context);
+        this.host = new AppWidgetHost(context, APPWIDGET_HOST_ID) {
+            @Override
+            protected AppWidgetHostView onCreateView(Context ctx, int appWidgetId, AppWidgetProviderInfo appWidget) {
+                return new TamEkranWidgetHostView(ctx);
+            }
+        };
+    }
+
+    public void kaydetDurum(Bundle outState) {
+        if (outState == null) return;
+        outState.putInt(STATE_BEKLEYEN_SAYFA, bekleyenSayfa);
+        outState.putInt(STATE_BEKLEYEN_ID, bekleyenWidgetId);
+        if (bekleyenProviderInfo != null && bekleyenProviderInfo.provider != null) {
+            outState.putString(STATE_BEKLEYEN_PROVIDER, bekleyenProviderInfo.provider.flattenToString());
+        }
+    }
+
+    public void yukleDurum(Bundle savedState) {
+        if (savedState == null) return;
+        bekleyenSayfa = savedState.getInt(STATE_BEKLEYEN_SAYFA, 0);
+        bekleyenWidgetId = savedState.getInt(STATE_BEKLEYEN_ID, -1);
+        String providerStr = savedState.getString(STATE_BEKLEYEN_PROVIDER);
+        if (providerStr != null && providerStr.length() > 0 && manager != null) {
+            try {
+                ComponentName cn = ComponentName.unflattenFromString(providerStr);
+                if (cn != null) {
+                    List<AppWidgetProviderInfo> providers = manager.getInstalledProviders();
+                    if (providers != null) {
+                        for (AppWidgetProviderInfo info : providers) {
+                            if (info != null && cn.equals(info.provider)) {
+                                bekleyenProviderInfo = info;
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                LauncherLog.d("WidgetYoneticisi", "Widget saglayici durumu yuklenemedi: " + e.getMessage());
+            }
+        }
+    }
+
+    public void startListening() {
+        try {
+            if (host != null) host.startListening();
+        } catch (Throwable t) {
+            LauncherLog.w("WidgetYoneticisi", "startListening hatası", t);
+        }
+    }
+
+    public void stopListening() {
+        try {
+            if (host != null) host.stopListening();
+        } catch (Throwable t) {
+            LauncherLog.w("WidgetYoneticisi", "stopListening hatası", t);
+        }
+    }
+
+    public void temizle() {
+        try {
+            if (host != null) {
+                host.stopListening();
+            }
+        } catch (Throwable t) {
+            LauncherLog.w("WidgetYoneticisi", "temizle hatası", t);
+        }
+    }
+
+    public void widgetSeciminiBaslat(Activity activity, int sayfa) {
+        widgetSeciminiBaslat(activity, sayfa, null);
+    }
+
+    public void widgetSeciminiBaslat(final Activity activity, final int sayfa, final WidgetIslemDinleyici dinleyici) {
+        if (activity == null) return;
+        this.bekleyenSayfa = sayfa;
+        this.bekleyenDinleyici = dinleyici;
+        final Context appCtx = activity.getApplicationContext();
+
+        ArkaPlanHavuzu.calistir(new Runnable() {
+            @Override
+            public void run() {
+                List<AppWidgetProviderInfo> providers = null;
+                if (manager != null) {
+                    try {
+                        providers = manager.getInstalledProviders();
+                    } catch (Throwable t) {
+                        LauncherLog.w("WidgetYoneticisi", "Ekran araçları listelenemedi", t);
+                    }
+                }
+
+                PackageManager pm = appCtx.getPackageManager();
+                final List<EkranAraciOgesi> liste = new ArrayList<EkranAraciOgesi>();
+
+                String tamEkranPaket = appCtx.getPackageName();
+                String tamEkranAdi = appCtx.getString(R.string.uygulama_adi);
+                Drawable tamEkranSimge = null;
+                try {
+                    tamEkranSimge = pm.getApplicationIcon(tamEkranPaket);
+                } catch (Throwable t) {
+                    LauncherLog.d("WidgetYoneticisi", "Tam Ekran simgesi alinamadi: " + t.getMessage());
+                }
+                if (tamEkranSimge == null) {
+                    try {
+                        tamEkranSimge = pm.getDefaultActivityIcon();
+                    } catch (Throwable t) {
+                        LauncherLog.d("WidgetYoneticisi", "Varsayilan simge alinamadi: " + t.getMessage());
+                    }
+                }
+
+                for (HizliAraclarYoneticisi.AracTanimi tanim : HizliAraclarYoneticisi.getTumAraclar(appCtx)) {
+                    if (tanim == null) continue;
+                    EkranAraciOgesi dahili = new EkranAraciOgesi();
+                    dahili.dahiliArac = tanim;
+                    dahili.paketAdi = tamEkranPaket;
+                    dahili.uygulamaAdi = tamEkranAdi;
+                    dahili.aracAdi = tanim.baslik;
+                    dahili.aciklama = tanim.aciklama;
+                    dahili.boyutMetni = tanim.varsayilanSpanX + "x" + tanim.varsayilanSpanY;
+                    dahili.simge = HizliAraclarYoneticisi.cizAracSimgesi(appCtx, tanim.id);
+                    liste.add(dahili);
+                }
+
+                if (providers != null && host != null) {
+                    for (AppWidgetProviderInfo info : providers) {
+                        if (info == null || info.provider == null) continue;
+                        EkranAraciOgesi oge = new EkranAraciOgesi();
+                        oge.info = info;
+
+                        String pkg = info.provider.getPackageName();
+                        String appName = pkg;
+                        Drawable appIcon = null;
+                        if (tamEkranPaket.equals(pkg)) {
+                            appName = tamEkranAdi;
+                            appIcon = tamEkranSimge;
+                        } else {
+                            try {
+                                ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                                appName = pm.getApplicationLabel(ai).toString();
+                                appIcon = pm.getApplicationIcon(ai);
+                            } catch (Throwable t) {
+                                LauncherLog.d("WidgetYoneticisi", "Uygulama simgesi alinamadi: " + t.getMessage());
+                            }
+                            if (appIcon == null) {
+                                try {
+                                    appIcon = pm.getDefaultActivityIcon();
+                                } catch (Throwable t) {
+                                    LauncherLog.d("WidgetYoneticisi", "Varsayilan simge alinamadi: " + t.getMessage());
+                                }
+                            }
+                        }
+
+                        oge.paketAdi = pkg;
+                        oge.uygulamaAdi = appName;
+                        oge.simge = appIcon;
+
+                        String label = null;
+                        if (Build.VERSION.SDK_INT >= 21) {
+                            try {
+                                label = info.loadLabel(pm);
+                            } catch (Throwable t) {
+                                LauncherLog.d("WidgetYoneticisi", "Widget etiketi yuklenemedi: " + t.getMessage());
+                            }
+                        }
+                        if (label == null || label.trim().isEmpty()) {
+                            label = info.label;
+                        }
+                        if (label == null || label.trim().isEmpty()) {
+                            label = appName;
+                        }
+                        oge.aracAdi = label;
+
+                        int widthDp = ArayuzYardimcisi.pxToDp(appCtx, info.minWidth);
+                        int heightDp = ArayuzYardimcisi.pxToDp(appCtx, info.minHeight);
+                        int cellsW = Math.max(1, (widthDp + 30) / 70);
+                        int cellsH = Math.max(1, (heightDp + 30) / 70);
+                        oge.boyutMetni = cellsW + "x" + cellsH;
+
+                        liste.add(oge);
+                    }
+                }
+
+                final List<WidgetGrubu> tumGruplar = liste.isEmpty()
+                        ? new ArrayList<WidgetGrubu>()
+                        : gruplaVeSirala(liste, tamEkranPaket);
+                if (!tumGruplar.isEmpty() && tumGruplar.get(0).dahiliGrup && tamEkranSimge != null) {
+                    tumGruplar.get(0).simge = tamEkranSimge;
+                }
+
+                ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!UygulamaYukleyici.aktiviteCanliMi(activity)) return;
+                        if (liste.isEmpty()) {
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_bulunamadi));
+                            return;
+                        }
+                        WidgetSeciciDiyalogu.goster(activity, tumGruplar, new WidgetSeciciDiyalogu.SecimDinleyicisi() {
+                            @Override
+                            public void onAracSecildi(EkranAraciOgesi secilen) {
+                                if (secilen == null) return;
+                                if (secilen.dahiliArac != null) {
+                                    HizliAraclarYoneticisi.araciMasaustuneEkle(activity, sayfa, secilen.dahiliArac, new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+                                        }
+                                    });
+                                } else {
+                                    ekranAraciSecildi(activity, secilen.info, sayfa, dinleyici);
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    private void ekranAraciSecildi(final Activity activity, final AppWidgetProviderInfo info, final int sayfa, final WidgetIslemDinleyici dinleyici) {
+        if (activity == null || info == null || host == null || manager == null) return;
+        this.bekleyenSayfa = sayfa;
+        this.bekleyenDinleyici = dinleyici;
+        this.bekleyenProviderInfo = info;
+
+        int widgetId = -1;
+        try {
+            widgetId = host.allocateAppWidgetId();
+        } catch (Throwable t) {
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_kimlik_alinamadi, String.valueOf(t.getMessage())));
+            return;
+        }
+        this.bekleyenWidgetId = widgetId;
+
+        boolean baglandi = false;
+        if (Build.VERSION.SDK_INT >= 16) {
+            try {
+                baglandi = manager.bindAppWidgetIdIfAllowed(widgetId, info.provider);
+            } catch (Throwable t) {
+                LauncherLog.w("WidgetYoneticisi", "bindAppWidgetIdIfAllowed hatası", t);
+                baglandi = false;
+            }
+        }
+
+        if (baglandi) {
+            yapilandirmayiTamamla(activity, widgetId, info, dinleyici);
+        } else {
+            if (Build.VERSION.SDK_INT >= 16) {
+                Intent bindIntent = new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND);
+                bindIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
+                bindIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider);
+                try {
+                    activity.startActivityForResult(bindIntent, REQUEST_BIND_WIDGET);
+                } catch (Throwable t) {
+                    yapilandirmayiTamamla(activity, widgetId, info, dinleyici);
+                }
+            } else {
+                yapilandirmayiTamamla(activity, widgetId, info, dinleyici);
+            }
+        }
+    }
+
+    private void yapilandirmayiTamamla(final Activity activity, final int widgetId, final AppWidgetProviderInfo info, final WidgetIslemDinleyici dinleyici) {
+        if (info != null && info.configure != null) {
+            Intent niyet = new Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
+            niyet.setComponent(info.configure);
+            niyet.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
+            try {
+                activity.startActivityForResult(niyet, REQUEST_CREATE_WIDGET);
+            } catch (Throwable t) {
+                // Yapılandırma başlatılamazsa doğrudan ekle
+                widgetKaydet(context, bekleyenSayfa, widgetId);
+                if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_eklendi));
+                sifirla();
+            }
+        } else {
+            widgetKaydet(context, bekleyenSayfa, widgetId);
+            if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_eklendi));
+            sifirla();
+        }
+    }
+
+    private void sifirla() {
+        bekleyenWidgetId = -1;
+        bekleyenProviderInfo = null;
+        bekleyenDinleyici = null;
+    }
+
+    public void onActivityResult(final Activity activity, int requestCode, int resultCode, Intent data, final WidgetIslemDinleyici dinleyici) {
+        final WidgetIslemDinleyici etkiliDinleyici = (dinleyici != null) ? dinleyici : bekleyenDinleyici;
+
+        if (requestCode == REQUEST_BIND_WIDGET) {
+            if (resultCode == Activity.RESULT_OK) {
+                if (bekleyenWidgetId != -1 && bekleyenProviderInfo != null) {
+                    yapilandirmayiTamamla(activity, bekleyenWidgetId, bekleyenProviderInfo, etkiliDinleyici);
+                }
+            } else {
+                if (bekleyenWidgetId != -1 && host != null) {
+                    try { host.deleteAppWidgetId(bekleyenWidgetId); } catch (Throwable t) { LauncherLog.d("WidgetYoneticisi", "Widget silinemedi"); }
+                }
+                sifirla();
+            }
+        } else if (requestCode == REQUEST_CREATE_WIDGET) {
+            int widgetId = (data != null) ? data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, bekleyenWidgetId) : bekleyenWidgetId;
+            if (resultCode == Activity.RESULT_OK && widgetId > 0) {
+                widgetKaydet(context, bekleyenSayfa, widgetId);
+                if (etkiliDinleyici != null) etkiliDinleyici.onWidgetlerGuncellendi();
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_eklendi));
+            } else {
+                if (widgetId > 0 && host != null) {
+                    try { host.deleteAppWidgetId(widgetId); } catch (Throwable t) { LauncherLog.d("WidgetYoneticisi", "Widget silinemedi"); }
+                }
+            }
+            sifirla();
+        }
+    }
+
+    public View widgetGorunumuOlustur(
+            final Activity activity,
+            final int widgetId,
+            final MasaustuKaydi kayit,
+            final int sayfa,
+            final CellLayout cl,
+            final SuruklemeKontrolcusu suruklemeKontrolcusu,
+            final WidgetIslemDinleyici dinleyici) {
+        if (manager == null || host == null || activity == null) return null;
+        try {
+            final AppWidgetProviderInfo info = manager.getAppWidgetInfo(widgetId);
+            if (info == null) {
+                if (kayit != null) {
+                    MasaustuModelDeposu.ogeKaldir(activity, kayit.id, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, "widget:" + widgetId);
+                }
+                return null;
+            }
+
+            final AppWidgetHostView hostView = host.createView(activity, widgetId, info);
+            hostView.setAppWidget(widgetId, info);
+            widgetBoyutunuBildir(activity, hostView, kayit, cl);
+
+            View.OnLongClickListener uzunBasma = new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    if (ArayuzYardimcisi.kilitliMiVeUyar(activity)) {
+                        return true;
+                    }
+                    widgetIslemMenusuGoster(activity, widgetId, info, kayit, sayfa, hostView, cl, suruklemeKontrolcusu, dinleyici);
+                    return true;
+                }
+            };
+
+            if (hostView instanceof TamEkranWidgetHostView) {
+                TamEkranWidgetHostView teView = (TamEkranWidgetHostView) hostView;
+                teView.setUzunBasmaDinleyicisi(uzunBasma);
+                teView.setSuruklemeBaslatGorevi(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (ArayuzYardimcisi.kilitliMiVeUyar(activity)) return;
+                        if (activity instanceof AnaEkranActivity && kayit != null) {
+                            String etiket = (info.label != null && info.label.trim().length() > 0) ? info.label : activity.getString(R.string.widget_varsayilan_etiket);
+                            UygulamaBilgisi wApp = new UygulamaBilgisi(etiket, "widget:" + widgetId, null, (Drawable) null);
+                            SuruklemeVerisi veri = new SuruklemeVerisi(
+                                    wApp, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, kayit.cellX, kayit.cellY, kayit.spanX, kayit.spanY)
+                                    .withItemId(kayit.id);
+                            ((AnaEkranActivity) activity).suruklemeBaslat(hostView, veri);
+                        }
+                    }
+                });
+            } else {
+                hostView.setOnLongClickListener(uzunBasma);
+            }
+
+            return hostView;
+        } catch (Throwable t) {
+            LauncherLog.w("WidgetYoneticisi", "widgetGorunumuOlustur hatası", t);
+            return null;
+        }
+    }
+
+    private void widgetIslemMenusuGoster(
+            final Activity activity,
+            final int widgetId,
+            final AppWidgetProviderInfo info,
+            final MasaustuKaydi kayit,
+            final int sayfa,
+            final AppWidgetHostView hostView,
+            final CellLayout cl,
+            final SuruklemeKontrolcusu suruklemeKontrolcusu,
+            final WidgetIslemDinleyici dinleyici) {
+        int pad16 = ArayuzYardimcisi.dpToPx(activity, 16);
+        int pad8 = ArayuzYardimcisi.dpToPx(activity, 8);
+        LinearLayout kok = new LinearLayout(activity);
+        kok.setOrientation(LinearLayout.VERTICAL);
+        kok.setBackgroundColor(UyumYardimcisi.renkAl(activity, R.color.renk_panel));
+        kok.setPadding(pad16, pad16, pad16, pad16);
+
+        TextView baslik = new TextView(activity);
+        String etiket = (info != null && info.label != null && info.label.trim().length() > 0) ? info.label : activity.getString(R.string.widget_varsayilan_etiket);
+        baslik.setText(etiket);
+        baslik.setTextSize(16);
+        baslik.setTypeface(null, Typeface.BOLD);
+        baslik.setTextColor(UyumYardimcisi.renkAl(activity, R.color.renk_yazi_ana));
+        baslik.setPadding(0, 0, 0, pad8);
+        kok.addView(baslik);
+
+        AkisSatiriLayout aksiyonBar = new AkisSatiriLayout(activity);
+
+        boolean boyutlanabilir = info == null || info.resizeMode != AppWidgetProviderInfo.RESIZE_NONE;
+        Button btnBoyut = null;
+        if (boyutlanabilir && cl != null && cl.getParent() instanceof ViewGroup) {
+            btnBoyut = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.widget_boyutlandir), R.color.renk_vurgu, false);
+            aksiyonBar.addView(btnBoyut);
+        }
+
+        Button btnYapilandir = null;
+        if (info != null && info.configure != null) {
+            btnYapilandir = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.widget_yapilandir), R.color.renk_vurgu, false);
+            aksiyonBar.addView(btnYapilandir);
+        }
+
+        Button btnKaldir = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.widget_kaldir), R.color.renk_yazi_ana, false);
+        btnKaldir.setTextColor(0xFFE57373);
+        aksiyonBar.addView(btnKaldir);
+
+        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
+        aksiyonBar.addView(btnIptal);
+        kok.addView(aksiyonBar);
+
+        final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, kok);
+
+        if (btnBoyut != null) {
+            btnBoyut.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    diyalog.dismiss();
+                    if (cl != null && cl.getParent() instanceof ViewGroup && kayit != null) {
+                        ViewGroup ust = (ViewGroup) cl.getParent();
+                        WidgetBoyutlandirmaCercevesi cerceve = new WidgetBoyutlandirmaCercevesi(
+                                activity, cl, hostView, kayit.cellX, kayit.cellY, kayit.spanX, kayit.spanY,
+                                new WidgetBoyutlandirmaCercevesi.BoyutlandirmaDinleyicisi() {
+                                    @Override
+                                    public void onBoyutlandirmaTamamlandi(final int cx, final int cy, final int sx, final int sy) {
+                                        MasaustuModelDeposu.modelMutasyonuCalistir(activity, new MasaustuModelDeposu.ModelMutasyonu() {
+                                            @Override
+                                            public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
+                                                MasaustuKaydi k = durum.idIleBul(kayit.id);
+                                                if (k == null) return false;
+                                                k.cellX = cx;
+                                                k.cellY = cy;
+                                                k.spanX = sx;
+                                                k.spanY = sy;
+                                                return true;
+                                            }
+                                        });
+                                        kayit.cellX = cx;
+                                        kayit.cellY = cy;
+                                        kayit.spanX = sx;
+                                        kayit.spanY = sy;
+                                        widgetBoyutunuBildir(activity, hostView, kayit, cl);
+                                        if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+                                    }
+                                });
+                        ust.addView(cerceve, new ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                    }
+                }
+            });
+        }
+
+        if (btnYapilandir != null) {
+            btnYapilandir.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    diyalog.dismiss();
+                    Intent cfgNiyet = new Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
+                    cfgNiyet.setComponent(info.configure);
+                    cfgNiyet.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
+                    try {
+                        activity.startActivity(cfgNiyet);
+                    } catch (Throwable t) {
+                        LauncherLog.w("WidgetYoneticisi", "Widget yapilandirma acilamadi", t);
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_ayar_acilamadi));
+                    }
+                }
+            });
+        }
+
+        btnKaldir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                diyalog.dismiss();
+                String silId = (kayit != null) ? kayit.id : null;
+                MasaustuModelDeposu.ogeKaldir(activity, silId, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, "widget:" + widgetId);
+                if (host != null) {
+                    try { host.deleteAppWidgetId(widgetId); } catch (Throwable t) { LauncherLog.d("WidgetYoneticisi", "Widget host silinemedi"); }
+                }
+                if (dinleyici != null) dinleyici.onWidgetlerGuncellendi();
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_kaldirildi));
+            }
+        });
+
+        btnIptal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                diyalog.dismiss();
+            }
+        });
+
+        diyalog.show();
+    }
+
+    private int[] varsayilanSpanAl(Context ctx, int widgetId) {
+        int spanX = 2;
+        int spanY = 1;
+        if (manager != null) {
+            try {
+                AppWidgetProviderInfo info = manager.getAppWidgetInfo(widgetId);
+                if (info != null) {
+                    int wDp = ArayuzYardimcisi.pxToDp(ctx, info.minWidth);
+                    int hDp = ArayuzYardimcisi.pxToDp(ctx, info.minHeight);
+                    spanX = Math.max(1, Math.min(AyarBankasi.getMasaustuSutun(ctx), (wDp + 30) / 70));
+                    spanY = Math.max(1, Math.min(AyarBankasi.getMasaustuSatir(ctx), (hDp + 30) / 70));
+                }
+            } catch (Throwable t) {
+                LauncherLog.d("WidgetYoneticisi", "Widget span alinamadi: " + t.getMessage());
+            }
+        }
+        return new int[]{spanX, spanY};
+    }
+
+    private static void widgetBoyutunuBildir(
+            final Context ctx,
+            final AppWidgetHostView hostView,
+            final MasaustuKaydi kayit,
+            final CellLayout cl) {
+        if (Build.VERSION.SDK_INT < 16 || ctx == null || hostView == null || kayit == null || cl == null) {
+            return;
+        }
+        Runnable gorev = new Runnable() {
+            @Override
+            public void run() {
+                int w = cl.getWidth() - cl.getPaddingLeft() - cl.getPaddingRight();
+                int h = cl.getHeight() - cl.getPaddingTop() - cl.getPaddingBottom();
+                int sutun = Math.max(1, cl.getSutunSayisi());
+                int satir = Math.max(1, cl.getSatirSayisi());
+                int minWDp = (w > 0) ? ArayuzYardimcisi.pxToDp(ctx, (w * kayit.spanX) / sutun) : (kayit.spanX * 70);
+                int minHDp = (h > 0) ? ArayuzYardimcisi.pxToDp(ctx, (h * kayit.spanY) / satir) : (kayit.spanY * 70);
+                Api16BoyutYardimcisi.boyutBildir(hostView, Math.max(30, minWDp), Math.max(30, minHDp));
+            }
+        };
+        if (cl.getWidth() > 0 && cl.getHeight() > 0) {
+            gorev.run();
+        } else {
+            cl.post(gorev);
+        }
+    }
+
+    @TargetApi(16)
+    private static final class Api16BoyutYardimcisi {
+        static void boyutBildir(AppWidgetHostView view, int wDp, int hDp) {
+            try {
+                view.updateAppWidgetSize(null, wDp, hDp, wDp, hDp);
+            } catch (Throwable t) {
+                LauncherLog.d("WidgetYoneticisi", "updateAppWidgetSize hatasi: " + t.getMessage());
+            }
+        }
+    }
+
+    public static boolean widgetModelineEkleBellek(
+            MasaustuModelDeposu.ModelDurumu durum,
+            int sayfa,
+            int widgetId,
+            int spanX,
+            int spanY) {
+        if (durum == null || widgetId <= 0) return false;
+        int sx = Math.max(1, Math.min(durum.sutun, spanX));
+        int sy = Math.max(1, Math.min(durum.satir, spanY));
+        int toplamSayfa = Math.max(1, durum.toplamSayfa);
+        int tercihSayfa = Math.max(0, Math.min(toplamSayfa - 1, sayfa));
+
+        int hedefSayfa = -1;
+        int[] bos = bosAlanBul(durum.sayfaOgeleri(tercihSayfa), durum.sutun, durum.satir, sx, sy);
+        if (bos != null) {
+            hedefSayfa = tercihSayfa;
+        } else {
+            for (int s = tercihSayfa + 1; s < toplamSayfa; s++) {
+                bos = bosAlanBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                if (bos != null) {
+                    hedefSayfa = s;
+                    break;
+                }
+            }
+            if (bos == null) {
+                for (int s = 0; s < tercihSayfa; s++) {
+                    bos = bosAlanBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                    if (bos != null) {
+                        hedefSayfa = s;
+                        break;
+                    }
+                }
+            }
+            if (bos == null) {
+                hedefSayfa = toplamSayfa;
+                durum.toplamSayfa = toplamSayfa + 1;
+                bos = new int[]{0, 0};
+            }
+        }
+
+        final String kimlik = OgeTuru.WIDGET.onek + widgetId;
+        durum.ogeler.add(new MasaustuKaydi(
+                "w_" + widgetId, MasaustuKaydi.TUR_WIDGET, kimlik, "Widget",
+                MasaustuKaydi.CONTAINER_MASAUSTU, hedefSayfa, bos[0], bos[1], sx, sy));
+        MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
+    private static boolean widgetModelineEkle(Context ctx, final int sayfa, final int widgetId, final int spanX, final int spanY) {
+        if (ctx == null || widgetId <= 0) return false;
+        return MasaustuModelDeposu.modelMutasyonuCalistir(ctx, new MasaustuModelDeposu.ModelMutasyonu() {
+            @Override
+            public boolean uygula(MasaustuModelDeposu.ModelDurumu durum) {
+                return widgetModelineEkleBellek(durum, sayfa, widgetId, spanX, spanY);
+            }
+        });
+    }
+
+    private static int[] bosAlanBul(List<MasaustuKaydi> mevcutlar, int sutun, int satir, int sx, int sy) {
+        return WidgetGrupYardimcisi.bosAlanBul(mevcutlar, sutun, satir, sx, sy);
+    }
+
+    public void widgetKaydet(Context ctx, int sayfa, int widgetId) {
+        if (ctx == null) return;
+        int[] span = varsayilanSpanAl(ctx, widgetId);
+        widgetModelineEkle(ctx, sayfa, widgetId, span[0], span[1]);
+    }
+}
+

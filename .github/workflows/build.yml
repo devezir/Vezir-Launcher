@@ -1,4 +1,4 @@
-name: Static Guards & Unit Tests
+name: Static Guards, Unit Tests & Compile Check
 
 on:
   push:
@@ -29,3 +29,10 @@ jobs:
 
       - name: Run Static Architectural Guards & Unit Tests
         run: python3 test.py
+
+      - name: Verify Full Java Compilation (javac -Werror)
+        run: |
+          mkdir -p obj_ci
+          find gen src -name '*.java' > sources_ci.txt
+          javac -Xlint:all,-serial,-deprecation,-options -Werror -encoding UTF-8 -source 1.8 -target 1.8 -cp "$ANDROID_JAR" -d obj_ci @sources_ci.txt
+          rm -rf obj_ci sources_ci.txt

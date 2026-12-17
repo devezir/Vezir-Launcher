@@ -40,7 +40,7 @@ def ensure_r_java(base_dir=BASE_DIR):
     """gen/R.java yoksa veya kaynaklardan eskiyse AAPT2 ile yeniden üretir."""
     gen_dir = os.path.join(base_dir, "gen")
     bin_dir = os.path.join(base_dir, "bin")
-    r_java = os.path.join(gen_dir, "com", "tamekran", "launcher", "R.java")
+    r_java = os.path.join(gen_dir, "com", "vezir", "launcher", "R.java")
     if os.path.exists(r_java) and os.path.getmtime(r_java) >= _en_guncel_kaynak_zamani(base_dir):
         return
 

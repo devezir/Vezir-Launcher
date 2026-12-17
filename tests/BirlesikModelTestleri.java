@@ -1,11 +1,11 @@
 package tests;
 
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.model.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
-import com.tamekran.launcher.*;
+import com.vezir.launcher.arayuz.*;
+import com.vezir.launcher.depo.*;
+import com.vezir.launcher.model.*;
+import com.vezir.launcher.sistem.*;
+import com.vezir.launcher.yardimci.*;
+import com.vezir.launcher.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -275,17 +275,7 @@ public final class BirlesikModelTestleri {
         d.dogrula("PIN Hash: Eski düz metin PIN ile geriye dönük doğrulama çalışır",
                 UygulamaKilidiYoneticisi.pinHashDogrula("4321", "4321"));
 
-        // 15. OTA SHA-256 64-hex zorunlu doğrulama
-        d.dogrula("OTA SHA-256: Boş/null/kısa/geçersiz hex reddedilir",
-                !GuncellemeYoneticisi.sha256FormatGecerliMi(null)
-                && !GuncellemeYoneticisi.sha256FormatGecerliMi("")
-                && !GuncellemeYoneticisi.sha256FormatGecerliMi("abc123")
-                && !GuncellemeYoneticisi.sha256FormatGecerliMi("zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"));
-        d.dogrula("OTA SHA-256: Geçerli 64-hex kabul edilir",
-                GuncellemeYoneticisi.sha256FormatGecerliMi(
-                        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"));
-
-        // 16. V2 Tek Yazar klasör yaşam döngüsü (oluştur -> ad değiştir -> çıkar -> sil ve masaüstüne dök)
+        // 15. V2 Tek Yazar klasör yaşam döngüsü (oluştur -> ad değiştir -> çıkar -> sil ve masaüstüne dök)
         MasaustuModelDeposu.ModelDurumu kDurum = new MasaustuModelDeposu.ModelDurumu();
         kDurum.toplamSayfa = 2;
         kDurum.sutun = 4;

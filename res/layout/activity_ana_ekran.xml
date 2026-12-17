@@ -12,7 +12,7 @@
         android:orientation="vertical">
 
         <!-- Çok Sayfalı Masaüstü Çalışma Alanı (Multi-Page Workspace) -->
-        <com.tamekran.launcher.SayfaliMasaustuGorunumu
+        <com.vezir.launcher.SayfaliMasaustuGorunumu
             android:id="@+id/masaustu_sayfali_gorunum"
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -130,7 +130,7 @@
         </LinearLayout>
 
         <!-- Evrensel Arama Kısayolları (Web ve Play Store) -->
-        <com.tamekran.launcher.AkisSatiriLayout
+        <com.vezir.launcher.AkisSatiriLayout
             android:id="@+id/bar_hizli_arama_kisayollari"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -153,7 +153,7 @@
                 android:text="@string/cekmece_play_store_ara_buton"
                 android:textColor="@color/renk_vurgu"
                 android:textSize="11sp" />
-        </com.tamekran.launcher.AkisSatiriLayout>
+        </com.vezir.launcher.AkisSatiriLayout>
 
         <!-- Akıllı Hesap Makinesi Sonuç Kartı (Nova Tarzı) -->
         <LinearLayout

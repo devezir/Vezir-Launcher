@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="uygulama_adi">Tam Ekran</string>
+    <string name="uygulama_adi">Vezir Launcher</string>
     <string name="arama_ipucu">Search apps...</string>
     <string name="sik_kullanilanlar">Frequently Used</string>
     <string name="duvar_kagidi_sec">Change Wallpaper</string>
@@ -19,39 +19,23 @@
     <string name="ayar_hareket_geri_tusu">Back Button (On Default Page)</string>
     <string name="ayar_ara_ipucu">Search settings (e.g. dock, badge, lock)...</string>
     <string name="ayar_yedekle_ozet">Export or restore your layout to JSON</string>
-    <string name="ayar_guncelleme">Check for Updates</string>
-    <string name="ayar_guncelleme_ozet">Check latest release and install directly</string>
-    <string name="ayar_sistem_uygulama_bilgisi">⚙️ Tam Ekran System Settings (Allow Restricted Settings)</string>
-    <string name="ayar_kendini_apk_paylas">📦 Share / Save Tam Ekran APK</string>
-    <string name="ayar_kendini_apk_paylas_baslik">Tam Ekran APK Action</string>
-    <string name="ayar_kisitli_izin_rehber">On the opened App Info page, tap the top-right ⋮ menu and select \"Allow restricted settings\".</string>
     <string name="ayar_dil_sistem">System Language (Automatic)</string>
     <string name="ayar_uygulama_dili">🌐 App Language</string>
     <string name="ayar_geri_bildirim">✉️ Feedback</string>
     <string name="ayar_play_degerlendir">⭐ Rate App</string>
     <string name="ayar_gizlilik_politikasi">🔒 Privacy Policy</string>
-    <string name="destek_eposta">devezir@gmail.com</string>
-    <string name="kilit_servis_aciklama">Tam Ekran - Double tap to lock service</string>
+    <string name="destek_eposta">devezir88@gmail.com</string>
+    <string name="kilit_servis_aciklama">Vezir Launcher - Double tap to lock service</string>
     <string name="varsayilan_simgeler">Default System Icons</string>
-    <string name="yedek_alindi">Settings backed up successfully!</string>
-    <string name="yedek_yuklendi">Settings restored successfully!</string>
-    <string name="yedek_bulunamadi">No saved backup file found.</string>
-    <string name="guncelleme_denetleniyor">Checking for updates...</string>
-    <string name="guncelleme_guncel">Great! You are using the latest version (v%1$s).</string>
-    <string name="guncelleme_indiriliyor">Downloading new version... Please wait.</string>
-    <string name="guncelleme_hata">Error checking update: %1$s</string>
-    <string name="guncelleme_indir_ve_kur">Download &amp; Install</string>
     <string name="iptal">Cancel</string>
     <string name="tamam">OK</string>
     <string name="izin_ver">Grant Permission</string>
-    <string name="bilinmeyen_kaynak_baslik">Install Permission Required</string>
-    <string name="bilinmeyen_kaynak_mesaj">To install updates directly, \"Install unknown apps\" permission is required. Please grant this permission on the next screen.</string>
     <string name="uyari_masaustu_kilitli">Home screen is locked. Unlock it from Settings to make changes.</string>
     <string name="magaza_acilamadi">Could not open store.</string>
     <string name="baslatici_bulunamadi">Cannot launch app: Launcher activity not found.</string>
     <string name="acilamadi_hata">Could not open: %1$s</string>
     <string name="varsayilan_baslatici_baslik">Default Launcher</string>
-    <string name="varsayilan_baslatici_ayarlandi">Tam Ekran set as default launcher!</string>
+    <string name="varsayilan_baslatici_ayarlandi">%1$s set as default launcher!</string>
     <string name="kisayol_eklendi">Shortcut added to desktop.</string>
     <string name="klasor_silindi_mesaj">Folder deleted, apps moved back to desktop.</string>
     <string name="klasore_eklendi_mesaj">%1$s added to %2$s.</string>
@@ -62,14 +46,6 @@
     <string name="duzen_studyosu_kaydedildi">Layout studio settings saved.</string>
     <string name="duzen_studyosu_sifirlandi">Active tab reset to defaults.</string>
     <string name="duzen_studyosu_baslik">📐 Live Layout Studio</string>
-    <string name="guncelleme_yeni_surum_baslik">New Version Available (v%1$s)</string>
-    <string name="guncelleme_indiriliyor_baslik">Updating Tam Ekran</string>
-    <string name="guncelleme_adres_yok">Download URL not found.</string>
-    <string name="guncelleme_imza_uyumsuz">Security warning: APK signature does not match current app.</string>
-    <string name="guncelleme_guvensiz_adres">Security warning: Disallowed or insecure download URL.</string>
-    <string name="guncelleme_hash_uyumsuz">Security warning: SHA-256 checksum verification failed.</string>
-    <string name="guncelleme_basarisiz">Download failed: %1$s</string>
-    <string name="guncelleme_yukleyici_acilamadi">Could not open package installer: %1$s</string>
     <string name="sekme_tumu_degismez">\'All\' is the main tab and cannot be modified.</string>
     <string name="tarayici_acilamadi">Could not open browser: %1$s</string>
     <string name="yedek_gecersiz">Could not read backup file or invalid format.</string>
@@ -97,12 +73,11 @@
     <string name="menu_guvenli_alan">📐 Safe Area / Edge Insets</string>
     <string name="menu_kullanim_raporu">📊 Usage Report</string>
     <string name="menu_ekrani_kilitle">🔒 Lock Screen</string>
-    <string name="varsayilan_baslatici_mesaj">Would you like to set Tam Ekran as your default home screen?</string>
+    <string name="varsayilan_baslatici_mesaj">Would you like to set %1$s as your default home screen?</string>
     <string name="varsayilan_yap">Set as Default</string>
     <string name="simdi_degil">Not Now</string>
     <string name="ekran_kilit_izin_baslik">Screen Lock Permission</string>
     <string name="ekran_kilit_sec_1">1. Grant Accessibility Permission (Recommended)</string>
-    <string name="ekran_kilit_sec_2">2. Allow Restricted Settings (App Info)</string>
     <string name="ekran_kilit_sec_3">3. Device Admin (Classic Quick Lock)</string>
     <string name="ekran_kilit_sec_4">4. Disable Battery Restrictions (Prevent Revocation)</string>
     <string name="pil_rehber_baslik">🔋 Battery Restriction Removal Guide</string>
@@ -161,11 +136,8 @@
     <!-- General & Architecture UI Strings -->
     <string name="sil">Delete</string>
     <string name="kaydet">Save</string>
-    <string name="oto_yedek_bulunamadi">No saved automatic backups found.</string>
     <string name="oto_yedek_oge_bicim">Backup %1$d (%2$s)</string>
-    <string name="oto_yedek_baslik">Restore Automatic Backup</string>
     <string name="oto_yedek_yuklendi">Automatic backup restored!</string>
-    <string name="oto_yedek_yuklenemedi">Failed to restore automatic backup.</string>
     <string name="pin_belirlendi_bilgi">PIN set. You can now long-press apps to lock them.</string>
     <string name="pin_degistir_secenek">✏️ Change PIN Code</string>
     <string name="pin_sifirla_secenek">🔓 Reset PIN Protection &amp; All Locks (%1$d locked)</string>
@@ -364,14 +336,11 @@
     <string name="ayar_yedek_hata">Failed to create backup.</string>
     <string name="ayar_yedek_dosya_sec">Select Backup File (.json)</string>
     <string name="ayar_dosya_secici_acilamadi">Could not open file picker.</string>
-    <string name="ayar_yedek_indirilenler_kaydedildi">Backup saved to Downloads folder (TamEkran_Yedek.json).</string>
-    <string name="ayar_yedek_indirilenler_hata">Could not save to Downloads folder.</string>
-    <string name="ayar_yedek_indirilenler_yuklendi">Backup restored from Downloads folder!</string>
-    <string name="ayar_yedek_indirilenler_yok">\'TamEkran_Yedek.json\' not found in Downloads.</string>
+    <string name="ayar_yedek_indirilenler_kaydedildi">✅ Saved to Downloads: %1$s</string>
     <string name="ayar_hareket_eylemi_sec_baslik">Select Gesture Action</string>
     <string name="ayar_hareket_eylemi_guncellendi">Gesture action updated.</string>
     <string name="ayar_yedek_yuklendi_kisa">Backup restored successfully!</string>
-    <string name="ayar_varsayilan_etkin_buton">🏠 Default Launcher: Active (Tam Ekran)</string>
+    <string name="ayar_varsayilan_etkin_buton">🏠 Default Launcher: Active (%1$s)</string>
     <string name="ayar_varsayilan_ayarla_buton">🏠 Set as Default Launcher</string>
     <string name="ayar_sayfa_sayisi_durum">Desktop Pages: %1$s</string>
     <string name="ayar_varsayilan_sayfa_durum">Default Home Page: %1$s</string>
@@ -447,7 +416,6 @@
     <string name="uzun_basma_opt_kilit">🔒 Lock / Unlock App</string>
     <string name="uzun_basma_opt_kategori">🏷️ Assign Drawer Category</string>
     <string name="uzun_basma_opt_play">🛍️ View on Google Play</string>
-    <string name="uzun_basma_opt_apk">📦 Share APK File</string>
     <string name="uzun_basma_masaustu_baslik">🏠 Desktop Long-Press Menu</string>
     <string name="uzun_basma_cekmece_baslik">📱 Drawer Long-Press Menu</string>
     <string name="uzun_basma_guncellendi">Long-press menu updated.</string>
@@ -463,26 +431,26 @@
     <string name="sistem_uygulamasi_silinemez">System app cannot be uninstalled; opening app info.</string>
     <string name="sistem_kaldirma_acilamadi">Uninstall screen unavailable; opening app info.</string>
     <string name="sistem_duvar_kagidi_yok">Wallpaper picker not found.</string>
-    <string name="sistem_zaten_varsayilan">Tam Ekran is already the default launcher.</string>
-    <string name="sistem_miui_baslatici_sec">Please select Tam Ekran from the Launcher list.</string>
-    <string name="sistem_miui_varsayilan_sec">Please select Tam Ekran under Security &gt; Default Apps.</string>
+    <string name="sistem_zaten_varsayilan">%1$s is already the default launcher.</string>
+    <string name="sistem_miui_baslatici_sec">Please select %1$s from the Launcher list.</string>
+    <string name="sistem_miui_varsayilan_sec">Please select %1$s under Security &gt; Default Apps.</string>
     <string name="sistem_varsayilan_baslatici_sec">Select Default Launcher</string>
-    <string name="sistem_detaydan_varsayilan_sec">Please select Tam Ekran under Default Home App on this screen.</string>
-    <string name="sistem_ayarlardan_varsayilan_sec">Please select Tam Ekran under Apps &gt; Default Apps.</string>
+    <string name="sistem_detaydan_varsayilan_sec">Please select %1$s under Default Home App on this screen.</string>
+    <string name="sistem_ayarlardan_varsayilan_sec">Please select %1$s under Apps &gt; Default Apps.</string>
     <string name="pil_durum_sinirsiz">Status: Battery Unrestricted (Protected)\n\n</string>
     <string name="pil_durum_kisitli">Status: Battery Restricted (Accessibility permission may drop in background!)\n\n</string>
-    <string name="pil_adim_xiaomi">Xiaomi / HyperOS / MIUI Steps:\n1. Battery Saver -&gt; select \'No restrictions\'.\n2. Enable \'Autostart\'.\n3. Lock the Tam Ekran card in Recents.</string>
-    <string name="pil_adim_samsung">Samsung OneUI Steps:\n1. Battery Settings -&gt; Tam Ekran -&gt; select \'Unrestricted\'.\n2. Add Tam Ekran to \'Never sleeping apps\'.</string>
+    <string name="pil_adim_xiaomi">Xiaomi / HyperOS / MIUI Steps:\n1. Battery Saver -&gt; select \'No restrictions\'.\n2. Enable \'Autostart\'.\n3. Lock the %1$s card in Recents.</string>
+    <string name="pil_adim_samsung">Samsung OneUI Steps:\n1. Battery Settings -&gt; %1$s -&gt; select \'Unrestricted\'.\n2. Add the app to \'Never sleeping apps\'.</string>
     <string name="pil_adim_uretici">OEM Battery Steps:\n1. App Info -&gt; Battery -&gt; Allow background activity / Remove restriction.\n2. Enable Autostart.</string>
-    <string name="pil_adim_standart">Android Battery Steps:\n1. Find Tam Ekran in Battery Optimization and set to \'Don\'t optimize / Unrestricted\'.\n2. Re-check Accessibility permission.</string>
-    <string name="pil_listeden_sec_ipucu">Find \'Tam Ekran\' and select Unrestricted / Don\'t optimize.</string>
+    <string name="pil_adim_standart">Android Battery Steps:\n1. Find %1$s in Battery Optimization and set to \'Don\'t optimize / Unrestricted\'.\n2. Re-check Accessibility permission.</string>
+    <string name="pil_listeden_sec_ipucu">Find \'%1$s\' and select Unrestricted / Don\'t optimize.</string>
     <string name="pil_otomatik_baslatma_ipucu">Enable Battery &amp; Autostart on the opened App Info page.</string>
 
     <string name="rapor_toplam_baslatma">📊 Total Launches: %1$d times</string>
     <string name="rapor_son_7_gun_ek"> • Last 7 days: %1$s</string>
     <string name="rapor_ozet_alt">%1$d apps%2$s • 0%% battery, offline</string>
     <string name="rapor_ekran_suresi_izin_btn">⏱️ Grant Permission for Screen Time (Hr/Min)</string>
-    <string name="rapor_izin_rehber">Please enable Usage Access for \'Tam Ekran\' in the list.</string>
+    <string name="rapor_izin_rehber">Please enable Usage Access for \'%1$s\' in the list.</string>
     <string name="rapor_izin_acilamadi">Could not open Usage Access settings.</string>
     <string name="rapor_veri_yok">No usage data recorded yet.\nApps will appear here as you launch them.</string>
     <string name="rapor_oge_sayac">%1$d times%2$s (%3$d%%)</string>
@@ -502,7 +470,6 @@
     <string name="ayar_sayac_6">6 settings</string>
     <string name="ayar_sayac_8">8 settings</string>
     <string name="ayar_sayac_2">2 settings</string>
-    <string name="ayar_sayac_7_islem">7 actions</string>
     <string name="ayar_varsayilan_masaustu_modu">Home Layout: Classic (With Drawer)</string>
     <string name="ayar_varsayilan_sayfa_sayisi">Desktop Pages: 3 Pages</string>
     <string name="ayar_varsayilan_ana_sayfa">Default Home Page: Page 1</string>
@@ -553,13 +520,7 @@
     <string name="ayar_kullanim_raporu_buton">📊 Usage Statistics &amp; Screen Time</string>
     <string name="ayar_yedek_al_buton">Create Backup</string>
     <string name="ayar_yedek_yukle_buton">Restore Backup</string>
-    <string name="ayar_yedek_paylas_buton">📤 Share Backup (WhatsApp, Drive...)</string>
-    <string name="ayar_yedek_dosya_ice_aktar_buton">📥 Import Backup from File...</string>
-    <string name="ayar_yedek_indirilenler_kaydet_buton">💾 Save to Downloads</string>
-    <string name="ayar_yedek_indirilenler_yukle_buton">📂 Load from Downloads</string>
-    <string name="ayar_oto_yedek_yukle_buton">🔄 Restore from Auto-Backup (Last 3)...</string>
-    <string name="ayar_guncelleme_simdi_denetle_buton">Check for Updates Now</string>
-    <string name="ayar_hakkinda_tam_ekran_baslik">Tam Ekran: Complete Home Interface</string>
+    <string name="ayar_hakkinda_tam_ekran_baslik">Vezir Launcher: Complete Home Interface</string>
     <string name="ayar_hakkinda_surum_varsayilan">Version 1.0.0 (API 8 - API 36+)</string>
     <string name="ayar_hakkinda_alt_bilgi">Zero Ads • Zero Trackers • Featherweight • Open Source\nDeveloper: Vezir (GitHub: devezir)</string>
     <string name="cekmece_sesli_arama_aciklama">Voice Search</string>
@@ -699,18 +660,6 @@
     <string name="pin_yeni_ipucu">New PIN (at least 4 digits)</string>
     <string name="pin_tekrar_ipucu">Confirm PIN</string>
 
-    <string name="apk_sec_paylas">📤 Share (WhatsApp, Bluetooth, Drive...)</string>
-    <string name="apk_sec_indirilenler">💾 Save to Downloads Folder</string>
-    <string name="apk_kaydediliyor">💾 Saving %1$s...</string>
-    <string name="apk_kaynak_yok">APK source file not found.</string>
-    <string name="apk_indirilenler_yazilamadi">Could not write to Downloads folder.</string>
-    <string name="apk_cikti_acilamadi">Could not open output stream.</string>
-    <string name="apk_indirilenlere_kaydedildi">✅ Saved to Downloads: %1$s</string>
-    <string name="apk_kaydedilemedi">Could not save APK: %1$s</string>
-    <string name="apk_hazirlaniyor">📦 Preparing %1$s APK...</string>
-    <string name="apk_paylas_baslik">Share %1$s APK File</string>
-    <string name="apk_paylasim_baslatilamadi">Could not start sharing: %1$s</string>
-    <string name="apk_cikarilamadi">Could not extract APK: %1$s</string>
 
     <string name="fener_acildi">🔦 Flashlight On</string>
     <string name="fener_kapatildi">🔦 Flashlight Off</string>
@@ -735,32 +684,14 @@
     <string name="detay_pin_acik">Open (Unprotected)</string>
     <string name="detay_btn_sistem">⚙️ System</string>
     <string name="detay_btn_play">🛍️ View on Play Store</string>
-    <string name="detay_btn_apk_paylas">📦 Share APK</string>
 
-    <string name="kilit_erisilebilirlik_ipucu">Please find \'Tam Ekran\' in the list and enable it.</string>
+    <string name="kilit_erisilebilirlik_ipucu">Please find \'%1$s\' in the list and enable it.</string>
     <string name="kilit_erisilebilirlik_acilamadi">Could not open Accessibility settings.</string>
-    <string name="kilit_dpm_aciklama">Tam Ekran: Used to lock the screen with a double tap.</string>
+    <string name="kilit_dpm_aciklama">%1$s: Used to lock the screen with a double tap.</string>
     <string name="kilit_dpm_acilamadi">Could not open Device Admin settings.</string>
 
-    <string name="guncelleme_guvenlik_acilamadi">Could not open Security settings. Please check Settings &gt; Security.</string>
-    <string name="guncelleme_izin_gerekli">Install permission is required for updates.</string>
-    <string name="guncelleme_sunucu_kod_hata">Could not connect to server (Code: %1$d)</string>
-    <string name="guncelleme_yeni_hazir_kisa">New version ready: v%1$s</string>
-    <string name="guncelleme_yukle_soru">%1$s\n\nDownload and install now?</string>
-    <string name="guncelleme_en_guncel_durum">You are using the latest version (v%1$s).</string>
-    <string name="guncelleme_baglanti_kurulamadi">Could not establish connection.</string>
-    <string name="guncelleme_yarim_kaldi">Download incomplete (%1$d/%2$d bytes)</string>
-    <string name="guncelleme_dosya_gecersiz">Downloaded file is invalid (%1$d bytes)</string>
-    <string name="guncelleme_dosya_hazirlanamadi">Could not prepare APK file.</string>
-    <string name="guncelleme_indirme_basarisiz">Download failed.</string>
-    <string name="guncelleme_kurulum_gecersiz">Installer package is invalid or missing, please try again.</string>
     <string name="klasor_adi_ipucu">Folder Name (e.g. Social)</string>
 
-    <string name="yedek_olusturulamadi">Could not create backup file.</string>
-    <string name="yedek_paylas_dosya_yok">Backup file not found.</string>
-    <string name="yedek_paylas_konu">Tam Ekran Launcher Backup</string>
-    <string name="yedek_paylas_metin">My Tam Ekran launcher backup file (TamEkran_Yedek.json).</string>
-    <string name="yedek_paylas_secici">Share Backup File</string>
 
     <string name="widget_kimlik_alinamadi">Could not allocate widget ID: %1$s</string>
     <string name="widget_varsayilan_etiket">Widget</string>
@@ -774,7 +705,7 @@
     <string name="arac_etiket_dondurme_kilitli">Rotate: Locked</string>
 
     <!-- Phase 1 DRY & Industry Standard i18n -->
-    <string name="bildirim_erisim_servis_adi">Tam Ekran Notification Access</string>
+    <string name="bildirim_erisim_servis_adi">Vezir Launcher Notification Access</string>
     <string name="kalibrator_uste_al">📌 Move to Top</string>
     <string name="kalibrator_alta_al">📌 Move to Bottom</string>
     <string name="kalibrator_konum_btn">📌 Position (Top/Bottom)</string>
@@ -816,7 +747,52 @@
     <string name="klasore_ekle_baslik_bicim">Add to Folder: %1$s</string>
     <string name="ozel_simge_secici_baslik">Choose Icon Image</string>
     <string name="ozel_simge_galeri_hata">Could not open gallery.</string>
-    <string name="bildirim_kisitli_ayar_ipucu">If restricted settings appear: grant access via Settings &gt; System &gt; Tam Ekran System Settings.</string>
-    <string name="guncelleme_varsayilan_aciklama">Performance and stability improvements.</string>
+    <string name="bildirim_kisitli_ayar_ipucu">Grant notification access to %1$s in the system Notification Access list.</string>
     <string name="hareket_bildirim_acilamadi">Could not expand notification panel.</string>
+
+    <!-- 2-Button Backup, Accessibility Prominent Disclosure & App Health -->
+    <string name="ayar_sayac_2_islem">2 actions</string>
+    <string name="ayar_yedek_yukle_baslik">Restore Backup</string>
+    <string name="ayar_yedek_baska_dosya_sec">📂 Choose another file...</string>
+    <string name="ayar_uygulama_sagligi_buton">🩺 App Health &amp; Permissions</string>
+    <string name="ayar_uygulama_sagligi_durum">🩺 App Health &amp; Permissions (%1$d/%2$d)</string>
+
+    <string name="kilit_erisilebilirlik_onay_baslik">Accessibility Service Prominent Disclosure</string>
+    <string name="kilit_erisilebilirlik_onay_metin">%1$s uses Android\'s Accessibility Service EXCLUSIVELY to lock your screen on double tap without breaking biometric unlock.\n\n• Your screen contents, keystrokes, or passwords are NEVER read or recorded.\n• The app is 100%% offline; no data is ever collected or shared.\n• You can disable this permission anytime in Android settings.</string>
+    <string name="kilit_erisilebilirlik_onay_kabul">Accept &amp; Open Settings</string>
+
+    <string name="saglik_baslik">🩺 App Health &amp; Permissions</string>
+    <string name="saglik_ozet_bicim">Core Health Score: %1$d/%2$d (Works fully even with optional permissions off)</string>
+    <string name="saglik_rozet_aktif">✅ Active</string>
+    <string name="saglik_rozet_oneri">⚠️ Recommended</string>
+    <string name="saglik_rozet_istege_bagli">⚪ Optional</string>
+    <string name="saglik_durum_etkin">Active (Open Settings)</string>
+    <string name="saglik_durum_manuel">ℹ️ Check</string>
+    <string name="saglik_btn_ayarla">Configure</string>
+    <string name="saglik_btn_ac_onayla">Read Disclosure &amp; Enable</string>
+    <string name="saglik_btn_etkinlestir">Enable</string>
+    <string name="saglik_btn_duzelt">Fix</string>
+    <string name="saglik_btn_detay">Open Guide</string>
+    <string name="saglik_btn_kontrol_et">Open Autostart</string>
+    <string name="saglik_btn_uygulama_bilgisi">⚙️ System App Info</string>
+
+    <string name="saglik_varsayilan_baslik">1. Default Home App</string>
+    <string name="saglik_varsayilan_aciklama">Required so pressing the Home button opens %1$s.</string>
+    <string name="saglik_erisilebilirlik_baslik">2. Accessibility Service (Double-Tap Lock — Android 9+)</string>
+    <string name="saglik_erisilebilirlik_aciklama">Locks the screen on double tap without disabling fingerprint unlock. Never reads screen content; recommended for Android 9+.</string>
+    <string name="saglik_erisilebilirlik_eski_surum">This device runs below Android 9; use Device Admin below instead of Accessibility.</string>
+    <string name="saglik_dpm_baslik">3. Device Admin (Backup / Android 2.2–8.1 Lock)</string>
+    <string name="saglik_dpm_aciklama">Official fallback method for locking the screen without Accessibility or on Android 8.1 and below.</string>
+    <string name="saglik_pil_baslik">4. Battery Restriction Protection</string>
+    <string name="saglik_pil_aciklama">Unrestricted battery keeps widgets and Accessibility active without being killed in the background.</string>
+    <string name="saglik_oto_baslat_baslik">5. Autostart (OEM Background Guard)</string>
+    <string name="saglik_oto_baslat_aciklama">Recommended on Xiaomi/OPPO/Huawei/Samsung devices so the launcher stays alive after reboot.</string>
+    <string name="saglik_bildirim_baslik">6. Notification Badges (Optional)</string>
+    <string name="saglik_bildirim_aciklama">Only shows unread dot/count badges on icons; notification text is never read or stored.</string>
+    <string name="saglik_kullanim_baslik">7. Usage Statistics (Optional)</string>
+    <string name="saglik_kullanim_aciklama">Used strictly on-device inside the Usage Report dialog; never exported.</string>
+    <string name="saglik_sim_baslik">8. Mobile Network / Dual SIM (Optional)</string>
+    <string name="saglik_sim_aciklama">Used strictly by the 2G/3G/4G/5G widget to read SIM1/SIM2 carrier labels and network generation locally.</string>
+    <string name="saglik_yazma_baslik">9. Modify System Settings (Optional)</string>
+    <string name="saglik_yazma_aciklama">Used only when you trigger brightness quick-controls.</string>
 </resources>

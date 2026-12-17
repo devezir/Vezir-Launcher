@@ -67,7 +67,7 @@
             android:singleLine="true"
             android:imeOptions="actionSearch" />
 
-        <!-- HIZLI İŞLEM: Varsayılan Başlatıcı -->
+        <!-- HIZLI İŞLEM: Varsayılan Başlatıcı ve Uygulama Sağlığı -->
         <LinearLayout
             style="@style/TamEkran.AkordeonKart"
             android:padding="10dp"
@@ -76,9 +76,16 @@
             <Button
                 android:id="@+id/dugme_varsayilan_baslatici"
                 style="@style/TamEkran.AyarDugme.Vurgu"
-                android:layout_marginBottom="0dp"
+                android:layout_marginBottom="8dp"
                 android:textSize="13sp"
                 android:text="@string/ayar_varsayilan_ayarla_buton" />
+
+            <Button
+                android:id="@+id/dugme_uygulama_sagligi"
+                style="@style/TamEkran.AyarDugme"
+                android:layout_marginBottom="0dp"
+                android:textSize="13sp"
+                android:text="@string/ayar_uygulama_sagligi_buton" />
         </LinearLayout>
 
         <!-- AKORDEON 1: Masaüstü ve Sayfalar -->
@@ -659,7 +666,7 @@
 
                 <TextView
                     style="@style/TamEkran.AkordeonSayac"
-                    android:text="@string/ayar_sayac_7_islem" />
+                    android:text="@string/ayar_sayac_2_islem" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_7"
@@ -682,7 +689,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginBottom="8dp">
+                    android:layout_marginBottom="0dp">
 
                     <Button
                         android:id="@+id/dugme_yedek_al"
@@ -704,51 +711,6 @@
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_yedek_yukle_buton" />
                 </LinearLayout>
-
-                <Button
-                    android:id="@+id/dugme_yedek_paylas"
-                    style="@style/TamEkran.AyarDugme.Kompakt"
-                    android:text="@string/ayar_yedek_paylas_buton" />
-
-                <Button
-                    android:id="@+id/dugme_yedek_dosyadan_sec"
-                    style="@style/TamEkran.AyarDugme.Kompakt"
-                    android:text="@string/ayar_yedek_dosya_ice_aktar_buton" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="8dp">
-
-                    <Button
-                        android:id="@+id/dugme_yedek_indirilenler_kaydet"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginRight="6dp"
-                        android:layout_marginEnd="6dp"
-                        android:layout_marginBottom="0dp"
-                        android:textSize="11sp"
-                        android:text="@string/ayar_yedek_indirilenler_kaydet_buton" />
-
-                    <Button
-                        android:id="@+id/dugme_yedek_indirilenler_yukle"
-                        style="@style/TamEkran.AyarDugme.Kompakt"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginLeft="6dp"
-                        android:layout_marginStart="6dp"
-                        android:layout_marginBottom="0dp"
-                        android:textSize="11sp"
-                        android:text="@string/ayar_yedek_indirilenler_yukle_buton" />
-                </LinearLayout>
-
-                <Button
-                    android:id="@+id/dugme_oto_yedek_yukle"
-                    style="@style/TamEkran.AyarDugme.Kompakt"
-                    android:layout_marginBottom="0dp"
-                    android:text="@string/ayar_oto_yedek_yukle_buton" />
             </LinearLayout>
         </LinearLayout>
 
@@ -774,54 +736,6 @@
             <LinearLayout
                 android:id="@+id/icerik_akordeon_8"
                 style="@style/TamEkran.AkordeonIcerik">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginBottom="10dp">
-
-                    <TextView
-                        style="@style/TamEkran.AyarGrupEtiket"
-                        android:text="@string/ayar_guncelleme" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/ayar_guncelleme_ozet"
-                        android:textColor="@color/renk_yazi_ikincil"
-                        android:textSize="11sp"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="8dp" />
-
-                    <Button
-                        android:id="@+id/dugme_guncelleme_denetle"
-                        style="@style/TamEkran.AyarDugme.Vurgu"
-                        android:layout_marginBottom="0dp"
-                        android:textSize="13sp"
-                        android:text="@string/ayar_guncelleme_simdi_denetle_buton" />
-
-                    <TextView
-                        android:id="@+id/yazi_guncelleme_durum"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text=""
-                        android:textColor="@color/renk_yazi_ikincil"
-                        android:textSize="12sp"
-                        android:visibility="gone" />
-                </LinearLayout>
-
-                <Button
-                    android:id="@+id/dugme_sistem_uygulama_bilgisi"
-                    style="@style/TamEkran.AyarDugme"
-                    android:text="@string/ayar_sistem_uygulama_bilgisi" />
-
-                <Button
-                    android:id="@+id/dugme_kendini_apk_paylas"
-                    style="@style/TamEkran.AyarDugme"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/ayar_kendini_apk_paylas" />
 
                 <!-- Hakkında -->
                 <LinearLayout
@@ -858,7 +772,7 @@
                         android:textColor="@color/renk_yazi_ikincil"
                         android:textSize="11sp" />
 
-                    <com.tamekran.launcher.AkisSatiriLayout
+                    <com.vezir.launcher.AkisSatiriLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp">
@@ -883,7 +797,7 @@
                             android:id="@+id/dugme_gizlilik_politikasi"
                             style="@style/TamEkran.Dugme.Kompakt"
                             android:text="@string/ayar_gizlilik_politikasi" />
-                    </com.tamekran.launcher.AkisSatiriLayout>
+                    </com.vezir.launcher.AkisSatiriLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

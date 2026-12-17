@@ -239,27 +239,37 @@ def run_static_guards():
             if java_ui_tr_pat.search(line):
                 hatalar.append(f"[Java Canli UI i18n Ihlali] {rel}:{lineno} -> R.string kullanin: {s[:80]}")
 
-    # 16. Katmanli Mimari DAG Guard: model -> depo/sistem/arayuz/root yasak; yardimci/depo -> arayuz yasak
+    # 16 & 20. Sıkılaştırılmış Katmanlı Mimari DAG Guard:
+    #   model -> depo/sistem/arayuz/root yasak
+    #   yardimci -> sistem/arayuz/root yasak
+    #   depo -> arayuz yasak
     sinif_katmanlari = {}
-    for jp in glob.glob(os.path.join(base_dir, "src", "com", "tamekran", "launcher", "**", "*.java"), recursive=True):
-        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "tamekran", "launcher")).replace(os.sep, "/")
+    for jp in glob.glob(os.path.join(base_dir, "src", "com", "vezir", "launcher", "**", "*.java"), recursive=True):
+        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "vezir", "launcher")).replace(os.sep, "/")
         katman = rel_pkg.split("/")[0] if "/" in rel_pkg else "root"
         sinif_adi = os.path.splitext(os.path.basename(jp))[0]
         sinif_katmanlari[sinif_adi] = katman
 
-    for jp in glob.glob(os.path.join(base_dir, "src", "com", "tamekran", "launcher", "**", "*.java"), recursive=True):
-        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "tamekran", "launcher")).replace(os.sep, "/")
+    for jp in glob.glob(os.path.join(base_dir, "src", "com", "vezir", "launcher", "**", "*.java"), recursive=True):
+        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "vezir", "launcher")).replace(os.sep, "/")
         kaynak_katman = rel_pkg.split("/")[0] if "/" in rel_pkg else "root"
         if kaynak_katman not in ("model", "yardimci", "depo"):
             continue
-        yasak_hedefler = ("depo", "sistem", "arayuz", "root") if kaynak_katman == "model" else ("arayuz",)
+        if kaynak_katman == "model":
+            yasak_hedefler = ("depo", "sistem", "arayuz", "root")
+        elif kaynak_katman == "yardimci":
+            yasak_hedefler = ("sistem", "arayuz", "root")
+        else:
+            yasak_hedefler = ("arayuz",)
         with open(jp, "r", encoding="utf-8", errors="replace") as f:
             ham = f.read()
         rel = os.path.relpath(jp, base_dir)
-        if kaynak_katman == "model" and re.search(r'^import\s+com\.tamekran\.launcher\.(?:(?:depo|sistem|arayuz)\.|[*];)', ham, flags=re.M):
+        if kaynak_katman == "model" and re.search(r'^import\s+com\.vezir\.launcher\.(?:(?:depo|sistem|arayuz)\.|[*];)', ham, flags=re.M):
             hatalar.append(f"[DAG Ihlali] {rel} -> model/ katmani depo/sistem/arayuz/root import edemez")
-        elif kaynak_katman in ("yardimci", "depo") and re.search(r'^import\s+com\.tamekran\.launcher\.arayuz\.', ham, flags=re.M):
-            hatalar.append(f"[DAG Ihlali] {rel} -> {kaynak_katman}/ katmani arayuz/ import edemez")
+        elif kaynak_katman == "yardimci" and re.search(r'^import\s+com\.vezir\.launcher\.(?:sistem|arayuz)\.', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> yardimci/ katmani sistem/ veya arayuz/ import edemez")
+        elif kaynak_katman == "depo" and re.search(r'^import\s+com\.vezir\.launcher\.arayuz\.', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> depo/ katmani arayuz/ import edemez")
         govde = re.sub(r'//.*', '', ham)
         govde = re.sub(r'/\*.*?\*/', '', govde, flags=re.S)
         govde = re.sub(r'^import\s+.*$', '', govde, flags=re.M)
@@ -268,12 +278,38 @@ def run_static_guards():
             if hedef_katman in yasak_hedefler and re.search(r'\b' + re.escape(hedef_sinif) + r'\b', govde):
                 hatalar.append(f"[DAG Ihlali] {rel} -> {kaynak_katman}/ icinden {hedef_katman}.{hedef_sinif} kullanimi yasak")
 
+    # 17. Play Store Manifest Uyumluluk Guard
+    if 'android:targetSdkVersion="36"' not in manifest_icerik:
+        hatalar.append('[Play Store Ihlali] AndroidManifest.xml icinde targetSdkVersion="36" olmali')
+    if 'android:usesCleartextTraffic="false"' not in manifest_icerik:
+        hatalar.append('[Play Store Ihlali] AndroidManifest.xml icinde usesCleartextTraffic="false" olmali')
+    if 'android:enableOnBackInvokedCallback="true"' not in manifest_icerik:
+        hatalar.append('[Endustri Standardi] AndroidManifest.xml icinde enableOnBackInvokedCallback="true" olmali')
+    if 'android.permission.INTERNET' in manifest_icerik:
+        hatalar.append('[Play Store Ihlali] AndroidManifest.xml icinde INTERNET izni olmamali')
+    if 'android.permission.REQUEST_INSTALL_PACKAGES' in manifest_icerik:
+        hatalar.append('[Play Store Ihlali] AndroidManifest.xml icinde REQUEST_INSTALL_PACKAGES izni olmamali')
+    if not re.search(r'<uses-permission[^>]*android\.permission\.CAMERA[^>]*maxSdkVersion="22"', manifest_icerik, re.S):
+        hatalar.append('[Play Store Ihlali] CAMERA izni maxSdkVersion="22" ile sinirlandirilmali')
+
+    # 18. Ham Color.parseColor Yasagi (DRY Renk Tokenlari)
+    # 19. Dahili Wildcard Import Yasagi
+    wild_import_pat = re.compile(r'^import\s+com\.vezir\.launcher(?:\.[a-z]+)?\.\*;\s*$', re.M)
+    for jp in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        with open(jp, "r", encoding="utf-8", errors="replace") as f:
+            ham = f.read()
+        rel = os.path.relpath(jp, base_dir)
+        if "Color.parseColor(" in ham:
+            hatalar.append(f"[DRY Renk Ihlali] {rel}: Color.parseColor() yerine ARGB int / R.color kullanin")
+        if wild_import_pat.search(ham):
+            hatalar.append(f"[Wildcard Import Ihlali] {rel}: acik import kullanin")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] 16/16 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n + Katman DAG).")
+    print("[*] 20/20 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n + Katman DAG + Play Uyum + ColorToken + Wildcard + Sikilastirilmis DAG).")
 
 
 run_static_guards()
