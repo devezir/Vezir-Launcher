@@ -5,8 +5,6 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Color;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -160,12 +158,10 @@ public class UygulamaGizlemeDiyalogu {
         layout.addView(listView);
 
         // Anlık Arama Filtresi
-        aramaGirdi.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+        aramaGirdi.addTextChangedListener(new BasitMetinDinleyici() {
             @Override
-            public void afterTextChanged(Editable s) {
-                String q = MetinYardimcisi.kucult(s.toString().trim());
+            protected void onMetinDegisti(String metin) {
+                String q = MetinYardimcisi.kucult(metin.trim());
                 filtrelenmis.clear();
                 if (q.length() == 0) {
                     filtrelenmis.addAll(tumUygulamalar);

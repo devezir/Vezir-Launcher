@@ -10,15 +10,11 @@
     <string name="yeniden_adlandir">Yeniden Adlandır</string>
     <string name="klasore_ekle">Klasöre Ekle / Taşı</string>
     <string name="klasor_olustur">Yeni Klasör</string>
-    <string name="klasor_sil">Klasörü Sil</string>
 
     <!-- Başlatıcı Ayarları -->
     <string name="ayar_baslik">Başlatıcı Ayarları</string>
-    <string name="ayar_izgara">Masaüstü Izgara Düzeni</string>
     <string name="ayar_simge_paketi">Simge Paketi</string>
-    <string name="ayar_uygulamalari_gizle">Uygulamaları Gizle</string>
     <string name="ayar_uygulamalari_gizle_ozet">Menüde görünmesini istemediğiniz uygulamaları seçin</string>
-    <string name="ayar_sik_kullanilanlar">Sık Kullanılanlar Satırı</string>
 
     <!-- Ekran Hareketleri -->
     <string name="ayar_hareket_asagi">Aşağı Kaydırma</string>
@@ -31,7 +27,6 @@
     <string name="ayar_ara_ipucu">Ayarlarda ara (örn. dock, rozet, kilit)...</string>
 
     <!-- Yedekleme & Sistem -->
-    <string name="ayar_yedekle">Yedekle ve Geri Yükle</string>
     <string name="ayar_yedekle_ozet">Başlatıcı düzeninizi JSON olarak kaydedin ve geri yükleyin</string>
     <string name="ayar_guncelleme">Güncellemeleri Denetle</string>
     <string name="ayar_guncelleme_ozet">Yeni sürüm kontrolü ve doğrudan kurulum</string>
@@ -39,7 +34,6 @@
     <string name="ayar_kendini_apk_paylas">📦 Tam Ekran APK\'sını Paylaş / Kaydet</string>
     <string name="ayar_kendini_apk_paylas_baslik">Tam Ekran APK İşlemi</string>
     <string name="ayar_kisitli_izin_rehber">Açılan sayfada sağ üstteki ⋮ (3 nokta) menüsünden \"Kısıtlı ayarlara izin ver\" seçeneğini açabilirsiniz.</string>
-    <string name="ayar_hakkinda">Hakkında</string>
     <string name="ayar_dil_sistem">Sistem Dili (Otomatik)</string>
     <string name="ayar_uygulama_dili">🌐 Uygulama Dili</string>
     <string name="ayar_geri_bildirim">✉️ Geri Bildirim</string>
@@ -74,7 +68,6 @@
     <string name="varsayilan_baslatici_baslik">Varsayılan Başlatıcı</string>
     <string name="varsayilan_baslatici_ayarlandi">Tam Ekran varsayılan başlatıcı olarak ayarlandı!</string>
     <string name="kisayol_eklendi">Kısayol masaüstüne eklendi.</string>
-    <string name="klasor_olusturuldu">%1$s klasörü oluşturuldu.</string>
     <string name="klasor_silindi_mesaj">Klasör silindi, uygulamalar masaüstüne çıkarıldı.</string>
     <string name="klasore_eklendi_mesaj">%1$s, %2$s klasörüne eklendi.</string>
     <string name="uygulama_adi_guncellendi">Uygulama adı güncellendi.</string>
@@ -95,7 +88,6 @@
     <string name="sekme_tumu_degismez">\'Tümü\' ana sekmedir, değiştirilemez.</string>
     <string name="tarayici_acilamadi">Tarayıcı açılamadı: %1$s</string>
     <string name="yedek_gecersiz">Yedek dosyası okunamadı veya geçersiz.</string>
-    <string name="pin_belirlendi">PIN belirlendi. Şimdi uygulamalara uzun basarak kilitleyebilirsiniz.</string>
     <string name="simge_paketi_uygulandi">Simge paketi uygulandı.</string>
     <string name="veri_karantina_uyarisi">Bozuk masaüstü verisi tespit edildi ve koruma altına alındı.</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ Uygulama Kısayolları</string>
@@ -394,7 +386,6 @@
     <string name="ayar_hareket_eylemi_sec_baslik">Hareket Eylemi Seçin</string>
     <string name="ayar_hareket_eylemi_guncellendi">Hareket eylemi güncellendi.</string>
     <string name="ayar_yedek_yuklendi_kisa">Yedek başarıyla yüklendi!</string>
-    <string name="ayar_izgara_duzeni_guncellendi">Izgara düzeni %1$d×%2$d olarak güncellendi.</string>
     <string name="ayar_varsayilan_etkin_buton">🏠 Varsayılan Başlatıcı: Etkin (Tam Ekran)</string>
     <string name="ayar_varsayilan_ayarla_buton">🏠 Varsayılan Başlatıcı Olarak Ayarla</string>
     <string name="ayar_sayfa_sayisi_durum">Masaüstü Sayfa Sayısı: %1$s</string>

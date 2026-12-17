@@ -16,8 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -921,13 +919,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
         // Menü Arama Dinleyicisi
         if (girdiArama != null) {
-            girdiArama.addTextChangedListener(new TextWatcher() {
+            girdiArama.addTextChangedListener(new BasitMetinDinleyici() {
                 @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    String metin = s != null ? s.toString().trim() : "";
+                protected void onMetinDegisti(String raw) {
+                    String metin = raw.trim();
                     if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
                         setAktifDurum(metin.length() > 0 ? LauncherDurumu.ARAMA : LauncherDurumu.CEKMECE);
                     }
@@ -936,9 +931,6 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                     }
                     filtrele(metin);
                 }
-
-                @Override
-                public void afterTextChanged(Editable s) {}
             });
         }
 

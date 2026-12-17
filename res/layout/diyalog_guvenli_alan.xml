@@ -73,9 +73,7 @@
 
             <SeekBar
                 android:id="@+id/seekbar_ust"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                style="@style/TamEkran.KalibratorSeekBar"
                 android:max="120"
                 android:progress="0" />
 
@@ -114,9 +112,7 @@
 
             <SeekBar
                 android:id="@+id/seekbar_alt"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                style="@style/TamEkran.KalibratorSeekBar"
                 android:max="120"
                 android:progress="0" />
 
@@ -155,9 +151,7 @@
 
             <SeekBar
                 android:id="@+id/seekbar_sol"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                style="@style/TamEkran.KalibratorSeekBar"
                 android:max="100"
                 android:progress="0" />
 
@@ -196,9 +190,7 @@
 
             <SeekBar
                 android:id="@+id/seekbar_sag"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                style="@style/TamEkran.KalibratorSeekBar"
                 android:max="100"
                 android:progress="0" />
 

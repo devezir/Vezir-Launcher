@@ -7,13 +7,9 @@
     <string name="yeniden_adlandir">Rename</string>
     <string name="klasore_ekle">Add to Folder</string>
     <string name="klasor_olustur">New Folder</string>
-    <string name="klasor_sil">Delete Folder</string>
     <string name="ayar_baslik">Launcher Settings</string>
-    <string name="ayar_izgara">Desktop Grid Layout</string>
     <string name="ayar_simge_paketi">Icon Pack</string>
-    <string name="ayar_uygulamalari_gizle">Hide Apps</string>
     <string name="ayar_uygulamalari_gizle_ozet">Select apps to hide from the app list</string>
-    <string name="ayar_sik_kullanilanlar">Frequent Apps Row</string>
     <string name="ayar_hareket_asagi">Swipe Down</string>
     <string name="ayar_hareket_yukari">Swipe Up</string>
     <string name="ayar_hareket_cift_tik">Double Tap</string>
@@ -22,7 +18,6 @@
     <string name="ayar_hareket_ana_ekran">Home Button (On Default Page)</string>
     <string name="ayar_hareket_geri_tusu">Back Button (On Default Page)</string>
     <string name="ayar_ara_ipucu">Search settings (e.g. dock, badge, lock)...</string>
-    <string name="ayar_yedekle">Backup &amp; Restore</string>
     <string name="ayar_yedekle_ozet">Export or restore your layout to JSON</string>
     <string name="ayar_guncelleme">Check for Updates</string>
     <string name="ayar_guncelleme_ozet">Check latest release and install directly</string>
@@ -30,7 +25,6 @@
     <string name="ayar_kendini_apk_paylas">📦 Share / Save Tam Ekran APK</string>
     <string name="ayar_kendini_apk_paylas_baslik">Tam Ekran APK Action</string>
     <string name="ayar_kisitli_izin_rehber">On the opened App Info page, tap the top-right ⋮ menu and select \"Allow restricted settings\".</string>
-    <string name="ayar_hakkinda">About</string>
     <string name="ayar_dil_sistem">System Language (Automatic)</string>
     <string name="ayar_uygulama_dili">🌐 App Language</string>
     <string name="ayar_geri_bildirim">✉️ Feedback</string>
@@ -59,7 +53,6 @@
     <string name="varsayilan_baslatici_baslik">Default Launcher</string>
     <string name="varsayilan_baslatici_ayarlandi">Tam Ekran set as default launcher!</string>
     <string name="kisayol_eklendi">Shortcut added to desktop.</string>
-    <string name="klasor_olusturuldu">Folder %1$s created.</string>
     <string name="klasor_silindi_mesaj">Folder deleted, apps moved back to desktop.</string>
     <string name="klasore_eklendi_mesaj">%1$s added to %2$s.</string>
     <string name="uygulama_adi_guncellendi">App name updated.</string>
@@ -80,7 +73,6 @@
     <string name="sekme_tumu_degismez">\'All\' is the main tab and cannot be modified.</string>
     <string name="tarayici_acilamadi">Could not open browser: %1$s</string>
     <string name="yedek_gecersiz">Could not read backup file or invalid format.</string>
-    <string name="pin_belirlendi">PIN set. Long press apps to lock them.</string>
     <string name="simge_paketi_uygulandi">Icon pack applied.</string>
     <string name="veri_karantina_uyarisi">Corrupt desktop layout data detected and quarantined.</string>
     <string name="uzun_basma_uygulama_kisayollari">⚡ App Shortcuts</string>
@@ -379,7 +371,6 @@
     <string name="ayar_hareket_eylemi_sec_baslik">Select Gesture Action</string>
     <string name="ayar_hareket_eylemi_guncellendi">Gesture action updated.</string>
     <string name="ayar_yedek_yuklendi_kisa">Backup restored successfully!</string>
-    <string name="ayar_izgara_duzeni_guncellendi">Grid layout updated to %1$d×%2$d.</string>
     <string name="ayar_varsayilan_etkin_buton">🏠 Default Launcher: Active (Tam Ekran)</string>
     <string name="ayar_varsayilan_ayarla_buton">🏠 Set as Default Launcher</string>
     <string name="ayar_sayfa_sayisi_durum">Desktop Pages: %1$s</string>

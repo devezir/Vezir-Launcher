@@ -99,13 +99,9 @@
 
                 <SeekBar
                     android:id="@+id/seekbar_satir"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    style="@style/TamEkran.KalibratorSeekBar"
                     android:max="9"
-                    android:progress="3"
-                    android:layout_marginLeft="6dp"
-                    android:layout_marginRight="6dp" />
+                    android:progress="3" />
 
                 <Button
                     android:id="@+id/dugme_satir_arti"
@@ -134,13 +130,9 @@
 
                 <SeekBar
                     android:id="@+id/seekbar_sutun"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    style="@style/TamEkran.KalibratorSeekBar"
                     android:max="9"
-                    android:progress="1"
-                    android:layout_marginLeft="6dp"
-                    android:layout_marginRight="6dp" />
+                    android:progress="1" />
 
                 <Button
                     android:id="@+id/dugme_sutun_arti"
@@ -169,13 +161,9 @@
 
                 <SeekBar
                     android:id="@+id/seekbar_simge_boyutu"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    style="@style/TamEkran.KalibratorSeekBar"
                     android:max="100"
-                    android:progress="50"
-                    android:layout_marginLeft="6dp"
-                    android:layout_marginRight="6dp" />
+                    android:progress="50" />
 
                 <Button
                     android:id="@+id/dugme_simge_arti"
@@ -248,13 +236,9 @@
 
                     <SeekBar
                         android:id="@+id/seekbar_saydamlik"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
+                        style="@style/TamEkran.KalibratorSeekBar"
                         android:max="100"
-                        android:progress="100"
-                        android:layout_marginLeft="6dp"
-                        android:layout_marginRight="6dp" />
+                        android:progress="100" />
 
                     <Button
                         android:id="@+id/dugme_saydamlik_arti"

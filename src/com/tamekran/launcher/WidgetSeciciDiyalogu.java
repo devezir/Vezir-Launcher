@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.Typeface;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -218,17 +216,11 @@ public final class WidgetSeciciDiyalogu {
             }
         };
 
-        girdiAra.addTextChangedListener(new TextWatcher() {
+        girdiAra.addTextChangedListener(new BasitMetinDinleyici() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            protected void onMetinDegisti(String metin) {
                 listeyiYenile.run();
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
         });
 
         final AlertDialog diyalog = AyarDiyalogYardimcisi.koyuPencereOlustur(activity, kok);

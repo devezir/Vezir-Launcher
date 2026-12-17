@@ -209,13 +209,15 @@ def run_static_guards():
         with open(p, "r", encoding="utf-8", errors="replace") as f:
             tum_kaynak_kod.append(f.read())
     birlesik_kod = "\n".join(tum_kaynak_kod)
+    kullanilan_str = {a or b for a, b in re.findall(r'R\.string\.([A-Za-z0-9_]+)|@string/([A-Za-z0-9_]+)', birlesik_kod)}
     for k in sorted(tr_sozluk):
-        if f"R.string.{k}" not in birlesik_kod and f"@string/{k}" not in birlesik_kod:
+        if k not in kullanilan_str:
             hatalar.append(f"[Olu String Kaynagi] strings.xml -> {k}")
     with open(os.path.join(base_dir, "res", "values", "colors.xml"), "r", encoding="utf-8", errors="replace") as f:
         renk_anahtarlari = re.findall(r'<color\s+name="([^"]+)"', f.read())
+    kullanilan_renk = {a or b for a, b in re.findall(r'R\.color\.([A-Za-z0-9_]+)|@color/([A-Za-z0-9_]+)', birlesik_kod)}
     for rk in sorted(renk_anahtarlari):
-        if f"R.color.{rk}" not in birlesik_kod and f"@color/{rk}" not in birlesik_kod:
+        if rk not in kullanilan_renk:
             hatalar.append(f"[Olu Renk Kaynagi] colors.xml -> {rk}")
 
     # 14. Manifest Guvenlik Guard: android:allowBackup="false" zorunlulugu

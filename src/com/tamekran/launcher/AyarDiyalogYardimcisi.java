@@ -90,13 +90,35 @@ public final class AyarDiyalogYardimcisi {
         return diyalog;
     }
 
-    /**
-     * Tıklanabilir tek liste öğeli koyu seçim diyalogu açar.
-     */
-    public static void listeSecimDiyalogu(
+    private static AlertDialog altBarIptalVeGoster(
+            Context context,
+            LinearLayout kok,
+            AkisSatiriLayout altBar,
+            CharSequence iptalMetin,
+            final AlertDialog[] diyalogRef) {
+        CharSequence iptal = (iptalMetin != null && iptalMetin.length() > 0)
+                ? iptalMetin
+                : context.getString(R.string.iptal);
+        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, iptal, R.color.renk_yazi_ikincil, false);
+        btnIptal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
+            }
+        });
+        altBar.addView(btnIptal);
+        kok.addView(altBar);
+
+        diyalogRef[0] = koyuDiyalogGoster(context, kok);
+        return diyalogRef[0];
+    }
+
+    private static void secimDiyaloguIc(
             Context context,
             CharSequence baslik,
             CharSequence[] secenekler,
+            int aktifIndeks,
+            boolean radyoModu,
             final SecimDinleyicisi dinleyici) {
         if (context == null || secenekler == null) return;
         LinearLayout kok = koyuKokOlustur(context, baslik);
@@ -106,14 +128,19 @@ public final class AyarDiyalogYardimcisi {
         int padH = ArayuzYardimcisi.dpToPx(context, 10);
         int padV = ArayuzYardimcisi.dpToPx(context, 10);
         int minH = context.getResources().getDimensionPixelSize(R.dimen.satir_min_yukseklik);
+        int altBosluk = ArayuzYardimcisi.dpToPx(context, 6);
 
         final AlertDialog[] diyalogRef = new AlertDialog[1];
         for (int i = 0; i < secenekler.length; i++) {
             final int indeks = i;
+            boolean secili = radyoModu && (i == aktifIndeks);
             TextView satir = new TextView(context);
-            satir.setText(secenekler[i]);
+            satir.setText(radyoModu ? ((secili ? "●  " : "○  ") + secenekler[i]) : secenekler[i]);
             satir.setTextSize(15);
-            satir.setTextColor(UyumYardimcisi.renkAl(context, R.color.renk_yazi_ana));
+            satir.setTextColor(UyumYardimcisi.renkAl(context, secili ? R.color.renk_vurgu : R.color.renk_yazi_ana));
+            if (secili) {
+                satir.setTypeface(null, Typeface.BOLD);
+            }
             satir.setGravity(Gravity.CENTER_VERTICAL);
             satir.setMinimumHeight(minH);
             satir.setPadding(padH, padV, padH, padV);
@@ -129,24 +156,23 @@ public final class AyarDiyalogYardimcisi {
             });
             LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            slp.bottomMargin = ArayuzYardimcisi.dpToPx(context, 6);
+            slp.bottomMargin = altBosluk;
             liste.addView(satir, slp);
         }
 
         kok.addView(kaydiriciSar(context, liste, 380));
+        altBarIptalVeGoster(context, kok, new AkisSatiriLayout(context), null, diyalogRef);
+    }
 
-        AkisSatiriLayout altBar = new AkisSatiriLayout(context);
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, context.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
-        btnIptal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-            }
-        });
-        altBar.addView(btnIptal);
-        kok.addView(altBar);
-
-        diyalogRef[0] = koyuDiyalogGoster(context, kok);
+    /**
+     * Tıklanabilir tek liste öğeli koyu seçim diyalogu açar.
+     */
+    public static void listeSecimDiyalogu(
+            Context context,
+            CharSequence baslik,
+            CharSequence[] secenekler,
+            final SecimDinleyicisi dinleyici) {
+        secimDiyaloguIc(context, baslik, secenekler, -1, false, dinleyici);
     }
 
     /**
@@ -158,57 +184,7 @@ public final class AyarDiyalogYardimcisi {
             String[] secenekler,
             int aktifIndeks,
             final SecimDinleyicisi dinleyici) {
-        if (context == null || secenekler == null) return;
-        LinearLayout kok = koyuKokOlustur(context, baslik);
-
-        LinearLayout liste = new LinearLayout(context);
-        liste.setOrientation(LinearLayout.VERTICAL);
-        int padH = ArayuzYardimcisi.dpToPx(context, 10);
-        int padV = ArayuzYardimcisi.dpToPx(context, 10);
-        int minH = context.getResources().getDimensionPixelSize(R.dimen.satir_min_yukseklik);
-
-        final AlertDialog[] diyalogRef = new AlertDialog[1];
-        for (int i = 0; i < secenekler.length; i++) {
-            final int indeks = i;
-            boolean secili = (i == aktifIndeks);
-            TextView satir = new TextView(context);
-            satir.setText((secili ? "●  " : "○  ") + secenekler[i]);
-            satir.setTextSize(15);
-            satir.setTextColor(UyumYardimcisi.renkAl(context, secili ? R.color.renk_vurgu : R.color.renk_yazi_ana));
-            satir.setTypeface(null, secili ? Typeface.BOLD : Typeface.NORMAL);
-            satir.setGravity(Gravity.CENTER_VERTICAL);
-            satir.setMinimumHeight(minH);
-            satir.setPadding(padH, padV, padH, padV);
-            satir.setBackgroundResource(R.drawable.kart_arkaplan);
-            satir.setClickable(true);
-            satir.setFocusable(true);
-            satir.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-                    if (dinleyici != null) dinleyici.onSecildi(indeks);
-                }
-            });
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            slp.bottomMargin = ArayuzYardimcisi.dpToPx(context, 6);
-            liste.addView(satir, slp);
-        }
-
-        kok.addView(kaydiriciSar(context, liste, 380));
-
-        AkisSatiriLayout altBar = new AkisSatiriLayout(context);
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, context.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
-        btnIptal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-            }
-        });
-        altBar.addView(btnIptal);
-        kok.addView(altBar);
-
-        diyalogRef[0] = koyuDiyalogGoster(context, kok);
+        secimDiyaloguIc(context, baslik, secenekler, aktifIndeks, true, dinleyici);
     }
 
     /**
@@ -283,20 +259,7 @@ public final class AyarDiyalogYardimcisi {
             altBar.addView(btn2);
         }
 
-        CharSequence iptal = (iptalMetin != null && iptalMetin.length() > 0)
-                ? iptalMetin
-                : context.getString(R.string.iptal);
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, iptal, R.color.renk_yazi_ikincil, false);
-        btnIptal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-            }
-        });
-        altBar.addView(btnIptal);
-        kok.addView(altBar);
-
-        diyalogRef[0] = koyuDiyalogGoster(context, kok);
+        altBarIptalVeGoster(context, kok, altBar, iptalMetin, diyalogRef);
     }
 
     /**
@@ -400,17 +363,7 @@ public final class AyarDiyalogYardimcisi {
         });
         altBar.addView(btnOnay);
 
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, context.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
-        btnIptal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-            }
-        });
-        altBar.addView(btnIptal);
-        kok.addView(altBar);
-
-        diyalogRef[0] = koyuDiyalogGoster(context, kok);
+        altBarIptalVeGoster(context, kok, altBar, null, diyalogRef);
     }
 
     /**
@@ -452,20 +405,6 @@ public final class AyarDiyalogYardimcisi {
             altBar.addView(btnOnay);
         }
 
-        CharSequence iptal = (iptalMetin != null && iptalMetin.length() > 0)
-                ? iptalMetin
-                : context.getString(R.string.iptal);
-        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(context, iptal, R.color.renk_yazi_ikincil, false);
-        btnIptal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (diyalogRef[0] != null) diyalogRef[0].dismiss();
-            }
-        });
-        altBar.addView(btnIptal);
-        kok.addView(altBar);
-
-        diyalogRef[0] = koyuDiyalogGoster(context, kok);
-        return diyalogRef[0];
+        return altBarIptalVeGoster(context, kok, altBar, iptalMetin, diyalogRef);
     }
 }

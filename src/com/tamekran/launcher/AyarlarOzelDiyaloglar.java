@@ -5,8 +5,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -155,17 +153,11 @@ public final class AyarlarOzelDiyaloglar {
 
         EditText girdiAra = (EditText) aktivite.findViewById(R.id.girdi_ayar_ara);
         if (girdiAra != null) {
-            girdiAra.addTextChangedListener(new TextWatcher() {
+            girdiAra.addTextChangedListener(new BasitMetinDinleyici() {
                 @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    ayarlariFiltrele(aktivite, s != null ? s.toString() : "", kartIds, icerikIds, okIds, acikDurumlar);
+                protected void onMetinDegisti(String metin) {
+                    ayarlariFiltrele(aktivite, metin, kartIds, icerikIds, okIds, acikDurumlar);
                 }
-
-                @Override
-                public void afterTextChanged(Editable s) {}
             });
         }
     }

@@ -3,8 +3,6 @@ package com.tamekran.launcher;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -245,10 +243,10 @@ public class SekmeYonetimDiyalogu {
         lv.setAdapter(adapter);
         layout.addView(lv);
 
-        aramaKutusu.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String aranan = MetinYardimcisi.kucult(s.toString().trim());
+        aramaKutusu.addTextChangedListener(new BasitMetinDinleyici() {
+            @Override
+            protected void onMetinDegisti(String metin) {
+                String aranan = MetinYardimcisi.kucult(metin.trim());
                 filtrelenmis.clear();
                 for (UygulamaBilgisi app : tumUygulamalar) {
                     if (aranan.length() == 0 || MetinYardimcisi.icerirMi(app.etiket, aranan)) {
@@ -257,7 +255,6 @@ public class SekmeYonetimDiyalogu {
                 }
                 adapter.notifyDataSetChanged();
             }
-            @Override public void afterTextChanged(Editable s) {}
         });
 
         AyarDiyalogYardimcisi.ozelGorunumDiyalogu(
