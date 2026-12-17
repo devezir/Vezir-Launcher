@@ -1,14 +1,20 @@
 {
-  "versionCode": 23,
-  "versionName": "1.0.22",
+  "versionCode": 24,
+  "versionName": "1.0.23",
   "appName": "Tam Ekran: Eksiksiz Ana Arayüz",
   "packageName": "com.tamekran.launcher",
-  "apkName": "TamEkran_v1.0.22_vc23.apk",
+  "apkName": "TamEkran_v1.0.23_vc24.apk",
   "releaseDate": "2026-12-16",
   "githubRepo": "devezir/tam-ekran",
   "downloadUrl": "https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk",
-  "changelog": "Mimari olgunlastirma: V2 tek yazici kapanisi, WeakReference sizinti guvenligi, MetinYardimcisi DRY, tam TR/EN i18n, renk tokenlari ve 10/10 statik mimari guard",
+  "changelog": "Mimari olgunlastirma: Asenkron yukleme, XML stil DRY, tam coklu dil (TR/EN), SRP sinif bolunmeleri ve gercek JSON JVM testleri",
   "history": [
+    {
+      "versionCode": 24,
+      "versionName": "1.0.23",
+      "date": "2026-12-17",
+      "changes": "Mimari olgunlastirma: Asenkron yukleme, XML stil DRY, tam coklu dil (TR/EN), SRP sinif bolunmeleri ve gercek JSON JVM testleri"
+    },
     {
       "versionCode": 23,
       "versionName": "1.0.22",
@@ -148,5 +154,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "6466113575c2f1d9a85c806229c77540e0b29a34118b071d659b483d2ae73a44"
+  "apkSha256": "99122796390f9eedc9618b73cfabc27b00eec9bd39a261f1a5a4302a3f475eca"
 }
