@@ -21,16 +21,16 @@ public class SesModuYoneticisi {
             int mevcut = am.getRingerMode();
             if (mevcut == AudioManager.RINGER_MODE_NORMAL) {
                 am.setRingerMode(AudioManager.RINGER_MODE_VIBRATE);
-                ArayuzYardimcisi.toast(context, "📳 Ses Profili: Titreşim");
+                ArayuzYardimcisi.toast(context, context.getString(R.string.ses_titresim));
             } else if (mevcut == AudioManager.RINGER_MODE_VIBRATE) {
                 am.setRingerMode(AudioManager.RINGER_MODE_SILENT);
-                ArayuzYardimcisi.toast(context, "🔇 Ses Profili: Sessiz");
+                ArayuzYardimcisi.toast(context, context.getString(R.string.ses_sessiz));
             } else {
                 am.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
-                ArayuzYardimcisi.toast(context, "🔔 Ses Profili: Normal (Ses Açık)");
+                ArayuzYardimcisi.toast(context, context.getString(R.string.ses_normal));
             }
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, "Ses modu değiştirilemedi (Rahatsız Etmeyin izni gerekebilir).");
+            ArayuzYardimcisi.toast(context, context.getString(R.string.ses_degistirilemedi));
         }
     }
 }

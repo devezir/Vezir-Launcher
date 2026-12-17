@@ -547,4 +547,289 @@
     <string name="rapor_veri_yok">Henüz kullanım verisi oluşmadı.\nUygulama açtıkça burada listelenecektir.</string>
     <string name="rapor_oge_sayac">%1$d kez%2$s (%%%3$d)</string>
     <string name="rapor_sifirla_btn">🗑️ Sıfırla</string>
+
+    <!-- Faz 2: Ayarlar XML & Ana Ekran XML i18n -->
+    <string name="ayar_geri_dugme">← Geri</string>
+    <string name="ayar_akordeon_1_baslik">🏠 Masaüstü ve Sayfalar</string>
+    <string name="ayar_akordeon_2_baslik">⚓ Alt Çubuk (Dock) ve Klasörler</string>
+    <string name="ayar_akordeon_3_baslik">📱 Uygulama Çekmecesi ve Arama</string>
+    <string name="ayar_akordeon_4_baslik">🎨 Tema, Simgeler ve Bildirimler</string>
+    <string name="ayar_akordeon_5_baslik">👆 Hareketler, Tuşlar ve Ekran Kilidi</string>
+    <string name="ayar_akordeon_6_baslik">🔒 Güvenlik, Gizlilik ve Dijital Denge</string>
+    <string name="ayar_akordeon_7_baslik">💾 Yedekleme ve Geri Yükleme</string>
+    <string name="ayar_akordeon_8_baslik">⚙️ Sistem, Güncelleme ve Hakkında</string>
+    <string name="ayar_sayac_13">13 ayar</string>
+    <string name="ayar_sayac_6">6 ayar</string>
+    <string name="ayar_sayac_8">8 ayar</string>
+    <string name="ayar_sayac_2">2 ayar</string>
+    <string name="ayar_sayac_7_islem">7 işlem</string>
+    <string name="ayar_varsayilan_masaustu_modu">Ana Ekran Düzeni: Klasik (Çekmeceli)</string>
+    <string name="ayar_varsayilan_sayfa_sayisi">Masaüstü Sayfa Sayısı: 3 Sayfa</string>
+    <string name="ayar_varsayilan_ana_sayfa">Varsayılan Ana Sayfa: 1. Sayfa</string>
+    <string name="ayar_varsayilan_sonsuz_kaydirma">Masaüstünde Sonsuz Kaydırma: Kapalı</string>
+    <string name="ayar_varsayilan_gecis_efekti">Sayfa Geçiş Efekti: Standart (Kayan)</string>
+    <string name="ayar_varsayilan_masaustu_dolgu">Masaüstü Kenar Boşluğu: Standart</string>
+    <string name="ayar_varsayilan_guvenli_alan">📱 Güvenli Alan &amp; Çentik Kırpma (Canlı)</string>
+    <string name="ayar_varsayilan_duvar_kagidi_kaydirma">Duvar Kağıdı Paralaks Kaydırma: Açık</string>
+    <string name="ayar_varsayilan_otomatik_ekle">Yeni Yüklenenleri Masaüstüne Ekle: Açık</string>
+    <string name="ayar_varsayilan_masaustu_kilit">Masaüstünü Kilitle: Kapalı</string>
+    <string name="ayar_varsayilan_dock_gorunurluk">Sabit Alt Çubuk (Dock): Görünür</string>
+    <string name="ayar_canli_alt_bar_studyosu">⚓ Canlı Alt Bar Stüdyosu</string>
+    <string name="ayar_varsayilan_dock_sayisi">Alt Çubuk Simge Sayısı: 4</string>
+    <string name="ayar_varsayilan_dock_stili">Dock Arka Plan Stili: Kayan Yuvarlak Hap</string>
+    <string name="ayar_varsayilan_klasor_sekli">Klasör Simge Şekli: Squircle (Yuvarlatılmış)</string>
+    <string name="ayar_varsayilan_klasor_kapak">Klasör Kapağı Modu (İlk Uygulamayı Aç): Kapalı</string>
+    <string name="ayar_varsayilan_cekmece_siralama">Menü Sıralaması: A\'dan Z\'ye</string>
+    <string name="ayar_varsayilan_sik_kullanilanlar">Sık Kullanılanlar Satırı: Açık</string>
+    <string name="ayar_varsayilan_cekmece_sekmeleri">Çekmece Sekmeleri (Kategoriler): Görünür</string>
+    <string name="ayar_sekmeleri_yonet_buton">🏷️ Çekmece Sekmelerini &amp; Kategorileri Yönet...</string>
+    <string name="ayar_varsayilan_cekmece_saydamlik" formatted="false">Menü Şeffaflığı: %100 (Opak)</string>
+    <string name="ayar_uygulamalari_gizle_buton">Gizlenen Uygulamaları Yönet...</string>
+    <string name="ayar_varsayilan_arama_motoru">Arama Sağlayıcısı: Cihaz İçi Uygulamalar</string>
+    <string name="ayar_varsayilan_tema_rengi">Arayüz Vurgu Rengi: Mercan Kırmızısı</string>
+    <string name="ayar_varsayilan_durum_cubugu">Durum Çubuğunu Gizle: Kapalı</string>
+    <string name="ayar_simge_paketi_sec_buton">Simge Paketi Seç...</string>
+    <string name="ayar_varsayilan_simge_boyutu" formatted="false">Simge Boyutu: Standart (%100)</string>
+    <string name="ayar_varsayilan_simge_normalizasyon">Simge Boyut Normalizasyonu: Açık</string>
+    <string name="ayar_varsayilan_simge_sekli">Simge Adaptif Şekli: Orijinal</string>
+    <string name="ayar_varsayilan_simge_yazilari">Simge Yazıları: Açık</string>
+    <string name="ayar_varsayilan_yazi_stili">Simge Yazı Stili: Normal (Standart)</string>
+    <string name="ayar_varsayilan_simge_yazi_boyut">Simge Yazı Boyutu: Standart (12sp)</string>
+    <string name="ayar_varsayilan_metin_golgesi">Simge Metin Gölgesi: Açık</string>
+    <string name="ayar_varsayilan_bildirim_rozetleri">Bildirim Rozetleri: Sayı Rozeti</string>
+    <string name="ayar_kilit_izin_denetle_buton">🔒 Ekran Kilitleme İzni: Denetle</string>
+    <string name="ayar_pil_kisitlama_buton">🔋 Pil Kısıtlamasını Kaldır (İzin Düşmesini Önle)</string>
+    <string name="ayar_uzun_basma_masaustu_buton">🏠 Ana Sayfa Uzun Basma Menüsü...</string>
+    <string name="ayar_uzun_basma_cekmece_buton">📱 Çekmece Uzun Basma Menüsü...</string>
+    <string name="ayar_hareket_sallama_baslik">Cihazı Sallama Hareketi (Shake)</string>
+    <string name="ayar_varsayilan_hicbir_sey">Hiçbir Şey Yapma</string>
+    <string name="ayar_varsayilan_bildirim_ac">Bildirim Panelini Aç</string>
+    <string name="ayar_varsayilan_cekmece_ac">Tüm Uygulamalar Menüsünü Aç</string>
+    <string name="ayar_varsayilan_ekran_kilitle">Ekranı Kilitle</string>
+    <string name="ayar_varsayilan_hizli_ayarlar_ac">Hızlı Ayarlar Panelini Aç</string>
+    <string name="ayar_varsayilan_baslatici_ayarlar">Başlatıcı Ayarları</string>
+    <string name="ayar_varsayilan_sallama_kapali">Sallama Eylemi: Kapalı</string>
+    <string name="ayar_uygulama_kilidi_buton">🔒 Uygulama Kilidi &amp; PIN Yönetimi</string>
+    <string name="ayar_kullanim_raporu_buton">📊 Kullanım İstatistikleri &amp; Süre Raporu</string>
+    <string name="ayar_yedek_al_buton">Yedek Al</string>
+    <string name="ayar_yedek_yukle_buton">Yedeği Yükle</string>
+    <string name="ayar_yedek_paylas_buton">📤 Yedeği Paylaş (WhatsApp, Drive...)</string>
+    <string name="ayar_yedek_dosya_ice_aktar_buton">📥 Dosyadan Yedek İçe Aktar...</string>
+    <string name="ayar_yedek_indirilenler_kaydet_buton">💾 İndirilenler\'e Kaydet</string>
+    <string name="ayar_yedek_indirilenler_yukle_buton">📂 İndirilenler\'den Yükle</string>
+    <string name="ayar_oto_yedek_yukle_buton">🔄 Otomatik Yedekten Geri Yükle (Son 3 Yedek)...</string>
+    <string name="ayar_guncelleme_simdi_denetle_buton">Güncellemeleri Şimdi Denetle</string>
+    <string name="ayar_hakkinda_tam_ekran_baslik">Tam Ekran: Eksiksiz Ana Arayüz</string>
+    <string name="ayar_hakkinda_surum_varsayilan">Sürüm 1.0.0 (API 8 - API 36+)</string>
+    <string name="ayar_hakkinda_alt_bilgi">Sıfır Reklam • Sıfır İzleyici • Tüy Kadar Hafif • Açık Kaynak\nGeliştirici: Vezir (GitHub: devezir)</string>
+    <string name="cekmece_sesli_arama_aciklama">Sesli Arama</string>
+    <string name="cekmece_kapat_buton">Kapat</string>
+    <string name="cekmece_google_ara_buton">🔍 Google\'da Ara</string>
+    <string name="cekmece_play_store_ara_buton">🛍️ Play Store\'da Ara</string>
+    <string name="cekmece_hesap_sonuc_varsayilan">🧮 Sonuç: 0</string>
+    <string name="cekmece_hesap_kopyala">Kopyala</string>
+    <string name="geri_al_bilgi_varsayilan">Öğe kaldırıldı</string>
+    <string name="geri_al_eylem_metin">GERİ AL</string>
+    <string name="ayar_varsayilan_masaustu_izgara_canli">🏠 Masaüstü Izgarası (Dokun &amp; Canlı Ayarla)</string>
+
+    <!-- Faz 3: 12 Statik Dizi & Kalan UI Metinleri -->
+    <string name="secenek_motor_yerel">📱 Cihaz İçi Uygulama Menüsü</string>
+    <string name="secenek_motor_google">🌐 Google Arama</string>
+    <string name="secenek_motor_duckduckgo">🦆 DuckDuckGo (Gizli &amp; İzleyicisiz)</string>
+    <string name="secenek_motor_yandex">🟡 Yandex Arama</string>
+    <string name="secenek_motor_bing">🔷 Microsoft Bing</string>
+
+    <string name="secenek_sira_az">🔤 A\'dan Z\'ye (Alfabetik)</string>
+    <string name="secenek_sira_za">🔠 Z\'den A\'ya (Ters Alfabetik)</string>
+    <string name="secenek_sira_sik">🔥 En Çok Kullanılanlar (Sıklık)</string>
+    <string name="secenek_sira_yeni">✨ En Yeni Yüklenenler / Güncellenenler</string>
+
+    <string name="secenek_dock_seffaf">Minimalist (Tamamen Şeffaf / Görünmez)</string>
+    <string name="secenek_dock_dikdortgen">Standart Koyu (Dikdörtgen Plaka)</string>
+    <string name="secenek_dock_hap">Kayan Yuvarlak Hap (Floating Pill Dock)</string>
+    <string name="secenek_dock_cizgi">Üst Çizgili Modern Platform</string>
+
+    <string name="secenek_hareket_yok">Hiçbir Şey Yapma</string>
+    <string name="secenek_hareket_bildirim">Bildirim Panelini Aç</string>
+    <string name="secenek_hareket_hizli_ayar">Hızlı Ayarlar Panelini Aç</string>
+    <string name="secenek_hareket_cekmece">Tüm Uygulamalar Menüsünü Aç</string>
+    <string name="secenek_hareket_kilitle">Ekranı Kilitle</string>
+    <string name="secenek_hareket_arama">Hızlı Uygulama Arama</string>
+    <string name="secenek_hareket_ayarlar">Başlatıcı Ayarları</string>
+    <string name="secenek_hareket_fener">🔦 Feneri Aç / Kapat</string>
+    <string name="secenek_hareket_ses">🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)</string>
+    <string name="secenek_hareket_sesli">🎙️ Sesli Arama Başlat</string>
+
+    <string name="secenek_dolgu_dar">Dar (Tam Kenar)</string>
+    <string name="secenek_dolgu_standart">Standart</string>
+    <string name="secenek_dolgu_genis">Geniş (Ferah)</string>
+
+    <string name="secenek_klasor_squircle">Squircle (Yuvarlatılmış Kart)</string>
+    <string name="secenek_klasor_daire">Circle (Tam Daire)</string>
+    <string name="secenek_klasor_kare">Square (Modern Kare)</string>
+
+    <string name="secenek_sallama_kapali">Kapalı (Devre Dışı)</string>
+    <string name="secenek_sallama_kilitle">🔒 Ekranı Kilitle</string>
+    <string name="secenek_sallama_arama">🔍 Hızlı Aramayı Aç</string>
+    <string name="secenek_sallama_cekmece">📱 Tüm Uygulamalar Menüsünü Aç</string>
+    <string name="secenek_sallama_bildirim">🔔 Bildirim Panelini İndir</string>
+    <string name="secenek_sallama_fener">🔦 Feneri Aç / Kapat</string>
+    <string name="secenek_sallama_ses">🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)</string>
+
+    <string name="secenek_efekt_standart">Standart (Kayan)</string>
+    <string name="secenek_efekt_kup">Küp (3D Dönüş)</string>
+    <string name="secenek_efekt_derinlik">Derinlik (Yakınlaşma)</string>
+    <string name="secenek_efekt_akordiyon">Akordiyon (Katlanma)</string>
+
+    <string name="secenek_simge_orijinal">Orijinal (Serbest Şekil)</string>
+    <string name="secenek_simge_squircle">Squircle (Nova Yuvarlatılmış)</string>
+    <string name="secenek_simge_daire">Daire (Yuvarlak)</string>
+    <string name="secenek_simge_kare">Yuvarlatılmış Kare</string>
+
+    <string name="secenek_tema_kirmizi">Mercan Kırmızısı (Varsayılan)</string>
+    <string name="secenek_tema_mavi">Okyanus Mavisi</string>
+    <string name="secenek_tema_yesil">Zümrüt Yeşili</string>
+    <string name="secenek_tema_mor">Asil Mor</string>
+    <string name="secenek_tema_sari">Altın Sarısı</string>
+    <string name="secenek_tema_pembe">Fuşya Pembe</string>
+    <string name="secenek_tema_karbon">Karbon / Gri</string>
+
+    <string name="secenek_yazi_normal">Normal (Standart)</string>
+    <string name="secenek_yazi_kalin">Kalın (Bold)</string>
+    <string name="secenek_yazi_italik">İtalik (Eğik)</string>
+    <string name="secenek_yazi_kalin_italik">Kalın İtalik (Bold Italic)</string>
+
+    <string name="secenek_yazi_boyut_kucuk">Küçük (10sp)</string>
+    <string name="secenek_yazi_boyut_standart">Standart (12sp)</string>
+    <string name="secenek_yazi_boyut_buyuk">Büyük (14sp)</string>
+    <string name="secenek_yazi_boyut_cok_buyuk">Çok Büyük (16sp)</string>
+
+    <!-- Kalan UI Metinleri -->
+    <string name="arac_cekmece_baslik">Tüm Uygulamalar</string>
+    <string name="arac_cekmece_aciklama">Uygulama çekmecesini açan klasik menü butonu (1×1)</string>
+    <string name="arac_kilit_baslik">Ekranı Kapat</string>
+    <string name="arac_kilit_aciklama">Ekranı anında uyutur ve kilitler (1×1)</string>
+    <string name="arac_wifi_baslik">Wi-Fi Bağlantısı</string>
+    <string name="arac_wifi_aciklama">Wi-Fi hızlı kontrolü ve açma/kapatma (1×1)</string>
+    <string name="arac_bluetooth_baslik">Bluetooth Bağlantısı</string>
+    <string name="arac_bluetooth_aciklama">Bluetooth açma/kapatma kontrolü (1×1)</string>
+    <string name="arac_fener_baslik">El Feneri</string>
+    <string name="arac_fener_aciklama">Kamera LED flaşını açar / kapatır (1×1)</string>
+    <string name="arac_ses_baslik">Ses Profili</string>
+    <string name="arac_ses_aciklama">Sesli, Titreşim ve Sessiz mod döngüsü (1×1)</string>
+    <string name="arac_dondurme_baslik">Ekran Döndürme</string>
+    <string name="arac_dondurme_aciklama">Dikey kilit ile otomatik döndürme (1×1)</string>
+    <string name="arac_pil_baslik">Pil Durumu</string>
+    <string name="arac_pil_aciklama">Canlı pil seviyesi ve güç tasarrufu (1×1)</string>
+    <string name="arac_parlaklik_baslik">Ekran Parlaklığı</string>
+    <string name="arac_parlaklik_aciklama">Hızlı ekran parlaklığı ayarları (1×1)</string>
+    <string name="arac_ucak_baslik">Uçak Modu</string>
+    <string name="arac_ucak_aciklama">Uçak modu hızlı geçiş ayarı (1×1)</string>
+    <string name="arac_alarm_baslik">Alarm &amp; Saat</string>
+    <string name="arac_alarm_aciklama">Yerleşik sistem alarmını açar (1×1)</string>
+    <string name="arac_takvim_baslik">Takvim</string>
+    <string name="arac_takvim_aciklama">Sistem takvim uygulamasını açar (1×1)</string>
+    <string name="arac_hesap_baslik">Hesap Makinesi</string>
+    <string name="arac_hesap_aciklama">Sistem hesap makinesini açar (1×1)</string>
+    <string name="arac_serit_guc_baslik">⚡ Güç Denetimi Şeridi</string>
+    <string name="arac_serit_guc_aciklama">Wi-Fi, BT, Fener, Ses, Kilit tek satırda (Yatay Şerit)</string>
+    <string name="arac_serit_arama_baslik">🔍 Hızlı Arama &amp; Ayarlar</string>
+    <string name="arac_serit_arama_aciklama">Arama, sesli arama ve ayarlar butonu (Yatay Şerit)</string>
+    <string name="arac_kisa_fener">Fener</string>
+    <string name="arac_kisa_ses">Ses</string>
+    <string name="arac_kisa_kilit">Kilit</string>
+    <string name="arac_arama_cubuk_metin">🔍 Uygulama veya web\'de ara...</string>
+    <string name="arac_wifi_kapatiliyor">Wi-Fi kapatılıyor...</string>
+    <string name="arac_wifi_aciliyor">Wi-Fi açılıyor...</string>
+    <string name="arac_bt_donanim_yok">Cihazda Bluetooth donanımı bulunamadı.</string>
+    <string name="arac_bt_kapatiliyor">Bluetooth kapatılıyor...</string>
+    <string name="arac_bt_aciliyor">Bluetooth açılıyor...</string>
+    <string name="arac_sistem_yazma_izni">Sistem ayarlarını değiştirme izni gereklidir.</string>
+    <string name="arac_dondurme_acik">🔄 Otomatik Döndürme: Açık</string>
+    <string name="arac_dondurme_kilitli">🔒 Dikey Kilit: Açık</string>
+
+    <string name="arac_serit_docka_eklenemez">Araç şeridi alt bara eklenemez.</string>
+    <string name="oge_docka_tasindi">%1$s alt bara taşındı.</string>
+    <string name="oge_docka_eklendi">%1$s alt bara eklendi.</string>
+    <string name="oge_konum_guncellendi_ad">%1$s konumu güncellendi.</string>
+
+    <string name="pin_giris_aciklama">Bu uygulama kilitli. Devam etmek için 4 haneli PIN kodunuzu girin:</string>
+    <string name="pin_cok_hatali_deneme">Çok fazla hatalı deneme. %1$d sn sonra tekrar deneyin.</string>
+    <string name="pin_yeni_aciklama">Uygulamalarınızı korumak için 4 haneli yeni bir PIN belirleyin:</string>
+    <string name="pin_yeni_ipucu">Yeni PIN (en az 4 hane)</string>
+    <string name="pin_tekrar_ipucu">PIN\'i Tekrar Girin</string>
+
+    <string name="apk_sec_paylas">📤 Paylaş (WhatsApp, Bluetooth, Drive...)</string>
+    <string name="apk_sec_indirilenler">💾 İndirilenler (Downloads) Klasörüne Kaydet</string>
+    <string name="apk_kaydediliyor">💾 %1$s kaydediliyor...</string>
+    <string name="apk_kaynak_yok">APK kaynak dosyası bulunamadı.</string>
+    <string name="apk_indirilenler_yazilamadi">İndirilenler klasörüne yazılamadı.</string>
+    <string name="apk_cikti_acilamadi">Çıktı akışı açılamadı.</string>
+    <string name="apk_indirilenlere_kaydedildi">✅ İndirilenler\'e kaydedildi: %1$s</string>
+    <string name="apk_kaydedilemedi">APK kaydedilemedi: %1$s</string>
+    <string name="apk_hazirlaniyor">📦 %1$s APK hazırlanıyor...</string>
+    <string name="apk_paylas_baslik">%1$s APK Dosyasını Paylaş</string>
+    <string name="apk_paylasim_baslatilamadi">Paylaşım başlatılamadı: %1$s</string>
+    <string name="apk_cikarilamadi">APK çıkarılamadı: %1$s</string>
+
+    <string name="fener_acildi">🔦 Fener Açıldı</string>
+    <string name="fener_kapatildi">🔦 Fener Kapatıldı</string>
+    <string name="fener_donanim_yok">Cihazda fener/flaş donanımı bulunamadı.</string>
+    <string name="fener_calistirilamadi">Fener çalıştırılamadı: %1$s</string>
+
+    <string name="ses_titresim">📳 Ses Profili: Titreşim</string>
+    <string name="ses_sessiz">🔇 Ses Profili: Sessiz</string>
+    <string name="ses_normal">🔔 Ses Profili: Normal (Ses Açık)</string>
+    <string name="ses_degistirilemedi">Ses modu değiştirilemedi (Rahatsız Etmeyin izni gerekebilir).</string>
+
+    <string name="detay_bilinmiyor">Bilinmiyor</string>
+    <string name="detay_surum">📦 Sürüm</string>
+    <string name="detay_apk_boyutu">💾 APK Boyutu</string>
+    <string name="detay_hedef_sdk">🎯 Hedef SDK</string>
+    <string name="detay_ilk_kurulum">📅 İlk Kurulum</string>
+    <string name="detay_son_guncelleme">🔄 Son Güncelleme</string>
+    <string name="detay_baslatma_sayisi">📊 Başlatma Sayısı</string>
+    <string name="detay_baslatma_deger">%1$d kez açıldı</string>
+    <string name="detay_pin_guvenligi">🔒 PIN Güvenliği</string>
+    <string name="detay_pin_korumali">Korumalı (PIN Gerekli)</string>
+    <string name="detay_pin_acik">Açık (Korumasız)</string>
+    <string name="detay_btn_sistem">⚙️ Sistem</string>
+    <string name="detay_btn_play">🛍️ Play Store Sayfası</string>
+    <string name="detay_btn_apk_paylas">📦 APK Paylaş</string>
+
+    <string name="kilit_erisilebilirlik_ipucu">Lütfen listeden \'Tam Ekran\'ı bulun ve etkinleştirin.</string>
+    <string name="kilit_erisilebilirlik_acilamadi">Erişilebilirlik ayarları açılamadı.</string>
+    <string name="kilit_dpm_aciklama">Tam Ekran: Çift dokunuşla ekranı kilitlemek için kullanılır.</string>
+    <string name="kilit_dpm_acilamadi">Cihaz yöneticisi açılamadı.</string>
+
+    <string name="guncelleme_guvenlik_acilamadi">Güvenlik ayarları açılamadı. Lütfen Ayarlar &gt; Güvenlik menüsünü kontrol edin.</string>
+    <string name="guncelleme_izin_gerekli">Güncelleme için yükleme izni gerekiyor.</string>
+    <string name="guncelleme_sunucu_kod_hata">Sunucuya bağlanılamadı (Kod: %1$d)</string>
+    <string name="guncelleme_yeni_hazir_kisa">Yeni sürüm hazır: v%1$s</string>
+    <string name="guncelleme_yukle_soru">%1$s\n\nŞimdi indirilip kurulsun mu?</string>
+    <string name="guncelleme_en_guncel_durum">En güncel sürümü (v%1$s) kullanıyorsunuz.</string>
+    <string name="guncelleme_baglanti_kurulamadi">Bağlantı kurulamadı.</string>
+    <string name="guncelleme_yarim_kaldi">İndirme yarım kaldı (%1$d/%2$d bayt)</string>
+    <string name="guncelleme_dosya_gecersiz">İndirilen dosya geçersiz (%1$d bayt)</string>
+    <string name="guncelleme_dosya_hazirlanamadi">APK dosyası hazırlanamadı.</string>
+    <string name="guncelleme_indirme_basarisiz">İndirme başarısız.</string>
+    <string name="guncelleme_kurulum_gecersiz">Kurulum paketi geçersiz veya eksik, lütfen tekrar deneyin.</string>
+    <string name="klasor_adi_ipucu">Klasör Adı (Örn: Sosyal)</string>
+
+    <string name="yedek_olusturulamadi">Yedek dosyası oluşturulamadı.</string>
+    <string name="yedek_paylas_dosya_yok">Yedek dosyası bulunamadı.</string>
+    <string name="yedek_paylas_konu">Tam Ekran Başlatıcı Yedeği</string>
+    <string name="yedek_paylas_metin">Tam Ekran başlatıcı yedek dosyam (TamEkran_Yedek.json).</string>
+    <string name="yedek_paylas_secici">Yedek Dosyasını Paylaş</string>
+
+    <string name="widget_kimlik_alinamadi">Ekran aracı kimliği alınamadı: %1$s</string>
+    <string name="widget_varsayilan_etiket">Ekran Aracı</string>
+    <string name="arac_etiket_varsayilan">Araç</string>
+    <string name="arac_etiket_pil">Pil: %%%1$d</string>
+    <string name="arac_etiket_titresim">Titreşim</string>
+    <string name="arac_etiket_sessiz">Sessiz</string>
+    <string name="arac_etiket_sesli">Sesli</string>
+    <string name="arac_etiket_fener_acik">Fener: Açık</string>
+    <string name="arac_etiket_dondurme_acik">Döndürme: Açık</string>
+    <string name="arac_etiket_dondurme_kilitli">Döndürme: Kilitli</string>
 </resources>

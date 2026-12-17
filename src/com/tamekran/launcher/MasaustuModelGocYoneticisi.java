@@ -116,10 +116,7 @@ public final class MasaustuModelGocYoneticisi {
     public static void kaydetDahili(Context context, MasaustuModelDeposu.ModelDurumu durum) {
         if (!AyarBankasi.baglamGecerliMi(context) || durum == null) return;
         try {
-            JSONArray v2Arr = new JSONArray();
-            for (MasaustuKaydi k : durum.ogeler) {
-                if (k != null) v2Arr.put(k.toJsonObject());
-            }
+            String v2Json = MasaustuModelDeposu.durumdanJsonMetni(durum);
 
             // Masaüstü projeksiyonu
             JSONObject masaustuObj = new JSONObject();
@@ -174,7 +171,7 @@ public final class MasaustuModelGocYoneticisi {
 
             SharedPreferences sp = AyarBankasi.getAyarlar(context);
             AyarBankasi.editorKaydet(sp.edit()
-                    .putString(modelKey, v2Arr.toString())
+                    .putString(modelKey, v2Json)
                     .putString(masaustuKey, masaustuObj.toString())
                     .putInt(sayfaSayisiKey, maxSayfa)
                     .putString(PREF_KLASORLER, klasorArr.toString())

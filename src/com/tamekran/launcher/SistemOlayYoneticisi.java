@@ -55,6 +55,7 @@ public class SistemOlayYoneticisi {
         }
         launcherAppsKaldir(launcherAppsCallbackRef);
         launcherAppsCallbackRef = null;
+        anaHandler.removeCallbacksAndMessages(null);
         if (dondurmeGozlemcisi != null) {
             try {
                 appContext.getContentResolver().unregisterContentObserver(dondurmeGozlemcisi);

@@ -36,7 +36,7 @@ public class FenerYoneticisi {
                             try {
                                 cm.setTorchMode(id, acik);
                                 fenerAcik = acik;
-                                ArayuzYardimcisi.toast(context, acik ? "🔦 Fener Açıldı" : "🔦 Fener Kapatıldı");
+                                ArayuzYardimcisi.toast(context, context.getString(acik ? R.string.fener_acildi : R.string.fener_kapatildi));
                                 return;
                             } catch (Throwable t) {
                                 LauncherLog.d("FenerYoneticisi", "Kamera ID torch basarisiz: " + t.getMessage());
@@ -58,15 +58,15 @@ public class FenerYoneticisi {
                         cam.release();
                     }
                     fenerAcik = acik;
-                    ArayuzYardimcisi.toast(context, acik ? "🔦 Fener Açıldı" : "🔦 Fener Kapatıldı");
+                    ArayuzYardimcisi.toast(context, context.getString(acik ? R.string.fener_acildi : R.string.fener_kapatildi));
                     return;
                 } catch (Throwable t) {
                     LauncherLog.d("FenerYoneticisi", "Legacy camera torch basarisiz: " + t.getMessage());
                 }
             }
-            ArayuzYardimcisi.toast(context, "Cihazda fener/flaş donanımı bulunamadı.");
+            ArayuzYardimcisi.toast(context, context.getString(R.string.fener_donanim_yok));
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, "Fener çalıştırılamadı: " + t.getMessage());
+            ArayuzYardimcisi.toast(context, context.getString(R.string.fener_calistirilamadi, String.valueOf(t.getMessage())));
         }
     }
 }

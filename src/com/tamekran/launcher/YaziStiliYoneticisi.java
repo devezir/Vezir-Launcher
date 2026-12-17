@@ -29,6 +29,14 @@ public class YaziStiliYoneticisi {
         "Kalın İtalik (Bold Italic)"
     };
 
+    public static String[] getStilIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+                R.string.secenek_yazi_normal,
+                R.string.secenek_yazi_kalin,
+                R.string.secenek_yazi_italik,
+                R.string.secenek_yazi_kalin_italik);
+    }
+
     public static final int BOYUT_KUCUK = 10;
     public static final int BOYUT_STANDART = 12;
     public static final int BOYUT_BUYUK = 14;
@@ -41,6 +49,14 @@ public class YaziStiliYoneticisi {
         "Büyük (14sp)",
         "Çok Büyük (16sp)"
     };
+
+    public static String[] getBoyutIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, BOYUT_ISIMLERI,
+                R.string.secenek_yazi_boyut_kucuk,
+                R.string.secenek_yazi_boyut_standart,
+                R.string.secenek_yazi_boyut_buyuk,
+                R.string.secenek_yazi_boyut_cok_buyuk);
+    }
 
     public static int getYaziBoyutu(Context context) {
         if (context == null) return BOYUT_STANDART;

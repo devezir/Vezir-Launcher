@@ -36,6 +36,17 @@ public class SallamaAlgilayici implements SensorEventListener {
         "🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)"
     };
 
+    public static String[] getSallamaEylemMetinleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, SALLAMA_EYLEM_METINLERI,
+                R.string.secenek_sallama_kapali,
+                R.string.secenek_sallama_kilitle,
+                R.string.secenek_sallama_arama,
+                R.string.secenek_sallama_cekmece,
+                R.string.secenek_sallama_bildirim,
+                R.string.secenek_sallama_fener,
+                R.string.secenek_sallama_ses);
+    }
+
     private static final float SALLAMA_ESIK_DEGERI = 2.7f; // g-force eşiği
     private static final int SALLAMA_ZAMAN_ARALIGI_MS = 1500; // 1.5 saniye ara
 

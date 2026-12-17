@@ -197,7 +197,7 @@ public class SuruklemeKontrolcusu {
                                 if (veri != null && veri.app != null) {
                                     UygulamaBilgisi app = veri.app;
                                     if (app.paketAdi != null && app.paketAdi.startsWith("arac:serit")) {
-                                        ArayuzYardimcisi.toast(aktivite, "Araç şeridi alt bara eklenemez.");
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.arac_serit_docka_eklenemez));
                                         return true;
                                     }
                                     SurukleBirakYardimcisi.titresim(aktivite, 40);
@@ -213,19 +213,19 @@ public class SuruklemeKontrolcusu {
 
                                     MasaustuModelDeposu.dockaOgeTasi(aktivite, veri, hedefPozisyon);
                                     if (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU) {
-                                        ArayuzYardimcisi.toast(aktivite, app.etiket + " alt bara taşındı.");
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_docka_tasindi, app.etiket));
                                         if (dinleyici != null) {
                                             dinleyici.onMasaustuGuncelle();
                                             dinleyici.onDockGuncelle();
                                         }
                                     } else if (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_CEKMECE) {
-                                        ArayuzYardimcisi.toast(aktivite, app.etiket + " alt bara eklendi.");
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_docka_eklendi, app.etiket));
                                         if (dinleyici != null) dinleyici.onDockGuncelle();
                                     } else if (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_DOCK) {
-                                        ArayuzYardimcisi.toast(aktivite, app.etiket + " konumu güncellendi.");
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_konum_guncellendi_ad, app.etiket));
                                         if (dinleyici != null) dinleyici.onDockGuncelle();
                                     } else if (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_KLASOR) {
-                                        ArayuzYardimcisi.toast(aktivite, app.etiket + " alt bara taşındı.");
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.oge_docka_tasindi, app.etiket));
                                         if (dinleyici != null) {
                                             dinleyici.onMasaustuGuncelle();
                                             dinleyici.onDockGuncelle();

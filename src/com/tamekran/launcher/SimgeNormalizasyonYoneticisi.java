@@ -35,6 +35,14 @@ public class SimgeNormalizasyonYoneticisi {
         "Yuvarlatılmış Kare"
     };
 
+    public static String[] getSekilIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, SEKIL_ISIMLERI,
+                R.string.secenek_simge_orijinal,
+                R.string.secenek_simge_squircle,
+                R.string.secenek_simge_daire,
+                R.string.secenek_simge_kare);
+    }
+
     // 120 FPS Kaydırma Akıcılığı ve Sıfır Bellek Tahsisi için Bounded LRU Önbellek
     private static final int MAX_ONBELLEK = 150;
     private static final java.util.Map<Integer, Drawable> onbellek = new java.util.LinkedHashMap<Integer, Drawable>(64, 0.75f, true) {

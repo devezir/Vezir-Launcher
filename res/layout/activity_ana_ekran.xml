@@ -107,6 +107,7 @@
                 android:minWidth="@dimen/buton_min_yukseklik"
                 android:minHeight="@dimen/buton_min_yukseklik"
                 android:layout_marginLeft="6dp"
+                android:contentDescription="@string/cekmece_sesli_arama_aciklama"
                 android:text="🎙️"
                 android:textSize="15sp" />
 
@@ -116,7 +117,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
-                android:text="Kapat"
+                android:text="@string/cekmece_kapat_buton"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -133,13 +134,13 @@
             <Button
                 android:id="@+id/dugme_ara_google"
                 style="@style/TamEkran.Dugme.Kompakt"
-                android:text="🔍 Google'da Ara"
+                android:text="@string/cekmece_google_ara_buton"
                 android:textSize="11sp" />
 
             <Button
                 android:id="@+id/dugme_ara_play_store"
                 style="@style/TamEkran.Dugme.Kompakt"
-                android:text="🛍️ Play Store"
+                android:text="@string/cekmece_play_store_ara_buton"
                 android:textColor="@color/renk_vurgu"
                 android:textSize="11sp" />
         </com.tamekran.launcher.AkisSatiriLayout>
@@ -167,7 +168,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="🧮 Sonuç: 0"
+                android:text="@string/cekmece_hesap_sonuc_varsayilan"
                 android:textColor="@color/renk_vurgu"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -175,7 +176,7 @@
             <Button
                 android:id="@+id/dugme_hesap_kopyala"
                 style="@style/TamEkran.Dugme.Kompakt"
-                android:text="Kopyala"
+                android:text="@string/cekmece_hesap_kopyala"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -291,7 +292,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Öğe kaldırıldı"
+            android:text="@string/geri_al_bilgi_varsayilan"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
 
@@ -303,7 +304,7 @@
             android:paddingRight="12dp"
             android:paddingTop="6dp"
             android:paddingBottom="6dp"
-            android:text="GERİ AL"
+            android:text="@string/geri_al_eylem_metin"
             android:textColor="#4CAF50"
             android:textSize="14sp"
             android:textStyle="bold" />

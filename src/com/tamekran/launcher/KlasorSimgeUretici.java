@@ -32,6 +32,13 @@ public class KlasorSimgeUretici {
         "Square (Modern Kare)"
     };
 
+    public static String[] getSekilIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, SEKIL_ISIMLERI,
+                R.string.secenek_klasor_squircle,
+                R.string.secenek_klasor_daire,
+                R.string.secenek_klasor_kare);
+    }
+
     private static final Map<String, Drawable> simgeOnbellegi = new HashMap<String, Drawable>();
 
     public static void onbellegiTemizle() {

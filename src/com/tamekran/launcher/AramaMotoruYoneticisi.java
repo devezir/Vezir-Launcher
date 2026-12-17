@@ -30,6 +30,15 @@ public class AramaMotoruYoneticisi {
         "🔷 Microsoft Bing"
     };
 
+    public static String[] getMotorIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, MOTOR_ISIMLERI,
+                R.string.secenek_motor_yerel,
+                R.string.secenek_motor_google,
+                R.string.secenek_motor_duckduckgo,
+                R.string.secenek_motor_yandex,
+                R.string.secenek_motor_bing);
+    }
+
     public static int getAktifMotor(Context context) {
         if (context == null) return MOTOR_YEREL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
@@ -67,7 +76,7 @@ public class AramaMotoruYoneticisi {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             activity.startActivity(intent);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(activity, "Tarayıcı açılamadı: " + t.getMessage());
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
         }
     }
 }

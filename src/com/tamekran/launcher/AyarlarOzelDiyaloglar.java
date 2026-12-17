@@ -294,52 +294,70 @@ public final class AyarlarOzelDiyaloglar {
         }
     }
 
-    public static void kullanimRaporuAc(Activity aktivite) {
+    public static void kullanimRaporuAc(final Activity aktivite) {
         if (aktivite == null) return;
-        List<UygulamaBilgisi> apps = UygulamaYukleyici.tumunuYukle(aktivite);
-        KullanimRaporuDiyalogu.goster(aktivite, apps, null);
+        UygulamaYukleyici.tumunuAsenkronYukle(aktivite, new UygulamaYukleyici.YuklemeDinleyicisi() {
+            @Override
+            public void onYuklendi(List<UygulamaBilgisi> apps) {
+                KullanimRaporuDiyalogu.goster(aktivite, apps, null);
+            }
+        });
     }
 
     public static void simgePaketiSecimDiyalogu(
             final Activity aktivite,
-            SimgePaketiYoneticisi simgeMotoru,
+            final SimgePaketiYoneticisi simgeMotoru,
             final SharedPreferences ayarlar,
             final Runnable onGuncelle) {
         if (aktivite == null || simgeMotoru == null || ayarlar == null) return;
-        final List<SimgePaketiYoneticisi.SimgePaketiBilgisi> paketler = simgeMotoru.yukluPaketleriBul();
-
-        List<String> isimler = new ArrayList<String>();
-        isimler.add(aktivite.getString(R.string.varsayilan_simgeler));
-        for (SimgePaketiYoneticisi.SimgePaketiBilgisi p : paketler) {
-            isimler.add(p.baslik);
-        }
-
-        AyarDiyalogYardimcisi.listeSecimDiyalogu(
-                aktivite,
-                aktivite.getString(R.string.ayar_simge_paketi),
-                isimler.toArray(new CharSequence[0]),
-                new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+        ArkaPlanHavuzu.calistir(new Runnable() {
+            @Override
+            public void run() {
+                final List<SimgePaketiYoneticisi.SimgePaketiBilgisi> paketler = simgeMotoru.yukluPaketleriBul();
+                ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                     @Override
-                    public void onSecildi(int which) {
-                        if (which == 0) {
-                            AyarBankasi.editorKaydet(ayarlar.edit().putString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, ""));
-                        } else {
-                            AyarBankasi.editorKaydet(ayarlar.edit().putString(
-                                    SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, paketler.get(which - 1).paketAdi));
+                    public void run() {
+                        if (!UygulamaYukleyici.aktiviteCanliMi(aktivite)) return;
+                        List<String> isimler = new ArrayList<String>();
+                        isimler.add(aktivite.getString(R.string.varsayilan_simgeler));
+                        for (SimgePaketiYoneticisi.SimgePaketiBilgisi p : paketler) {
+                            isimler.add(p.baslik);
                         }
-                        if (onGuncelle != null) onGuncelle.run();
-                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.simge_paketi_uygulandi));
+
+                        AyarDiyalogYardimcisi.listeSecimDiyalogu(
+                                aktivite,
+                                aktivite.getString(R.string.ayar_simge_paketi),
+                                isimler.toArray(new CharSequence[0]),
+                                new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                                    @Override
+                                    public void onSecildi(int which) {
+                                        if (which == 0) {
+                                            AyarBankasi.editorKaydet(ayarlar.edit().putString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, ""));
+                                        } else {
+                                            AyarBankasi.editorKaydet(ayarlar.edit().putString(
+                                                    SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, paketler.get(which - 1).paketAdi));
+                                        }
+                                        if (onGuncelle != null) onGuncelle.run();
+                                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.simge_paketi_uygulandi));
+                                    }
+                                });
                     }
                 });
+            }
+        });
     }
 
     public static void uygulamaGizlemeDiyalogu(final Activity aktivite, final Runnable onGuncelle) {
         if (aktivite == null) return;
-        List<UygulamaBilgisi> list = UygulamaYukleyici.tumunuYukle(aktivite);
-        UygulamaGizlemeDiyalogu.goster(aktivite, list, new Runnable() {
+        UygulamaYukleyici.tumunuAsenkronYukle(aktivite, new UygulamaYukleyici.YuklemeDinleyicisi() {
             @Override
-            public void run() {
-                if (onGuncelle != null) onGuncelle.run();
+            public void onYuklendi(List<UygulamaBilgisi> list) {
+                UygulamaGizlemeDiyalogu.goster(aktivite, list, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (onGuncelle != null) onGuncelle.run();
+                    }
+                });
             }
         });
     }

@@ -9,6 +9,21 @@ import shutil
 import glob
 from datetime import datetime
 
+from tools_common import (
+    AAPT2,
+    ANDROID_JAR,
+    BASE_DIR,
+    BUNDLETOOL_JAR,
+    JARSIGNER,
+    JAVA,
+    JAVAC,
+    JDK_BIN,
+    R8_JAR,
+    SIGNER_JAR,
+    TOOLS_DIR,
+    compile_and_run_unit_tests,
+)
+
 # Windows konsolu cp1254 iken test ozetindeki Turkce karakterler UnicodeEncodeError
 # firlatmasin; gercek hatalar yine gorunur, yalnizca kodlanamayan karakterler degistirilir.
 if hasattr(sys.stdout, "reconfigure"):
@@ -17,16 +32,16 @@ if hasattr(sys.stdout, "reconfigure"):
     except (AttributeError, OSError):
         pass
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
-tools_dir = os.environ.get("ANDROID_TOOLS_DIR", r"C:\Users\Vezir\tools")
-jdk_bin = os.environ.get("JDK_HOME_BIN", os.path.join(tools_dir, "jdk-21", "bin"))
+base_dir = BASE_DIR
+tools_dir = TOOLS_DIR
+jdk_bin = JDK_BIN
 
-aapt2 = os.path.join(tools_dir, "aapt2.exe" if os.name == "nt" else "aapt2")
-android_jar = os.environ.get("ANDROID_JAR", os.path.join(tools_dir, "android-33.jar"))
-r8_jar = os.path.join(tools_dir, "r8.jar")
-signer_jar = os.path.join(tools_dir, "uber-apk-signer.jar")
-javac = os.path.join(jdk_bin, "javac.exe" if os.name == "nt" else "javac")
-java = os.path.join(jdk_bin, "java.exe" if os.name == "nt" else "java")
+aapt2 = AAPT2
+android_jar = ANDROID_JAR
+r8_jar = R8_JAR
+signer_jar = SIGNER_JAR
+javac = JAVAC
+java = JAVA
 
 version_file = os.path.join(base_dir, "version.json")
 manifest_file = os.path.join(base_dir, "AndroidManifest.xml")
@@ -257,39 +272,9 @@ if "--skip-tests" in sys.argv and "--debug" not in sys.argv:
 
 if "--skip-tests" not in sys.argv:
     print("[3.5/5] Birim testleri calistiriliyor (BirimTestler)...")
-    test_obj_dir = os.path.join(base_dir, "obj_test_gate")
-    shutil.rmtree(test_obj_dir, ignore_errors=True)
-    os.makedirs(test_obj_dir, exist_ok=True)
-    test_files = glob.glob("tests/**/*.java", recursive=True)
-    cmd_test_javac = [
-        javac,
-        "-Xlint:all,-serial,-deprecation,-options",
-        "-Werror",
-        "-encoding", "UTF-8",
-        "-source", "1.8",
-        "-target", "1.8",
-        "-cp", f"{obj_dir}{os.pathsep}{android_jar}",
-        "-d", test_obj_dir
-    ] + test_files
-    t_compile = subprocess.run(cmd_test_javac, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if t_compile.returncode != 0:
-        print("Test derleme hatasi:", t_compile.stderr)
-        shutil.rmtree(test_obj_dir, ignore_errors=True)
-        sys.exit(1)
-    t_run = subprocess.run(
-        [java, "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
-         "-cp", f"{test_obj_dir}{os.pathsep}{obj_dir}{os.pathsep}{android_jar}", "tests.BirimTestler"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace"
-    )
-    shutil.rmtree(test_obj_dir, ignore_errors=True)
-    if t_run.returncode != 0:
-        print(t_run.stdout)
-        print(t_run.stderr)
+    if not compile_and_run_unit_tests(obj_dir, quiet=True, base_dir=base_dir):
         print("[HATA] Birim testleri basarisiz oldu, APK uretimi durduruldu!")
         sys.exit(1)
-    for line in t_run.stdout.splitlines():
-        if "SONU" in line or "BASARI" in line or "KUSURSUZ" in line:
-            print(" ", line)
 
 # 6. DEX Donusumu (D8 - min-api 8 uyumlu)
 print("[4/5] Bayt kodlari DEX formatina donusturuluyor (D8 - Android 2.2 uyumlu)...")
@@ -298,15 +283,23 @@ shutil.rmtree(bin_dir, ignore_errors=True)
 os.makedirs(bin_dir, exist_ok=True)
 
 class_files = glob.glob("obj/**/*.class", recursive=True)
+classes_jar = os.path.join(bin_dir, "input_classes.jar")
+with zipfile.ZipFile(classes_jar, "w", zipfile.ZIP_STORED) as zf:
+    for cls in class_files:
+        zf.write(cls, os.path.relpath(cls, obj_dir).replace(os.sep, "/"))
+
 cmd_d8 = [
     java, "-cp", r8_jar,
     "com.android.tools.r8.D8",
     "--release",
     "--lib", android_jar,
     "--min-api", "8",
-    "--output", bin_dir
-] + class_files
+    "--output", bin_dir,
+    classes_jar
+]
 res = subprocess.run(cmd_d8, capture_output=True, text=True, encoding="utf-8", errors="replace")
+if os.path.exists(classes_jar):
+    os.remove(classes_jar)
 if res.returncode != 0:
     print("D8 hatasi:", res.stderr)
     sys.exit(1)

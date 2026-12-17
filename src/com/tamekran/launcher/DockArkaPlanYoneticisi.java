@@ -29,6 +29,14 @@ public class DockArkaPlanYoneticisi {
         "Üst Çizgili Modern Platform"
     };
 
+    public static String[] getStilIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+                R.string.secenek_dock_seffaf,
+                R.string.secenek_dock_dikdortgen,
+                R.string.secenek_dock_hap,
+                R.string.secenek_dock_cizgi);
+    }
+
     public static int getDockStili(Context context) {
         if (context == null) return STIL_KAYAN_HAP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);

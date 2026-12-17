@@ -532,4 +532,289 @@
     <string name="rapor_veri_yok">No usage data recorded yet.\nApps will appear here as you launch them.</string>
     <string name="rapor_oge_sayac">%1$d times%2$s (%3$d%%)</string>
     <string name="rapor_sifirla_btn">🗑️ Reset</string>
+
+    <!-- Phase 2: Settings XML & Home XML i18n -->
+    <string name="ayar_geri_dugme">← Back</string>
+    <string name="ayar_akordeon_1_baslik">🏠 Desktop &amp; Pages</string>
+    <string name="ayar_akordeon_2_baslik">⚓ Dock &amp; Folders</string>
+    <string name="ayar_akordeon_3_baslik">📱 App Drawer &amp; Search</string>
+    <string name="ayar_akordeon_4_baslik">🎨 Theme, Icons &amp; Badges</string>
+    <string name="ayar_akordeon_5_baslik">👆 Gestures, Keys &amp; Screen Lock</string>
+    <string name="ayar_akordeon_6_baslik">🔒 Security, Privacy &amp; Digital Wellbeing</string>
+    <string name="ayar_akordeon_7_baslik">💾 Backup &amp; Restore</string>
+    <string name="ayar_akordeon_8_baslik">⚙️ System, Updates &amp; About</string>
+    <string name="ayar_sayac_13">13 settings</string>
+    <string name="ayar_sayac_6">6 settings</string>
+    <string name="ayar_sayac_8">8 settings</string>
+    <string name="ayar_sayac_2">2 settings</string>
+    <string name="ayar_sayac_7_islem">7 actions</string>
+    <string name="ayar_varsayilan_masaustu_modu">Home Layout: Classic (With Drawer)</string>
+    <string name="ayar_varsayilan_sayfa_sayisi">Desktop Pages: 3 Pages</string>
+    <string name="ayar_varsayilan_ana_sayfa">Default Home Page: Page 1</string>
+    <string name="ayar_varsayilan_sonsuz_kaydirma">Infinite Desktop Scroll: Off</string>
+    <string name="ayar_varsayilan_gecis_efekti">Page Transition: Standard (Slide)</string>
+    <string name="ayar_varsayilan_masaustu_dolgu">Desktop Margins: Standard</string>
+    <string name="ayar_varsayilan_guvenli_alan">📱 Safe Area &amp; Cutout Insets (Live)</string>
+    <string name="ayar_varsayilan_duvar_kagidi_kaydirma">Wallpaper Parallax Scrolling: On</string>
+    <string name="ayar_varsayilan_otomatik_ekle">Add New Apps to Desktop: On</string>
+    <string name="ayar_varsayilan_masaustu_kilit">Lock Desktop: Off</string>
+    <string name="ayar_varsayilan_dock_gorunurluk">Fixed Dock: Visible</string>
+    <string name="ayar_canli_alt_bar_studyosu">⚓ Live Dock Studio</string>
+    <string name="ayar_varsayilan_dock_sayisi">Dock Icon Count: 4</string>
+    <string name="ayar_varsayilan_dock_stili">Dock Background Style: Floating Pill</string>
+    <string name="ayar_varsayilan_klasor_sekli">Folder Icon Shape: Squircle (Rounded)</string>
+    <string name="ayar_varsayilan_klasor_kapak">Folder Cover Mode (Tap Opens First App): Off</string>
+    <string name="ayar_varsayilan_cekmece_siralama">Drawer Sort: A to Z</string>
+    <string name="ayar_varsayilan_sik_kullanilanlar">Frequently Used Row: On</string>
+    <string name="ayar_varsayilan_cekmece_sekmeleri">Drawer Tabs (Categories): Visible</string>
+    <string name="ayar_sekmeleri_yonet_buton">🏷️ Manage Drawer Tabs &amp; Categories...</string>
+    <string name="ayar_varsayilan_cekmece_saydamlik" formatted="false">Drawer Opacity: 100% (Opaque)</string>
+    <string name="ayar_uygulamalari_gizle_buton">Manage Hidden Apps...</string>
+    <string name="ayar_varsayilan_arama_motoru">Search Provider: On-Device Apps</string>
+    <string name="ayar_varsayilan_tema_rengi">UI Accent Color: Coral Red</string>
+    <string name="ayar_varsayilan_durum_cubugu">Hide Status Bar: Off</string>
+    <string name="ayar_simge_paketi_sec_buton">Choose Icon Pack...</string>
+    <string name="ayar_varsayilan_simge_boyutu" formatted="false">Icon Size: Standard (100%)</string>
+    <string name="ayar_varsayilan_simge_normalizasyon">Icon Size Normalization: On</string>
+    <string name="ayar_varsayilan_simge_sekli">Adaptive Icon Shape: Original</string>
+    <string name="ayar_varsayilan_simge_yazilari">Icon Labels: On</string>
+    <string name="ayar_varsayilan_yazi_stili">Icon Font Style: Normal (Standard)</string>
+    <string name="ayar_varsayilan_simge_yazi_boyut">Icon Label Size: Standard (12sp)</string>
+    <string name="ayar_varsayilan_metin_golgesi">Icon Text Shadow: On</string>
+    <string name="ayar_varsayilan_bildirim_rozetleri">Notification Badges: Count Badge</string>
+    <string name="ayar_kilit_izin_denetle_buton">🔒 Screen Lock Permission: Check</string>
+    <string name="ayar_pil_kisitlama_buton">🔋 Remove Battery Restriction (Keep Permission)</string>
+    <string name="ayar_uzun_basma_masaustu_buton">🏠 Desktop Long-Press Menu...</string>
+    <string name="ayar_uzun_basma_cekmece_buton">📱 Drawer Long-Press Menu...</string>
+    <string name="ayar_hareket_sallama_baslik">Device Shake Gesture</string>
+    <string name="ayar_varsayilan_hicbir_sey">Do Nothing</string>
+    <string name="ayar_varsayilan_bildirim_ac">Expand Notifications</string>
+    <string name="ayar_varsayilan_cekmece_ac">Open App Drawer</string>
+    <string name="ayar_varsayilan_ekran_kilitle">Lock Screen</string>
+    <string name="ayar_varsayilan_hizli_ayarlar_ac">Expand Quick Settings</string>
+    <string name="ayar_varsayilan_baslatici_ayarlar">Launcher Settings</string>
+    <string name="ayar_varsayilan_sallama_kapali">Shake Action: Off</string>
+    <string name="ayar_uygulama_kilidi_buton">🔒 App Lock &amp; PIN Management</string>
+    <string name="ayar_kullanim_raporu_buton">📊 Usage Statistics &amp; Screen Time</string>
+    <string name="ayar_yedek_al_buton">Create Backup</string>
+    <string name="ayar_yedek_yukle_buton">Restore Backup</string>
+    <string name="ayar_yedek_paylas_buton">📤 Share Backup (WhatsApp, Drive...)</string>
+    <string name="ayar_yedek_dosya_ice_aktar_buton">📥 Import Backup from File...</string>
+    <string name="ayar_yedek_indirilenler_kaydet_buton">💾 Save to Downloads</string>
+    <string name="ayar_yedek_indirilenler_yukle_buton">📂 Load from Downloads</string>
+    <string name="ayar_oto_yedek_yukle_buton">🔄 Restore from Auto-Backup (Last 3)...</string>
+    <string name="ayar_guncelleme_simdi_denetle_buton">Check for Updates Now</string>
+    <string name="ayar_hakkinda_tam_ekran_baslik">Tam Ekran: Complete Home Interface</string>
+    <string name="ayar_hakkinda_surum_varsayilan">Version 1.0.0 (API 8 - API 36+)</string>
+    <string name="ayar_hakkinda_alt_bilgi">Zero Ads • Zero Trackers • Featherweight • Open Source\nDeveloper: Vezir (GitHub: devezir)</string>
+    <string name="cekmece_sesli_arama_aciklama">Voice Search</string>
+    <string name="cekmece_kapat_buton">Close</string>
+    <string name="cekmece_google_ara_buton">🔍 Search on Google</string>
+    <string name="cekmece_play_store_ara_buton">🛍️ Search Play Store</string>
+    <string name="cekmece_hesap_sonuc_varsayilan">🧮 Result: 0</string>
+    <string name="cekmece_hesap_kopyala">Copy</string>
+    <string name="geri_al_bilgi_varsayilan">Item removed</string>
+    <string name="geri_al_eylem_metin">UNDO</string>
+    <string name="ayar_varsayilan_masaustu_izgara_canli">🏠 Desktop Grid (Tap &amp; Live Tune)</string>
+
+    <!-- Phase 3: 12 Static Option Arrays & Remaining UI Strings -->
+    <string name="secenek_motor_yerel">📱 On-Device App Drawer</string>
+    <string name="secenek_motor_google">🌐 Google Search</string>
+    <string name="secenek_motor_duckduckgo">🦆 DuckDuckGo (Private Search)</string>
+    <string name="secenek_motor_yandex">🟡 Yandex Search</string>
+    <string name="secenek_motor_bing">🔷 Bing Web Search</string>
+
+    <string name="secenek_sira_az">🔤 A to Z (Alphabetical)</string>
+    <string name="secenek_sira_za">🔠 Z to A (Reverse Alphabetical)</string>
+    <string name="secenek_sira_sik">🔥 Most Used (Frequency)</string>
+    <string name="secenek_sira_yeni">✨ Newest Installed / Updated</string>
+
+    <string name="secenek_dock_seffaf">Minimalist (Transparent / Invisible)</string>
+    <string name="secenek_dock_dikdortgen">Standard Dark (Rectangular Bar)</string>
+    <string name="secenek_dock_hap">Floating Pill Dock (Rounded)</string>
+    <string name="secenek_dock_cizgi">Modern Platform with Top Line</string>
+
+    <string name="secenek_hareket_yok">Do Nothing</string>
+    <string name="secenek_hareket_bildirim">Expand Notifications</string>
+    <string name="secenek_hareket_hizli_ayar">Expand Quick Settings</string>
+    <string name="secenek_hareket_cekmece">Open App Drawer</string>
+    <string name="secenek_hareket_kilitle">Lock Screen</string>
+    <string name="secenek_hareket_arama">Quick App Search</string>
+    <string name="secenek_hareket_ayarlar">Launcher Settings</string>
+    <string name="secenek_hareket_fener">🔦 Toggle Flashlight</string>
+    <string name="secenek_hareket_ses">🔊 Cycle Sound Mode (Silent/Vibrate/Normal)</string>
+    <string name="secenek_hareket_sesli">🎙️ Start Voice Search</string>
+
+    <string name="secenek_dolgu_dar">Narrow (Edge-to-Edge)</string>
+    <string name="secenek_dolgu_standart">Standard</string>
+    <string name="secenek_dolgu_genis">Wide (Spacious)</string>
+
+    <string name="secenek_klasor_squircle">Squircle (Rounded Card)</string>
+    <string name="secenek_klasor_daire">Circle (Full Round)</string>
+    <string name="secenek_klasor_kare">Square (Modern Box)</string>
+
+    <string name="secenek_sallama_kapali">Off (Disabled)</string>
+    <string name="secenek_sallama_kilitle">🔒 Lock Screen</string>
+    <string name="secenek_sallama_arama">🔍 Open Quick Search</string>
+    <string name="secenek_sallama_cekmece">📱 Open App Drawer</string>
+    <string name="secenek_sallama_bildirim">🔔 Expand Notifications</string>
+    <string name="secenek_sallama_fener">🔦 Toggle Flashlight</string>
+    <string name="secenek_sallama_ses">🔊 Cycle Sound Mode (Silent/Vibrate/Normal)</string>
+
+    <string name="secenek_efekt_standart">Standard (Slide)</string>
+    <string name="secenek_efekt_kup">Cube (3D Rotation)</string>
+    <string name="secenek_efekt_derinlik">Depth (Zoom)</string>
+    <string name="secenek_efekt_akordiyon">Accordion (Fold)</string>
+
+    <string name="secenek_simge_orijinal">Original (Freeform)</string>
+    <string name="secenek_simge_squircle">Squircle (Rounded Icon)</string>
+    <string name="secenek_simge_daire">Circle (Round)</string>
+    <string name="secenek_simge_kare">Rounded Square</string>
+
+    <string name="secenek_tema_kirmizi">Coral Red (Default)</string>
+    <string name="secenek_tema_mavi">Ocean Blue</string>
+    <string name="secenek_tema_yesil">Emerald Green</string>
+    <string name="secenek_tema_mor">Royal Purple</string>
+    <string name="secenek_tema_sari">Golden Yellow</string>
+    <string name="secenek_tema_pembe">Fuchsia Pink</string>
+    <string name="secenek_tema_karbon">Carbon / Gray</string>
+
+    <string name="secenek_yazi_normal">Normal (Standard)</string>
+    <string name="secenek_yazi_kalin">Bold</string>
+    <string name="secenek_yazi_italik">Italic</string>
+    <string name="secenek_yazi_kalin_italik">Bold Italic (Heavy)</string>
+
+    <string name="secenek_yazi_boyut_kucuk">Small (10sp)</string>
+    <string name="secenek_yazi_boyut_standart">Standard (12sp)</string>
+    <string name="secenek_yazi_boyut_buyuk">Large (14sp)</string>
+    <string name="secenek_yazi_boyut_cok_buyuk">Extra Large (16sp)</string>
+
+    <!-- Remaining UI Strings -->
+    <string name="arac_cekmece_baslik">All Apps</string>
+    <string name="arac_cekmece_aciklama">Classic menu button to open the app drawer (1×1)</string>
+    <string name="arac_kilit_baslik">Screen Off</string>
+    <string name="arac_kilit_aciklama">Immediately sleeps and locks the screen (1×1)</string>
+    <string name="arac_wifi_baslik">Wi-Fi Toggle</string>
+    <string name="arac_wifi_aciklama">Quick Wi-Fi toggle and settings control (1×1)</string>
+    <string name="arac_bluetooth_baslik">Bluetooth Toggle</string>
+    <string name="arac_bluetooth_aciklama">Quick Bluetooth on/off toggle (1×1)</string>
+    <string name="arac_fener_baslik">Flashlight</string>
+    <string name="arac_fener_aciklama">Turns camera LED flashlight on or off (1×1)</string>
+    <string name="arac_ses_baslik">Sound Profile</string>
+    <string name="arac_ses_aciklama">Cycle Sound, Vibrate, and Silent modes (1×1)</string>
+    <string name="arac_dondurme_baslik">Screen Rotation</string>
+    <string name="arac_dondurme_aciklama">Toggle portrait lock and auto-rotate (1×1)</string>
+    <string name="arac_pil_baslik">Battery Status</string>
+    <string name="arac_pil_aciklama">Live battery level and power saver shortcut (1×1)</string>
+    <string name="arac_parlaklik_baslik">Screen Brightness</string>
+    <string name="arac_parlaklik_aciklama">Quick display brightness settings (1×1)</string>
+    <string name="arac_ucak_baslik">Airplane Mode</string>
+    <string name="arac_ucak_aciklama">Quick shortcut to airplane mode settings (1×1)</string>
+    <string name="arac_alarm_baslik">Alarm &amp; Clock</string>
+    <string name="arac_alarm_aciklama">Opens built-in system alarm clock (1×1)</string>
+    <string name="arac_takvim_baslik">Calendar App</string>
+    <string name="arac_takvim_aciklama">Opens system calendar application (1×1)</string>
+    <string name="arac_hesap_baslik">Calculator</string>
+    <string name="arac_hesap_aciklama">Opens system calculator application (1×1)</string>
+    <string name="arac_serit_guc_baslik">⚡ Power Control Strip</string>
+    <string name="arac_serit_guc_aciklama">Wi-Fi, BT, Torch, Sound, Lock in one row (Strip)</string>
+    <string name="arac_serit_arama_baslik">🔍 Quick Search &amp; Settings</string>
+    <string name="arac_serit_arama_aciklama">Search bar, voice search and settings (Strip)</string>
+    <string name="arac_kisa_fener">Torch</string>
+    <string name="arac_kisa_ses">Sound</string>
+    <string name="arac_kisa_kilit">Lock</string>
+    <string name="arac_arama_cubuk_metin">🔍 Search apps or web...</string>
+    <string name="arac_wifi_kapatiliyor">Turning Wi-Fi off...</string>
+    <string name="arac_wifi_aciliyor">Turning Wi-Fi on...</string>
+    <string name="arac_bt_donanim_yok">No Bluetooth hardware found on device.</string>
+    <string name="arac_bt_kapatiliyor">Turning Bluetooth off...</string>
+    <string name="arac_bt_aciliyor">Turning Bluetooth on...</string>
+    <string name="arac_sistem_yazma_izni">Permission to modify system settings is required.</string>
+    <string name="arac_dondurme_acik">🔄 Auto-Rotate: On</string>
+    <string name="arac_dondurme_kilitli">🔒 Portrait Lock: On</string>
+
+    <string name="arac_serit_docka_eklenemez">Strip widgets cannot be added to the dock.</string>
+    <string name="oge_docka_tasindi">%1$s moved to dock.</string>
+    <string name="oge_docka_eklendi">%1$s added to dock.</string>
+    <string name="oge_konum_guncellendi_ad">%1$s position updated.</string>
+
+    <string name="pin_giris_aciklama">This app is locked. Enter your 4-digit PIN to continue:</string>
+    <string name="pin_cok_hatali_deneme">Too many failed attempts. Try again in %1$d sec.</string>
+    <string name="pin_yeni_aciklama">Set a new 4-digit PIN to protect your apps:</string>
+    <string name="pin_yeni_ipucu">New PIN (at least 4 digits)</string>
+    <string name="pin_tekrar_ipucu">Confirm PIN</string>
+
+    <string name="apk_sec_paylas">📤 Share (WhatsApp, Bluetooth, Drive...)</string>
+    <string name="apk_sec_indirilenler">💾 Save to Downloads Folder</string>
+    <string name="apk_kaydediliyor">💾 Saving %1$s...</string>
+    <string name="apk_kaynak_yok">APK source file not found.</string>
+    <string name="apk_indirilenler_yazilamadi">Could not write to Downloads folder.</string>
+    <string name="apk_cikti_acilamadi">Could not open output stream.</string>
+    <string name="apk_indirilenlere_kaydedildi">✅ Saved to Downloads: %1$s</string>
+    <string name="apk_kaydedilemedi">Could not save APK: %1$s</string>
+    <string name="apk_hazirlaniyor">📦 Preparing %1$s APK...</string>
+    <string name="apk_paylas_baslik">Share %1$s APK File</string>
+    <string name="apk_paylasim_baslatilamadi">Could not start sharing: %1$s</string>
+    <string name="apk_cikarilamadi">Could not extract APK: %1$s</string>
+
+    <string name="fener_acildi">🔦 Flashlight On</string>
+    <string name="fener_kapatildi">🔦 Flashlight Off</string>
+    <string name="fener_donanim_yok">No flashlight hardware found on device.</string>
+    <string name="fener_calistirilamadi">Could not toggle flashlight: %1$s</string>
+
+    <string name="ses_titresim">📳 Sound Profile: Vibrate</string>
+    <string name="ses_sessiz">🔇 Sound Profile: Silent</string>
+    <string name="ses_normal">🔔 Sound Profile: Normal (Ring)</string>
+    <string name="ses_degistirilemedi">Could not change sound mode (Do Not Disturb access may be required).</string>
+
+    <string name="detay_bilinmiyor">Unknown</string>
+    <string name="detay_surum">📦 Version</string>
+    <string name="detay_apk_boyutu">💾 APK Size</string>
+    <string name="detay_hedef_sdk">🎯 Target SDK</string>
+    <string name="detay_ilk_kurulum">📅 First Installed</string>
+    <string name="detay_son_guncelleme">🔄 Last Updated</string>
+    <string name="detay_baslatma_sayisi">📊 Launch Count</string>
+    <string name="detay_baslatma_deger">Opened %1$d times</string>
+    <string name="detay_pin_guvenligi">🔒 PIN Security</string>
+    <string name="detay_pin_korumali">Protected (PIN Required)</string>
+    <string name="detay_pin_acik">Open (Unprotected)</string>
+    <string name="detay_btn_sistem">⚙️ System</string>
+    <string name="detay_btn_play">🛍️ View on Play Store</string>
+    <string name="detay_btn_apk_paylas">📦 Share APK</string>
+
+    <string name="kilit_erisilebilirlik_ipucu">Please find \'Tam Ekran\' in the list and enable it.</string>
+    <string name="kilit_erisilebilirlik_acilamadi">Could not open Accessibility settings.</string>
+    <string name="kilit_dpm_aciklama">Tam Ekran: Used to lock the screen with a double tap.</string>
+    <string name="kilit_dpm_acilamadi">Could not open Device Admin settings.</string>
+
+    <string name="guncelleme_guvenlik_acilamadi">Could not open Security settings. Please check Settings &gt; Security.</string>
+    <string name="guncelleme_izin_gerekli">Install permission is required for updates.</string>
+    <string name="guncelleme_sunucu_kod_hata">Could not connect to server (Code: %1$d)</string>
+    <string name="guncelleme_yeni_hazir_kisa">New version ready: v%1$s</string>
+    <string name="guncelleme_yukle_soru">%1$s\n\nDownload and install now?</string>
+    <string name="guncelleme_en_guncel_durum">You are using the latest version (v%1$s).</string>
+    <string name="guncelleme_baglanti_kurulamadi">Could not establish connection.</string>
+    <string name="guncelleme_yarim_kaldi">Download incomplete (%1$d/%2$d bytes)</string>
+    <string name="guncelleme_dosya_gecersiz">Downloaded file is invalid (%1$d bytes)</string>
+    <string name="guncelleme_dosya_hazirlanamadi">Could not prepare APK file.</string>
+    <string name="guncelleme_indirme_basarisiz">Download failed.</string>
+    <string name="guncelleme_kurulum_gecersiz">Installer package is invalid or missing, please try again.</string>
+    <string name="klasor_adi_ipucu">Folder Name (e.g. Social)</string>
+
+    <string name="yedek_olusturulamadi">Could not create backup file.</string>
+    <string name="yedek_paylas_dosya_yok">Backup file not found.</string>
+    <string name="yedek_paylas_konu">Tam Ekran Launcher Backup</string>
+    <string name="yedek_paylas_metin">My Tam Ekran launcher backup file (TamEkran_Yedek.json).</string>
+    <string name="yedek_paylas_secici">Share Backup File</string>
+
+    <string name="widget_kimlik_alinamadi">Could not allocate widget ID: %1$s</string>
+    <string name="widget_varsayilan_etiket">Widget</string>
+    <string name="arac_etiket_varsayilan">Tool</string>
+    <string name="arac_etiket_pil">Battery: %1$d%%</string>
+    <string name="arac_etiket_titresim">Vibrate</string>
+    <string name="arac_etiket_sessiz">Silent</string>
+    <string name="arac_etiket_sesli">Ring</string>
+    <string name="arac_etiket_fener_acik">Torch: On</string>
+    <string name="arac_etiket_dondurme_acik">Rotate: Auto</string>
+    <string name="arac_etiket_dondurme_kilitli">Rotate: Locked</string>
 </resources>

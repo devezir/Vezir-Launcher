@@ -30,6 +30,17 @@ public class TemaYoneticisi {
         "Karbon / Gri"
     };
 
+    public static String[] getRenkIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, RENK_ISIMLERI,
+                R.string.secenek_tema_kirmizi,
+                R.string.secenek_tema_mavi,
+                R.string.secenek_tema_yesil,
+                R.string.secenek_tema_mor,
+                R.string.secenek_tema_sari,
+                R.string.secenek_tema_pembe,
+                R.string.secenek_tema_karbon);
+    }
+
     public static final int[] RENK_DEGERLERI = new int[]{
         RENK_KIRMIZI,
         RENK_MAVI,

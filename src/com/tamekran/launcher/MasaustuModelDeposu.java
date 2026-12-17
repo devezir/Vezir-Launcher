@@ -173,24 +173,11 @@ public class MasaustuModelDeposu {
             String hamV2 = sp.getString(modelKey, null);
 
             if (hamV2 != null && hamV2.trim().startsWith("[")) {
-                try {
-                    JSONArray arr = new JSONArray(hamV2);
-                    for (int i = 0; i < arr.length(); i++) {
-                        MasaustuKaydi k = MasaustuKaydi.fromJsonObject(arr.optJSONObject(i));
-                        if (k != null) {
-                            if (k.id == null || k.id.length() == 0) {
-                                k.id = k.klasorMu() ? k.bilesenKimligi : yeniIdUret("m");
-                            }
-                            durum.ogeler.add(k);
-                        }
-                    }
-                    // Eğer mevcut dock veya klasör kayıtları dışarıdan güncellendiyse uyumu koru
-                    if (!durum.ogeler.isEmpty()) {
-                        butunlukDogrulaVeOnar(durum);
-                        return durum;
-                    }
-                } catch (Throwable t) {
-                    LauncherLog.w("MasaustuModelDeposu", "V2 model ayrıştırma hatası, göç deneniyor", t);
+                ModelDurumu okunan = jsonMetnindenDurum(
+                        hamV2, durum.sutun, durum.satir, durum.toplamSayfa, durum.tekKatmanModu);
+                okunan.dockLimit = durum.dockLimit;
+                if (!okunan.ogeler.isEmpty()) {
+                    return okunan;
                 }
             }
 
@@ -201,6 +188,57 @@ public class MasaustuModelDeposu {
             }
             return durum;
         }
+    }
+
+    /**
+     * ModelDurumu içindeki öğeleri kanonik V2 JSON dizi metnine serileştirir (DRY SSOT).
+     */
+    public static String durumdanJsonMetni(ModelDurumu durum) {
+        if (durum == null) return "[]";
+        JSONArray v2Arr = new JSONArray();
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k != null) {
+                v2Arr.put(k.toJsonObject());
+            }
+        }
+        return v2Arr.toString();
+    }
+
+    /**
+     * Kanonik V2 JSON dizi metninden ModelDurumu üretir ve bütünlük onarımını uygular (DRY SSOT).
+     */
+    public static ModelDurumu jsonMetnindenDurum(
+            String hamJson,
+            int sutun,
+            int satir,
+            int toplamSayfa,
+            boolean tekKatman) {
+        ModelDurumu durum = new ModelDurumu();
+        durum.sutun = Math.max(1, sutun);
+        durum.satir = Math.max(1, satir);
+        durum.toplamSayfa = Math.max(1, toplamSayfa);
+        durum.tekKatmanModu = tekKatman;
+        if (hamJson == null || !hamJson.trim().startsWith("[")) {
+            return durum;
+        }
+        try {
+            JSONArray arr = new JSONArray(hamJson);
+            for (int i = 0; i < arr.length(); i++) {
+                MasaustuKaydi k = MasaustuKaydi.fromJsonObject(arr.optJSONObject(i));
+                if (k != null) {
+                    if (k.id == null || k.id.length() == 0) {
+                        k.id = k.klasorMu() ? k.bilesenKimligi : yeniIdUret("m");
+                    }
+                    durum.ogeler.add(k);
+                }
+            }
+            if (!durum.ogeler.isEmpty()) {
+                butunlukDogrulaVeOnar(durum);
+            }
+        } catch (Throwable t) {
+            LauncherLog.w("MasaustuModelDeposu", "V2 model JSON ayrıştırma hatası", t);
+        }
+        return durum;
     }
 
     public static void eskiDepolardanGocEt(Context context, ModelDurumu durum) {
@@ -534,7 +572,7 @@ public class MasaustuModelDeposu {
      * Masaüstünde aynı uygulamanın 2. bir kısayolu varsa onu asla silmez.
      */
     public static boolean dockaOgeTasi(Context context, SuruklemeVerisi veri, int hedefPozisyon) {
-        if (context == null || veri == null || veri.app == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context) || veri == null || veri.app == null) return false;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             boolean basari = dockaOgeTasiBellek(
@@ -625,11 +663,7 @@ public class MasaustuModelDeposu {
     }
 
     private static void dockSiralariniNormalizeEt(ModelDurumu durum) {
-        List<MasaustuKaydi> dockList = durum.dockOgeleri();
-        for (int i = 0; i < dockList.size(); i++) {
-            dockList.get(i).sayfa = i;
-            dockList.get(i).cellX = i;
-        }
+        MasaustuModelOnarici.dockSiralariniNormalizeEt(durum);
     }
 
     /**
@@ -637,7 +671,7 @@ public class MasaustuModelDeposu {
      * tüm kopyaları tek atomik işlemde temizler ve etkilenen klasörleri çözer/siler.
      */
     public static boolean paketTumKopyalariSil(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return false;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             boolean degisti = paketTumKopyalariSilBellek(durum, paketAdi);
@@ -690,7 +724,7 @@ public class MasaustuModelDeposu {
             int spanY,
             String klasorAdi,
             List<String> klasorPaketleri) {
-        if (context == null || paketAdi == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return false;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             boolean basari = ogeGeriYukleBellek(
@@ -794,12 +828,7 @@ public class MasaustuModelDeposu {
     }
 
     private static void masaustundenTumEslesenleriKaldir(ModelDurumu durum, String bilesenKimligi) {
-        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
-            MasaustuKaydi k = durum.ogeler.get(i);
-            if (k.masaustundeMi() && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
-                durum.ogeler.remove(i);
-            }
-        }
+        MasaustuModelOnarici.masaustundenTumEslesenleriKaldir(durum, bilesenKimligi);
     }
 
     /**
@@ -807,27 +836,7 @@ public class MasaustuModelDeposu {
      * 0 öğe kaldıysa klasörü tamamen siler.
      */
     public static void klasorKucultmeKontrolu(ModelDurumu durum, String klasorId) {
-        if (durum == null || klasorId == null) return;
-        MasaustuKaydi klasorKaydi = durum.idIleBul("klasor:" + klasorId);
-        List<MasaustuKaydi> icerik = durum.klasorOgeleri(klasorId);
-        if (icerik.size() == 1) {
-            MasaustuKaydi sonOge = icerik.get(0);
-            if (klasorKaydi != null) {
-                sonOge.container = klasorKaydi.container;
-                sonOge.sayfa = klasorKaydi.sayfa;
-                sonOge.cellX = klasorKaydi.cellX;
-                sonOge.cellY = klasorKaydi.cellY;
-                sonOge.spanX = 1;
-                sonOge.spanY = 1;
-                durum.ogeler.remove(klasorKaydi);
-            } else {
-                sonOge.container = MasaustuKaydi.CONTAINER_MASAUSTU;
-                sonOge.sayfa = 0;
-                durum.ogeler.remove(klasorKaydi);
-            }
-        } else if (icerik.isEmpty() && klasorKaydi != null) {
-            durum.ogeler.remove(klasorKaydi);
-        }
+        MasaustuModelOnarici.klasorKucultmeKontrolu(durum, klasorId);
     }
 
     /**
@@ -837,74 +846,11 @@ public class MasaustuModelDeposu {
      * - Klasörün kendi içine girmesini engelleme
      */
     public static void butunlukDogrulaVeOnar(ModelDurumu durum) {
-        if (durum == null) return;
-        Set<String> gorulenIdler = new HashSet<String>();
-        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
-            MasaustuKaydi k = durum.ogeler.get(i);
-            if (k == null || k.bilesenKimligi == null || k.bilesenKimligi.trim().length() == 0) {
-                durum.ogeler.remove(i);
-                continue;
-            }
-            if (k.klasorMu() && k.getKlasorId().equals(k.container)) {
-                k.container = MasaustuKaydi.CONTAINER_MASAUSTU;
-            }
-            if (k.id == null || k.id.length() == 0 || gorulenIdler.contains(k.id)) {
-                k.id = k.klasorMu() ? k.bilesenKimligi : yeniIdUret("r");
-            }
-            gorulenIdler.add(k.id);
-        }
-
-        // Sayfa bazlı hücre çakışması onarımı
-        int maxSayfa = Math.max(1, durum.toplamSayfa);
-        for (MasaustuKaydi k : durum.ogeler) {
-            if (k.masaustundeMi() && k.sayfa + 1 > maxSayfa) maxSayfa = k.sayfa + 1;
-        }
-        for (int s = 0; s < maxSayfa; s++) {
-            List<MasaustuKaydi> sayfaList = durum.sayfaOgeleri(s);
-            if (sayfaList.size() <= 1) continue;
-            List<MasaustuKaydi> yerlesen = new ArrayList<MasaustuKaydi>();
-            for (MasaustuKaydi oge : sayfaList) {
-                oge.cellX = Math.max(0, Math.min(Math.max(0, durum.sutun - oge.spanX), oge.cellX));
-                oge.cellY = Math.max(0, Math.min(Math.max(0, durum.satir - oge.spanY), oge.cellY));
-                if (!cakismaVarMi(yerlesen, oge)) {
-                    yerlesen.add(oge);
-                } else {
-                    int[] bos = ilkBosHucreBul(yerlesen, durum.sutun, durum.satir, oge.spanX, oge.spanY);
-                    if (bos != null) {
-                        oge.cellX = bos[0];
-                        oge.cellY = bos[1];
-                        yerlesen.add(oge);
-                    }
-                }
-            }
-        }
-    }
-
-    private static boolean cakismaVarMi(List<MasaustuKaydi> yerlesen, MasaustuKaydi aday) {
-        for (MasaustuKaydi y : yerlesen) {
-            if (MasaustuYoneticisi.hucrelerCakisiyorMu(
-                    y.cellX, y.cellY, y.spanX, y.spanY,
-                    aday.cellX, aday.cellY, aday.spanX, aday.spanY)) {
-                return true;
-            }
-        }
-        return false;
+        MasaustuModelOnarici.butunlukDogrulaVeOnar(durum);
     }
 
     private static int[] ilkBosHucreBul(List<MasaustuKaydi> yerlesen, int sutun, int satir, int sx, int sy) {
-        for (int r = 0; r <= Math.max(0, satir - sy); r++) {
-            for (int c = 0; c <= Math.max(0, sutun - sx); c++) {
-                boolean dolu = false;
-                for (MasaustuKaydi y : yerlesen) {
-                    if (MasaustuYoneticisi.hucrelerCakisiyorMu(y.cellX, y.cellY, y.spanX, y.spanY, c, r, sx, sy)) {
-                        dolu = true;
-                        break;
-                    }
-                }
-                if (!dolu) return new int[]{c, r};
-            }
-        }
-        return null;
+        return MasaustuModelOnarici.ilkBosHucreBul(yerlesen, sutun, satir, sx, sy);
     }
 
     public interface ModelMutasyonu {
@@ -916,7 +862,7 @@ public class MasaustuModelDeposu {
     }
 
     public static boolean modelMutasyonuCalistir(Context context, ModelMutasyonu islem) {
-        if (context == null || islem == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context) || islem == null) return false;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             if (islem.uygula(durum)) {
@@ -929,7 +875,7 @@ public class MasaustuModelDeposu {
     }
 
     private static String modelIdMutasyonuCalistir(Context context, ModelIdMutasyonu islem) {
-        if (context == null || islem == null) return null;
+        if (!AyarBankasi.baglamGecerliMi(context) || islem == null) return null;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);
             String sonuc = islem.uygula(durum);
@@ -1047,7 +993,7 @@ public class MasaustuModelDeposu {
     }
 
     public static int klasordenUygulamaCikar(Context context, final String klasorId, final String bilesenKimligi) {
-        if (context == null || klasorId == null || bilesenKimligi == null) {
+        if (!AyarBankasi.baglamGecerliMi(context) || klasorId == null || bilesenKimligi == null) {
             return KlasorYoneticisi.CIKARIM_BASARISIZ;
         }
         synchronized (MODEL_KILIDI) {

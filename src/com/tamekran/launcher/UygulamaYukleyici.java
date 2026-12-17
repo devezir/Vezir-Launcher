@@ -1,9 +1,11 @@
 package com.tamekran.launcher;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.os.Build;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +16,13 @@ import java.util.List;
  * gizli uygulamaları filtreler ve Türkçe alfabetik/özel sıralama ile sunar (AOSP Launcher3 / Nova Modeli).
  */
 public final class UygulamaYukleyici {
+
+    /**
+     * Arka plan uygulama yüklemesi tamamlandığında UI iş parçacığında çağrılır.
+     */
+    public interface YuklemeDinleyicisi {
+        void onYuklendi(List<UygulamaBilgisi> uygulamalar);
+    }
 
     private UygulamaYukleyici() {}
 
@@ -66,5 +75,36 @@ public final class UygulamaYukleyici {
      */
     public static List<UygulamaBilgisi> tumunuYukle(Context context) {
         return yukle(context, false, null);
+    }
+
+    /**
+     * Tüm uygulamaları arka plan iş havuzunda yükler ve sonuçları Activity canlıysa
+     * ana iş parçacığına (UI thread) iletir.
+     */
+    public static void tumunuAsenkronYukle(final Activity aktivite, final YuklemeDinleyicisi dinleyici) {
+        if (aktivite == null || dinleyici == null) return;
+        final Context appCtx = aktivite.getApplicationContext();
+        ArkaPlanHavuzu.calistir(new Runnable() {
+            @Override
+            public void run() {
+                final List<UygulamaBilgisi> yuklenen = tumunuYukle(appCtx);
+                ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!aktiviteCanliMi(aktivite)) return;
+                        dinleyici.onYuklendi(yuklenen);
+                    }
+                });
+            }
+        });
+    }
+
+    /**
+     * Activity'nin hâlâ açık ve diyalog göstermeye uygun olup olmadığını API 8+ uyumlu denetler.
+     */
+    public static boolean aktiviteCanliMi(Activity aktivite) {
+        if (aktivite == null || aktivite.isFinishing()) return false;
+        if (Build.VERSION.SDK_INT >= 17 && aktivite.isDestroyed()) return false;
+        return true;
     }
 }

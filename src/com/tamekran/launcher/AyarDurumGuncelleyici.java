@@ -89,11 +89,11 @@ public final class AyarDurumGuncelleyici {
         guncelleToggle(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false,
                 activity.getString(R.string.ayar_sonsuz_kaydirma_baslik), durumAcik, durumKapali);
         guncelleSecim(activity, R.id.dugme_arama_motoru, activity.getString(R.string.ayar_arama_saglayici_baslik),
-                AramaMotoruYoneticisi.MOTOR_ISIMLERI, AramaMotoruYoneticisi.getAktifMotor(activity));
+                AramaMotoruYoneticisi.getMotorIsimleri(activity), AramaMotoruYoneticisi.getAktifMotor(activity));
         guncelleSecim(activity, R.id.dugme_klasor_sekli, activity.getString(R.string.ayar_klasor_sekli_baslik),
-                KlasorSimgeUretici.SEKIL_ISIMLERI, KlasorSimgeUretici.getKlasorSekli(activity));
+                KlasorSimgeUretici.getSekilIsimleri(activity), KlasorSimgeUretici.getKlasorSekli(activity));
         guncelleSecim(activity, R.id.dugme_cekmece_siralamasi, activity.getString(R.string.ayar_menu_siralamasi_baslik),
-                CekmeceSiralamasi.SIRALAMA_ISIMLERI, CekmeceSiralamasi.getSiralamaTuru(activity));
+                CekmeceSiralamasi.getSiralamaIsimleri(activity), CekmeceSiralamasi.getSiralamaTuru(activity));
 
         Button bSaydamlik = (Button) activity.findViewById(R.id.dugme_cekmece_saydamlik);
         if (bSaydamlik != null) {
@@ -102,7 +102,7 @@ public final class AyarDurumGuncelleyici {
         }
 
         guncelleSecim(activity, R.id.dugme_hareket_sallama, activity.getString(R.string.ayar_sallama_durum_baslik),
-                SallamaAlgilayici.SALLAMA_EYLEM_METINLERI,
+                SallamaAlgilayici.getSallamaEylemMetinleri(activity),
                 ayarlar.getInt(SallamaAlgilayici.PREF_SALLAMA_EYLEMI, SallamaAlgilayici.EYLEM_KAPALI));
         guncelleToggle(activity, ayarlar, R.id.dugme_masaustu_kilit, YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI, false,
                 activity.getString(R.string.ayar_masaustu_kilitle_baslik),
@@ -137,7 +137,7 @@ public final class AyarDurumGuncelleyici {
         }
 
         guncelleSecim(activity, R.id.dugme_gecis_efekti, activity.getString(R.string.ayar_gecis_efekti_baslik),
-                SayfaliMasaustuGorunumu.EFEKT_ISIMLERI,
+                SayfaliMasaustuGorunumu.getEfektIsimleri(activity),
                 ayarlar.getInt(YedeklemeYoneticisi.PREF_GECIS_EFEKTI, SayfaliMasaustuGorunumu.EFEKT_STANDART));
 
         Button bRozet = (Button) activity.findViewById(R.id.dugme_bildirim_rozetleri);
@@ -159,10 +159,11 @@ public final class AyarDurumGuncelleyici {
         Button bTema = (Button) activity.findViewById(R.id.dugme_tema_rengi);
         if (bTema != null) {
             int mevcut = TemaYoneticisi.getVurguRengi(activity);
-            String ad = TemaYoneticisi.RENK_ISIMLERI[0];
+            String[] renkIsimleri = TemaYoneticisi.getRenkIsimleri(activity);
+            String ad = renkIsimleri[0];
             for (int i = 0; i < TemaYoneticisi.RENK_DEGERLERI.length; i++) {
                 if (TemaYoneticisi.RENK_DEGERLERI[i] == mevcut) {
-                    ad = TemaYoneticisi.RENK_ISIMLERI[i];
+                    ad = renkIsimleri[i];
                     break;
                 }
             }
@@ -214,19 +215,20 @@ public final class AyarDurumGuncelleyici {
         }
 
         guncelleSecim(activity, R.id.dugme_dock_stili, activity.getString(R.string.ayar_dock_stili_durum_baslik),
-                DockArkaPlanYoneticisi.STIL_ISIMLERI, DockArkaPlanYoneticisi.getStil(activity));
+                DockArkaPlanYoneticisi.getStilIsimleri(activity), DockArkaPlanYoneticisi.getStil(activity));
         guncelleToggle(activity, ayarlar, R.id.dugme_otomatik_masaustune_ekle, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true,
                 activity.getString(R.string.ayar_yeni_uygulama_ekle_baslik), durumAcik, durumKapali);
         guncelleSecim(activity, R.id.dugme_yazi_stili, activity.getString(R.string.ayar_yazi_stili_baslik),
-                YaziStiliYoneticisi.STIL_ISIMLERI, YaziStiliYoneticisi.getYaziStili(activity));
+                YaziStiliYoneticisi.getStilIsimleri(activity), YaziStiliYoneticisi.getYaziStili(activity));
 
         Button bYaziBoyut = (Button) activity.findViewById(R.id.dugme_simge_yazi_boyutu);
         if (bYaziBoyut != null) {
             int boyut = YaziStiliYoneticisi.getYaziBoyutu(activity);
+            String[] boyutIsimleri = YaziStiliYoneticisi.getBoyutIsimleri(activity);
             String boyutAdi = activity.getString(R.string.ayar_standart_12sp);
             for (int i = 0; i < YaziStiliYoneticisi.BOYUT_DEGERLERI.length; i++) {
                 if (YaziStiliYoneticisi.BOYUT_DEGERLERI[i] == boyut) {
-                    boyutAdi = YaziStiliYoneticisi.BOYUT_ISIMLERI[i];
+                    boyutAdi = boyutIsimleri[i];
                     break;
                 }
             }
@@ -262,6 +264,6 @@ public final class AyarDurumGuncelleyici {
         guncelleToggle(activity, ayarlar, R.id.dugme_simge_normalizasyonu, SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, false,
                 activity.getString(R.string.ayar_simge_normalizasyonu_baslik), durumAcik, durumKapali);
         guncelleSecim(activity, R.id.dugme_simge_sekli, activity.getString(R.string.ayar_simge_sekli_baslik),
-                SimgeNormalizasyonYoneticisi.SEKIL_ISIMLERI, SimgeNormalizasyonYoneticisi.getSimgeSekli(activity));
+                SimgeNormalizasyonYoneticisi.getSekilIsimleri(activity), SimgeNormalizasyonYoneticisi.getSimgeSekli(activity));
     }
 }

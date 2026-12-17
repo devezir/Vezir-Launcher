@@ -13,12 +13,15 @@
 !res/**
 !tests/
 !tests/**
+!tests_json/
+!tests_json/**
 !github-upload/
 !github-upload/**
 !AndroidManifest.xml
 !build.py
 !derle.bat
 !test.py
+!tools_common.py
 !version.json
 !README.md
 !SPEC.md
@@ -33,6 +36,8 @@ bin/
 gen/
 obj/
 out_sign/
+__pycache__/
+*.pyc
 releases/
 compiled_res.zip
 base.apk

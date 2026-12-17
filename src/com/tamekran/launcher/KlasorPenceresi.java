@@ -60,6 +60,9 @@ public class KlasorPenceresi {
 
     public static void kapat() {
         cikisZamanlayicisiniIptalEt();
+        if (klasorHandler != null) {
+            klasorHandler.removeCallbacksAndMessages(null);
+        }
         ViewGroup backdrop = aktifBackdropRef != null ? aktifBackdropRef.get() : null;
         aktifBackdropRef = null;
         if (backdrop != null) {

@@ -284,13 +284,13 @@ public class YedeklemeYoneticisi {
      */
     public static void yedegiPaylas(Activity activity) {
         if (!yedekAl(activity)) {
-            ArayuzYardimcisi.toast(activity, "Yedek dosyası oluşturulamadı.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.yedek_olusturulamadi));
             return;
         }
 
         File dosya = yedekDosyasi(activity);
         if (!dosya.exists()) {
-            ArayuzYardimcisi.toast(activity, "Yedek dosyası bulunamadı.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.yedek_paylas_dosya_yok));
             return;
         }
 
@@ -299,13 +299,13 @@ public class YedeklemeYoneticisi {
             Intent niyet = new Intent(Intent.ACTION_SEND);
             niyet.setType("application/json");
             niyet.putExtra(Intent.EXTRA_STREAM, dosyaUri);
-            niyet.putExtra(Intent.EXTRA_SUBJECT, "Tam Ekran Başlatıcı Yedeği");
-            niyet.putExtra(Intent.EXTRA_TEXT, "Tam Ekran başlatıcı yedek dosyam (TamEkran_Yedek.json).");
+            niyet.putExtra(Intent.EXTRA_SUBJECT, activity.getString(R.string.yedek_paylas_konu));
+            niyet.putExtra(Intent.EXTRA_TEXT, activity.getString(R.string.yedek_paylas_metin));
             niyet.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-            activity.startActivity(Intent.createChooser(niyet, "Yedek Dosyasını Paylaş"));
+            activity.startActivity(Intent.createChooser(niyet, activity.getString(R.string.yedek_paylas_secici)));
         } catch (Exception e) {
-            ArayuzYardimcisi.toast(activity, "Paylaşma başlatılamadı: " + e.getMessage());
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_paylasim_baslatilamadi, String.valueOf(e.getMessage())));
         }
     }
 
