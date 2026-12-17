@@ -237,7 +237,7 @@ public class MasaustuGorunumKontrolcusu {
                 LauncherLog.e("MasaustuGorunumKontrolcusu", "Bozuk masaustu JSON tespit edildi; otomatik ilk kurulum ezmesi engellendi.");
                 ArayuzYardimcisi.toastUzun(aktivite, aktivite.getString(R.string.veri_karantina_uyarisi));
             } else if (MasaustuYoneticisi.isTekKatmanModu(aktivite)) {
-                MasaustuYoneticisi.tumUygulamalariMasaustuneSerp(aktivite, tumUygulamalarListesi);
+                MasaustuModelDeposu.tumUygulamalariMasaustuneSerp(aktivite, tumUygulamalarListesi);
                 kaydedilmisSayfalar = MasaustuYoneticisi.sayfalariYukle(aktivite);
                 toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
             } else {
@@ -361,7 +361,7 @@ public class MasaustuGorunumKontrolcusu {
                     continue;
                 }
 
-                UygulamaBilgisi app = UygulamaBilgisi.kimliktenCozumle(
+                UygulamaBilgisi app = BilesenCozumleyici.kimliktenCozumle(
                         aktivite, oge.bilesenKimligi, tumUygulamalarListesi, tumKlasorler);
                 if (app != null) {
                     View iconView = masaustuOgeGorunumuOlustur(app, sayfaNo, oge.cellX, oge.cellY, oge.id);
@@ -392,7 +392,7 @@ public class MasaustuGorunumKontrolcusu {
                     }
                     if (b) break;
                 }
-                MasaustuYoneticisi.sayfayaOgeYerlestir(aktivite, sayfaNo, k.paketAdi, kX, kY);
+                MasaustuModelDeposu.masaustuneOgeEkle(aktivite, sayfaNo, k.paketAdi, kX, kY, 1, 1);
                 View iconView = masaustuOgeGorunumuOlustur(k, sayfaNo, kX, kY, null);
                 CellLayout.LayoutParams lp = new CellLayout.LayoutParams(kX, kY, 1, 1);
                 cl.addView(iconView, lp);
@@ -404,7 +404,7 @@ public class MasaustuGorunumKontrolcusu {
         final MasaustuYoneticisi.MasaustuOgesi buOge = new MasaustuYoneticisi.MasaustuOgesi(
                 oge.bilesenKimligi, oge.cellX, oge.cellY, oge.spanX, oge.spanY);
         final boolean gucSeridi = HizliAraclarYoneticisi.ARAC_SERIT_GUC.equals(oge.bilesenKimligi);
-        String baslik = gucSeridi ? "⚡ Güç Denetimi Şeridi" : "🔍 Hızlı Arama & Ayarlar";
+        String baslik = aktivite.getString(gucSeridi ? R.string.arac_serit_guc_baslik : R.string.arac_serit_arama_baslik);
         Drawable seritSimge = HizliAraclarYoneticisi.cizAracSimgesi(aktivite, oge.bilesenKimligi);
         final UygulamaBilgisi seritApp = new UygulamaBilgisi(baslik, oge.bilesenKimligi, "", seritSimge);
 

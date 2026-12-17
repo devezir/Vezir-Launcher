@@ -1,12 +1,5 @@
 package com.tamekran.launcher.model;
 
-
-import com.tamekran.launcher.*;
-import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
 /**
  * Endüstri Standardı Bırakma Hedefi Arayüzü (DropTarget)
  * Masaüstü sayfaları, Alt Bar (Dock), Çöp Kutusu ve Düzenleme Çubuğu bu arayüzü uygular.

@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -173,7 +172,7 @@ public class YedeklemeYoneticisi {
             new YedekAnahtari(KlasorKapakYoneticisi.PREF_OZEL_KAPAK_KAPALI_KLASORLERI, KlasorKapakYoneticisi.PREF_OZEL_KAPAK_KAPALI_KLASORLERI, TIP_STRING, "[]"),
             new YedekAnahtari(SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, TIP_BOOL, false),
             new YedekAnahtari(SimgeNormalizasyonYoneticisi.PREF_SIMGE_SEKLI, SimgeNormalizasyonYoneticisi.PREF_SIMGE_SEKLI, TIP_INT, SimgeNormalizasyonYoneticisi.SEKIL_ORIJINAL),
-            new YedekAnahtari(SimgeKaydirmaYoneticisi.PREF_KAYDIRMA_EYLEMLERI, SimgeKaydirmaYoneticisi.PREF_KAYDIRMA_EYLEMLERI, TIP_STRING, "{}"),
+            new YedekAnahtari(AyarBankasi.PREF_KAYDIRMA_EYLEMLERI, AyarBankasi.PREF_KAYDIRMA_EYLEMLERI, TIP_STRING, "{}"),
             new YedekAnahtari("ozel_kategoriler_json", "ozel_kategoriler_json", TIP_STRING, "[]"),
             new YedekAnahtari("uygulama_kategori_atamalari_json", "uygulama_kategori_atamalari_json", TIP_STRING, "{}"),
             new YedekAnahtari(DockYoneticisi.PREF_DOCK_UYGULAMALARI_JSON, DockYoneticisi.PREF_DOCK_UYGULAMALARI_JSON, TIP_STRING, "[]"),
@@ -291,13 +290,13 @@ public class YedeklemeYoneticisi {
      */
     public static void yedegiPaylas(Activity activity) {
         if (!yedekAl(activity)) {
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.yedek_olusturulamadi));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.yedek_olusturulamadi));
             return;
         }
 
         File dosya = yedekDosyasi(activity);
         if (!dosya.exists()) {
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.yedek_paylas_dosya_yok));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.yedek_paylas_dosya_yok));
             return;
         }
 
@@ -312,7 +311,7 @@ public class YedeklemeYoneticisi {
 
             activity.startActivity(Intent.createChooser(niyet, activity.getString(R.string.yedek_paylas_secici)));
         } catch (Exception e) {
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_paylasim_baslatilamadi, String.valueOf(e.getMessage())));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.apk_paylasim_baslatilamadi, String.valueOf(e.getMessage())));
         }
     }
 

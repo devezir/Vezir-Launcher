@@ -42,90 +42,78 @@ public final class ArayuzYardimcisi {
      * Kullanıcıya ana iş parçacığı ve null güvencesiyle kısa süreli Toast bildirimi gösterir (DRY SSOT).
      */
     public static void toast(final Context context, final String mesaj) {
-        if (context == null || mesaj == null || mesaj.trim().isEmpty()) return;
-        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
-            try {
-                Toast.makeText(context, mesaj, Toast.LENGTH_SHORT).show();
-            } catch (Throwable t) {
-                LauncherLog.d("ArayuzYardimcisi", "Toast gosterilemedi: " + t.getMessage());
-            }
-        } else {
-            ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        Toast.makeText(context, mesaj, Toast.LENGTH_SHORT).show();
-                    } catch (Throwable t) {
-                        LauncherLog.d("ArayuzYardimcisi", "Async Toast gosterilemedi: " + t.getMessage());
-                    }
-                }
-            });
-        }
+        ArayuzTemelYardimcisi.toast(context, mesaj);
     }
 
     /**
      * Context varsa verilen string kaynaklarından yerelleştirilmiş dizi döndürür, yoksa yedek diziyi kullanır.
      */
     public static String[] kaynakDizisi(Context context, String[] yedekDizi, int... kaynakIdleri) {
-        if (context == null || kaynakIdleri == null) return yedekDizi;
-        String[] sonuc = new String[kaynakIdleri.length];
-        for (int i = 0; i < kaynakIdleri.length; i++) {
-            sonuc[i] = context.getString(kaynakIdleri[i]);
-        }
-        return sonuc;
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, yedekDizi, kaynakIdleri);
     }
 
     /**
      * Kullanıcıya ana iş parçacığı ve null güvencesiyle uzun süreli Toast bildirimi gösterir (DRY SSOT).
      */
     public static void toastUzun(final Context context, final String mesaj) {
-        if (context == null || mesaj == null || mesaj.trim().isEmpty()) return;
-        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
-            try {
-                Toast.makeText(context, mesaj, Toast.LENGTH_LONG).show();
-            } catch (Throwable t) {
-                LauncherLog.d("ArayuzYardimcisi", "Toast gosterilemedi: " + t.getMessage());
-            }
-        } else {
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        Toast.makeText(context, mesaj, Toast.LENGTH_LONG).show();
-                    } catch (Throwable t) {
-                        LauncherLog.d("ArayuzYardimcisi", "Async Toast gosterilemedi: " + t.getMessage());
-                    }
+        ArayuzTemelYardimcisi.toastUzun(context, mesaj);
+    }
+
+    /**
+     * Android 15/16+ Edge-to-Edge sisteminde sistem çubukları ve çentik (cutout) altına
+     * içeriğin kaymasını önlemek için başlangıç padding değerine güvenli WindowInsets ekler.
+     */
+    public static void sistemCubuguBosluguUygula(final View kok) {
+        if (kok == null || android.os.Build.VERSION.SDK_INT < 20) return;
+        final int basL = kok.getPaddingLeft();
+        final int basT = kok.getPaddingTop();
+        final int basR = kok.getPaddingRight();
+        final int basB = kok.getPaddingBottom();
+        kok.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
+                int l, t, r, b;
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets sys = insets.getInsets(
+                            android.view.WindowInsets.Type.systemBars()
+                                    | android.view.WindowInsets.Type.displayCutout());
+                    l = sys.left;
+                    t = sys.top;
+                    r = sys.right;
+                    b = sys.bottom;
+                } else {
+                    l = insets.getSystemWindowInsetLeft();
+                    t = insets.getSystemWindowInsetTop();
+                    r = insets.getSystemWindowInsetRight();
+                    b = insets.getSystemWindowInsetBottom();
                 }
-            });
-        }
+                v.setPadding(basL + l, basT + t, basR + r, basB + b);
+                return insets;
+            }
+        });
+        kok.requestApplyInsets();
     }
 
     /**
      * DP değerini cihazın piksel (PX) değerine dönüştürür.
      */
     public static int dpToPx(Context context, float dp) {
-        if (context == null) return (int) dp;
-        float density = context.getResources().getDisplayMetrics().density;
-        return (int) (dp * density + 0.5f);
+        return ArayuzTemelYardimcisi.dpToPx(context, dp);
     }
 
     /**
      * DP değerini Resources nesnesi üzerinden piksel (PX) değerine dönüştürür.
      */
     public static int dpToPx(Resources res, float dp) {
-        if (res == null) return (int) dp;
-        float density = res.getDisplayMetrics().density;
-        return (int) (dp * density + 0.5f);
+        return ArayuzTemelYardimcisi.dpToPx(res, dp);
     }
 
     public static int dpToPx(Context context, int dp) {
-        return dpToPx(context, (float) dp);
+        return ArayuzTemelYardimcisi.dpToPx(context, dp);
     }
 
     public static int pxToDp(Context context, int px) {
-        if (context == null) return px;
-        float density = context.getResources().getDisplayMetrics().density;
-        return (int) (px / (density > 0 ? density : 1.0f));
+        return ArayuzTemelYardimcisi.pxToDp(context, px);
     }
 
     /**
@@ -361,9 +349,31 @@ public final class ArayuzYardimcisi {
                 }
             };
             if (hedefPaket != null && UygulamaKilidiYoneticisi.kilitliMi(activity, hedefPaket)) {
-                UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(activity, kisayolGorevi);
+                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, kisayolGorevi);
             } else {
                 kisayolGorevi.run();
+            }
+            return;
+        }
+
+        if (app.isProfiliMi && app.kullaniciProfili != null && android.os.Build.VERSION.SDK_INT >= 21) {
+            final Runnable workBaslatmaGorevi = new Runnable() {
+                @Override
+                public void run() {
+                    if (IsProfiliYardimcisi.isProfiliUygulamasiniBaslat(activity, app)) {
+                        KullanimSayaci.uygulamayiBaslatti(activity, app.paketAdi);
+                        if (onBaslatildi != null) {
+                            onBaslatildi.run();
+                        }
+                    } else {
+                        toast(activity, activity.getString(R.string.baslatici_bulunamadi));
+                    }
+                }
+            };
+            if (UygulamaKilidiYoneticisi.kilitliMi(activity, app.paketAdi)) {
+                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, workBaslatmaGorevi);
+            } else {
+                workBaslatmaGorevi.run();
             }
             return;
         }
@@ -414,7 +424,7 @@ public final class ArayuzYardimcisi {
         };
 
         if (UygulamaKilidiYoneticisi.kilitliMi(activity, app.paketAdi)) {
-            UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(activity, baslatmaGorevi);
+            UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, baslatmaGorevi);
         } else {
             baslatmaGorevi.run();
         }

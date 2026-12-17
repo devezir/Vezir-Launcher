@@ -64,27 +64,29 @@ public class SimgeNormalizasyonYoneticisi {
     }
 
     public static boolean isNormalizasyonAktif(Context context) {
-        if (context == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getBoolean(PREF_SIMGE_NORMALIZASYONU, false);
+        return sp != null && sp.getBoolean(PREF_SIMGE_NORMALIZASYONU, false);
     }
 
     public static void setNormalizasyonAktif(Context context, boolean aktif) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putBoolean(PREF_SIMGE_NORMALIZASYONU, aktif));
         onbellegiTemizle();
     }
 
     public static int getSimgeSekli(Context context) {
-        if (context == null) return SEKIL_ORIJINAL;
+        if (!AyarBankasi.baglamGecerliMi(context)) return SEKIL_ORIJINAL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_SIMGE_SEKLI, SEKIL_ORIJINAL);
+        return sp != null ? sp.getInt(PREF_SIMGE_SEKLI, SEKIL_ORIJINAL) : SEKIL_ORIJINAL;
     }
 
     public static void setSimgeSekli(Context context, int sekil) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_SIMGE_SEKLI, sekil));
         onbellegiTemizle();
     }

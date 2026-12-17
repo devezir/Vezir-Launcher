@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -38,7 +37,7 @@ public class AramaMotoruYoneticisi {
     };
 
     public static String[] getMotorIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, MOTOR_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, MOTOR_ISIMLERI,
                 R.string.secenek_motor_yerel,
                 R.string.secenek_motor_google,
                 R.string.secenek_motor_duckduckgo,
@@ -47,14 +46,15 @@ public class AramaMotoruYoneticisi {
     }
 
     public static int getAktifMotor(Context context) {
-        if (context == null) return MOTOR_YEREL;
+        if (!AyarBankasi.baglamGecerliMi(context)) return MOTOR_YEREL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_ARAMA_MOTORU, MOTOR_YEREL);
+        return sp != null ? sp.getInt(PREF_ARAMA_MOTORU, MOTOR_YEREL) : MOTOR_YEREL;
     }
 
     public static void setAktifMotor(Context context, int motor) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_ARAMA_MOTORU, motor));
     }
 
@@ -83,7 +83,7 @@ public class AramaMotoruYoneticisi {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             activity.startActivity(intent);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
         }
     }
 }

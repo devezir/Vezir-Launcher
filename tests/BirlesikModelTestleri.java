@@ -257,17 +257,21 @@ public final class BirlesikModelTestleri {
         GeriTusuYardimcisi.kaydet(null, null);
         d.dogrula("GeriTusuYardimcisi: Null activity ve runnable ile güvenli", true);
 
-        // 13. UygulamaBilgisi.kimliktenCozumle DRY çözücü testi
-        d.dogrula("UygulamaBilgisi.kimliktenCozumle: Null context ile güvenli",
-                UygulamaBilgisi.kimliktenCozumle(null, "com.example.app", null, null) == null);
+        // 13. BilesenCozumleyici.kimliktenCozumle DRY çözücü testi
+        d.dogrula("BilesenCozumleyici.kimliktenCozumle: Null context ile güvenli",
+                BilesenCozumleyici.kimliktenCozumle(null, "com.example.app", null, null) == null);
 
-        // 14. PIN tuzlu SHA-256 özetleme ve geriye dönük uyumluluk
+        // 14. PIN iteratif tuzlu SHA-256 (v3) özetleme ve v2/düz metin geriye dönük uyumluluk
         String pinHash = UygulamaKilidiYoneticisi.pinHashUret("abcdef1234567890", "2580");
-        d.dogrula("PIN Hash: v2 formatında üretilir", pinHash.startsWith("v2:abcdef1234567890:"));
+        d.dogrula("PIN Hash: v3 formatında üretilir", pinHash.startsWith("v3:abcdef1234567890:"));
         d.dogrula("PIN Hash: Doğru PIN doğrulanır",
                 UygulamaKilidiYoneticisi.pinHashDogrula(pinHash, "2580"));
         d.dogrula("PIN Hash: Yanlış PIN reddedilir",
                 !UygulamaKilidiYoneticisi.pinHashDogrula(pinHash, "1234"));
+        String eskiV2Hash = "v2:0011223344556677:" + sha256TekTest("0011223344556677:2580");
+        d.dogrula("PIN Hash: Eski v2 özet geriye dönük doğrulanır",
+                UygulamaKilidiYoneticisi.pinHashDogrula(eskiV2Hash, "2580")
+                        && !UygulamaKilidiYoneticisi.pinHashDogrula(eskiV2Hash, "9999"));
         d.dogrula("PIN Hash: Eski düz metin PIN ile geriye dönük doğrulama çalışır",
                 UygulamaKilidiYoneticisi.pinHashDogrula("4321", "4321"));
 
@@ -334,5 +338,19 @@ public final class BirlesikModelTestleri {
         HizliEylemlerDiyalogu.kapatAktifPopup();
         d.dogrula("HizliEylemlerDiyalogu: Popupsuz durumda aktifPopupAcikMi() == false",
                 !HizliEylemlerDiyalogu.aktifPopupAcikMi());
+    }
+
+    private static String sha256TekTest(String girdi) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] ozet = md.digest(girdi.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder(ozet.length * 2);
+            for (byte b : ozet) {
+                sb.append(String.format("%02x", b & 0xff));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 }

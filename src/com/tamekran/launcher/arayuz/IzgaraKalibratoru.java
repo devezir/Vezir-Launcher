@@ -614,7 +614,7 @@ public class IzgaraKalibratoru {
                     CekmeceSiralamasi.setSiralamaTuru(aktivite, siralama[0]);
                     DockArkaPlanYoneticisi.setDockStili(aktivite, dStil[0]);
 
-                    MasaustuYoneticisi.izgaraSinirlariniUyarla(aktivite, mSutun[0], mSatir[0]);
+                    MasaustuModelDeposu.izgaraSinirlariniUyarla(aktivite, mSutun[0], mSatir[0]);
 
                     aktivite.masaustuIzgaraGuncelle(mSutun[0], mSatir[0], false);
                     aktivite.cekmeceIzgaraGuncelle(cSutun[0], cSatir[0], false);

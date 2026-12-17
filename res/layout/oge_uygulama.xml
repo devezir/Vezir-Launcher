@@ -4,6 +4,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
+    android:focusable="true"
+    android:background="@drawable/odak_secici"
     android:padding="6dp">
 
     <FrameLayout

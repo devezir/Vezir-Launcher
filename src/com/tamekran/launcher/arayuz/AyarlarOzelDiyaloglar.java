@@ -259,7 +259,7 @@ public final class AyarlarOzelDiyaloglar {
     public static void uygulamaKilidiYonetimDiyalogu(final Activity aktivite, final Runnable onGuncelle) {
         if (aktivite == null) return;
         if (!UygulamaKilidiYoneticisi.pinAyarliMi(aktivite)) {
-            UygulamaKilidiYoneticisi.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
+            UygulamaKilidiDiyalogu.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
                 @Override
                 public void run() {
                     if (onGuncelle != null) onGuncelle.run();
@@ -281,10 +281,10 @@ public final class AyarlarOzelDiyaloglar {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
-                                UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(aktivite, new Runnable() {
+                                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(aktivite, new Runnable() {
                                     @Override
                                     public void run() {
-                                        UygulamaKilidiYoneticisi.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
+                                        UygulamaKilidiDiyalogu.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
                                             @Override
                                             public void run() {
                                                 if (onGuncelle != null) onGuncelle.run();
@@ -293,7 +293,7 @@ public final class AyarlarOzelDiyaloglar {
                                     }
                                 });
                             } else if (which == 1) {
-                                UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(aktivite, new Runnable() {
+                                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(aktivite, new Runnable() {
                                     @Override
                                     public void run() {
                                         UygulamaKilidiYoneticisi.pinSifirla(aktivite);

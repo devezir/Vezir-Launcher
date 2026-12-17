@@ -47,32 +47,33 @@ public class GuvenliAlanYoneticisi {
     }
 
     public static int getUst(Context context) {
-        if (context == null) return VARSAYILAN_UST_DP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return VARSAYILAN_UST_DP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_GUVENLI_UST, VARSAYILAN_UST_DP);
+        return sp != null ? sp.getInt(PREF_GUVENLI_UST, VARSAYILAN_UST_DP) : VARSAYILAN_UST_DP;
     }
 
     public static int getAlt(Context context) {
-        if (context == null) return VARSAYILAN_ALT_DP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return VARSAYILAN_ALT_DP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_GUVENLI_ALT, VARSAYILAN_ALT_DP);
+        return sp != null ? sp.getInt(PREF_GUVENLI_ALT, VARSAYILAN_ALT_DP) : VARSAYILAN_ALT_DP;
     }
 
     public static int getSol(Context context) {
-        if (context == null) return VARSAYILAN_SOL_DP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return VARSAYILAN_SOL_DP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_GUVENLI_SOL, VARSAYILAN_SOL_DP);
+        return sp != null ? sp.getInt(PREF_GUVENLI_SOL, VARSAYILAN_SOL_DP) : VARSAYILAN_SOL_DP;
     }
 
     public static int getSag(Context context) {
-        if (context == null) return VARSAYILAN_SAG_DP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return VARSAYILAN_SAG_DP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_GUVENLI_SAG, VARSAYILAN_SAG_DP);
+        return sp != null ? sp.getInt(PREF_GUVENLI_SAG, VARSAYILAN_SAG_DP) : VARSAYILAN_SAG_DP;
     }
 
     public static void kaydet(Context context, int solDp, int ustDp, int sagDp, int altDp) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit()
             .putInt(PREF_GUVENLI_SOL, Math.max(0, solDp))
             .putInt(PREF_GUVENLI_UST, Math.max(0, ustDp))

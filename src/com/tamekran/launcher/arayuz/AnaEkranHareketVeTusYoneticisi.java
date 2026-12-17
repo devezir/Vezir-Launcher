@@ -33,6 +33,7 @@ public final class AnaEkranHareketVeTusYoneticisi {
         void setAktifDurum(int yeniDurum);
         long getSonOgeUzunBasmaZamani();
         void bosAlanMenusuGoster();
+        void cekmeceyiAc();
         void cekmeceyiKapat();
     }
 
@@ -204,6 +205,36 @@ public final class AnaEkranHareketVeTusYoneticisi {
                 }
             }
         }
+    }
+
+    public static boolean tusBasildiIsle(AnaEkranActivity activity, int keyCode, HareketHost host) {
+        if (activity == null || host == null) return false;
+        LinearLayout panel = host.getPanelTumUygulamalar();
+        if (KlasorPenceresi.acikMi() || (panel != null && panel.getVisibility() == View.VISIBLE)) {
+            return false;
+        }
+        if (keyCode == android.view.KeyEvent.KEYCODE_SEARCH) {
+            host.cekmeceyiAc();
+            return true;
+        }
+        SayfaliMasaustuGorunumu sayfali = host.getMasaustuSayfaliGorunum();
+        if (sayfali == null) return false;
+        boolean dpadYon = (keyCode == android.view.KeyEvent.KEYCODE_DPAD_LEFT
+                || keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT);
+        boolean sayfaTusu = (keyCode == android.view.KeyEvent.KEYCODE_PAGE_UP
+                || keyCode == android.view.KeyEvent.KEYCODE_PAGE_DOWN);
+        if (sayfaTusu || (dpadYon && activity.getCurrentFocus() == null)) {
+            boolean sola = (keyCode == android.view.KeyEvent.KEYCODE_DPAD_LEFT
+                    || keyCode == android.view.KeyEvent.KEYCODE_PAGE_UP);
+            int aktif = sayfali.getAktifSayfa();
+            int toplam = Math.max(1, sayfali.getChildCount());
+            int hedef = sola ? Math.max(0, aktif - 1) : Math.min(toplam - 1, aktif + 1);
+            if (hedef != aktif) {
+                sayfali.sayfayaGit(hedef, true);
+            }
+            return true;
+        }
+        return false;
     }
 
     public static void sallamaEylemiUygula(AnaEkranActivity activity) {

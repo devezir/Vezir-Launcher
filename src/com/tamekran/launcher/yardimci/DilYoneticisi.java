@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -40,12 +39,12 @@ public final class DilYoneticisi {
     private DilYoneticisi() {}
 
     public static String getSeciliDilKodu(Context context) {
-        if (context == null) return "";
+        if (!AyarBankasi.baglamGecerliMi(context)) return "";
         return AyarBankasi.getString(context, PREF_UYGULAMA_DILI, "");
     }
 
     public static void setSeciliDilKodu(Context context, String kod) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         AyarBankasi.putString(context, PREF_UYGULAMA_DILI, kod != null ? kod : "");
     }
 

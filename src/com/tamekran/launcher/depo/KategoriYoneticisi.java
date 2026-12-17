@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -56,7 +55,7 @@ public class KategoriYoneticisi {
     }
 
     public static void kategoriEkle(Context context, String yeniKategori) {
-        if (yeniKategori == null || yeniKategori.trim().length() == 0) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || yeniKategori == null || yeniKategori.trim().length() == 0) return;
         List<String> ozel = AyarBankasi.getStringListesi(context, PREF_OZEL_KATEGORILER);
         String temiz = yeniKategori.trim();
         if (!ozel.contains(temiz)) {
@@ -66,7 +65,7 @@ public class KategoriYoneticisi {
     }
 
     public static void kategoriSil(Context context, String silinecekKategori) {
-        if (context == null || silinecekKategori == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || silinecekKategori == null) return;
         if (silinecekKategori.equals(KAT_TUMU)) return;
 
         List<String> ozel = AyarBankasi.getStringListesi(context, PREF_OZEL_KATEGORILER);
@@ -97,10 +96,11 @@ public class KategoriYoneticisi {
     }
 
     public static void kategoriYenidenAdlandir(Context context, String eskiAd, String yeniAd) {
-        if (context == null || eskiAd == null || yeniAd == null || yeniAd.trim().length() == 0) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || eskiAd == null || yeniAd == null || yeniAd.trim().length() == 0) return;
         if (eskiAd.equals(KAT_TUMU)) return;
 
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         String hamJson = sp.getString(PREF_OZEL_KATEGORILER, "[]");
         try {
             JSONArray arr = new JSONArray(hamJson);
@@ -136,8 +136,9 @@ public class KategoriYoneticisi {
     }
 
     public static void kategoriUygulamalariAta(Context context, String kategori, List<String> paketAdlari) {
-        if (context == null || kategori == null || paketAdlari == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || kategori == null || paketAdlari == null) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         String hamAppJson = sp.getString(PREF_UYGULAMA_KATEGORILERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamAppJson);
@@ -165,7 +166,7 @@ public class KategoriYoneticisi {
     }
 
     public static int getKategoriUygulamaSayisi(Context context, String kategori, List<UygulamaBilgisi> tumUygulamalar) {
-        if (context == null || kategori == null || tumUygulamalar == null) return 0;
+        if (!AyarBankasi.baglamGecerliMi(context) || kategori == null || tumUygulamalar == null) return 0;
         if (kategori.equals(KAT_TUMU)) return tumUygulamalar.size();
 
         int sayi = 0;
@@ -178,8 +179,9 @@ public class KategoriYoneticisi {
     }
 
     public static void kategoriAta(Context context, String paketAdi, String kategori) {
-        if (paketAdi == null || kategori == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null || kategori == null) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         String hamJson = sp.getString(PREF_UYGULAMA_KATEGORILERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamJson);
@@ -195,7 +197,7 @@ public class KategoriYoneticisi {
 
         // 1. Kullanıcının el ile atadığı kategori kontrolü
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        String hamJson = sp.getString(PREF_UYGULAMA_KATEGORILERI, "{}");
+        String hamJson = sp != null ? sp.getString(PREF_UYGULAMA_KATEGORILERI, "{}") : "{}";
         try {
             JSONObject obj = new JSONObject(hamJson);
             if (obj.has(app.paketAdi)) {
@@ -206,7 +208,7 @@ public class KategoriYoneticisi {
         }
 
         // 2. Android 8.0+ Resmi Kategori Tespiti
-        if (Build.VERSION.SDK_INT >= 26) {
+        if (context != null && Build.VERSION.SDK_INT >= 26) {
             try {
                 ApplicationInfo info = context.getPackageManager().getApplicationInfo(app.paketAdi, 0);
                 if (info.category == ApplicationInfo.CATEGORY_GAME) {

@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -37,7 +36,7 @@ public class YaziStiliYoneticisi {
     };
 
     public static String[] getStilIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
                 R.string.secenek_yazi_normal,
                 R.string.secenek_yazi_kalin,
                 R.string.secenek_yazi_italik,
@@ -58,7 +57,7 @@ public class YaziStiliYoneticisi {
     };
 
     public static String[] getBoyutIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, BOYUT_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, BOYUT_ISIMLERI,
                 R.string.secenek_yazi_boyut_kucuk,
                 R.string.secenek_yazi_boyut_standart,
                 R.string.secenek_yazi_boyut_buyuk,
@@ -66,33 +65,35 @@ public class YaziStiliYoneticisi {
     }
 
     public static int getYaziBoyutu(Context context) {
-        if (context == null) return BOYUT_STANDART;
+        if (!AyarBankasi.baglamGecerliMi(context)) return BOYUT_STANDART;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_YAZI_BOYUTU, BOYUT_STANDART);
+        return sp != null ? sp.getInt(PREF_YAZI_BOYUTU, BOYUT_STANDART) : BOYUT_STANDART;
     }
 
     public static void setYaziBoyutu(Context context, int boyutSp) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_YAZI_BOYUTU, boyutSp));
     }
 
     public static int getYaziStili(Context context) {
-        if (context == null) return STIL_NORMAL;
+        if (!AyarBankasi.baglamGecerliMi(context)) return STIL_NORMAL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_YAZI_STILI, STIL_NORMAL);
+        return sp != null ? sp.getInt(PREF_YAZI_STILI, STIL_NORMAL) : STIL_NORMAL;
     }
 
     public static void setYaziStili(Context context, int stil) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_YAZI_STILI, stil));
     }
 
     public static boolean getMetinGolgesi(Context context) {
-        if (context == null) return true;
+        if (!AyarBankasi.baglamGecerliMi(context)) return true;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getBoolean(PREF_METIN_GOLGESI, true);
+        return sp == null || sp.getBoolean(PREF_METIN_GOLGESI, true);
     }
 
     public static boolean isMetinGolgesi(Context context) {
@@ -100,8 +101,9 @@ public class YaziStiliYoneticisi {
     }
 
     public static void setMetinGolgesi(Context context, boolean acik) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putBoolean(PREF_METIN_GOLGESI, acik));
     }
 

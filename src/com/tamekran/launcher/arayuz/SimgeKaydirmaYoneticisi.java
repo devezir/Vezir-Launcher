@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class SimgeKaydirmaYoneticisi {
 
-    public static final String PREF_KAYDIRMA_EYLEMLERI = "simge_kaydirma_eylemleri_json";
+    public static final String PREF_KAYDIRMA_EYLEMLERI = AyarBankasi.PREF_KAYDIRMA_EYLEMLERI;
 
     public static final int EYLEM_YOK = 0;
     public static final int EYLEM_UYGULAMA = 1;
@@ -46,9 +46,10 @@ public class SimgeKaydirmaYoneticisi {
 
     public static KaydirmaBilgisi getKaydirmaEylemi(Context context, String paketAdi) {
         KaydirmaBilgisi bilgi = new KaydirmaBilgisi();
-        if (context == null || paketAdi == null) return bilgi;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return bilgi;
 
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return bilgi;
         String hamJson = sp.getString(PREF_KAYDIRMA_EYLEMLERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamJson);
@@ -66,8 +67,9 @@ public class SimgeKaydirmaYoneticisi {
     }
 
     public static void setKaydirmaEylemi(Context context, String paketAdi, int eylemTuru, String hedefPaket, String hedefEtiket) {
-        if (context == null || paketAdi == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         String hamJson = sp.getString(PREF_KAYDIRMA_EYLEMLERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamJson);

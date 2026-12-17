@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -41,7 +40,7 @@ public class CekmeceSiralamasi {
     };
 
     public static String[] getSiralamaIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, SIRALAMA_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, SIRALAMA_ISIMLERI,
                 R.string.secenek_sira_az,
                 R.string.secenek_sira_za,
                 R.string.secenek_sira_sik,
@@ -49,14 +48,15 @@ public class CekmeceSiralamasi {
     }
 
     public static int getSiralamaTuru(Context context) {
-        if (context == null) return SIRALAMA_A_TO_Z;
+        if (!AyarBankasi.baglamGecerliMi(context)) return SIRALAMA_A_TO_Z;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_SIRALAMA, SIRALAMA_A_TO_Z);
+        return sp != null ? sp.getInt(PREF_SIRALAMA, SIRALAMA_A_TO_Z) : SIRALAMA_A_TO_Z;
     }
 
     public static void setSiralamaTuru(Context context, int tur) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_SIRALAMA, tur));
     }
 

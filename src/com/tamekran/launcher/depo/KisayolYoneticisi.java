@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -128,7 +127,7 @@ public class KisayolYoneticisi {
             String yedekIntentUri,
             Bitmap iconBmp,
             int hedefSayfa) {
-        if (context == null || shortcutPaket == null || shortcutId == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context) || shortcutPaket == null || shortcutId == null) return false;
         String sonAd = (ad != null && ad.trim().length() > 0) ? ad.trim() : shortcutPaket;
 
         List<KisayolBilgisi> tumu = tumKisayollariYukle(context);
@@ -165,7 +164,7 @@ public class KisayolYoneticisi {
     }
 
     public static String kisayolHedefPaketGetir(Context context, String kisayolPaketKimligi) {
-        if (context == null || kisayolPaketKimligi == null) return null;
+        if (!AyarBankasi.baglamGecerliMi(context) || kisayolPaketKimligi == null) return null;
         String kId = OgeTuru.onektenArindir(kisayolPaketKimligi);
         List<KisayolBilgisi> list = tumKisayollariYukle(context);
         for (KisayolBilgisi kb : list) {
@@ -220,9 +219,10 @@ public class KisayolYoneticisi {
 
     public static List<KisayolBilgisi> tumKisayollariYukle(Context context) {
         List<KisayolBilgisi> liste = new ArrayList<KisayolBilgisi>();
-        if (context == null) return liste;
+        if (!AyarBankasi.baglamGecerliMi(context)) return liste;
 
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return liste;
         String jsonStr = sp.getString(PREF_KISAYOLLAR, "[]");
 
         boolean migrasyonGerekli = false;
@@ -271,7 +271,7 @@ public class KisayolYoneticisi {
     }
 
     public static void kisayollariKaydet(Context context, List<KisayolBilgisi> liste) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         try {
             JSONArray arr = new JSONArray();
             if (liste != null) {
@@ -291,6 +291,7 @@ public class KisayolYoneticisi {
                 }
             }
             SharedPreferences sp = AyarBankasi.getAyarlar(context);
+            if (sp == null) return;
             AyarBankasi.editorKaydet(sp.edit().putString(PREF_KISAYOLLAR, arr.toString()));
         } catch (Exception t) {
             LauncherLog.e("KisayolYoneticisi", "kisayollariKaydet JSON yazma hatası", t);
@@ -298,7 +299,7 @@ public class KisayolYoneticisi {
     }
 
     public static void kisayolSil(Context context, String kisayolId) {
-        if (context == null || kisayolId == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || kisayolId == null) return;
         List<KisayolBilgisi> list = tumKisayollariYukle(context);
         List<KisayolBilgisi> yeni = new ArrayList<KisayolBilgisi>();
         for (KisayolBilgisi kb : list) {

@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -42,7 +41,7 @@ public class OzelSimgeYoneticisi {
 
     public static Map<String, String> ozelSimgeleriYukle(Context context) {
         Map<String, String> harita = new HashMap<String, String>();
-        if (context == null) return harita;
+        if (!AyarBankasi.baglamGecerliMi(context)) return harita;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
         if (sp == null) return harita;
         String ham = sp.getString(PREF_OZEL_SIMGELER_JSON, "{}");
@@ -62,13 +61,14 @@ public class OzelSimgeYoneticisi {
     }
 
     public static void ozelSimgeleriKaydet(Context context, Map<String, String> harita) {
-        if (context == null || harita == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || harita == null) return;
         try {
             JSONObject obj = new JSONObject();
             for (Map.Entry<String, String> entry : harita.entrySet()) {
                 obj.put(entry.getKey(), entry.getValue());
             }
             SharedPreferences sp = AyarBankasi.getAyarlar(context);
+            if (sp == null) return;
             AyarBankasi.editorKaydet(sp.edit().putString(PREF_OZEL_SIMGELER_JSON, obj.toString()));
         } catch (Throwable t) {
             LauncherLog.e("OzelSimgeYoneticisi", "ozelSimgeleriKaydet JSON hatasi", t);
@@ -80,7 +80,7 @@ public class OzelSimgeYoneticisi {
     }
 
     public static String ozelSimgeKaydiAl(Context context, String bilesenKimligi, String paketAdi) {
-        if (context == null) return null;
+        if (!AyarBankasi.baglamGecerliMi(context)) return null;
         Map<String, String> harita = ozelSimgeleriYukle(context);
         if (bilesenKimligi != null && bilesenKimligi.length() > 0 && harita.containsKey(bilesenKimligi)) {
             return harita.get(bilesenKimligi);
@@ -96,7 +96,7 @@ public class OzelSimgeYoneticisi {
     }
 
     public static void setOzelSimge(Context context, String bilesenKimligi, String paketAdi, String deger) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         String hedefAnahtar = (bilesenKimligi != null && bilesenKimligi.length() > 0) ? bilesenKimligi : paketAdi;
         if (hedefAnahtar == null || hedefAnahtar.length() == 0) return;
 
@@ -121,10 +121,10 @@ public class OzelSimgeYoneticisi {
             Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
             intent.setType("image/*");
             intent.addCategory(Intent.CATEGORY_OPENABLE);
-            activity.startActivityForResult(Intent.createChooser(intent, "Simge Görseli Seç"), KOD_GALERI_SIMGE_SEC);
+            activity.startActivityForResult(Intent.createChooser(intent, activity.getString(R.string.ozel_simge_secici_baslik)), KOD_GALERI_SIMGE_SEC);
         } catch (Throwable t) {
             LauncherLog.w("OzelSimgeYoneticisi", "Galeri secici acilamadi", t);
-            ArayuzYardimcisi.toast(activity, "Galeri açılırken hata oluştu.");
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.ozel_simge_galeri_hata));
         }
     }
 

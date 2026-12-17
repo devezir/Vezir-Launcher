@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -43,6 +42,7 @@ public final class AyarBankasi {
     public static final String PREF_DOCK_GORUNUR = "dock_gorunur";
     public static final String PREF_DOCK_YUKSEKLIK = "dock_yuksekligi";
     public static final String PREF_DOCK_KAYDIRILABILIR = "dock_kaydirilabilir";
+    public static final String PREF_KAYDIRMA_EYLEMLERI = "simge_kaydirma_eylemleri_json";
     public static final String PREF_CEKMECE_SAYDAMLIK = "cekmece_saydamlik";
     public static final String PREF_DUVAR_KAGIDI_KAYDIRMA = "duvar_kagidi_kaydirma";
     public static final String PREF_GECIS_EFEKTI = "masaustu_gecis_efekti";

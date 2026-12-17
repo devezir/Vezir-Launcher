@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -37,7 +36,7 @@ public class DockArkaPlanYoneticisi {
     };
 
     public static String[] getStilIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
                 R.string.secenek_dock_seffaf,
                 R.string.secenek_dock_dikdortgen,
                 R.string.secenek_dock_hap,
@@ -45,9 +44,9 @@ public class DockArkaPlanYoneticisi {
     }
 
     public static int getDockStili(Context context) {
-        if (context == null) return STIL_KAYAN_HAP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return STIL_KAYAN_HAP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_DOCK_STILI, STIL_KAYAN_HAP);
+        return sp != null ? sp.getInt(PREF_DOCK_STILI, STIL_KAYAN_HAP) : STIL_KAYAN_HAP;
     }
 
     public static int getStil(Context context) {
@@ -55,8 +54,9 @@ public class DockArkaPlanYoneticisi {
     }
 
     public static void setDockStili(Context context, int stil) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_DOCK_STILI, stil));
     }
 
@@ -78,9 +78,9 @@ public class DockArkaPlanYoneticisi {
     public static void stiliUygula(View dockView, Context context, int stil) {
         if (dockView == null || context == null) return;
 
-        int pad12 = ArayuzYardimcisi.dpToPx(context, 12);
-        int pad6 = ArayuzYardimcisi.dpToPx(context, 6);
-        int pad16 = ArayuzYardimcisi.dpToPx(context, 16);
+        int pad12 = ArayuzTemelYardimcisi.dpToPx(context, 12);
+        int pad6 = ArayuzTemelYardimcisi.dpToPx(context, 6);
+        int pad16 = ArayuzTemelYardimcisi.dpToPx(context, 16);
 
         if (stil == STIL_SEFFAF) {
             dockView.setBackgroundColor(Color.TRANSPARENT);

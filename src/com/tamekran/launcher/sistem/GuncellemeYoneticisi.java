@@ -172,7 +172,7 @@ public class GuncellemeYoneticisi {
                     JSONObject json = new JSONObject(yanit.toString());
                     final int yeniVersionCode = json.optInt("versionCode", 1);
                     final String yeniVersionName = json.optString("versionName", "1.0.0");
-                    final String aciklama = json.optString("changelog", "Performans ve kararlılık iyileştirmeleri.");
+                    final String aciklama = json.optString("changelog", activity.getString(R.string.guncelleme_varsayilan_aciklama));
                     final String indirmeAdresi = json.optString("downloadUrl", "");
                     final String beklenenSha256 = json.optString("apkSha256", json.optString("sha256", ""));
 

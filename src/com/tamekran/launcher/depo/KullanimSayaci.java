@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -29,7 +28,7 @@ import java.util.Map;
 public class KullanimSayaci {
 
     public static void uygulamayiBaslatti(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
         SharedPreferences sp = AyarBankasi.getOzelAyarlar(context, AyarBankasi.PREF_SAYAC_DOSYA);
         if (sp == null) return;
         int sayi = sp.getInt(paketAdi, 0);
@@ -37,7 +36,7 @@ public class KullanimSayaci {
     }
 
     public static int getKullanimSayisi(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return 0;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return 0;
         SharedPreferences sp = AyarBankasi.getOzelAyarlar(context, AyarBankasi.PREF_SAYAC_DOSYA);
         return sp != null ? sp.getInt(paketAdi, 0) : 0;
     }

@@ -134,7 +134,7 @@ public class KlasorPenceresi {
 
         final List<UygulamaBilgisi> klasorUygulamalari = new ArrayList<UygulamaBilgisi>();
         for (String pkg : klasor.paketler) {
-            UygulamaBilgisi app = UygulamaBilgisi.kimliktenCozumle(activity, pkg, tumUygulamalar, null);
+            UygulamaBilgisi app = BilesenCozumleyici.kimliktenCozumle(activity, pkg, tumUygulamalar, null);
             if (app != null) {
                 klasorUygulamalari.add(app);
             }
@@ -447,7 +447,7 @@ public class KlasorPenceresi {
                 if (ArayuzYardimcisi.kilitliMiVeUyar(activity)) {
                     return;
                 }
-                AyarDiyalogYardimcisi.metinGirdiDiyalogu(activity, "Klasör Adını Değiştir", klasor.ad, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+                AyarDiyalogYardimcisi.metinGirdiDiyalogu(activity, activity.getString(R.string.klasor_ad_degistir_baslik), klasor.ad, null, new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
                     @Override
                     public void onMetinGirildi(String yeniAd) {
                         if (yeniAd.length() > 0) {
@@ -492,7 +492,7 @@ public class KlasorPenceresi {
 
                 AyarDiyalogYardimcisi.cokluSecimDiyalogu(
                     activity,
-                    "Klasöre Ekle: " + klasor.ad,
+                    activity.getString(R.string.klasore_ekle_baslik_bicim, klasor.ad),
                     basliklar,
                     secimler,
                     activity.getString(R.string.tamam),

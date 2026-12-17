@@ -48,6 +48,10 @@ public class AyarlarActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ayarlar);
+        android.view.ViewGroup icerikKok = (android.view.ViewGroup) findViewById(android.R.id.content);
+        if (icerikKok != null && icerikKok.getChildCount() > 0) {
+            ArayuzYardimcisi.sistemCubuguBosluguUygula(icerikKok.getChildAt(0));
+        }
 
         ayarlar = AyarBankasi.getAyarlar(this);
         simgeMotoru = new SimgePaketiYoneticisi(this);

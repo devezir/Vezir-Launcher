@@ -806,4 +806,17 @@
     <string name="sifirla_kisa">Reset</string>
     <string name="tamam_kaydet">OK / Save</string>
     <string name="ag_widget_sim1_varsayilan">SIM 1</string>
+
+    <!-- Phase A (Round 2): Remaining Java UI i18n -->
+    <string name="ozel_simge_yuklenemedi">Could not load selected image.</string>
+    <string name="hesap_pano_kopyalandi">Result copied to clipboard: %1$s</string>
+    <string name="hesap_pano_kopyalanamadi">Could not copy.</string>
+    <string name="geri_al_yuklendi">Item restored.</string>
+    <string name="klasor_ad_degistir_baslik">Rename Folder</string>
+    <string name="klasore_ekle_baslik_bicim">Add to Folder: %1$s</string>
+    <string name="ozel_simge_secici_baslik">Choose Icon Image</string>
+    <string name="ozel_simge_galeri_hata">Could not open gallery.</string>
+    <string name="bildirim_kisitli_ayar_ipucu">If restricted settings appear: grant access via Settings &gt; System &gt; Tam Ekran System Settings.</string>
+    <string name="guncelleme_varsayilan_aciklama">Performance and stability improvements.</string>
+    <string name="hareket_bildirim_acilamadi">Could not expand notification panel.</string>
 </resources>
