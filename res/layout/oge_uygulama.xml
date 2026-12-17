@@ -33,7 +33,9 @@
             android:textStyle="bold"
             android:gravity="center"
             android:paddingLeft="3dp"
+            android:paddingStart="3dp"
             android:paddingRight="3dp"
+            android:paddingEnd="3dp"
             android:visibility="gone" />
 
     </FrameLayout>

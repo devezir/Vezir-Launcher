@@ -112,7 +112,11 @@ public final class AyarlarOzelDiyaloglar {
     }
 
     public static void akordeonlariVeAramayiAyarla(final Activity aktivite) {
-        if (aktivite == null) return;
+        akordeonlariVeAramayiAyarla(aktivite, null);
+    }
+
+    public static boolean[] akordeonlariVeAramayiAyarla(final Activity aktivite, boolean[] baslangicAcikDurumlar) {
+        if (aktivite == null) return new boolean[0];
         final int[] kartIds = new int[]{
                 R.id.kart_akordeon_1, R.id.kart_akordeon_2, R.id.kart_akordeon_3, R.id.kart_akordeon_4,
                 R.id.kart_akordeon_5, R.id.kart_akordeon_6, R.id.kart_akordeon_7, R.id.kart_akordeon_8
@@ -131,12 +135,21 @@ public final class AyarlarOzelDiyaloglar {
         };
 
         final boolean[] acikDurumlar = new boolean[kartIds.length];
+        if (baslangicAcikDurumlar != null) {
+            int n = Math.min(acikDurumlar.length, baslangicAcikDurumlar.length);
+            for (int i = 0; i < n; i++) acikDurumlar[i] = baslangicAcikDurumlar[i];
+        }
         for (int i = 0; i < kartIds.length; i++) {
             final int indeks = i;
             View baslik = aktivite.findViewById(baslikIds[i]);
             final View icerik = aktivite.findViewById(icerikIds[i]);
             final TextView ok = (TextView) aktivite.findViewById(okIds[i]);
             if (baslik != null && icerik != null) {
+                boolean acik = acikDurumlar[i];
+                icerik.setVisibility(acik ? View.VISIBLE : View.GONE);
+                if (ok != null) {
+                    ok.setText(acik ? "▾" : "▸");
+                }
                 baslik.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -160,6 +173,7 @@ public final class AyarlarOzelDiyaloglar {
                 }
             });
         }
+        return acikDurumlar;
     }
 
     private static void ayarlariFiltrele(

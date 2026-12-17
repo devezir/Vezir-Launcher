@@ -27,6 +27,7 @@ public class AyarlarActivity extends Activity {
     public static final String PREF_TAM_EKRAN_MODU = AyarBankasi.PREF_TAM_EKRAN_MODU;
     public static final String PREF_SIK_KULLANILANLAR_MODU = AyarBankasi.PREF_SIK_KULLANILANLAR_MODU;
     public static final int REQUEST_DOSYADAN_YEDEK = 4001;
+    private static final String KEY_AKORDEON_DURUMLAR = "akordeon_acik_durumlar";
 
     private SharedPreferences ayarlar;
     private TextView yaziDurum;
@@ -35,6 +36,7 @@ public class AyarlarActivity extends Activity {
     private Button dugmeMasaustuModu;
     private Button dugmeVarsayilanBaslatici;
     private SimgePaketiYoneticisi simgeMotoru;
+    private boolean[] akordeonAcikDurumlar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +52,10 @@ public class AyarlarActivity extends Activity {
         dugmeMasaustuModu = (Button) findViewById(R.id.dugme_masaustu_modu);
         dugmeVarsayilanBaslatici = (Button) findViewById(R.id.dugme_varsayilan_baslatici);
 
-        AyarlarOzelDiyaloglar.akordeonlariVeAramayiAyarla(this);
+        boolean[] kayitliDurumlar = savedInstanceState != null
+                ? savedInstanceState.getBooleanArray(KEY_AKORDEON_DURUMLAR)
+                : null;
+        akordeonAcikDurumlar = AyarlarOzelDiyaloglar.akordeonlariVeAramayiAyarla(this, kayitliDurumlar);
         AyarBolumBaglayici.tumBolumleriBagla(
                 this,
                 ayarlar,
@@ -62,6 +67,14 @@ public class AyarlarActivity extends Activity {
                         durumlariGuncelle();
                     }
                 });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (akordeonAcikDurumlar != null) {
+            outState.putBooleanArray(KEY_AKORDEON_DURUMLAR, akordeonAcikDurumlar);
+        }
     }
 
     @Override

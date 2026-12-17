@@ -18,7 +18,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
         <item name="android:paddingLeft">@dimen/buton_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_ic_bosluk_yatay</item>
         <item name="android:paddingRight">@dimen/buton_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_ic_bosluk_yatay</item>
         <item name="android:paddingTop">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:gravity">center</item>
@@ -40,7 +42,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
         <item name="android:paddingLeft">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingRight">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingTop">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:gravity">center</item>
@@ -55,7 +59,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
         <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingStart">12dp</item>
         <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
         <item name="android:paddingTop">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:layout_marginBottom">8dp</item>
@@ -116,6 +122,7 @@
         <item name="android:textColor">@color/renk_yazi_ikincil</item>
         <item name="android:textSize">11sp</item>
         <item name="android:layout_marginRight">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
     </style>
 
     <style name="TamEkran.AkordeonOk" parent="">
@@ -150,7 +157,9 @@
         <item name="android:minWidth">@dimen/buton_kompakt_min_yukseklik</item>
         <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
         <item name="android:paddingLeft">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingRight">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingTop">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:gravity">center</item>
@@ -189,6 +198,8 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginLeft">6dp</item>
+        <item name="android:layout_marginStart">6dp</item>
         <item name="android:layout_marginRight">6dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
     </style>
 </resources>

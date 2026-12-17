@@ -149,6 +149,9 @@ public class DockArayuzKontrolcusu {
 
             FrameLayout yuva = new FrameLayout(context);
             yuva.setTag(app);
+            if (app.etiket != null) {
+                yuva.setContentDescription(app.etiket);
+            }
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(yuvaBoyutuPx, yuvaBoyutuPx);
             lp.setMargins(kenarBosluguPx, 0, kenarBosluguPx, 0);
             yuva.setLayoutParams(lp);
@@ -159,6 +162,9 @@ public class DockArayuzKontrolcusu {
             dockSimge.setLayoutParams(imgLp);
             dockSimge.setImageDrawable(SimgeNormalizasyonYoneticisi.normalizeEt(context, app.simge));
             dockSimge.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            if (app.etiket != null) {
+                dockSimge.setContentDescription(app.etiket);
+            }
             dockSimge.setClickable(true);
             dockSimge.setFocusable(true);
 

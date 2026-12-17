@@ -48,6 +48,7 @@
             android:id="@+id/dugme_sekme_masaustu"
             style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginRight="3dp"
+            android:layout_marginEnd="3dp"
             android:text="@string/izgara_sekme_masaustu"
             android:textColor="@color/renk_vurgu" />
 
@@ -55,13 +56,16 @@
             android:id="@+id/dugme_sekme_cekmece"
             style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginLeft="3dp"
+            android:layout_marginStart="3dp"
             android:layout_marginRight="3dp"
+            android:layout_marginEnd="3dp"
             android:text="@string/izgara_sekme_cekmece" />
 
         <Button
             android:id="@+id/dugme_sekme_dock"
             style="@style/TamEkran.KalibratorSekmeDugme"
             android:layout_marginLeft="3dp"
+            android:layout_marginStart="3dp"
             android:text="@string/izgara_sekme_dock" />
 
     </LinearLayout>
@@ -77,7 +81,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingRight="2dp">
+            android:paddingRight="2dp"
+            android:paddingEnd="2dp">
 
             <!-- SLIDER 1: Satır Sayısı (Masaüstü/Çekmece) veya Yükseklik (Alt Bar) -->
             <TextView

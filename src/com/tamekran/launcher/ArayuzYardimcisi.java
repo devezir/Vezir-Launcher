@@ -431,7 +431,14 @@ public final class ArayuzYardimcisi {
             YaziStiliYoneticisi.stiliUygula(etiket, context);
         }
 
+        if (app.etiket != null) {
+            view.setContentDescription(app.etiket);
+        }
+
         if (simge != null) {
+            if (app.etiket != null) {
+                simge.setContentDescription(app.etiket);
+            }
             if (app.simge != null) {
                 simge.setImageDrawable(SimgeNormalizasyonYoneticisi.normalizeEt(context, app.simge));
             } else {
@@ -492,6 +499,7 @@ public final class ArayuzYardimcisi {
     public static Button dugmeOlustur(Context context, CharSequence metin, int yaziRenkResId, boolean kompakt) {
         Button btn = new Button(context);
         btn.setText(metin);
+        btn.setContentDescription(metin);
         dugmeStiliUygula(btn, context, yaziRenkResId, kompakt);
         return btn;
     }
