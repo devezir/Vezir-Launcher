@@ -163,7 +163,7 @@ public final class AyarlarOzelDiyaloglar {
     public static void gizlilikPolitikasiAc(Activity aktivite) {
         if (aktivite == null) return;
         GuvenliNiyetYardimcisi.baslat(aktivite, new Intent(Intent.ACTION_VIEW,
-                Uri.parse("https://devezir.github.io/vezir-launcher/privacy.html")));
+                Uri.parse("https://devezir.github.io/Vezir-Launcher/privacy.html")));
     }
 
     public static void akordeonlariVeAramayiAyarla(final Activity aktivite) {

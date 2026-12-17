@@ -8,7 +8,7 @@
 `com.vezir.launcher` paketinin Play Store yayını öncesinde kalan son uyumluluk, DRY, katman DAG, SDK hizalama, iç adlandırma ve 11 dil desteği gereksinimlerini tamamlamak:
 - **1b:** Mevcut sürüm serisinden devam (`1.0.27 / versionCode 28`).
 - **2b:** Dahili `TamEkran` sınıf/stil/pref/yedek dosya adlarını `Vezir` olarak temizle (tam ekran özelliği adları korunur).
-- **3b:** Gizlilik politikasını `https://devezir.github.io/vezir-launcher/privacy.html` (GitHub Pages `/docs`) olarak yayınla.
+- **3b:** Gizlilik politikasını `https://devezir.github.io/Vezir-Launcher/privacy.html` (GitHub Pages `/docs`) olarak yayınla.
 - **Faz A–D:** Widget configure paket hatası, eksik Activity dil desteği, `KilitErisilebilirlikServisi` thread güvenliği, manifest izin daraltma, merkezi `getPackageInfo` & `GuvenliNiyetYardimcisi`, ters DAG kenarlarının temizliği, `compileSdk=36`, büyük sınıf bölünmeleri ve 9 eksik dilin çevrilip aktifleştirilmesi (`tr, en, ar, de, es, fr, hi, ja, pt, ru, zh-CN`).
 
 ## 2. Mimari / Tasarım Kararları

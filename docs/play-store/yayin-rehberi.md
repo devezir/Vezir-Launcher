@@ -36,7 +36,7 @@ python build.py
 
 ## 2. Play Console Form Özeti
 
-- **Gizlilik Politikası URL:** `https://devezir.github.io/vezir-launcher/privacy.html` (GitHub Pages: `main` / `/docs`)
+- **Gizlilik Politikası URL:** `https://devezir.github.io/Vezir-Launcher/privacy.html` (GitHub Pages: `main` / `/docs`)
 - **Uygulama Erişimi:** Giriş gerektirmez; tüm özellikler çevrimdışı çalışır.
 - **Reklamlar / Satın Alma:** Yok.
 - **Veri Güvenliği (Data Safety):** Veri toplamaz, veri paylaşmaz (%100 çevrimdışı).
