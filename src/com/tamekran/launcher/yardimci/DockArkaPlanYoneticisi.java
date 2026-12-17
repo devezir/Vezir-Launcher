@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -37,7 +36,7 @@ public class DockArkaPlanYoneticisi {
     };
 
     public static String[] getStilIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
                 R.string.secenek_dock_seffaf,
                 R.string.secenek_dock_dikdortgen,
                 R.string.secenek_dock_hap,
@@ -79,9 +78,9 @@ public class DockArkaPlanYoneticisi {
     public static void stiliUygula(View dockView, Context context, int stil) {
         if (dockView == null || context == null) return;
 
-        int pad12 = ArayuzYardimcisi.dpToPx(context, 12);
-        int pad6 = ArayuzYardimcisi.dpToPx(context, 6);
-        int pad16 = ArayuzYardimcisi.dpToPx(context, 16);
+        int pad12 = ArayuzTemelYardimcisi.dpToPx(context, 12);
+        int pad6 = ArayuzTemelYardimcisi.dpToPx(context, 6);
+        int pad16 = ArayuzTemelYardimcisi.dpToPx(context, 16);
 
         if (stil == STIL_SEFFAF) {
             dockView.setBackgroundColor(Color.TRANSPARENT);

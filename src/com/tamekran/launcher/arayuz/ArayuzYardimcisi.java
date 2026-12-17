@@ -42,45 +42,21 @@ public final class ArayuzYardimcisi {
      * Kullanıcıya ana iş parçacığı ve null güvencesiyle kısa süreli Toast bildirimi gösterir (DRY SSOT).
      */
     public static void toast(final Context context, final String mesaj) {
-        toastGoster(context, mesaj, Toast.LENGTH_SHORT);
+        ArayuzTemelYardimcisi.toast(context, mesaj);
     }
 
     /**
      * Context varsa verilen string kaynaklarından yerelleştirilmiş dizi döndürür, yoksa yedek diziyi kullanır.
      */
     public static String[] kaynakDizisi(Context context, String[] yedekDizi, int... kaynakIdleri) {
-        if (context == null || kaynakIdleri == null) return yedekDizi;
-        String[] sonuc = new String[kaynakIdleri.length];
-        for (int i = 0; i < kaynakIdleri.length; i++) {
-            sonuc[i] = context.getString(kaynakIdleri[i]);
-        }
-        return sonuc;
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, yedekDizi, kaynakIdleri);
     }
 
     /**
      * Kullanıcıya ana iş parçacığı ve null güvencesiyle uzun süreli Toast bildirimi gösterir (DRY SSOT).
      */
     public static void toastUzun(final Context context, final String mesaj) {
-        toastGoster(context, mesaj, Toast.LENGTH_LONG);
-    }
-
-    private static void toastGoster(final Context context, final String mesaj, final int sure) {
-        if (context == null || mesaj == null || mesaj.trim().isEmpty()) return;
-        Runnable gorev = new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    Toast.makeText(context, mesaj, sure).show();
-                } catch (Throwable t) {
-                    LauncherLog.d("ArayuzYardimcisi", "Toast gosterilemedi: " + t.getMessage());
-                }
-            }
-        };
-        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
-            gorev.run();
-        } else {
-            ArkaPlanHavuzu.anaKanaldaCalistir(gorev);
-        }
+        ArayuzTemelYardimcisi.toastUzun(context, mesaj);
     }
 
     /**
@@ -122,28 +98,22 @@ public final class ArayuzYardimcisi {
      * DP değerini cihazın piksel (PX) değerine dönüştürür.
      */
     public static int dpToPx(Context context, float dp) {
-        if (context == null) return (int) dp;
-        float density = context.getResources().getDisplayMetrics().density;
-        return (int) (dp * density + 0.5f);
+        return ArayuzTemelYardimcisi.dpToPx(context, dp);
     }
 
     /**
      * DP değerini Resources nesnesi üzerinden piksel (PX) değerine dönüştürür.
      */
     public static int dpToPx(Resources res, float dp) {
-        if (res == null) return (int) dp;
-        float density = res.getDisplayMetrics().density;
-        return (int) (dp * density + 0.5f);
+        return ArayuzTemelYardimcisi.dpToPx(res, dp);
     }
 
     public static int dpToPx(Context context, int dp) {
-        return dpToPx(context, (float) dp);
+        return ArayuzTemelYardimcisi.dpToPx(context, dp);
     }
 
     public static int pxToDp(Context context, int px) {
-        if (context == null) return px;
-        float density = context.getResources().getDisplayMetrics().density;
-        return (int) (px / (density > 0 ? density : 1.0f));
+        return ArayuzTemelYardimcisi.pxToDp(context, px);
     }
 
     /**
@@ -379,7 +349,7 @@ public final class ArayuzYardimcisi {
                 }
             };
             if (hedefPaket != null && UygulamaKilidiYoneticisi.kilitliMi(activity, hedefPaket)) {
-                UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(activity, kisayolGorevi);
+                UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, kisayolGorevi);
             } else {
                 kisayolGorevi.run();
             }
@@ -432,7 +402,7 @@ public final class ArayuzYardimcisi {
         };
 
         if (UygulamaKilidiYoneticisi.kilitliMi(activity, app.paketAdi)) {
-            UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(activity, baslatmaGorevi);
+            UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(activity, baslatmaGorevi);
         } else {
             baslatmaGorevi.run();
         }

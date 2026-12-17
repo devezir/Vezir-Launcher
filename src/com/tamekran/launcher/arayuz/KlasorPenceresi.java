@@ -134,7 +134,7 @@ public class KlasorPenceresi {
 
         final List<UygulamaBilgisi> klasorUygulamalari = new ArrayList<UygulamaBilgisi>();
         for (String pkg : klasor.paketler) {
-            UygulamaBilgisi app = UygulamaBilgisi.kimliktenCozumle(activity, pkg, tumUygulamalar, null);
+            UygulamaBilgisi app = BilesenCozumleyici.kimliktenCozumle(activity, pkg, tumUygulamalar, null);
             if (app != null) {
                 klasorUygulamalari.add(app);
             }

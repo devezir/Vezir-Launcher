@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -37,7 +36,7 @@ public class YaziStiliYoneticisi {
     };
 
     public static String[] getStilIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, STIL_ISIMLERI,
                 R.string.secenek_yazi_normal,
                 R.string.secenek_yazi_kalin,
                 R.string.secenek_yazi_italik,
@@ -58,7 +57,7 @@ public class YaziStiliYoneticisi {
     };
 
     public static String[] getBoyutIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, BOYUT_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, BOYUT_ISIMLERI,
                 R.string.secenek_yazi_boyut_kucuk,
                 R.string.secenek_yazi_boyut_standart,
                 R.string.secenek_yazi_boyut_buyuk,

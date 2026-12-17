@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -51,10 +50,10 @@ public final class UyumYardimcisi {
         gd.setShape(GradientDrawable.RECTANGLE);
         if (context != null) {
             if (koseYaricapDp > 0) {
-                gd.setCornerRadius(ArayuzYardimcisi.dpToPx(context, koseYaricapDp));
+                gd.setCornerRadius(ArayuzTemelYardimcisi.dpToPx(context, koseYaricapDp));
             }
             if (kenarDp > 0f) {
-                gd.setStroke(ArayuzYardimcisi.dpToPx(context, kenarDp), kenarRengi);
+                gd.setStroke(ArayuzTemelYardimcisi.dpToPx(context, kenarDp), kenarRengi);
             }
         }
         gd.setColor(dolguRengi);

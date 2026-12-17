@@ -550,7 +550,7 @@ public class HizliEylemlerDiyalogu {
     private static void uygulamaKilitDegistirIsle(final Activity aktivite, final UygulamaBilgisi app, boolean kilitli, final IslemDinleyici dinleyici) {
         if (!kilitli) {
             if (!UygulamaKilidiYoneticisi.pinAyarliMi(aktivite)) {
-                UygulamaKilidiYoneticisi.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
+                UygulamaKilidiDiyalogu.yeniPinBelirleDiyalogu(aktivite, new Runnable() {
                     @Override
                     public void run() {
                         UygulamaKilidiYoneticisi.kilitle(aktivite, app.paketAdi);
@@ -564,7 +564,7 @@ public class HizliEylemlerDiyalogu {
                 if (dinleyici != null) dinleyici.listeYenile();
             }
         } else {
-            UygulamaKilidiYoneticisi.pinSorgulaVeCalistir(aktivite, new Runnable() {
+            UygulamaKilidiDiyalogu.pinSorgulaVeCalistir(aktivite, new Runnable() {
                 @Override
                 public void run() {
                     UygulamaKilidiYoneticisi.kilidiKaldir(aktivite, app.paketAdi);

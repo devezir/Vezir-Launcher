@@ -139,7 +139,7 @@ public final class SistemAraclariYardimcisi {
         if (context instanceof Activity && adayPaketler != null) {
             for (String pkg : adayPaketler) {
                 if (UygulamaKilidiYoneticisi.kilitliMi(context, pkg)) {
-                    UygulamaKilidiYoneticisi.pinSorgulaVeCalistir((Activity) context, gorev);
+                    UygulamaKilidiDiyalogu.pinSorgulaVeCalistir((Activity) context, gorev);
                     return;
                 }
             }

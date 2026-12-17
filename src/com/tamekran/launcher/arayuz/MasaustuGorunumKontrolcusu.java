@@ -361,7 +361,7 @@ public class MasaustuGorunumKontrolcusu {
                     continue;
                 }
 
-                UygulamaBilgisi app = UygulamaBilgisi.kimliktenCozumle(
+                UygulamaBilgisi app = BilesenCozumleyici.kimliktenCozumle(
                         aktivite, oge.bilesenKimligi, tumUygulamalarListesi, tumKlasorler);
                 if (app != null) {
                     View iconView = masaustuOgeGorunumuOlustur(app, sayfaNo, oge.cellX, oge.cellY, oge.id);

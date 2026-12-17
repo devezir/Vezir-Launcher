@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -41,7 +40,7 @@ public class CekmeceSiralamasi {
     };
 
     public static String[] getSiralamaIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, SIRALAMA_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, SIRALAMA_ISIMLERI,
                 R.string.secenek_sira_az,
                 R.string.secenek_sira_za,
                 R.string.secenek_sira_sik,

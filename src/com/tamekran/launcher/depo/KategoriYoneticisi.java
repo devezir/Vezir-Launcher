@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;

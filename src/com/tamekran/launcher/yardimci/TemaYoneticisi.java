@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -37,7 +36,7 @@ public class TemaYoneticisi {
     };
 
     public static String[] getRenkIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, RENK_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, RENK_ISIMLERI,
                 R.string.secenek_tema_kirmizi,
                 R.string.secenek_tema_mavi,
                 R.string.secenek_tema_yesil,

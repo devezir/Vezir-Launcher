@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -55,7 +54,7 @@ public class HareketYoneticisi {
     };
 
     public static String[] getEylemMetinleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, EYLEM_METINLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, EYLEM_METINLERI,
                 R.string.secenek_hareket_yok,
                 R.string.secenek_hareket_bildirim,
                 R.string.secenek_hareket_hizli_ayar,
@@ -130,7 +129,7 @@ public class HareketYoneticisi {
             }
             expand.invoke(service);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, context.getString(R.string.hareket_bildirim_acilamadi));
+            ArayuzTemelYardimcisi.toast(context, context.getString(R.string.hareket_bildirim_acilamadi));
         }
     }
 

@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class SimgeKaydirmaYoneticisi {
 
-    public static final String PREF_KAYDIRMA_EYLEMLERI = "simge_kaydirma_eylemleri_json";
+    public static final String PREF_KAYDIRMA_EYLEMLERI = AyarBankasi.PREF_KAYDIRMA_EYLEMLERI;
 
     public static final int EYLEM_YOK = 0;
     public static final int EYLEM_UYGULAMA = 1;

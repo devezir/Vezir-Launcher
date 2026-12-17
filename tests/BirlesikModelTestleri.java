@@ -257,9 +257,9 @@ public final class BirlesikModelTestleri {
         GeriTusuYardimcisi.kaydet(null, null);
         d.dogrula("GeriTusuYardimcisi: Null activity ve runnable ile güvenli", true);
 
-        // 13. UygulamaBilgisi.kimliktenCozumle DRY çözücü testi
-        d.dogrula("UygulamaBilgisi.kimliktenCozumle: Null context ile güvenli",
-                UygulamaBilgisi.kimliktenCozumle(null, "com.example.app", null, null) == null);
+        // 13. BilesenCozumleyici.kimliktenCozumle DRY çözücü testi
+        d.dogrula("BilesenCozumleyici.kimliktenCozumle: Null context ile güvenli",
+                BilesenCozumleyici.kimliktenCozumle(null, "com.example.app", null, null) == null);
 
         // 14. PIN iteratif tuzlu SHA-256 (v3) özetleme ve v2/düz metin geriye dönük uyumluluk
         String pinHash = UygulamaKilidiYoneticisi.pinHashUret("abcdef1234567890", "2580");

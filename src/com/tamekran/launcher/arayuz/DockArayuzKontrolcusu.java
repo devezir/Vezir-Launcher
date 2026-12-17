@@ -149,7 +149,7 @@ public class DockArayuzKontrolcusu {
                     break;
                 }
             }
-            UygulamaBilgisi hedefApp = UygulamaBilgisi.kimliktenCozumle(context, pkg, tumUygulamalarListesi, null);
+            UygulamaBilgisi hedefApp = BilesenCozumleyici.kimliktenCozumle(context, pkg, tumUygulamalarListesi, null);
 
             if (hedefApp == null) continue;
             final UygulamaBilgisi app = hedefApp;

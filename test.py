@@ -239,12 +239,41 @@ def run_static_guards():
             if java_ui_tr_pat.search(line):
                 hatalar.append(f"[Java Canli UI i18n Ihlali] {rel}:{lineno} -> R.string kullanin: {s[:80]}")
 
+    # 16. Katmanli Mimari DAG Guard: model -> depo/sistem/arayuz/root yasak; yardimci/depo -> arayuz yasak
+    sinif_katmanlari = {}
+    for jp in glob.glob(os.path.join(base_dir, "src", "com", "tamekran", "launcher", "**", "*.java"), recursive=True):
+        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "tamekran", "launcher")).replace(os.sep, "/")
+        katman = rel_pkg.split("/")[0] if "/" in rel_pkg else "root"
+        sinif_adi = os.path.splitext(os.path.basename(jp))[0]
+        sinif_katmanlari[sinif_adi] = katman
+
+    for jp in glob.glob(os.path.join(base_dir, "src", "com", "tamekran", "launcher", "**", "*.java"), recursive=True):
+        rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "tamekran", "launcher")).replace(os.sep, "/")
+        kaynak_katman = rel_pkg.split("/")[0] if "/" in rel_pkg else "root"
+        if kaynak_katman not in ("model", "yardimci", "depo"):
+            continue
+        yasak_hedefler = ("depo", "sistem", "arayuz", "root") if kaynak_katman == "model" else ("arayuz",)
+        with open(jp, "r", encoding="utf-8", errors="replace") as f:
+            ham = f.read()
+        rel = os.path.relpath(jp, base_dir)
+        if kaynak_katman == "model" and re.search(r'^import\s+com\.tamekran\.launcher\.(?:(?:depo|sistem|arayuz)\.|[*];)', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> model/ katmani depo/sistem/arayuz/root import edemez")
+        elif kaynak_katman in ("yardimci", "depo") and re.search(r'^import\s+com\.tamekran\.launcher\.arayuz\.', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> {kaynak_katman}/ katmani arayuz/ import edemez")
+        govde = re.sub(r'//.*', '', ham)
+        govde = re.sub(r'/\*.*?\*/', '', govde, flags=re.S)
+        govde = re.sub(r'^import\s+.*$', '', govde, flags=re.M)
+        govde = re.sub(r'"(?:\\.|[^"\\])*"', '""', govde)
+        for hedef_sinif, hedef_katman in sinif_katmanlari.items():
+            if hedef_katman in yasak_hedefler and re.search(r'\b' + re.escape(hedef_sinif) + r'\b', govde):
+                hatalar.append(f"[DAG Ihlali] {rel} -> {kaynak_katman}/ icinden {hedef_katman}.{hedef_sinif} kullanimi yasak")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] 15/15 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n).")
+    print("[*] 16/16 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n + Katman DAG).")
 
 
 run_static_guards()

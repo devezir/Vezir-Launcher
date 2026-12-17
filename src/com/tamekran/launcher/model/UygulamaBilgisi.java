@@ -1,15 +1,11 @@
 package com.tamekran.launcher.model;
 
-
-import com.tamekran.launcher.*;
-import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
-import com.tamekran.launcher.depo.*;
-import com.tamekran.launcher.sistem.*;
-import com.tamekran.launcher.yardimci.*;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
+
+import com.tamekran.launcher.yardimci.MetinYardimcisi;
+
 import java.text.Collator;
 import java.util.List;
 import java.util.Locale;
@@ -121,38 +117,5 @@ public class UygulamaBilgisi implements Comparable<UygulamaBilgisi> {
         }
 
         return null;
-    }
-
-    /**
-     * Masaüstü, Dock ve Klasörlerdeki herhangi bir bileşen kimliğini (klasor:, kisayol:, arac: veya paket/etkinlik)
-     * tek merkezden UygulamaBilgisi nesnesine çözümler (DRY).
-     */
-    public static UygulamaBilgisi kimliktenCozumle(
-            android.content.Context context,
-            String kimlik,
-            List<UygulamaBilgisi> tumUygulamalar,
-            List<KlasorYoneticisi.KlasorBilgisi> tumKlasorler) {
-        if (context == null || kimlik == null) return null;
-        switch (OgeTuru.kimliktenCoz(kimlik)) {
-            case KLASOR: {
-                String kId = OgeTuru.onektenArindir(kimlik);
-                List<KlasorYoneticisi.KlasorBilgisi> klasorler = (tumKlasorler != null)
-                        ? tumKlasorler
-                        : KlasorYoneticisi.klasorleriYukle(context);
-                for (KlasorYoneticisi.KlasorBilgisi kb : klasorler) {
-                    if (kb != null && kId.equals(kb.id)) {
-                        Drawable klasorSimgesi = KlasorSimgeUretici.klasorSimgesiOlustur(context, kb, tumUygulamalar);
-                        return new UygulamaBilgisi("📁 " + kb.ad, kimlik, "", klasorSimgesi);
-                    }
-                }
-                return null;
-            }
-            case KISAYOL:
-                return KisayolYoneticisi.kisayolUygulamasiGetir(context, kimlik);
-            case ARAC:
-                return HizliAraclarYoneticisi.aracUygulamaBilgisiAl(context, kimlik);
-            default:
-                return bilesenBul(tumUygulamalar, kimlik);
-        }
     }
 }

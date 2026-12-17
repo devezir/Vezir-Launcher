@@ -3,7 +3,6 @@ package com.tamekran.launcher.yardimci;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.depo.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
@@ -38,7 +37,7 @@ public class AramaMotoruYoneticisi {
     };
 
     public static String[] getMotorIsimleri(Context context) {
-        return ArayuzYardimcisi.kaynakDizisi(context, MOTOR_ISIMLERI,
+        return ArayuzTemelYardimcisi.kaynakDizisi(context, MOTOR_ISIMLERI,
                 R.string.secenek_motor_yerel,
                 R.string.secenek_motor_google,
                 R.string.secenek_motor_duckduckgo,
@@ -84,7 +83,7 @@ public class AramaMotoruYoneticisi {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             activity.startActivity(intent);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
         }
     }
 }

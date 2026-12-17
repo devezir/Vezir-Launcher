@@ -3,7 +3,6 @@ package com.tamekran.launcher.depo;
 
 import com.tamekran.launcher.*;
 import com.tamekran.launcher.R;
-import com.tamekran.launcher.arayuz.*;
 import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import com.tamekran.launcher.yardimci.*;
@@ -125,7 +124,7 @@ public class OzelSimgeYoneticisi {
             activity.startActivityForResult(Intent.createChooser(intent, activity.getString(R.string.ozel_simge_secici_baslik)), KOD_GALERI_SIMGE_SEC);
         } catch (Throwable t) {
             LauncherLog.w("OzelSimgeYoneticisi", "Galeri secici acilamadi", t);
-            ArayuzYardimcisi.toast(activity, activity.getString(R.string.ozel_simge_galeri_hata));
+            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.ozel_simge_galeri_hata));
         }
     }
 
