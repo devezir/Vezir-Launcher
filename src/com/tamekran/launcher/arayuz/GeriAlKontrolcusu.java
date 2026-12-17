@@ -69,7 +69,7 @@ public class GeriAlKontrolcusu {
 
     public void geriAlYap(Runnable onGeriAlindi) {
         if (activity != null && GeriAlYoneticisi.geriAl(activity)) {
-            ArayuzYardimcisi.toast(activity, "Öğe geri yüklendi.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.geri_al_yuklendi));
             if (onGeriAlindi != null) {
                 onGeriAlindi.run();
             }

@@ -404,7 +404,7 @@ public class MasaustuGorunumKontrolcusu {
         final MasaustuYoneticisi.MasaustuOgesi buOge = new MasaustuYoneticisi.MasaustuOgesi(
                 oge.bilesenKimligi, oge.cellX, oge.cellY, oge.spanX, oge.spanY);
         final boolean gucSeridi = HizliAraclarYoneticisi.ARAC_SERIT_GUC.equals(oge.bilesenKimligi);
-        String baslik = gucSeridi ? "⚡ Güç Denetimi Şeridi" : "🔍 Hızlı Arama & Ayarlar";
+        String baslik = aktivite.getString(gucSeridi ? R.string.arac_serit_guc_baslik : R.string.arac_serit_arama_baslik);
         Drawable seritSimge = HizliAraclarYoneticisi.cizAracSimgesi(aktivite, oge.bilesenKimligi);
         final UygulamaBilgisi seritApp = new UygulamaBilgisi(baslik, oge.bilesenKimligi, "", seritSimge);
 

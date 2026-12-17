@@ -821,4 +821,17 @@
     <string name="sifirla_kisa">Sıfırla</string>
     <string name="tamam_kaydet">Tamam / Kaydet</string>
     <string name="ag_widget_sim1_varsayilan">SIM 1</string>
+
+    <!-- Tur 2 Faz A: Kalan Java UI i18n -->
+    <string name="ozel_simge_yuklenemedi">Seçilen görsel yüklenemedi.</string>
+    <string name="hesap_pano_kopyalandi">Sonuç panoya kopyalandı: %1$s</string>
+    <string name="hesap_pano_kopyalanamadi">Kopyalanamadı.</string>
+    <string name="geri_al_yuklendi">Öğe geri yüklendi.</string>
+    <string name="klasor_ad_degistir_baslik">Klasör Adını Değiştir</string>
+    <string name="klasore_ekle_baslik_bicim">Klasöre Ekle: %1$s</string>
+    <string name="ozel_simge_secici_baslik">Simge Görseli Seç</string>
+    <string name="ozel_simge_galeri_hata">Galeri açılırken hata oluştu.</string>
+    <string name="bildirim_kisitli_ayar_ipucu">Kısıtlı ayar uyarısı alırsanız: Ayarlar &gt; Sistem &gt; Tam Ekran Sistem Ayarları üzerinden izin verin.</string>
+    <string name="guncelleme_varsayilan_aciklama">Performans ve kararlılık iyileştirmeleri.</string>
+    <string name="hareket_bildirim_acilamadi">Bildirim paneli açılamadı.</string>
 </resources>

@@ -517,7 +517,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                 masaustuSayfalariniTazele();
                 ArayuzYardimcisi.toast(this, getString(R.string.simge_guncellendi));
             } else {
-                ArayuzYardimcisi.toast(this, "Seçilen görsel yüklenemedi.");
+                ArayuzYardimcisi.toast(this, getString(R.string.ozel_simge_yuklenemedi));
             }
             return;
         }
@@ -525,7 +525,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         if (requestCode == KisayolYoneticisi.KOD_KISAYOL_SEC && resultCode == RESULT_OK && data != null) {
             int sayfa = getAktifSayfa();
             if (KisayolYoneticisi.kisayolSonucunuKaydet(this, data, sayfa)) {
-                ArayuzYardimcisi.toast(this, "Kısayol masaüstüne eklendi.");
+                ArayuzYardimcisi.toast(this, getString(R.string.kisayol_eklendi));
                 masaustuSayfalariniTazele();
             }
             return;

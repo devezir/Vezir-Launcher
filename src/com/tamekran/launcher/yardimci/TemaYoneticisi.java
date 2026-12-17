@@ -9,7 +9,6 @@ import com.tamekran.launcher.model.*;
 import com.tamekran.launcher.sistem.*;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 
 /**
  * Tam Ekran - Tema ve Vurgu Rengi Motoru
@@ -19,13 +18,13 @@ public class TemaYoneticisi {
 
     public static final String PREF_VURGU_RENGI = "tema_vurgu_rengi";
 
-    public static final int RENK_KIRMIZI = Color.parseColor("#E53935");
-    public static final int RENK_MAVI = Color.parseColor("#1976D2");
-    public static final int RENK_YESIL = Color.parseColor("#388E3C");
-    public static final int RENK_MOR = Color.parseColor("#7B1FA2");
-    public static final int RENK_SARI = Color.parseColor("#FBC02D");
-    public static final int RENK_PEMBE = Color.parseColor("#C2185B");
-    public static final int RENK_KARBON = Color.parseColor("#78909C");
+    public static final int RENK_KIRMIZI = 0xFFE53935;
+    public static final int RENK_MAVI = 0xFF1976D2;
+    public static final int RENK_YESIL = 0xFF388E3C;
+    public static final int RENK_MOR = 0xFF7B1FA2;
+    public static final int RENK_SARI = 0xFFFBC02D;
+    public static final int RENK_PEMBE = 0xFFC2185B;
+    public static final int RENK_KARBON = 0xFF78909C;
 
     public static final String[] RENK_ISIMLERI = new String[]{
         "Mercan Kırmızısı (Varsayılan)",

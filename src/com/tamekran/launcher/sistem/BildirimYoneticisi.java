@@ -56,7 +56,7 @@ public class BildirimYoneticisi {
                 Intent niyet = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
                 context.startActivity(niyet);
                 if (Build.VERSION.SDK_INT >= 33 && !izinVerildiMi(context)) {
-                    ArayuzYardimcisi.toastUzun(context, "Kısıtlı ayar uyarısı alırsanız: Ayarlar > Sistem > Tam Ekran Sistem Ayarları üzerinden izin verin.");
+                    ArayuzYardimcisi.toastUzun(context, context.getString(R.string.bildirim_kisitli_ayar_ipucu));
                 }
             } catch (Throwable t) {
                 try {

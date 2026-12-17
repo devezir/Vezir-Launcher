@@ -121,10 +121,10 @@ public class OzelSimgeYoneticisi {
             Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
             intent.setType("image/*");
             intent.addCategory(Intent.CATEGORY_OPENABLE);
-            activity.startActivityForResult(Intent.createChooser(intent, "Simge Görseli Seç"), KOD_GALERI_SIMGE_SEC);
+            activity.startActivityForResult(Intent.createChooser(intent, activity.getString(R.string.ozel_simge_secici_baslik)), KOD_GALERI_SIMGE_SEC);
         } catch (Throwable t) {
             LauncherLog.w("OzelSimgeYoneticisi", "Galeri secici acilamadi", t);
-            ArayuzYardimcisi.toast(activity, "Galeri açılırken hata oluştu.");
+            ArayuzYardimcisi.toast(activity, activity.getString(R.string.ozel_simge_galeri_hata));
         }
     }
 

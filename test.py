@@ -224,12 +224,27 @@ def run_static_guards():
     if 'android:allowBackup="false"' not in manifest_icerik:
         hatalar.append('[Manifest Guvenlik Ihlali] AndroidManifest.xml icinde android:allowBackup="false" eksik')
 
+    # 15. Java Canli UI Turkce Metin Guard: Toast / Dialog baslik-metin icinde sabit Turkce literal yasagi
+    java_ui_tr_pat = re.compile(
+        r'(?:Arayuz(?:Temel)?Yardimcisi\.toast(?:Uzun)?\s*\([^;\n]*|Intent\.createChooser\s*\([^;\n]*|\.(?:setText|setTitle|setMessage)\s*\()\s*"[^"]*[çğıöşüÇĞİÖŞÜ][^"]*"'
+    )
+    for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
+        with open(java_path, "r", encoding="utf-8", errors="replace") as f:
+            lines = f.readlines()
+        rel = os.path.relpath(java_path, base_dir)
+        for lineno, line in enumerate(lines, 1):
+            s = line.strip()
+            if s.startswith(("//", "*", "/*")) or "LauncherLog." in s:
+                continue
+            if java_ui_tr_pat.search(line):
+                hatalar.append(f"[Java Canli UI i18n Ihlali] {rel}:{lineno} -> R.string kullanin: {s[:80]}")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] 14/14 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest).")
+    print("[*] 15/15 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n).")
 
 
 run_static_guards()

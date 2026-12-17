@@ -180,9 +180,9 @@ public class AramaVeCekmeceKontrolcusu {
                                 android.text.ClipboardManager cb = (android.text.ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                                 cb.setText(kopyalanacak);
                             }
-                            ArayuzYardimcisi.toast(activity, "Sonuç panoya kopyalandı: " + kopyalanacak);
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.hesap_pano_kopyalandi, kopyalanacak));
                         } catch (Throwable t) {
-                            ArayuzYardimcisi.toast(activity, "Kopyalanamadı.");
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.hesap_pano_kopyalanamadi));
                         }
                     }
                 });

@@ -130,7 +130,7 @@ public class HareketYoneticisi {
             }
             expand.invoke(service);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toast(context, "Bildirim paneli açılamadı");
+            ArayuzYardimcisi.toast(context, context.getString(R.string.hareket_bildirim_acilamadi));
         }
     }
 

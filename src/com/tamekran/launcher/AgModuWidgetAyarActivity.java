@@ -293,6 +293,7 @@ public class AgModuWidgetAyarActivity extends Activity {
         ));
 
         setContentView(scroll);
+        ArayuzYardimcisi.sistemCubuguBosluguUygula(scroll);
     }
 
     private void mevcutWidgetSecicisiniDoldur() {
