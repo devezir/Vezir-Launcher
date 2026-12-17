@@ -40,12 +40,12 @@ public final class DilYoneticisi {
     private DilYoneticisi() {}
 
     public static String getSeciliDilKodu(Context context) {
-        if (context == null) return "";
+        if (!AyarBankasi.baglamGecerliMi(context)) return "";
         return AyarBankasi.getString(context, PREF_UYGULAMA_DILI, "");
     }
 
     public static void setSeciliDilKodu(Context context, String kod) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         AyarBankasi.putString(context, PREF_UYGULAMA_DILI, kod != null ? kod : "");
     }
 

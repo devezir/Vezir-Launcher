@@ -46,9 +46,10 @@ public class SimgeKaydirmaYoneticisi {
 
     public static KaydirmaBilgisi getKaydirmaEylemi(Context context, String paketAdi) {
         KaydirmaBilgisi bilgi = new KaydirmaBilgisi();
-        if (context == null || paketAdi == null) return bilgi;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return bilgi;
 
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return bilgi;
         String hamJson = sp.getString(PREF_KAYDIRMA_EYLEMLERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamJson);
@@ -66,8 +67,9 @@ public class SimgeKaydirmaYoneticisi {
     }
 
     public static void setKaydirmaEylemi(Context context, String paketAdi, int eylemTuru, String hedefPaket, String hedefEtiket) {
-        if (context == null || paketAdi == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context) || paketAdi == null) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         String hamJson = sp.getString(PREF_KAYDIRMA_EYLEMLERI, "{}");
         try {
             JSONObject obj = new JSONObject(hamJson);

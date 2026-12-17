@@ -58,12 +58,15 @@ public class TemaYoneticisi {
     };
 
     public static int getVurguRengi(Context context) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return RENK_KIRMIZI;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_VURGU_RENGI, RENK_KIRMIZI);
+        return sp != null ? sp.getInt(PREF_VURGU_RENGI, RENK_KIRMIZI) : RENK_KIRMIZI;
     }
 
     public static void setVurguRengi(Context context, int renk) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_VURGU_RENGI, renk));
     }
 }

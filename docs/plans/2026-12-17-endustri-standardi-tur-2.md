@@ -16,7 +16,7 @@ v1.0.24 üzerine Android 15/16 (`targetSdk=36`) zorunlu Edge-to-Edge (`WindowIns
 
 ## 3. Adımlar ve Test Planı
 - [x] Faz A: Edge-to-Edge + Java i18n + `TemaYoneticisi` + Guard #15 (`test.py` + `build.py`)
-- [ ] Faz B: 15 sınıf `baglamGecerliMi` + PIN `v3` KDF + kalıcılık testleri (`test.py` + `build.py`)
+- [x] Faz B: 15 sınıf `baglamGecerliMi` + PIN `v3` KDF + kalıcılık testleri (`test.py` + `build.py`)
 - [ ] Faz C: Son 4 V1 yazıcı -> V2 + Guard #10 genişletmesi (`test.py` + `build.py`)
 - [ ] Faz D: DAG katman temizliği + `MasaustuKlasorDeposu` + Guard #16 (`test.py` + `build.py`)
 - [ ] Faz E: Work Profile + `WallpaperColors` + D-Pad/klavye (`test.py` + `build.py`)

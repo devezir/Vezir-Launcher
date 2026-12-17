@@ -30,9 +30,9 @@ public class DockYoneticisi {
     private static final Object DOCK_KILIDI = new Object();
 
     public static boolean isDockBaslatildi(Context context) {
-        if (context == null) return false;
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.contains(PREF_DOCK_UYGULAMALARI_JSON);
+        return sp != null && sp.contains(PREF_DOCK_UYGULAMALARI_JSON);
     }
 
     public static int getMaksimumDockSayisi(Context context) {

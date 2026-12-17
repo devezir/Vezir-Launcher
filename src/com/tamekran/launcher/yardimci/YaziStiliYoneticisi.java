@@ -66,33 +66,35 @@ public class YaziStiliYoneticisi {
     }
 
     public static int getYaziBoyutu(Context context) {
-        if (context == null) return BOYUT_STANDART;
+        if (!AyarBankasi.baglamGecerliMi(context)) return BOYUT_STANDART;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_YAZI_BOYUTU, BOYUT_STANDART);
+        return sp != null ? sp.getInt(PREF_YAZI_BOYUTU, BOYUT_STANDART) : BOYUT_STANDART;
     }
 
     public static void setYaziBoyutu(Context context, int boyutSp) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_YAZI_BOYUTU, boyutSp));
     }
 
     public static int getYaziStili(Context context) {
-        if (context == null) return STIL_NORMAL;
+        if (!AyarBankasi.baglamGecerliMi(context)) return STIL_NORMAL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_YAZI_STILI, STIL_NORMAL);
+        return sp != null ? sp.getInt(PREF_YAZI_STILI, STIL_NORMAL) : STIL_NORMAL;
     }
 
     public static void setYaziStili(Context context, int stil) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_YAZI_STILI, stil));
     }
 
     public static boolean getMetinGolgesi(Context context) {
-        if (context == null) return true;
+        if (!AyarBankasi.baglamGecerliMi(context)) return true;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getBoolean(PREF_METIN_GOLGESI, true);
+        return sp == null || sp.getBoolean(PREF_METIN_GOLGESI, true);
     }
 
     public static boolean isMetinGolgesi(Context context) {
@@ -100,8 +102,9 @@ public class YaziStiliYoneticisi {
     }
 
     public static void setMetinGolgesi(Context context, boolean acik) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putBoolean(PREF_METIN_GOLGESI, acik));
     }
 

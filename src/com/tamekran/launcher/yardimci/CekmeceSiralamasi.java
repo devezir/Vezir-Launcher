@@ -49,14 +49,15 @@ public class CekmeceSiralamasi {
     }
 
     public static int getSiralamaTuru(Context context) {
-        if (context == null) return SIRALAMA_A_TO_Z;
+        if (!AyarBankasi.baglamGecerliMi(context)) return SIRALAMA_A_TO_Z;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_SIRALAMA, SIRALAMA_A_TO_Z);
+        return sp != null ? sp.getInt(PREF_SIRALAMA, SIRALAMA_A_TO_Z) : SIRALAMA_A_TO_Z;
     }
 
     public static void setSiralamaTuru(Context context, int tur) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_SIRALAMA, tur));
     }
 

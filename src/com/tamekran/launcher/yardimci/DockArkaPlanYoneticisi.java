@@ -45,9 +45,9 @@ public class DockArkaPlanYoneticisi {
     }
 
     public static int getDockStili(Context context) {
-        if (context == null) return STIL_KAYAN_HAP;
+        if (!AyarBankasi.baglamGecerliMi(context)) return STIL_KAYAN_HAP;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_DOCK_STILI, STIL_KAYAN_HAP);
+        return sp != null ? sp.getInt(PREF_DOCK_STILI, STIL_KAYAN_HAP) : STIL_KAYAN_HAP;
     }
 
     public static int getStil(Context context) {
@@ -55,8 +55,9 @@ public class DockArkaPlanYoneticisi {
     }
 
     public static void setDockStili(Context context, int stil) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_DOCK_STILI, stil));
     }
 

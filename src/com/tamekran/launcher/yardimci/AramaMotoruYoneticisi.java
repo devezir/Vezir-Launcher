@@ -47,14 +47,15 @@ public class AramaMotoruYoneticisi {
     }
 
     public static int getAktifMotor(Context context) {
-        if (context == null) return MOTOR_YEREL;
+        if (!AyarBankasi.baglamGecerliMi(context)) return MOTOR_YEREL;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
-        return sp.getInt(PREF_ARAMA_MOTORU, MOTOR_YEREL);
+        return sp != null ? sp.getInt(PREF_ARAMA_MOTORU, MOTOR_YEREL) : MOTOR_YEREL;
     }
 
     public static void setAktifMotor(Context context, int motor) {
-        if (context == null) return;
+        if (!AyarBankasi.baglamGecerliMi(context)) return;
         SharedPreferences sp = AyarBankasi.getAyarlar(context);
+        if (sp == null) return;
         AyarBankasi.editorKaydet(sp.edit().putInt(PREF_ARAMA_MOTORU, motor));
     }
 
