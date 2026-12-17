@@ -18,7 +18,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
         <item name="android:paddingLeft">@dimen/buton_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_ic_bosluk_yatay</item>
         <item name="android:paddingRight">@dimen/buton_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_ic_bosluk_yatay</item>
         <item name="android:paddingTop">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:gravity">center</item>
@@ -40,7 +42,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
         <item name="android:paddingLeft">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingRight">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_kompakt_ic_bosluk_yatay</item>
         <item name="android:paddingTop">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_kompakt_ic_bosluk_dikey</item>
         <item name="android:gravity">center</item>
@@ -55,7 +59,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
         <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingStart">12dp</item>
         <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
         <item name="android:paddingTop">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:paddingBottom">@dimen/buton_ic_bosluk_dikey</item>
         <item name="android:layout_marginBottom">8dp</item>
@@ -116,6 +122,7 @@
         <item name="android:textColor">@color/renk_yazi_ikincil</item>
         <item name="android:textSize">11sp</item>
         <item name="android:layout_marginRight">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
     </style>
 
     <style name="TamEkran.AkordeonOk" parent="">
@@ -141,5 +148,58 @@
         <item name="android:textColor">@color/renk_yazi_ana</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Kalibratör Diyalogları Tekrar Kullanılabilir Stiller (DRY) -->
+    <style name="TamEkran.KalibratorAdimDugme" parent="@android:style/Widget.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/buton_kompakt_min_yukseklik</item>
+        <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
+        <item name="android:paddingLeft">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingStart">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingRight">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingEnd">@dimen/buton_kompakt_ic_bosluk_yatay</item>
+        <item name="android:paddingTop">@dimen/buton_kompakt_ic_bosluk_dikey</item>
+        <item name="android:paddingBottom">@dimen/buton_kompakt_ic_bosluk_dikey</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/kart_arkaplan</item>
+        <item name="android:textColor">@color/renk_yazi_ana</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TamEkran.KalibratorKontrolDugme" parent="TamEkran.Dugme.Kompakt">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textColor">@color/renk_yazi_acik</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+
+    <style name="TamEkran.KalibratorSekmeDugme" parent="TamEkran.Dugme.Kompakt">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/renk_yazi_pasif</item>
+    </style>
+
+    <style name="TamEkran.KalibratorEtiket" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/renk_yazi_acik</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+
+    <style name="TamEkran.KalibratorSeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginLeft">6dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginRight">6dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
     </style>
 </resources>

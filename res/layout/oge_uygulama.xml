@@ -28,12 +28,14 @@
             android:minWidth="18dp"
             android:minHeight="18dp"
             android:background="@drawable/rozet_arkaplan"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/renk_yazi_ana"
             android:textSize="10sp"
             android:textStyle="bold"
             android:gravity="center"
             android:paddingLeft="3dp"
+            android:paddingStart="3dp"
             android:paddingRight="3dp"
+            android:paddingEnd="3dp"
             android:visibility="gone" />
 
     </FrameLayout>
@@ -48,7 +50,7 @@
         android:textSize="12sp"
         android:singleLine="true"
         android:ellipsize="end"
-        android:shadowColor="#AA000000"
+        android:shadowColor="@color/renk_golge_yazi"
         android:shadowDx="1.0"
         android:shadowDy="1.0"
         android:shadowRadius="2.0" />

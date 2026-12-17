@@ -2,21 +2,12 @@ package tests;
 
 import android.content.Context;
 
-import com.tamekran.launcher.ArayuzYardimcisi;
-import com.tamekran.launcher.AyarBankasi;
-import com.tamekran.launcher.AyarlarActivity;
-import com.tamekran.launcher.BildirimDinleyiciServisi;
-import com.tamekran.launcher.GeriAlYoneticisi;
-import com.tamekran.launcher.HareketYoneticisi;
-import com.tamekran.launcher.JsonYardimcisi;
-import com.tamekran.launcher.KlasorPenceresi;
-import com.tamekran.launcher.MasaustuModelDeposu;
-import com.tamekran.launcher.MetinYardimcisi;
-import com.tamekran.launcher.PaketDegisimAlicisi;
-import com.tamekran.launcher.SistemAraclariYardimcisi;
-import com.tamekran.launcher.SuruklemeVerisi;
-import com.tamekran.launcher.UygulamaBilgisi;
-import com.tamekran.launcher.YedeklemeYoneticisi;
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
+import com.tamekran.launcher.*;
 
 import java.io.File;
 import java.util.ArrayList;

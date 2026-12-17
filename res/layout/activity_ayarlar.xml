@@ -10,7 +10,9 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="20dp"
+        android:paddingStart="20dp"
         android:paddingRight="20dp"
+        android:paddingEnd="20dp"
         android:paddingTop="36dp"
         android:paddingBottom="40dp">
 
@@ -28,13 +30,16 @@
                 android:text="@string/ayar_geri_dugme"
                 android:textColor="@color/renk_vurgu"
                 android:paddingLeft="12dp"
-                android:paddingRight="12dp" />
+                android:paddingStart="12dp"
+                android:paddingRight="12dp"
+                android:paddingEnd="12dp" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginLeft="12dp"
+                android:layout_marginStart="12dp"
                 android:text="@string/ayar_baslik"
                 android:textColor="@color/renk_yazi_ana"
                 android:textSize="20sp"
@@ -56,7 +61,9 @@
             android:textColorHint="@color/renk_yazi_ikincil"
             android:textSize="13sp"
             android:paddingLeft="14dp"
+            android:paddingStart="14dp"
             android:paddingRight="14dp"
+            android:paddingEnd="14dp"
             android:singleLine="true"
             android:imeOptions="actionSearch" />
 
@@ -683,6 +690,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginRight="6dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_yedek_al_buton" />
 
@@ -692,6 +700,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginLeft="6dp"
+                        android:layout_marginStart="6dp"
                         android:layout_marginBottom="0dp"
                         android:text="@string/ayar_yedek_yukle_buton" />
                 </LinearLayout>
@@ -718,6 +727,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginRight="6dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_marginBottom="0dp"
                         android:textSize="11sp"
                         android:text="@string/ayar_yedek_indirilenler_kaydet_buton" />
@@ -728,6 +738,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_marginLeft="6dp"
+                        android:layout_marginStart="6dp"
                         android:layout_marginBottom="0dp"
                         android:textSize="11sp"
                         android:text="@string/ayar_yedek_indirilenler_yukle_buton" />

@@ -1,5 +1,11 @@
 package com.tamekran.launcher;
 
+
+import com.tamekran.launcher.arayuz.*;
+import com.tamekran.launcher.depo.*;
+import com.tamekran.launcher.model.*;
+import com.tamekran.launcher.sistem.*;
+import com.tamekran.launcher.yardimci.*;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -16,8 +22,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -921,13 +925,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
         // Menü Arama Dinleyicisi
         if (girdiArama != null) {
-            girdiArama.addTextChangedListener(new TextWatcher() {
+            girdiArama.addTextChangedListener(new BasitMetinDinleyici() {
                 @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    String metin = s != null ? s.toString().trim() : "";
+                protected void onMetinDegisti(String raw) {
+                    String metin = raw.trim();
                     if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
                         setAktifDurum(metin.length() > 0 ? LauncherDurumu.ARAMA : LauncherDurumu.CEKMECE);
                     }
@@ -936,9 +937,6 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                     }
                     filtrele(metin);
                 }
-
-                @Override
-                public void afterTextChanged(Editable s) {}
             });
         }
 
@@ -1223,7 +1221,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         }
     }
 
-    void masaustuSayfalariniTazele() {
+    public void masaustuSayfalariniTazele() {
         if (masaustuGorunumKontrolcusu != null) {
             masaustuGorunumKontrolcusu.masaustuSayfalariniTazele();
         }
@@ -1314,7 +1312,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                 });
     }
 
-    void sikKullanilanlariGoster() {
+    public void sikKullanilanlariGoster() {
         SharedPreferences ayarlar = AyarBankasi.getAyarlar(this);
         boolean acik = ayarlar.getBoolean(AyarlarActivity.PREF_SIK_KULLANILANLAR_MODU, true);
 
@@ -1373,11 +1371,11 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         );
     }
 
-    void klasoruAc(String klasorPaketAdi) {
+    public void klasoruAc(String klasorPaketAdi) {
         klasoruAc(klasorPaketAdi, false);
     }
 
-    void klasoruAc(String klasorPaketAdi, boolean zorlaPencereAc) {
+    public void klasoruAc(String klasorPaketAdi, boolean zorlaPencereAc) {
         if (!OgeTuru.klasorMu(klasorPaketAdi)) return;
         String kId = OgeTuru.onektenArindir(klasorPaketAdi);
         List<KlasorYoneticisi.KlasorBilgisi> list = KlasorYoneticisi.klasorleriYukle(this);
@@ -1423,7 +1421,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         SistemAraclariYardimcisi.takvimUygulamasiniAc(this);
     }
 
-    void uygulamaBaslat(final UygulamaBilgisi app) {
+    public void uygulamaBaslat(final UygulamaBilgisi app) {
         if (app == null) return;
         if (OgeTuru.klasorMu(app.paketAdi)) {
             klasoruAc(app.paketAdi);
@@ -1450,7 +1448,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         MasaustuMenuYardimcisi.menuGoster(this);
     }
 
-    void klasorOlusturDiyalogu() {
+    public void klasorOlusturDiyalogu() {
         AyarDiyalogYardimcisi.metinGirdiDiyalogu(this, getString(R.string.klasor_olustur), null, getString(R.string.klasor_adi_ipucu), new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String ad) {
@@ -1477,6 +1475,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
             SimgeOnbellegi.tumunuTemizle();
             KlasorSimgeUretici.onbellegiTemizle();
+            DinamikSimgeYoneticisi.onbellegiTemizle();
         }
     }
 
@@ -1485,6 +1484,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         super.onLowMemory();
         SimgeOnbellegi.tumunuTemizle();
         KlasorSimgeUretici.onbellegiTemizle();
+        DinamikSimgeYoneticisi.onbellegiTemizle();
     }
 }
 
