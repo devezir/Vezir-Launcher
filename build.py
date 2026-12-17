@@ -373,7 +373,7 @@ ver_data["appName"] = "Vezir Launcher"
 ver_data["packageName"] = "com.vezir.launcher"
 ver_data["apkName"] = final_apk_name
 ver_data["aabName"] = f"VezirLauncher_v{cur_vn}_vc{cur_vc}.aab"
-with open(version_file, "w", encoding="utf-8") as f:
+with open(version_file, "w", encoding="utf-8", newline="\n") as f:
     json.dump(ver_data, f, indent=2, ensure_ascii=False)
 
 # Temizlik

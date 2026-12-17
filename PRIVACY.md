@@ -19,7 +19,7 @@
    - **Kullanım İstatistikleri (`PACKAGE_USAGE_STATS` — İsteğe Bağlı):** Yalnızca cihaz içi Kullanım Raporu ekranında gösterilir; dışarıya aktarılmaz.
    - **Telefon Durumu (`READ_PHONE_STATE` — İsteğe Bağlı):** Yalnızca Mobil Ağ Modu widget'ında Çift SIM (SIM 1 / SIM 2) operatör etiketini ve aktif ağ neslini (2G/3G/4G/5G) cihaz içinde okumak için kullanılır; telefon numarası, arama kaydı veya cihaz kimliği toplanmaz.
    - **Sistem Ayarları Yazma (`WRITE_SETTINGS` — İsteğe Bağlı):** Hızlı araçlardaki ekran parlaklığı kısayolu için yalnızca kullanıcı dokunduğunda kullanılır.
-   - **Bluetooth Bağlantısı (`BLUETOOTH_CONNECT` — İsteğe Bağlı, Android 12+):** Hızlı araçlardaki Bluetooth düğmesi durum göstergesi ve Bluetooth ayar geçişi için kullanılır; Android 2.2–11 için `BLUETOOTH`/`BLUETOOTH_ADMIN` `maxSdkVersion="30"` ile sınırlandırılmıştır.
+   - **Bluetooth Bağlantısı (`BLUETOOTH_CONNECT` — İsteğe Bağlı, Android 12 / `maxSdkVersion="32"`):** Hızlı araçlardaki Bluetooth düğmesi geçişi için kullanılır; Android 13 ve üzerinde doğrudan sistem Bluetooth ayarları açılır, Android 2.2–11 için `BLUETOOTH`/`BLUETOOTH_ADMIN` `maxSdkVersion="30"` ile sınırlandırılmıştır.
    - **Kamera (`CAMERA`, `maxSdkVersion="22"`):** Yalnızca Android 2.2–5.1 cihazlarda El Feneri donanımını açıp kapatmak için kullanılır; Android 6.0 ve üzeri cihazlarda kamera izni talep edilmez ve fotoğraf/video çekilmez.
    - **Uygulama Kaldırma (`REQUEST_DELETE_PACKAGES`):** Yalnızca kullanıcı bir uygulama için "Kaldır" eylemini seçtiğinde Android sistem kaldırma penceresini açar.
 3. **Destek ve İletişim:** Gizlilik, hata bildirimi veya önerileriniz için `devezir88@gmail.com` adresinden doğrudan geliştiriciyle iletişime geçebilirsiniz.
@@ -39,7 +39,7 @@
    - **`PACKAGE_USAGE_STATS` (Optional):** Used solely on-device inside the Usage Report screen; never exported.
    - **`READ_PHONE_STATE` (Optional):** Used solely on-device by the Mobile Network Mode widget to read Dual SIM (SIM 1 / SIM 2) labels and network generation (2G/3G/4G/5G); phone numbers, call logs, and identifiers are never collected.
    - **`WRITE_SETTINGS` (Optional):** Used only upon user action for quick brightness adjustments.
-   - **`BLUETOOTH_CONNECT` (Optional, Android 12+):** Used for the Bluetooth quick-tool status and toggle flow; legacy `BLUETOOTH`/`BLUETOOTH_ADMIN` are restricted with `maxSdkVersion="30"`.
+   - **`BLUETOOTH_CONNECT` (Optional, Android 12 / `maxSdkVersion="32"`):** Used for the Bluetooth quick-tool toggle on Android 12; Android 13+ opens system Bluetooth settings directly without requiring runtime permission, and legacy `BLUETOOTH`/`BLUETOOTH_ADMIN` are restricted with `maxSdkVersion="30"`.
    - **`CAMERA` (`maxSdkVersion="22"`):** Used exclusively on legacy Android 2.2–5.1 devices to toggle the flashlight; not requested on Android 6.0+ and no photos/videos are ever captured.
    - **`REQUEST_DELETE_PACKAGES`:** Invokes the Android system uninstall prompt only when the user taps "Uninstall" on an app.
 3. **Contact:** For any privacy questions or support requests, email `devezir88@gmail.com`.

@@ -161,7 +161,7 @@ public final class YedeklemeVeYardimciTestleri {
                 BildirimDinleyiciServisi.getBildirimSayisi(null) == 0);
 
         // 3. PaketDegisimAlicisi.paketiSistemeEkle V2 Tek Yazıcı doğrulaması
-        File geciciKlasor = new File(System.getProperty("java.io.tmpdir"), "tamekran_pkg_test_" + System.currentTimeMillis());
+        File geciciKlasor = new File(System.getProperty("java.io.tmpdir"), "vezir_pkg_test_" + System.currentTimeMillis());
         SahteBaglam sahte = new SahteBaglam(geciciKlasor);
         AyarBankasi.setTestSaglayici(sahte);
         try {

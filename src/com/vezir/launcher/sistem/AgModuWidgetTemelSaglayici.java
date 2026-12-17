@@ -31,8 +31,6 @@ import java.util.List;
  */
 public abstract class AgModuWidgetTemelSaglayici extends AppWidgetProvider {
 
-    private static final String ACTION_WIDGET_YENILE = "com.vezir.launcher.ACTION_AG_WIDGET_YENILE";
-
     protected abstract boolean seritMi();
 
     @Override
@@ -48,22 +46,6 @@ public abstract class AgModuWidgetTemelSaglayici extends AppWidgetProvider {
         if (context == null || appWidgetIds == null) return;
         for (int widgetId : appWidgetIds) {
             AyarBankasi.agWidgetAyarlariniSil(context, widgetId);
-        }
-    }
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        if (context == null || intent == null) return;
-        if (ACTION_WIDGET_YENILE.equals(intent.getAction())) {
-            AppWidgetManager mgr = AppWidgetManager.getInstance(context);
-            if (mgr == null) return;
-            int[] ids = mgr.getAppWidgetIds(new ComponentName(context, getClass()));
-            if (ids != null) {
-                for (int id : ids) {
-                    widgetGuncelle(context, mgr, id, seritMi());
-                }
-            }
         }
     }
 

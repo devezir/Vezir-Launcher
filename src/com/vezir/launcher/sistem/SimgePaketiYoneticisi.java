@@ -3,6 +3,7 @@ package com.vezir.launcher.sistem;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.depo.OzelSimgeYoneticisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -90,7 +91,7 @@ public final class SimgePaketiYoneticisi {
 
         for (String aksiyon : TEMA_NIYETLERI) {
             Intent niyet = new Intent(aksiyon);
-            List<ResolveInfo> paketler = pm.queryIntentActivities(niyet, 0);
+            List<ResolveInfo> paketler = UyumYardimcisi.aktiviteSorgula(pm, niyet);
             if (paketler != null) {
                 for (ResolveInfo info : paketler) {
                     String pName = info.activityInfo.packageName;

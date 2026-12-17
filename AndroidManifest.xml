@@ -30,7 +30,9 @@
     <uses-permission
         android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT"
+        android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <!-- İsteğe Bağlı Çift SIM Operatör ve Ağ Nesli Okuma İzni (Mobil Ağ Widget'ı) -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />

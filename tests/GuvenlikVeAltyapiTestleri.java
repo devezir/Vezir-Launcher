@@ -92,7 +92,7 @@ public final class GuvenlikVeAltyapiTestleri {
         d.dogrula("CekmeceSiralamasi: Null context çökmez ve listeyi korur", "Zebra".equals(sirali.get(0).etiket));
 
         // 7. SahteBaglam üzerinden HareketYoneticisi + V2 klasör yaşam döngüsü kalıcılığı
-        File gecici = new File(System.getProperty("java.io.tmpdir"), "tamekran_altyapi_test_" + System.currentTimeMillis());
+        File gecici = new File(System.getProperty("java.io.tmpdir"), "vezir_altyapi_test_" + System.currentTimeMillis());
         SahteBaglam sahte = new SahteBaglam(gecici);
         AyarBankasi.setTestSaglayici(sahte);
         try {

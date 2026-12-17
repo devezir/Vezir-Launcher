@@ -267,7 +267,7 @@ public class WidgetYoneticisi {
                             appIcon = tamEkranSimge;
                         } else {
                             try {
-                                ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                                ApplicationInfo ai = UyumYardimcisi.uygulamaBilgisiAl(pm, pkg);
                                 appName = pm.getApplicationLabel(ai).toString();
                                 appIcon = pm.getApplicationIcon(ai);
                             } catch (Throwable t) {

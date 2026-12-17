@@ -5,6 +5,7 @@ import com.vezir.launcher.yardimci.CekmeceSiralamasi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.model.UygulamaBilgisi;
 import com.vezir.launcher.depo.YedeklemeYoneticisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -52,7 +53,7 @@ public final class UygulamaYukleyici {
 
         List<ResolveInfo> yayinlananlar = null;
         try {
-            yayinlananlar = pm.queryIntentActivities(anaNiyet, 0);
+            yayinlananlar = UyumYardimcisi.aktiviteSorgula(pm, anaNiyet);
         } catch (Throwable t) {
             LauncherLog.w("UygulamaYukleyici", "queryIntentActivities hatasi", t);
         }

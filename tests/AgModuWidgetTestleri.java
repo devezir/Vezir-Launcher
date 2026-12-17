@@ -101,7 +101,7 @@ public final class AgModuWidgetTestleri {
                         && AgNesliCozucu.nesilRengiAl("3G") != AgNesliCozucu.nesilRengiAl("2G"));
 
         // 5. SahteBaglam ile appWidgetId bazlı AyarBankasi izolasyonu ve temizliği
-        File gecici = new File(System.getProperty("java.io.tmpdir"), "tamekran_ag_test_" + System.currentTimeMillis());
+        File gecici = new File(System.getProperty("java.io.tmpdir"), "vezir_ag_test_" + System.currentTimeMillis());
         SahteBaglam sahte = new SahteBaglam(gecici);
         AyarBankasi.setTestSaglayici(sahte);
         try {

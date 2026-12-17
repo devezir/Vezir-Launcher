@@ -4,6 +4,7 @@ import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.model.MasaustuKaydi;
 import com.vezir.launcher.model.OgeTuru;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -187,7 +188,7 @@ public final class MasaustuModelOnarici {
             PackageManager pm = context.getPackageManager();
             Intent anaNiyet = new Intent(Intent.ACTION_MAIN, null);
             anaNiyet.addCategory(Intent.CATEGORY_LAUNCHER);
-            List<ResolveInfo> yayinlananlar = pm.queryIntentActivities(anaNiyet, 0);
+            List<ResolveInfo> yayinlananlar = UyumYardimcisi.aktiviteSorgula(pm, anaNiyet);
             if (yayinlananlar != null) {
                 for (ResolveInfo info : yayinlananlar) {
                     if (info != null && info.activityInfo != null && info.activityInfo.packageName != null) {

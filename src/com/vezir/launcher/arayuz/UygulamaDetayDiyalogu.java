@@ -52,7 +52,7 @@ public class UygulamaDetayDiyalogu {
         ApplicationInfo ai = null;
         try {
             pi = UyumYardimcisi.paketBilgisiAl(pm, app.paketAdi);
-            ai = pm.getApplicationInfo(app.paketAdi, 0);
+            ai = UyumYardimcisi.uygulamaBilgisiAl(pm, app.paketAdi);
         } catch (Throwable t) {
             LauncherLog.d("UygulamaDetayDiyalogu", "PackageInfo alinamadi: " + t.getMessage());
         }

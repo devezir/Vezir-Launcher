@@ -97,7 +97,7 @@ public final class JsonKalicilikTestleri {
         d.dogrula("V2 JSON Bozuk Veri: Çökmeden boş liste döner", bozukSonuc != null && bozukSonuc.ogeler.isEmpty());
 
         // 5. SahteBaglam ile tam V2 persistans döngüsü (yukle -> mutasyon -> kaydetDahili -> yukle)
-        File gecici = new File(System.getProperty("java.io.tmpdir"), "tamekran_json_e2e_" + System.currentTimeMillis());
+        File gecici = new File(System.getProperty("java.io.tmpdir"), "vezir_json_e2e_" + System.currentTimeMillis());
         SahteBaglam sahte = new SahteBaglam(gecici);
         AyarBankasi.setTestSaglayici(sahte);
         try {

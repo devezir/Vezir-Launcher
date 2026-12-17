@@ -15,6 +15,7 @@ import com.vezir.launcher.sistem.SimgeOnbellegi;
 import com.vezir.launcher.sistem.SimgePaketiYoneticisi;
 import com.vezir.launcher.model.SuruklemeVerisi;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -110,7 +111,7 @@ public final class HizliEylemAltDiyaloglari {
                             android.content.pm.ActivityInfo aInfo = pm.getActivityInfo(cn, 0);
                             app.etiket = aInfo.loadLabel(pm).toString();
                         } else {
-                            android.content.pm.ApplicationInfo ai = pm.getApplicationInfo(app.paketAdi, 0);
+                            android.content.pm.ApplicationInfo ai = UyumYardimcisi.uygulamaBilgisiAl(pm, app.paketAdi);
                             app.etiket = pm.getApplicationLabel(ai).toString();
                         }
                     } catch (Throwable t) {

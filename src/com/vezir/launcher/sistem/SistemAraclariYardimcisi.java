@@ -3,6 +3,7 @@ package com.vezir.launcher.sistem;
 import com.vezir.launcher.yardimci.ArayuzTemelYardimcisi;
 import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 import com.vezir.launcher.R;
 import com.vezir.launcher.depo.UygulamaKilidiYoneticisi;
 
@@ -209,7 +210,7 @@ public final class SistemAraclariYardimcisi {
         if (safPaket.trim().isEmpty()) return;
 
         try {
-            android.content.pm.ApplicationInfo ai = context.getPackageManager().getApplicationInfo(safPaket, 0);
+            android.content.pm.ApplicationInfo ai = UyumYardimcisi.uygulamaBilgisiAl(context.getPackageManager(), safPaket);
             boolean sistemUygulamasi = (ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0;
             boolean guncellenmisSistem = (ai.flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
             if (sistemUygulamasi && !guncellenmisSistem) {
@@ -427,9 +428,5 @@ public final class SistemAraclariYardimcisi {
         }
         uygulamaBilgisiAc(activity, activity.getPackageName());
         ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.pil_otomatik_baslatma_ipucu));
-    }
-
-    private static String contextGetStringFallback(Activity activity, int resId) {
-        return activity.getString(resId);
     }
 }

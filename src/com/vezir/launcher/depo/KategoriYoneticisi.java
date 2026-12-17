@@ -3,6 +3,7 @@ package com.vezir.launcher.depo;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.yardimci.MetinYardimcisi;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -211,7 +212,7 @@ public class KategoriYoneticisi {
         // 2. Android 8.0+ Resmi Kategori Tespiti
         if (context != null && Build.VERSION.SDK_INT >= 26) {
             try {
-                ApplicationInfo info = context.getPackageManager().getApplicationInfo(app.paketAdi, 0);
+                ApplicationInfo info = UyumYardimcisi.uygulamaBilgisiAl(context.getPackageManager(), app.paketAdi);
                 if (info.category == ApplicationInfo.CATEGORY_GAME) {
                     return KAT_OYUNLAR;
                 } else if (info.category == ApplicationInfo.CATEGORY_AUDIO ||

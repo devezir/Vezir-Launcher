@@ -50,6 +50,7 @@ import com.vezir.launcher.arayuz.SuruklemeKontrolcusu;
 import com.vezir.launcher.model.SuruklemeVerisi;
 import com.vezir.launcher.model.UygulamaBilgisi;
 import com.vezir.launcher.sistem.UygulamaYukleyici;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 import com.vezir.launcher.arayuz.WidgetYoneticisi;
 import com.vezir.launcher.depo.YedeklemeYoneticisi;
 
@@ -661,7 +662,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         try {
             Intent anaNiyet = new Intent(Intent.ACTION_MAIN, null);
             anaNiyet.addCategory(Intent.CATEGORY_LAUNCHER);
-            List<ResolveInfo> resList = getPackageManager().queryIntentActivities(anaNiyet, 0);
+            List<ResolveInfo> resList = UyumYardimcisi.aktiviteSorgula(getPackageManager(), anaNiyet);
             anlikKuruluSayisi = resList != null ? resList.size() : 0;
         } catch (Exception e) {
             LauncherLog.w("AnaEkranActivity", "Kurulu paket sayimi alinamadi", e);

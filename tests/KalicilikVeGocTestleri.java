@@ -30,7 +30,7 @@ public final class KalicilikVeGocTestleri {
 
     public static void calistir(Dogrulayici d) {
         System.out.println("\n[21/21] SahteBaglam ile Kalıcılık ve Depo Testleri:");
-        File geciciKlasor = new File(System.getProperty("java.io.tmpdir"), "tamekran_test_" + System.currentTimeMillis());
+        File geciciKlasor = new File(System.getProperty("java.io.tmpdir"), "vezir_test_" + System.currentTimeMillis());
         SahteBaglam sahte = new SahteBaglam(geciciKlasor);
         AyarBankasi.setTestSaglayici(sahte);
         try {
