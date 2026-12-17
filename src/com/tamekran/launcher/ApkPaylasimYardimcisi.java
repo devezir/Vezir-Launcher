@@ -28,8 +28,8 @@ public class ApkPaylasimYardimcisi {
     public static void kendiniApkOlarakPaylasSecimli(final Activity activity) {
         if (activity == null) return;
         CharSequence[] secenekler = new CharSequence[]{
-            "📤 Paylaş (WhatsApp, Bluetooth, Drive...)",
-            "💾 İndirilenler (Downloads) Klasörüne Kaydet"
+            activity.getString(R.string.apk_sec_paylas),
+            activity.getString(R.string.apk_sec_indirilenler)
         };
         AyarDiyalogYardimcisi.listeSecimDiyalogu(activity, activity.getString(R.string.ayar_kendini_apk_paylas_baslik), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
             @Override
@@ -57,7 +57,7 @@ public class ApkPaylasimYardimcisi {
     }
 
     private static void apkIndirilenlereKaydet(final Activity activity, final String paketAdi, final String hedefDosyaAdi) {
-        ArayuzYardimcisi.toast(activity, "💾 " + hedefDosyaAdi + " kaydediliyor...");
+        ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_kaydediliyor, hedefDosyaAdi));
         ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
             public void run() {
@@ -67,7 +67,7 @@ public class ApkPaylasimYardimcisi {
                     ApplicationInfo ai = activity.getPackageManager().getApplicationInfo(paketAdi, 0);
                     File srcApk = new File(ai.sourceDir);
                     if (!srcApk.exists()) {
-                        toastUi(activity, "APK kaynak dosyası bulunamadı.");
+                        toastUi(activity, activity.getString(R.string.apk_kaynak_yok));
                         return;
                     }
                     in = new FileInputStream(srcApk);
@@ -78,7 +78,7 @@ public class ApkPaylasimYardimcisi {
                         cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                         Uri uri = activity.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                         if (uri == null) {
-                            toastUi(activity, "İndirilenler klasörüne yazılamadı.");
+                            toastUi(activity, activity.getString(R.string.apk_indirilenler_yazilamadi));
                             return;
                         }
                         out = activity.getContentResolver().openOutputStream(uri);
@@ -89,7 +89,7 @@ public class ApkPaylasimYardimcisi {
                         out = new FileOutputStream(hedef);
                     }
                     if (out == null) {
-                        toastUi(activity, "Çıktı akışı açılamadı.");
+                        toastUi(activity, activity.getString(R.string.apk_cikti_acilamadi));
                         return;
                     }
                     byte[] buffer = new byte[16384];
@@ -98,9 +98,9 @@ public class ApkPaylasimYardimcisi {
                         out.write(buffer, 0, len);
                     }
                     out.flush();
-                    toastUi(activity, "✅ İndirilenler'e kaydedildi: " + hedefDosyaAdi);
+                    toastUi(activity, activity.getString(R.string.apk_indirilenlere_kaydedildi, hedefDosyaAdi));
                 } catch (final Throwable t) {
-                    toastUi(activity, "APK kaydedilemedi: " + t.getMessage());
+                    toastUi(activity, activity.getString(R.string.apk_kaydedilemedi, String.valueOf(t.getMessage())));
                 } finally {
                     try { if (in != null) in.close(); } catch (Exception e) { LauncherLog.d("ApkPaylasimYardimcisi", "Girdi akisi kapatilamadi: " + e.getMessage()); }
                     try { if (out != null) out.close(); } catch (Exception e) { LauncherLog.d("ApkPaylasimYardimcisi", "Cikti akisi kapatilamadi: " + e.getMessage()); }
@@ -122,7 +122,7 @@ public class ApkPaylasimYardimcisi {
     public static void apkPaylas(final Activity activity, final UygulamaBilgisi app) {
         if (activity == null || app == null || app.paketAdi == null) return;
 
-        ArayuzYardimcisi.toast(activity, "📦 " + app.etiket + " APK hazırlanıyor...");
+        ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_hazirlaniyor, app.etiket));
 
         ArkaPlanHavuzu.calistir(new Runnable() {
             @Override
@@ -134,7 +134,7 @@ public class ApkPaylasimYardimcisi {
                         activity.runOnUiThread(new Runnable() {
                             @Override
                             public void run() {
-                                ArayuzYardimcisi.toast(activity, "APK kaynak dosyası bulunamadı.");
+                                ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_kaynak_yok));
                             }
                         });
                         return;
@@ -174,11 +174,11 @@ public class ApkPaylasimYardimcisi {
                                 Intent paylasIntent = new Intent(Intent.ACTION_SEND);
                                 paylasIntent.setType("application/vnd.android.package-archive");
                                 paylasIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                paylasIntent.putExtra(Intent.EXTRA_SUBJECT, (app.etiket != null ? app.etiket : "Uygulama") + " APK");
+                                paylasIntent.putExtra(Intent.EXTRA_SUBJECT, (app.etiket != null ? app.etiket : activity.getString(R.string.uygulama_adi)) + " APK");
                                 paylasIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                activity.startActivity(Intent.createChooser(paylasIntent, app.etiket + " APK Dosyasını Paylaş"));
+                                activity.startActivity(Intent.createChooser(paylasIntent, activity.getString(R.string.apk_paylas_baslik, app.etiket)));
                             } catch (Throwable t) {
-                                ArayuzYardimcisi.toast(activity, "Paylaşım başlatılamadı: " + t.getMessage());
+                                ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_paylasim_baslatilamadi, String.valueOf(t.getMessage())));
                             }
                         }
                     });
@@ -187,7 +187,7 @@ public class ApkPaylasimYardimcisi {
                     activity.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            ArayuzYardimcisi.toast(activity, "APK çıkarılamadı: " + t.getMessage());
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.apk_cikarilamadi, String.valueOf(t.getMessage())));
                         }
                     });
                 }

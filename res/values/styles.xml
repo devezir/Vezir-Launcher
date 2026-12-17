@@ -48,4 +48,98 @@
         <item name="android:textColor">@color/renk_yazi_ana</item>
         <item name="android:textSize">12sp</item>
     </style>
+
+    <!-- Ayarlar Ekranı Tekrar Kullanılabilir Stiller (DRY) -->
+    <style name="TamEkran.AyarDugme" parent="TamEkran.Dugme">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">@dimen/buton_ic_bosluk_dikey</item>
+        <item name="android:paddingBottom">@dimen/buton_ic_bosluk_dikey</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/kart_arkaplan</item>
+        <item name="android:textColor">@color/renk_vurgu</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TamEkran.AyarDugme.Vurgu" parent="TamEkran.AyarDugme">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TamEkran.AyarDugme.Kompakt" parent="TamEkran.Dugme.Kompakt">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
+        <item name="android:paddingTop">@dimen/buton_kompakt_ic_bosluk_dikey</item>
+        <item name="android:paddingBottom">@dimen/buton_kompakt_ic_bosluk_dikey</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:background">@drawable/kart_arkaplan</item>
+        <item name="android:textColor">@color/renk_vurgu</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TamEkran.AkordeonKart" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/kart_arkaplan</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+
+    <style name="TamEkran.AkordeonBaslik" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="TamEkran.AkordeonBaslikYazi" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/renk_vurgu</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TamEkran.AkordeonSayac" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/renk_yazi_ikincil</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:layout_marginRight">8dp</item>
+    </style>
+
+    <style name="TamEkran.AkordeonOk" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:text">▸</item>
+        <item name="android:textColor">@color/renk_vurgu</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TamEkran.AkordeonIcerik" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="TamEkran.AyarGrupEtiket" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/renk_yazi_ana</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

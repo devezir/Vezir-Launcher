@@ -216,7 +216,7 @@ public class UygulamaKilidiYoneticisi {
         layout.setPadding(pad, pad, pad, pad);
 
         TextView aciklama = new TextView(activity);
-        aciklama.setText("Bu uygulama kilitli. Devam etmek için 4 haneli PIN kodunuzu girin:");
+        aciklama.setText(activity.getString(R.string.pin_giris_aciklama));
         aciklama.setTextSize(14);
         aciklama.setTextColor(Color.WHITE);
         layout.addView(aciklama);
@@ -244,7 +244,7 @@ public class UygulamaKilidiYoneticisi {
                     long kalanMs = kalanKilitlemeSuresiMs(activity);
                     if (kalanMs > 0L) {
                         long sn = Math.max(1L, (kalanMs + 999L) / 1000L);
-                        ArayuzYardimcisi.toast(activity, "Çok fazla hatalı deneme. " + sn + " sn sonra tekrar deneyin.");
+                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.pin_cok_hatali_deneme, (int) sn));
                         return false;
                     }
                     String girilen = input.getText().toString();
@@ -273,7 +273,7 @@ public class UygulamaKilidiYoneticisi {
         layout.setPadding(pad, pad, pad, pad);
 
         TextView aciklama = new TextView(activity);
-        aciklama.setText("Uygulamalarınızı korumak için 4 haneli yeni bir PIN belirleyin:");
+        aciklama.setText(activity.getString(R.string.pin_yeni_aciklama));
         aciklama.setTextSize(14);
         aciklama.setTextColor(Color.WHITE);
         layout.addView(aciklama);
@@ -283,7 +283,7 @@ public class UygulamaKilidiYoneticisi {
         input1.setGravity(Gravity.CENTER);
         input1.setTextSize(20);
         input1.setTextColor(Color.WHITE);
-        input1.setHint("Yeni PIN (en az 4 hane)");
+        input1.setHint(activity.getString(R.string.pin_yeni_ipucu));
         input1.setHintTextColor(Color.GRAY);
         layout.addView(input1);
 
@@ -292,7 +292,7 @@ public class UygulamaKilidiYoneticisi {
         input2.setGravity(Gravity.CENTER);
         input2.setTextSize(20);
         input2.setTextColor(Color.WHITE);
-        input2.setHint("PIN'i Tekrar Girin");
+        input2.setHint(activity.getString(R.string.pin_tekrar_ipucu));
         input2.setHintTextColor(Color.GRAY);
         layout.addView(input2);
 

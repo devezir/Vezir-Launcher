@@ -47,6 +47,20 @@ public class HareketYoneticisi {
         "🎙️ Sesli Arama Başlat"
     };
 
+    public static String[] getEylemMetinleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, EYLEM_METINLERI,
+                R.string.secenek_hareket_yok,
+                R.string.secenek_hareket_bildirim,
+                R.string.secenek_hareket_hizli_ayar,
+                R.string.secenek_hareket_cekmece,
+                R.string.secenek_hareket_kilitle,
+                R.string.secenek_hareket_arama,
+                R.string.secenek_hareket_ayarlar,
+                R.string.secenek_hareket_fener,
+                R.string.secenek_hareket_ses,
+                R.string.secenek_hareket_sesli);
+    }
+
     public static int eylemiAl(Context context, String hareketAnahtari, int varsayilanEylem) {
         SharedPreferences pref = AyarBankasi.getAyarlar(context);
         return pref.getInt(hareketAnahtari, varsayilanEylem);

@@ -93,7 +93,7 @@ public class GuncellemeYoneticisi {
                 activity.startActivity(niyet);
             }
         } catch (Throwable t) {
-            ArayuzYardimcisi.toastUzun(activity, "Güvenlik ayarları açılamadı. Lütfen Ayarlar > Güvenlik menüsünü kontrol edin.");
+            ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.guncelleme_guvenlik_acilamadi));
         }
     }
 
@@ -124,7 +124,7 @@ public class GuncellemeYoneticisi {
             );
 
             if (dinleyici != null) {
-                dinleyici.durumGuncelle("Güncelleme için yükleme izni gerekiyor.");
+                dinleyici.durumGuncelle(activity.getString(R.string.guncelleme_izin_gerekli));
             }
             return;
         }
@@ -160,7 +160,7 @@ public class GuncellemeYoneticisi {
 
                     int cevapKodu = baglanti.getResponseCode();
                     if (cevapKodu != 200) {
-                        bildirHata(activity, dinleyici, "Sunucuya bağlanılamadı (Kod: " + cevapKodu + ")");
+                        bildirHata(activity, dinleyici, activity.getString(R.string.guncelleme_sunucu_kod_hata, cevapKodu));
                         return;
                     }
 
@@ -190,12 +190,12 @@ public class GuncellemeYoneticisi {
                             if (yeniVersionCode > fYerelVc) {
                                 // Yeni sürüm bulundu!
                                 if (dinleyici != null) {
-                                    dinleyici.durumGuncelle("Yeni sürüm hazır: v" + yeniVersionName);
+                                    dinleyici.durumGuncelle(activity.getString(R.string.guncelleme_yeni_hazir_kisa, yeniVersionName));
                                 }
                                 AyarDiyalogYardimcisi.onayDiyalogu(
                                     activity,
                                     activity.getString(R.string.guncelleme_yeni_surum_baslik, yeniVersionName),
-                                    aciklama + "\n\nŞimdi indirilip kurulsun mu?",
+                                    activity.getString(R.string.guncelleme_yukle_soru, aciklama),
                                     activity.getString(R.string.guncelleme_indir_ve_kur),
                                     new Runnable() {
                                         @Override
@@ -207,7 +207,7 @@ public class GuncellemeYoneticisi {
                             } else {
                                 // Zaten en güncel sürüm
                                 if (dinleyici != null) {
-                                    dinleyici.durumGuncelle("En güncel sürümü (v" + fYerelVn + ") kullanıyorsunuz.");
+                                    dinleyici.durumGuncelle(activity.getString(R.string.guncelleme_en_guncel_durum, fYerelVn));
                                 }
                                 ArayuzYardimcisi.toast(activity, String.format(activity.getString(R.string.guncelleme_guncel), fYerelVn));
                             }
@@ -226,7 +226,7 @@ public class GuncellemeYoneticisi {
             @Override
             public void run() {
                 if (activity.isFinishing()) return;
-                String mesaj = String.format(activity.getString(R.string.guncelleme_hata), hata != null ? hata : "Bilinmeyen hata");
+                String mesaj = String.format(activity.getString(R.string.guncelleme_hata), hata != null ? hata : activity.getString(R.string.detay_bilinmiyor));
                 if (dinleyici != null) {
                     dinleyici.durumGuncelle(mesaj);
                 }
@@ -430,13 +430,13 @@ public class GuncellemeYoneticisi {
             }
             if (cevapKodu != HttpURLConnection.HTTP_OK) {
                 baglanti.disconnect();
-                throw new java.io.IOException("Sunucu hatası (HTTP " + cevapKodu + ")");
+                throw new java.io.IOException(activity.getString(R.string.guncelleme_sunucu_kod_hata, cevapKodu));
             }
             break;
         }
 
         if (baglanti == null) {
-            throw new java.io.IOException("Bağlantı kurulamadı.");
+            throw new java.io.IOException(activity.getString(R.string.guncelleme_baglanti_kurulamadi));
         }
 
         int dosyaBoyutu = baglanti.getContentLength();
@@ -477,11 +477,11 @@ public class GuncellemeYoneticisi {
 
         if (dosyaBoyutu > 0 && toplam != dosyaBoyutu) {
             geciciDosya.delete();
-            throw new java.io.IOException("İndirme yarım kaldı (" + toplam + "/" + dosyaBoyutu + " bayt)");
+            throw new java.io.IOException(activity.getString(R.string.guncelleme_yarim_kaldi, (int) toplam, dosyaBoyutu));
         }
         if (toplam < 50000L) {
             geciciDosya.delete();
-            throw new java.io.IOException("İndirilen dosya geçersiz (" + toplam + " bayt)");
+            throw new java.io.IOException(activity.getString(R.string.guncelleme_dosya_gecersiz, (int) toplam));
         }
 
         String temizBeklenen = beklenenSha256 != null ? beklenenSha256.trim() : "";
@@ -497,7 +497,7 @@ public class GuncellemeYoneticisi {
 
         if (!geciciDosya.renameTo(hedefApk)) {
             geciciDosya.delete();
-            throw new java.io.IOException("APK dosyası hazırlanamadı.");
+            throw new java.io.IOException(activity.getString(R.string.guncelleme_dosya_hazirlanamadi));
         }
 
         if (!apkGecerliMi(activity, hedefApk)) {
@@ -571,7 +571,7 @@ public class GuncellemeYoneticisi {
                     }
 
                     if (indirilenApk == null || sonHata != null) {
-                        throw (sonHata != null ? sonHata : new java.io.IOException("İndirme başarısız."));
+                        throw (sonHata != null ? sonHata : new java.io.IOException(activity.getString(R.string.guncelleme_indirme_basarisiz)));
                     }
 
                     final File hazirApk = indirilenApk;
@@ -606,7 +606,7 @@ public class GuncellemeYoneticisi {
     public static void kurulumuBaslat(Context context, File apkDosyasi) {
         if (context == null || !apkGecerliMi(context, apkDosyasi)) {
             if (context != null) {
-                ArayuzYardimcisi.toastUzun(context, "Kurulum paketi geçersiz veya eksik, lütfen tekrar deneyin.");
+                ArayuzYardimcisi.toastUzun(context, context.getString(R.string.guncelleme_kurulum_gecersiz));
             }
             return;
         }
@@ -632,7 +632,7 @@ public class GuncellemeYoneticisi {
         try {
             context.startActivity(niyet);
         } catch (Throwable t) {
-            ArayuzYardimcisi.toastUzun(context, "Paket yükleyici açılamadı: " + t.getMessage());
+            ArayuzYardimcisi.toastUzun(context, context.getString(R.string.guncelleme_yukleyici_acilamadi, String.valueOf(t.getMessage())));
         }
     }
 }

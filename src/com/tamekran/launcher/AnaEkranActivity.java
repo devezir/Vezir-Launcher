@@ -106,7 +106,6 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     private String aktifKategori = KategoriYoneticisi.KAT_TUMU;
 
     private GestureDetector hareketAlgilayici;
-    private float ikiParmakBaslangicY = 0;
     private Handler zamanlayici = new Handler(Looper.getMainLooper());
 
     private SimgePaketiYoneticisi simgeMotoru;
@@ -221,41 +220,22 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         anaEkranTusuIsle(intent);
     }
 
+    private final AnaEkranHareketVeTusYoneticisi.HareketHost hareketHost = new AnaEkranHareketVeTusYoneticisi.HareketHost() {
+        @Override public MasaustuGorunumKontrolcusu getMasaustuGorunumKontrolcusu() { return masaustuGorunumKontrolcusu; }
+        @Override public SuruklemeKontrolcusu getSuruklemeKontrolcusu() { return suruklemeKontrolcusu; }
+        @Override public SayfaliMasaustuGorunumu getMasaustuSayfaliGorunum() { return masaustuSayfaliGorunum; }
+        @Override public LinearLayout getPanelTumUygulamalar() { return panelTumUygulamalar; }
+        @Override public EditText getGirdiArama() { return girdiArama; }
+        @Override public int getAktifSayfa() { return AnaEkranActivity.this.getAktifSayfa(); }
+        @Override public int getAktifDurum() { return AnaEkranActivity.this.getAktifDurum(); }
+        @Override public void setAktifDurum(int yeniDurum) { AnaEkranActivity.this.setAktifDurum(yeniDurum); }
+        @Override public long getSonOgeUzunBasmaZamani() { return sonOgeUzunBasmaZamani; }
+        @Override public void bosAlanMenusuGoster() { AnaEkranActivity.this.bosAlanMenusuGoster(); }
+        @Override public void cekmeceyiKapat() { AnaEkranActivity.this.cekmeceyiKapat(); }
+    };
+
     private void anaEkranTusuIsle(Intent intent) {
-        if (intent == null || !Intent.ACTION_MAIN.equals(intent.getAction()) || !intent.hasCategory(Intent.CATEGORY_HOME)) {
-            return;
-        }
-        boolean katmanKapatildi = false;
-        if (HizliEylemlerDiyalogu.aktifPopupAcikMi()) {
-            HizliEylemlerDiyalogu.kapatAktifPopup();
-            katmanKapatildi = true;
-        }
-        if (KlasorPenceresi.acikMi()) {
-            KlasorPenceresi.kapat();
-            katmanKapatildi = true;
-        }
-        if (suruklemeKontrolcusu != null && suruklemeKontrolcusu.isSurukleniyor()) {
-            suruklemeKontrolcusu.suruklemeBitti();
-            setAktifDurum(LauncherDurumu.NORMAL);
-            katmanKapatildi = true;
-        }
-        if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
-            if (girdiArama != null && girdiArama.getText().length() > 0) {
-                girdiArama.setText("");
-            }
-            cekmeceyiKapat();
-            katmanKapatildi = true;
-        }
-        if (masaustuSayfaliGorunum != null && masaustuSayfaliGorunum.getAktifSayfa() != masaustuSayfaliGorunum.getVarsayilanSayfa()) {
-            masaustuSayfaliGorunum.sayfayaGit(masaustuSayfaliGorunum.getVarsayilanSayfa(), true);
-            katmanKapatildi = true;
-        }
-        if (!katmanKapatildi) {
-            int eylem = HareketYoneticisi.eylemiAl(this, HareketYoneticisi.PREF_HAREKET_ANA_EKRAN, HareketYoneticisi.EYLEM_YOK);
-            if (eylem != HareketYoneticisi.EYLEM_YOK) {
-                HareketYoneticisi.eylemiCalistir(this, eylem);
-            }
-        }
+        AnaEkranHareketVeTusYoneticisi.anaEkranTusuIsle(this, intent, hareketHost);
     }
 
     private void kontrolEtKalibrasyonIntentleri(Intent intent) {
@@ -507,26 +487,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     private void sallamaEylemiUygula() {
-        SharedPreferences ayarlar = AyarBankasi.getAyarlar(this);
-        int eylem = ayarlar.getInt(SallamaAlgilayici.PREF_SALLAMA_EYLEMI, SallamaAlgilayici.EYLEM_KAPALI);
-        switch (eylem) {
-            case SallamaAlgilayici.EYLEM_KILITLE:
-                EkranKilitleyici.kilitle(this);
-                break;
-            case SallamaAlgilayici.EYLEM_ARAMA:
-            case SallamaAlgilayici.EYLEM_CEKMECE:
-                cekmeceyiAc();
-                break;
-            case SallamaAlgilayici.EYLEM_BILDIRIMLER:
-                HareketYoneticisi.eylemiCalistir(this, HareketYoneticisi.EYLEM_BILDIRIMLER);
-                break;
-            case SallamaAlgilayici.EYLEM_FENER:
-                FenerYoneticisi.toggle(this);
-                break;
-            case SallamaAlgilayici.EYLEM_SES_MODU:
-                SesModuYoneticisi.sonrakiModaGec(this);
-                break;
-        }
+        AnaEkranHareketVeTusYoneticisi.sallamaEylemiUygula(this);
     }
 
     public int getAktifSayfa() {
@@ -577,10 +538,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     private void varsayilanBaslaticiKontrolu() {
-        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+        zamanlayici.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (isFinishing()) return;
+                if (!UygulamaYukleyici.aktiviteCanliMi(AnaEkranActivity.this)) return;
                 if (!varsayilanBaslaticiMi(AnaEkranActivity.this)) {
                     AyarDiyalogYardimcisi.bilgiVeyaEylemDiyalogu(
                         AnaEkranActivity.this,
@@ -801,6 +762,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         HizliEylemlerDiyalogu.kapatAktifPopup();
         KlasorPenceresi.kapat();
         zamanlayici.removeCallbacks(gecikmeliYuklemeGorevi);
+        zamanlayici.removeCallbacksAndMessages(null);
         yuklemeNesli.incrementAndGet();
         yukleyiciHavuzu.shutdownNow();
         BildirimDinleyiciServisi.setGuncellemeDinleyicisi(null);
@@ -1148,59 +1110,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     /**
      * KESİNTİSİZ EKRAN HAREKETLERİ MOTORU (Gestures Dispatcher)
      */
+    private final float[] ikiParmakBaslangicYArr = new float[1];
+
     private void hareketleriAyarla() {
-        hareketAlgilayici = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
-            @Override
-            public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null || e2 == null) return false;
-                float farkY = e2.getY() - e1.getY();
-                float farkX = e2.getX() - e1.getX();
-
-                if (Math.abs(farkY) > Math.abs(farkX) * 1.3f) {
-                    if (farkY > 120 && Math.abs(velocityY) > 80) {
-                        int eylem = HareketYoneticisi.eylemiAl(AnaEkranActivity.this, HareketYoneticisi.PREF_HAREKET_ASAGI, HareketYoneticisi.EYLEM_BILDIRIMLER);
-                        HareketYoneticisi.eylemiCalistir(AnaEkranActivity.this, eylem);
-                        return true;
-                    } else if (farkY < -120 && Math.abs(velocityY) > 80) {
-                        int eylem = HareketYoneticisi.eylemiAl(AnaEkranActivity.this, HareketYoneticisi.PREF_HAREKET_YUKARI, HareketYoneticisi.EYLEM_CEKMECE);
-                        HareketYoneticisi.eylemiCalistir(AnaEkranActivity.this, eylem);
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            @Override
-            public void onLongPress(MotionEvent e) {
-                if (suruklemeKontrolcusu != null && !suruklemeKontrolcusu.bosAlanMenusuAcilabilirMi(e.getRawX(), e.getRawY())) {
-                    return;
-                }
-                if (System.currentTimeMillis() - sonOgeUzunBasmaZamani < 800) {
-                    return;
-                }
-                int aktifSayfa = getAktifSayfa();
-                CellLayout cl = masaustuGorunumKontrolcusu != null ? masaustuGorunumKontrolcusu.getSayfaCellLayout(aktifSayfa) : null;
-                if (cl != null) {
-                    int[] loc = new int[2];
-                    cl.getLocationOnScreen(loc);
-                    float xInCl = e.getRawX() - loc[0];
-                    float yInCl = e.getRawY() - loc[1];
-                    if (xInCl >= 0 && yInCl >= 0 && xInCl < cl.getWidth() && yInCl < cl.getHeight()) {
-                        if (cl.findChildAtPixel(xInCl, yInCl) != null) {
-                            return;
-                        }
-                    }
-                }
-                bosAlanMenusuGoster();
-            }
-
-            @Override
-            public boolean onDoubleTap(MotionEvent e) {
-                int eylem = HareketYoneticisi.eylemiAl(AnaEkranActivity.this, HareketYoneticisi.PREF_HAREKET_CIFT_TIK, HareketYoneticisi.EYLEM_KILITLE);
-                HareketYoneticisi.eylemiCalistir(AnaEkranActivity.this, eylem);
-                return true;
-            }
-        });
+        hareketAlgilayici = AnaEkranHareketVeTusYoneticisi.olusturHareketAlgilayici(this, hareketHost);
     }
 
     @Override
@@ -1210,29 +1123,11 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         }
 
         if (panelTumUygulamalar == null || panelTumUygulamalar.getVisibility() != View.VISIBLE) {
-            if (ev.getPointerCount() == 2) {
-                int eylem = ev.getActionMasked();
-                if (eylem == MotionEvent.ACTION_POINTER_DOWN) {
-                    ikiParmakBaslangicY = (ev.getY(0) + ev.getY(1)) / 2;
-                } else if (eylem == MotionEvent.ACTION_POINTER_UP || eylem == MotionEvent.ACTION_UP) {
-                    float sonY = (ev.getY(0) + ev.getY(1)) / 2;
-                    float fark = sonY - ikiParmakBaslangicY;
-                    if (fark > 140) {
-                        int e = HareketYoneticisi.eylemiAl(this, HareketYoneticisi.PREF_HAREKET_IKI_ASAGI, HareketYoneticisi.EYLEM_HIZLI_AYARLAR);
-                        HareketYoneticisi.eylemiCalistir(this, e);
-                        return true;
-                    } else if (fark < -140) {
-                        int e = HareketYoneticisi.eylemiAl(this, HareketYoneticisi.PREF_HAREKET_IKI_YUKARI, HareketYoneticisi.EYLEM_AYARLAR);
-                        HareketYoneticisi.eylemiCalistir(this, e);
-                        return true;
-                    }
-                }
+            if (AnaEkranHareketVeTusYoneticisi.ikiParmakDokunmaIsle(this, ev, ikiParmakBaslangicYArr)) {
+                return true;
             }
-
-            if (hareketAlgilayici != null) {
-                if (hareketAlgilayici.onTouchEvent(ev)) {
-                    return true;
-                }
+            if (hareketAlgilayici != null && hareketAlgilayici.onTouchEvent(ev)) {
+                return true;
             }
         }
 
@@ -1273,34 +1168,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     private void geriTusuIsle() {
-        if (HizliEylemlerDiyalogu.aktifPopupAcikMi()) {
-            HizliEylemlerDiyalogu.kapatAktifPopup();
-            return;
-        }
-        if (KlasorPenceresi.acikMi()) {
-            KlasorPenceresi.kapat();
-            return;
-        }
-        if (suruklemeKontrolcusu != null && suruklemeKontrolcusu.isSurukleniyor()) {
-            suruklemeKontrolcusu.suruklemeBitti();
-            setAktifDurum(LauncherDurumu.NORMAL);
-            return;
-        }
-        if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() == View.VISIBLE) {
-            if (aktifDurum == LauncherDurumu.ARAMA && girdiArama != null && girdiArama.getText().length() > 0) {
-                girdiArama.setText("");
-                setAktifDurum(LauncherDurumu.CEKMECE);
-            } else {
-                cekmeceyiKapat();
-            }
-        } else if (masaustuSayfaliGorunum != null && masaustuSayfaliGorunum.getAktifSayfa() != masaustuSayfaliGorunum.getVarsayilanSayfa()) {
-            masaustuSayfaliGorunum.sayfayaGit(masaustuSayfaliGorunum.getVarsayilanSayfa(), true);
-        } else {
-            int eylem = HareketYoneticisi.eylemiAl(this, HareketYoneticisi.PREF_HAREKET_GERI_TUSU, HareketYoneticisi.EYLEM_YOK);
-            if (eylem != HareketYoneticisi.EYLEM_YOK) {
-                HareketYoneticisi.eylemiCalistir(this, eylem);
-            }
-        }
+        AnaEkranHareketVeTusYoneticisi.geriTusuIsle(this, hareketHost);
     }
 
     private boolean aktiviteKapatildiMi() {
@@ -1583,14 +1451,14 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     void klasorOlusturDiyalogu() {
-        AyarDiyalogYardimcisi.metinGirdiDiyalogu(this, getString(R.string.klasor_olustur), null, "Klasör Adı (Örn: Sosyal)", new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
+        AyarDiyalogYardimcisi.metinGirdiDiyalogu(this, getString(R.string.klasor_olustur), null, getString(R.string.klasor_adi_ipucu), new AyarDiyalogYardimcisi.MetinGirdiDinleyicisi() {
             @Override
             public void onMetinGirildi(String ad) {
                 if (ad.length() > 0) {
                     int aktif = getAktifSayfa();
                     MasaustuModelDeposu.bosKlasorOlustur(AnaEkranActivity.this, aktif, ad);
                     masaustuSayfalariniTazele();
-                    ArayuzYardimcisi.toast(AnaEkranActivity.this, ad + " klasörü oluşturuldu.");
+                    ArayuzYardimcisi.toast(AnaEkranActivity.this, getString(R.string.klasor_olusturuldu_ad, ad));
                 }
             }
         });

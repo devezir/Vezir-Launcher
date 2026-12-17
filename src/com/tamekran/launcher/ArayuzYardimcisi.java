@@ -43,7 +43,7 @@ public final class ArayuzYardimcisi {
                 LauncherLog.d("ArayuzYardimcisi", "Toast gosterilemedi: " + t.getMessage());
             }
         } else {
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+            ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                 @Override
                 public void run() {
                     try {
@@ -54,6 +54,18 @@ public final class ArayuzYardimcisi {
                 }
             });
         }
+    }
+
+    /**
+     * Context varsa verilen string kaynaklarından yerelleştirilmiş dizi döndürür, yoksa yedek diziyi kullanır.
+     */
+    public static String[] kaynakDizisi(Context context, String[] yedekDizi, int... kaynakIdleri) {
+        if (context == null || kaynakIdleri == null) return yedekDizi;
+        String[] sonuc = new String[kaynakIdleri.length];
+        for (int i = 0; i < kaynakIdleri.length; i++) {
+            sonuc[i] = context.getString(kaynakIdleri[i]);
+        }
+        return sonuc;
     }
 
     /**

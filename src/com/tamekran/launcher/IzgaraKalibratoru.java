@@ -26,6 +26,13 @@ public class IzgaraKalibratoru {
         "Geniş (Ferah)"
     };
 
+    public static String[] getDolguIsimleri(android.content.Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, DOLGU_ISIMLERI,
+                R.string.secenek_dolgu_dar,
+                R.string.secenek_dolgu_standart,
+                R.string.secenek_dolgu_genis);
+    }
+
     private interface PolimorfikSliderHedef {
         void onProgress(int mod, int progress);
         void onAdim(int mod, int yon);
@@ -225,7 +232,8 @@ public class IzgaraKalibratoru {
                                 dKaydirilabilir[0] ? R.color.renk_vurgu : R.color.renk_uyari_turuncu));
                     }
                     if (dugmeDockStili != null) {
-                        String stilAdi = DockArkaPlanYoneticisi.STIL_ISIMLERI[Math.max(0, Math.min(DockArkaPlanYoneticisi.STIL_ISIMLERI.length - 1, dStil[0]))];
+                        String[] dStiller = DockArkaPlanYoneticisi.getStilIsimleri(aktivite);
+                        String stilAdi = dStiller[Math.max(0, Math.min(dStiller.length - 1, dStil[0]))];
                         dugmeDockStili.setText(aktivite.getString(R.string.izgara_dock_stili, stilAdi));
                     }
                     if (dugmeDockGorunur != null) {
@@ -282,15 +290,18 @@ public class IzgaraKalibratoru {
                                     ? R.string.izgara_simge_yazi_acik : R.string.izgara_simge_yazi_kapali));
                         }
                         if (dugmeDolgu != null) {
+                            String[] dolguIsimleri = getDolguIsimleri(aktivite);
                             dugmeDolgu.setText(aktivite.getString(R.string.izgara_kenar_boslugu,
-                                    DOLGU_ISIMLERI[Math.max(0, Math.min(2, masaustuDolgu[0]))]));
+                                    dolguIsimleri[Math.max(0, Math.min(2, masaustuDolgu[0]))]));
                         }
                         if (dugmeKlasorSekli != null) {
-                            String ksAdi = KlasorSimgeUretici.SEKIL_ISIMLERI[Math.max(0, Math.min(KlasorSimgeUretici.SEKIL_ISIMLERI.length - 1, klasorSekli[0]))];
+                            String[] kSekiller = KlasorSimgeUretici.getSekilIsimleri(aktivite);
+                            String ksAdi = kSekiller[Math.max(0, Math.min(kSekiller.length - 1, klasorSekli[0]))];
                             dugmeKlasorSekli.setText(aktivite.getString(R.string.izgara_klasor_sekli, ksAdi));
                         }
                         if (dugmeGecisEfekti != null) {
-                            String geAdi = SayfaliMasaustuGorunumu.EFEKT_ISIMLERI[Math.max(0, Math.min(SayfaliMasaustuGorunumu.EFEKT_ISIMLERI.length - 1, gecisEfekti[0]))];
+                            String[] efektler = SayfaliMasaustuGorunumu.getEfektIsimleri(aktivite);
+                            String geAdi = efektler[Math.max(0, Math.min(efektler.length - 1, gecisEfekti[0]))];
                             dugmeGecisEfekti.setText(aktivite.getString(R.string.izgara_gecis_efekti, geAdi));
                         }
 
@@ -312,7 +323,8 @@ public class IzgaraKalibratoru {
                                     ? R.string.izgara_cekmece_sekmeler_gorunur : R.string.izgara_cekmece_sekmeler_gizli));
                         }
                         if (dugmeSiralama != null) {
-                            String sirAdi = CekmeceSiralamasi.SIRALAMA_ISIMLERI[Math.max(0, Math.min(CekmeceSiralamasi.SIRALAMA_ISIMLERI.length - 1, siralama[0]))];
+                            String[] siralar = CekmeceSiralamasi.getSiralamaIsimleri(aktivite);
+                            String sirAdi = siralar[Math.max(0, Math.min(siralar.length - 1, siralama[0]))];
                             dugmeSiralama.setText(aktivite.getString(R.string.izgara_siralama, sirAdi));
                         }
 

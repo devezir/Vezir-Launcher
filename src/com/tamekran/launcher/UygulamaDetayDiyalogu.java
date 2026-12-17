@@ -93,37 +93,39 @@ public class UygulamaDetayDiyalogu {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
 
         // 1. Sürüm Bilgisi
-        String surumAdi = pi != null ? pi.versionName : "Bilinmiyor";
+        String surumAdi = pi != null ? pi.versionName : activity.getString(R.string.detay_bilinmiyor);
         long surumKodu = pi != null ? pi.versionCode : 0;
-        detaySatiriEkle(activity, detayKapsayici, "📦 Sürüm", surumAdi + " (v" + surumKodu + ")");
+        detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_surum), surumAdi + " (v" + surumKodu + ")");
 
         // 2. APK Dosya Boyutu
         if (ai != null && ai.sourceDir != null) {
             File f = new File(ai.sourceDir);
             if (f.exists()) {
                 double mb = f.length() / (1024.0 * 1024.0);
-                detaySatiriEkle(activity, detayKapsayici, "💾 APK Boyutu", String.format(Locale.US, "%.2f MB", mb));
+                detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_apk_boyutu), String.format(Locale.US, "%.2f MB", mb));
             }
         }
 
         // 3. Hedef Android Sürümü (Target SDK)
         if (ai != null) {
-            detaySatiriEkle(activity, detayKapsayici, "🎯 Hedef SDK", "API " + ai.targetSdkVersion);
+            detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_hedef_sdk), "API " + ai.targetSdkVersion);
         }
 
         // 4. Kurulum ve Son Güncelleme Tarihi
         if (pi != null) {
-            detaySatiriEkle(activity, detayKapsayici, "📅 İlk Kurulum", sdf.format(new Date(pi.firstInstallTime)));
-            detaySatiriEkle(activity, detayKapsayici, "🔄 Son Güncelleme", sdf.format(new Date(pi.lastUpdateTime)));
+            detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_ilk_kurulum), sdf.format(new Date(pi.firstInstallTime)));
+            detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_son_guncelleme), sdf.format(new Date(pi.lastUpdateTime)));
         }
 
         // 5. Başlatma Sayısı
         int acilisSayisi = KullanimSayaci.getKullanimSayisi(activity, app.paketAdi);
-        detaySatiriEkle(activity, detayKapsayici, "📊 Başlatma Sayısı", acilisSayisi + " kez açıldı");
+        detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_baslatma_sayisi),
+                activity.getString(R.string.detay_baslatma_deger, acilisSayisi));
 
         // 6. Kilit Durumu
         boolean kilitli = UygulamaKilidiYoneticisi.kilitliMi(activity, app.paketAdi);
-        detaySatiriEkle(activity, detayKapsayici, "🔒 PIN Güvenliği", kilitli ? "Korumalı (PIN Gerekli)" : "Açık (Korumasız)");
+        detaySatiriEkle(activity, detayKapsayici, activity.getString(R.string.detay_pin_guvenligi),
+                activity.getString(kilitli ? R.string.detay_pin_korumali : R.string.detay_pin_acik));
 
         scrollView.addView(detayKapsayici);
         layout.addView(scrollView);
@@ -132,18 +134,18 @@ public class UygulamaDetayDiyalogu {
         AkisSatiriLayout altBar = new AkisSatiriLayout(activity);
         altBar.setPadding(0, pad, 0, 0);
 
-        Button btnAyarlar = ArayuzYardimcisi.dugmeOlustur(activity, "⚙️ Sistem", R.color.renk_vurgu, false);
+        Button btnAyarlar = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.detay_btn_sistem), R.color.renk_vurgu, false);
         altBar.addView(btnAyarlar);
 
-        Button btnPlay = ArayuzYardimcisi.dugmeOlustur(activity, "🛍️ Play Store", R.color.renk_yazi_ana, false);
+        Button btnPlay = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.detay_btn_play), R.color.renk_yazi_ana, false);
         altBar.addView(btnPlay);
 
-        Button btnApkPaylas = ArayuzYardimcisi.dugmeOlustur(activity, "📦 APK Paylaş", R.color.renk_yazi_ana, false);
+        Button btnApkPaylas = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.detay_btn_apk_paylas), R.color.renk_yazi_ana, false);
         altBar.addView(btnApkPaylas);
 
         layout.addView(altBar);
 
-        Button btnKapat = ArayuzYardimcisi.dugmeOlustur(activity, "Kapat", R.color.renk_yazi_ikincil, false);
+        Button btnKapat = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.cekmece_kapat_buton), R.color.renk_yazi_ikincil, false);
         LinearLayout.LayoutParams lpKapat = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT

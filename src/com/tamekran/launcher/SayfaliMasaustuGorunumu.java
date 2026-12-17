@@ -33,6 +33,14 @@ public final class SayfaliMasaustuGorunumu extends ViewGroup {
         "Akordiyon (Katlanma)"
     };
 
+    public static String[] getEfektIsimleri(Context context) {
+        return ArayuzYardimcisi.kaynakDizisi(context, EFEKT_ISIMLERI,
+                R.string.secenek_efekt_standart,
+                R.string.secenek_efekt_kup,
+                R.string.secenek_efekt_derinlik,
+                R.string.secenek_efekt_akordiyon);
+    }
+
     private Scroller kaydirici;
     private VelocityTracker hizIzleyici;
     private int aktifSayfa = 0;

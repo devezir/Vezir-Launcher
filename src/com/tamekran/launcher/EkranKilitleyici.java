@@ -96,9 +96,9 @@ public class EkranKilitleyici {
                         try {
                             Intent niyet = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
                             activity.startActivity(niyet);
-                            ArayuzYardimcisi.toastUzun(activity, "Lütfen listeden 'Tam Ekran'ı bulun ve etkinleştirin.");
+                            ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.kilit_erisilebilirlik_ipucu));
                         } catch (Throwable t) {
-                            ArayuzYardimcisi.toast(activity, "Erişilebilirlik ayarları açılamadı.");
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.kilit_erisilebilirlik_acilamadi));
                         }
                     } else if (which == 1) {
                         SistemAraclariYardimcisi.kisitliAyarlarIcinUygulamaBilgisiAc(activity);
@@ -107,10 +107,10 @@ public class EkranKilitleyici {
                             ComponentName bilesen = new ComponentName(activity, CihazYoneticiAlicisi.class);
                             Intent niyet = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
                             niyet.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, bilesen);
-                            niyet.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Tam Ekran: Çift dokunuşla ekranı kilitlemek için kullanılır.");
+                            niyet.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, activity.getString(R.string.kilit_dpm_aciklama));
                             activity.startActivity(niyet);
                         } catch (Throwable t) {
-                            ArayuzYardimcisi.toast(activity, "Cihaz yöneticisi açılamadı.");
+                            ArayuzYardimcisi.toast(activity, activity.getString(R.string.kilit_dpm_acilamadi));
                         }
                     } else if (which == 3) {
                         SistemAraclariYardimcisi.pilKisitlamaRehberiGoster(activity);

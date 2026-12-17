@@ -65,9 +65,12 @@ public class BirimTestler {
         testMasaustuModuVeTekKatmanSerpme();
         testMasaustuMukerrerOgeAyiklama();
         testKlasorKonteynerVeBilesenCozulme();
-        testSimgeOnbellegiMimarisi();
-        testKlasorPenceresiSayfalama();
-        testDockMimarisiVeKaydirilabilirlik();
+        ArayuzVeOnbellekTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
         testHayaletPaketTemizligiVeDondurmeWidgeti();
         testYeniSimgeBoyutlariVeDockStudyoMimarisi();
         testGuncellemeVeDinamikAracOnbellegi();
@@ -85,6 +88,12 @@ public class BirimTestler {
             }
         });
         AgModuWidgetTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
+            @Override
+            public void dogrula(String testAdi, boolean kosul) {
+                BirimTestler.dogrula(testAdi, kosul);
+            }
+        });
+        JsonKalicilikTestleri.calistir(new KalicilikVeGocTestleri.Dogrulayici() {
             @Override
             public void dogrula(String testAdi, boolean kosul) {
                 BirimTestler.dogrula(testAdi, kosul);
@@ -435,102 +444,6 @@ public class BirimTestler {
         boolean bosKlasorSilindi = MasaustuButunlukDenetleyici.klasorleriDenetleVeOnar(klasorler, harita, dock);
         dogrula("Boş Klasör: 0 öğeli klasör silindi", bosKlasorSilindi && klasorler.isEmpty());
         dogrula("Boş Klasör: Masaüstünden kaldırıldı", harita.get(0).size() == 1);
-    }
-
-    private static void testSimgeOnbellegiMimarisi() {
-        System.out.println("\n[13/14] Simge ve Etiket Önbelleği (SimgeOnbellegi) Testleri:");
-
-        SimgeOnbellegi.tumunuTemizle();
-        dogrula("Önbellek Başlangıç: Boş önbellek boyutu 0", SimgeOnbellegi.getOnbellekBoyutu() == 0);
-
-        SimgeOnbellegi.onbellegeEkle("com.whatsapp", new SimgeOnbellegi.OnbellekOgesi("WhatsApp", null));
-        SimgeOnbellegi.onbellegeEkle("com.android.settings/com.android.settings.Settings", new SimgeOnbellegi.OnbellekOgesi("Ayarlar", null));
-
-        dogrula("Önbellek Ekleme: Boyut 2 oldu", SimgeOnbellegi.getOnbellekBoyutu() == 2);
-        dogrula("Önbellek Getir: WhatsApp etiketi doğru", "WhatsApp".equals(SimgeOnbellegi.getir("com.whatsapp").etiket));
-        dogrula("Önbellek Getir: Ayarlar FQCN etiketi doğru", "Ayarlar".equals(SimgeOnbellegi.getir("com.android.settings/com.android.settings.Settings").etiket));
-        dogrula("Önbellek Getir: Olmayan öge null döner", SimgeOnbellegi.getir("com.bilinmeyen") == null);
-
-        // Paket bazlı temizleme (Settings paketi silindiğinde FQCN de temizlenmeli)
-        SimgeOnbellegi.paketTemizle("com.android.settings");
-        dogrula("Paket Temizleme: Settings FQCN silindi", SimgeOnbellegi.getir("com.android.settings/com.android.settings.Settings") == null);
-        dogrula("Paket Temizleme: WhatsApp hala önbellekte", SimgeOnbellegi.getir("com.whatsapp") != null);
-        dogrula("Paket Temizleme: Boyut 1 kaldı", SimgeOnbellegi.getOnbellekBoyutu() == 1);
-
-        // Tümünü temizleme
-        SimgeOnbellegi.tumunuTemizle();
-        dogrula("Tümünü Temizleme: Önbellek sıfırlandı", SimgeOnbellegi.getOnbellekBoyutu() == 0);
-    }
-
-    private static void testKlasorPenceresiSayfalama() {
-        System.out.println("\n[14/14] Sayfalı Klasör Penceresi (KlasorPenceresi) Sayfalama Testleri:");
-
-        // Test 1: Sayfa sayısı hesaplama (SAYFA_BASINA_OGE = 12)
-        dogrula("Sayfa Hesabı: 0 öge -> 1 sayfa", KlasorPenceresi.toplamSayfaHesapla(0) == 1);
-        dogrula("Sayfa Hesabı: 12 öge -> 1 sayfa", KlasorPenceresi.toplamSayfaHesapla(12) == 1);
-        dogrula("Sayfa Hesabı: 13 öge -> 2 sayfa", KlasorPenceresi.toplamSayfaHesapla(13) == 2);
-        dogrula("Sayfa Hesabı: 24 öge -> 2 sayfa", KlasorPenceresi.toplamSayfaHesapla(24) == 2);
-        dogrula("Sayfa Hesabı: 25 öge -> 3 sayfa", KlasorPenceresi.toplamSayfaHesapla(25) == 3);
-
-        // Test 2: Sayfa dilimleme
-        List<UygulamaBilgisi> liste = new ArrayList<UygulamaBilgisi>();
-        for (int i = 0; i < 25; i++) {
-            liste.add(new UygulamaBilgisi("Uygulama " + i, "com.app." + i, "com.app." + i + ".Main", null));
-        }
-
-        List<UygulamaBilgisi> sayfa0 = KlasorPenceresi.sayfaOgesiGetir(liste, 0);
-        dogrula("Sayfa Dilimleme: Sayfa 0 tam 12 öge içerir", sayfa0.size() == 12);
-        dogrula("Sayfa Dilimleme: Sayfa 0 ilk öge 'Uygulama 0'", "Uygulama 0".equals(sayfa0.get(0).etiket));
-        dogrula("Sayfa Dilimleme: Sayfa 0 son öge 'Uygulama 11'", "Uygulama 11".equals(sayfa0.get(11).etiket));
-
-        List<UygulamaBilgisi> sayfa1 = KlasorPenceresi.sayfaOgesiGetir(liste, 1);
-        dogrula("Sayfa Dilimleme: Sayfa 1 tam 12 öge içerir", sayfa1.size() == 12);
-        dogrula("Sayfa Dilimleme: Sayfa 1 ilk öge 'Uygulama 12'", "Uygulama 12".equals(sayfa1.get(0).etiket));
-        dogrula("Sayfa Dilimleme: Sayfa 1 son öge 'Uygulama 23'", "Uygulama 23".equals(sayfa1.get(11).etiket));
-
-        List<UygulamaBilgisi> sayfa2 = KlasorPenceresi.sayfaOgesiGetir(liste, 2);
-        dogrula("Sayfa Dilimleme: Sayfa 2 tam 1 öge içerir (kalan)", sayfa2.size() == 1);
-        dogrula("Sayfa Dilimleme: Sayfa 2 tek öge 'Uygulama 24'", "Uygulama 24".equals(sayfa2.get(0).etiket));
-
-        // Test 3: Sınır kontrolleri (Clamp)
-        List<UygulamaBilgisi> sayfaNegatif = KlasorPenceresi.sayfaOgesiGetir(liste, -5);
-        dogrula("Sınır Kontrolü: Negatif sayfa indeks 0'a çekilir", sayfaNegatif.size() == 12 && "Uygulama 0".equals(sayfaNegatif.get(0).etiket));
-
-        List<UygulamaBilgisi> sayfaAsiri = KlasorPenceresi.sayfaOgesiGetir(liste, 99);
-        dogrula("Sınır Kontrolü: Aşırı sayfa indeksi son sayfaya çekilir", sayfaAsiri.size() == 1 && "Uygulama 24".equals(sayfaAsiri.get(0).etiket));
-
-        List<UygulamaBilgisi> bosListe = KlasorPenceresi.sayfaOgesiGetir(new ArrayList<UygulamaBilgisi>(), 0);
-        dogrula("Boş Liste Güvenliği: Boş liste boş döner", bosListe.isEmpty());
-    }
-
-    private static void testDockMimarisiVeKaydirilabilirlik() {
-        System.out.println("\n[15/15] Alt Bar (Dock) Yükseklik ve Kaydırılabilirlik Mimarisi Testleri:");
-
-        dogrula("AyarBankasi Dock Yükseklik Varsayılan: 72 dp", AyarBankasi.getDockYuksekligi(null) == 72);
-        dogrula("AyarBankasi Dock Kaydırılabilir Varsayılan: false", !AyarBankasi.isDockKaydirilabilir(null));
-        dogrula("Dock Sabit Mod Limit: Maksimum slot 4 döner", DockYoneticisi.getMaksimumDockSayisi(null) == 4);
-        dogrula("Düzen Stüdyosu Sabiti: MOD_DOCK == 2", IzgaraKalibratoru.MOD_DOCK == 2);
-
-        // Dinamik ikon ölçekleme ve dikey sınır formül testi
-        int testYukseklikDp = 72;
-        int dikeyPayDp = Math.max(28, testYukseklikDp - 18); // 54 dp
-        float tabanSimgeDp = testYukseklikDp * 0.60f; // 43.2 dp
-        float hedefSimgeDp = Math.min(dikeyPayDp, tabanSimgeDp * 1.0f); // 43.2 dp
-        dogrula("Dinamik İkon Ölçeği: 72dp dock için hedef simge 43.2 dp", Math.abs(hedefSimgeDp - 43.2f) < 0.01f);
-
-        // Yüksek dock (96dp) testi
-        int yuksekDockDp = 96;
-        int dikeyPayYuksek = Math.max(28, yuksekDockDp - 18); // 78 dp
-        float tabanYuksek = yuksekDockDp * 0.60f; // 57.6 dp
-        float hedefYuksek = Math.min(dikeyPayYuksek, tabanYuksek * 1.0f); // 57.6 dp
-        dogrula("Dinamik İkon Ölçeği: 96dp dock için hedef simge 57.6 dp", Math.abs(hedefYuksek - 57.6f) < 0.01f);
-
-        // Alçak dock (48dp) testi
-        int alcakDockDp = 48;
-        int dikeyPayAlcak = Math.max(28, alcakDockDp - 18); // 30 dp
-        float tabanAlcak = alcakDockDp * 0.60f; // 28.8 dp
-        float hedefAlcak = Math.min(dikeyPayAlcak, tabanAlcak * 1.0f); // 28.8 dp
-        dogrula("Dinamik İkon Ölçeği: 48dp dock için hedef simge 28.8 dp", Math.abs(hedefAlcak - 28.8f) < 0.01f);
     }
 
     private static void testHayaletPaketTemizligiVeDondurmeWidgeti() {

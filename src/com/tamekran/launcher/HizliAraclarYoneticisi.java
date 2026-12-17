@@ -90,28 +90,36 @@ public class HizliAraclarYoneticisi {
     }
 
     /**
-     * Kullanılabilir tüm dahili araçların listesini döner
+     * Kullanılabilir tüm dahili araçların listesini döner (varsayılan)
      */
     public static List<AracTanimi> getTumAraclar() {
+        return getTumAraclar(null);
+    }
+
+    private static String s(Context ctx, int resId, String fallback) {
+        return ctx != null ? ctx.getString(resId) : fallback;
+    }
+
+    /**
+     * Kullanılabilir tüm dahili araçların yerelleştirilmiş listesini döner
+     */
+    public static List<AracTanimi> getTumAraclar(Context ctx) {
         List<AracTanimi> liste = new ArrayList<AracTanimi>();
-        // 1x1 Bireysel Hızlı Kontrol Araçları
-        liste.add(new AracTanimi(ARAC_CEKMECE, "Tüm Uygulamalar", "Uygulama çekmecesini açan klasik menü butonu (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_KILIT, "Ekranı Kapat", "Ekranı anında uyutur ve kilitler (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_WIFI, "Wi-Fi", "Wi-Fi hızlı kontrolü ve açma/kapatma (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_BLUETOOTH, "Bluetooth", "Bluetooth açma/kapatma kontrolü (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_FENER, "El Feneri", "Kamera LED flaşını açar / kapatır (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_SES, "Ses Profili", "Sesli, Titreşim ve Sessiz mod döngüsü (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_DONDURME, "Ekran Döndürme", "Dikey kilit ile otomatik döndürme (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_PIL, "Pil Durumu", "Canlı pil seviyesi ve güç tasarrufu (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_PARLAKLIK, "Ekran Parlaklığı", "Hızlı ekran parlaklığı ayarları (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_UCAK, "Uçak Modu", "Uçak modu hızlı geçiş ayarı (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_ALARM, "Alarm & Saat", "Yerleşik sistem alarmını açar (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_TAKVIM, "Takvim", "Sistem takvim uygulamasını açar (1×1)", 1, 1));
-        liste.add(new AracTanimi(ARAC_HESAP_MAKINESI, "Hesap Makinesi", "Sistem hesap makinesini açar (1×1)", 1, 1));
-        // Çoklu Güç Denetimi Şeridi
-        liste.add(new AracTanimi(ARAC_SERIT_GUC, "⚡ Güç Denetimi Şeridi", "Wi-Fi, BT, Fener, Ses, Kilit tek satırda (Yatay Şerit)", 4, 1));
-        // Hızlı Arama & Ayarlar Şeridi
-        liste.add(new AracTanimi(ARAC_SERIT_ARAMA, "🔍 Hızlı Arama & Ayarlar", "Arama, sesli arama ve ayarlar butonu (Yatay Şerit)", 4, 1));
+        liste.add(new AracTanimi(ARAC_CEKMECE, s(ctx, R.string.arac_cekmece_baslik, "Tüm Uygulamalar"), s(ctx, R.string.arac_cekmece_aciklama, "Uygulama çekmecesini açan klasik menü butonu (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_KILIT, s(ctx, R.string.arac_kilit_baslik, "Ekranı Kapat"), s(ctx, R.string.arac_kilit_aciklama, "Ekranı anında uyutur ve kilitler (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_WIFI, s(ctx, R.string.arac_wifi_baslik, "Wi-Fi"), s(ctx, R.string.arac_wifi_aciklama, "Wi-Fi hızlı kontrolü ve açma/kapatma (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_BLUETOOTH, s(ctx, R.string.arac_bluetooth_baslik, "Bluetooth"), s(ctx, R.string.arac_bluetooth_aciklama, "Bluetooth açma/kapatma kontrolü (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_FENER, s(ctx, R.string.arac_fener_baslik, "El Feneri"), s(ctx, R.string.arac_fener_aciklama, "Kamera LED flaşını açar / kapatır (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_SES, s(ctx, R.string.arac_ses_baslik, "Ses Profili"), s(ctx, R.string.arac_ses_aciklama, "Sesli, Titreşim ve Sessiz mod döngüsü (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_DONDURME, s(ctx, R.string.arac_dondurme_baslik, "Ekran Döndürme"), s(ctx, R.string.arac_dondurme_aciklama, "Dikey kilit ile otomatik döndürme (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_PIL, s(ctx, R.string.arac_pil_baslik, "Pil Durumu"), s(ctx, R.string.arac_pil_aciklama, "Canlı pil seviyesi ve güç tasarrufu (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_PARLAKLIK, s(ctx, R.string.arac_parlaklik_baslik, "Ekran Parlaklığı"), s(ctx, R.string.arac_parlaklik_aciklama, "Hızlı ekran parlaklığı ayarları (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_UCAK, s(ctx, R.string.arac_ucak_baslik, "Uçak Modu"), s(ctx, R.string.arac_ucak_aciklama, "Uçak modu hızlı geçiş ayarı (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_ALARM, s(ctx, R.string.arac_alarm_baslik, "Alarm & Saat"), s(ctx, R.string.arac_alarm_aciklama, "Yerleşik sistem alarmını açar (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_TAKVIM, s(ctx, R.string.arac_takvim_baslik, "Takvim"), s(ctx, R.string.arac_takvim_aciklama, "Sistem takvim uygulamasını açar (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_HESAP_MAKINESI, s(ctx, R.string.arac_hesap_baslik, "Hesap Makinesi"), s(ctx, R.string.arac_hesap_aciklama, "Sistem hesap makinesini açar (1×1)"), 1, 1));
+        liste.add(new AracTanimi(ARAC_SERIT_GUC, s(ctx, R.string.arac_serit_guc_baslik, "⚡ Güç Denetimi Şeridi"), s(ctx, R.string.arac_serit_guc_aciklama, "Wi-Fi, BT, Fener, Ses, Kilit tek satırda (Yatay Şerit)"), 4, 1));
+        liste.add(new AracTanimi(ARAC_SERIT_ARAMA, s(ctx, R.string.arac_serit_arama_baslik, "🔍 Hızlı Arama & Ayarlar"), s(ctx, R.string.arac_serit_arama_aciklama, "Arama, sesli arama ve ayarlar butonu (Yatay Şerit)"), 4, 1));
         return liste;
     }
 
@@ -120,8 +128,8 @@ public class HizliAraclarYoneticisi {
      */
     public static UygulamaBilgisi aracUygulamaBilgisiAl(Context context, String aracId) {
         if (aracId == null) return null;
-        String etiket = "Araç";
-        for (AracTanimi t : getTumAraclar()) {
+        String etiket = s(context, R.string.arac_etiket_varsayilan, "Araç");
+        for (AracTanimi t : getTumAraclar(context)) {
             if (t.id.equals(aracId)) {
                 etiket = t.baslik;
                 break;
@@ -131,21 +139,25 @@ public class HizliAraclarYoneticisi {
         // Canlı etiket zenginleştirmeleri
         if (ARAC_PIL.equals(aracId)) {
             int yuzde = getPilYuzdesi(context);
-            etiket = "Pil: %" + yuzde;
+            etiket = context != null ? context.getString(R.string.arac_etiket_pil, yuzde) : ("Pil: %" + yuzde);
         } else if (ARAC_SES.equals(aracId)) {
             int mod = getSesModu(context);
             if (mod == AudioManager.RINGER_MODE_VIBRATE) {
-                etiket = "Titreşim";
+                etiket = s(context, R.string.arac_etiket_titresim, "Titreşim");
             } else if (mod == AudioManager.RINGER_MODE_SILENT) {
-                etiket = "Sessiz";
+                etiket = s(context, R.string.arac_etiket_sessiz, "Sessiz");
             } else {
-                etiket = "Sesli";
+                etiket = s(context, R.string.arac_etiket_sesli, "Sesli");
             }
         } else if (ARAC_FENER.equals(aracId)) {
-            etiket = FenerYoneticisi.isFenerAcik() ? "Fener: Açık" : "El Feneri";
+            etiket = FenerYoneticisi.isFenerAcik()
+                    ? s(context, R.string.arac_etiket_fener_acik, "Fener: Açık")
+                    : s(context, R.string.arac_fener_baslik, "El Feneri");
         } else if (ARAC_DONDURME.equals(aracId)) {
             boolean acik = isOtomatikDondurmeAcik(context);
-            etiket = acik ? "Döndürme: Açık" : "Döndürme: Kilitli";
+            etiket = acik
+                    ? s(context, R.string.arac_etiket_dondurme_acik, "Döndürme: Açık")
+                    : s(context, R.string.arac_etiket_dondurme_kilitli, "Döndürme: Kilitli");
         }
 
         Drawable simge = cizAracSimgesi(context, aracId);
@@ -240,7 +252,13 @@ public class HizliAraclarYoneticisi {
         serit.setPadding(pYatay, pDikey, pYatay, pDikey);
 
         final String[] butonIdleri = new String[]{ARAC_WIFI, ARAC_BLUETOOTH, ARAC_FENER, ARAC_SES, ARAC_KILIT};
-        final String[] butonEtiketleri = new String[]{"Wi-Fi", "BT", "Fener", "Ses", "Kilit"};
+        final String[] butonEtiketleri = new String[]{
+            "Wi-Fi",
+            "BT",
+            activity.getString(R.string.arac_kisa_fener),
+            activity.getString(R.string.arac_kisa_ses),
+            activity.getString(R.string.arac_kisa_kilit)
+        };
 
         for (int i = 0; i < butonIdleri.length; i++) {
             final String bId = butonIdleri[i];
@@ -340,7 +358,7 @@ public class HizliAraclarYoneticisi {
         TextView txtArama = new TextView(activity);
         LinearLayout.LayoutParams lpTxt = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f);
         txtArama.setLayoutParams(lpTxt);
-        txtArama.setText("🔍 Uygulama veya web'de ara...");
+        txtArama.setText(activity.getString(R.string.arac_arama_cubuk_metin));
         txtArama.setTextColor(Color.parseColor("#BBBBBB"));
         txtArama.setTextSize(13);
         txtArama.setGravity(Gravity.CENTER_VERTICAL);
@@ -456,7 +474,7 @@ public class HizliAraclarYoneticisi {
                 try {
                     boolean enabled = wm.isWifiEnabled();
                     wm.setWifiEnabled(!enabled);
-                    ArayuzYardimcisi.toast(activity, enabled ? "Wi-Fi kapatılıyor..." : "Wi-Fi açılıyor...");
+                    ArayuzYardimcisi.toast(activity, activity.getString(enabled ? R.string.arac_wifi_kapatiliyor : R.string.arac_wifi_aciliyor));
                     return;
                 } catch (Throwable t) {
                     LauncherLog.d("HizliAraclar", "Wi-Fi durumu degistirilemedi: " + t.getMessage());
@@ -483,15 +501,15 @@ public class HizliAraclarYoneticisi {
 
             BluetoothAdapter ba = BluetoothAdapter.getDefaultAdapter();
             if (ba == null) {
-                ArayuzYardimcisi.toast(activity, "Cihazda Bluetooth donanımı bulunamadı.");
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.arac_bt_donanim_yok));
                 return;
             }
             if (ba.isEnabled()) {
                 ba.disable();
-                ArayuzYardimcisi.toast(activity, "Bluetooth kapatılıyor...");
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.arac_bt_kapatiliyor));
             } else {
                 ba.enable();
-                ArayuzYardimcisi.toast(activity, "Bluetooth açılıyor...");
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.arac_bt_aciliyor));
             }
         } catch (Throwable t) {
             try {
@@ -528,7 +546,7 @@ public class HizliAraclarYoneticisi {
     private static void dondurmeGecisiYap(Activity activity) {
         try {
             if (Build.VERSION.SDK_INT >= 23 && !Settings.System.canWrite(activity)) {
-                ArayuzYardimcisi.toast(activity, "Sistem ayarlarını değiştirme izni gereklidir.");
+                ArayuzYardimcisi.toast(activity, activity.getString(R.string.arac_sistem_yazma_izni));
                 Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
                 intent.setData(Uri.parse("package:" + activity.getPackageName()));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -538,7 +556,7 @@ public class HizliAraclarYoneticisi {
             int cur = Settings.System.getInt(activity.getContentResolver(), Settings.System.ACCELEROMETER_ROTATION, 1);
             int yeni = (cur == 1) ? 0 : 1;
             Settings.System.putInt(activity.getContentResolver(), Settings.System.ACCELEROMETER_ROTATION, yeni);
-            ArayuzYardimcisi.toast(activity, yeni == 1 ? "🔄 Otomatik Döndürme: Açık" : "🔒 Dikey Kilit: Açık");
+            ArayuzYardimcisi.toast(activity, activity.getString(yeni == 1 ? R.string.arac_dondurme_acik : R.string.arac_dondurme_kilitli));
         } catch (Throwable t) {
             try {
                 activity.startActivity(new Intent(Settings.ACTION_DISPLAY_SETTINGS));
