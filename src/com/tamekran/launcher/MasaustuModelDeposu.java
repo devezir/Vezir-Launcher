@@ -1148,4 +1148,35 @@ public class MasaustuModelDeposu {
         }
         return yeniKlasorId;
     }
+
+    /**
+     * Bir klasörü ve içindeki tüm öğeleri V2 modelden atomik olarak siler.
+     */
+    public static boolean klasorSil(Context context, final String klasorId) {
+        if (klasorId == null) return false;
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                return klasorSilBellek(durum, klasorId);
+            }
+        });
+    }
+
+    public static boolean klasorSilBellek(ModelDurumu durum, String klasorId) {
+        if (durum == null || klasorId == null) return false;
+        boolean degisti = false;
+        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
+            MasaustuKaydi kayit = durum.ogeler.get(i);
+            if (klasorId.equals(kayit.container)
+                    || (kayit.klasorMu() && klasorId.equals(kayit.getKlasorId()))) {
+                durum.ogeler.remove(i);
+                degisti = true;
+            }
+        }
+        if (degisti) {
+            dockSiralariniNormalizeEt(durum);
+            butunlukDogrulaVeOnar(durum);
+        }
+        return degisti;
+    }
 }

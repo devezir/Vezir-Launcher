@@ -98,4 +98,9 @@ public class DinamikSimgeYoneticisi {
         sonCizilenGun = bugun;
         return onbellekTakvim;
     }
+
+    public static synchronized void onbellegiTemizle() {
+        onbellekTakvim = null;
+        sonCizilenGun = -1;
+    }
 }

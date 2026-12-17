@@ -39,15 +39,37 @@ public final class ArkaPlanHavuzu {
         }
     }
 
+    private static Handler getAnaKanalDahili() {
+        if (anaKanal == null) {
+            anaKanal = new Handler(Looper.getMainLooper());
+        }
+        return anaKanal;
+    }
+
     public static void anaKanaldaCalistir(Runnable gorev) {
         if (gorev == null) return;
         try {
-            if (anaKanal == null) {
-                anaKanal = new Handler(Looper.getMainLooper());
-            }
-            anaKanal.post(gorev);
+            getAnaKanalDahili().post(gorev);
         } catch (Exception t) {
             LauncherLog.w("ArkaPlanHavuzu", "Ana kanal gorevi gonderilemedi", t);
+        }
+    }
+
+    public static void anaKanaldaGecikmeliCalistir(Runnable gorev, long gecikmeMs) {
+        if (gorev == null) return;
+        try {
+            getAnaKanalDahili().postDelayed(gorev, Math.max(0L, gecikmeMs));
+        } catch (Exception t) {
+            LauncherLog.w("ArkaPlanHavuzu", "Gecikmeli ana kanal gorevi gonderilemedi", t);
+        }
+    }
+
+    public static void anaKanalGoreviIptalEt(Runnable gorev) {
+        if (gorev == null || anaKanal == null) return;
+        try {
+            anaKanal.removeCallbacks(gorev);
+        } catch (Exception t) {
+            LauncherLog.w("ArkaPlanHavuzu", "Ana kanal gorevi iptal edilemedi", t);
         }
     }
 }

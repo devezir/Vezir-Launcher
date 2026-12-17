@@ -17,7 +17,7 @@ Tam Ekran Başlatıcısı'nda kalan DRY tekrarlarını, XML/Java çoklu dil (i18
 ## 3. Adımlar ve Test Planı
 - [x] Faz 1: i18n sızıntıları + `32dp` & renk temizliği + ölü kaynaklar + `allowBackup` + 14 guard (`build.py` + `test.py`)
 - [x] Faz 2: Kalibratör XML DRY + `AyarDiyalogYardimcisi` DRY + `BasitMetinDinleyici` + `AyarBolumBaglayici` (`build.py` + `test.py`)
-- [ ] Faz 3: V1/V2 split-brain kapanışı + statik `Handler`/`BitmapDrawable` güvenliği (`build.py` + `test.py`)
+- [x] Faz 3: V1/V2 split-brain kapanışı + statik `Handler`/`BitmapDrawable` güvenliği (`build.py` + `test.py`)
 - [ ] Faz 4: TalkBack `setContentDescription` + RTL + `onSaveInstanceState` + `GuvenlikVeAltyapiTestleri` (`build.py` + `test.py`)
 - [ ] Faz 5: 5 alt paket katmanlaması + `.github/workflows/build.yml` hafif CI testi (`build.py` + `test.py`)
 - [ ] Final doğrulama ve `main` dalına `--no-ff` birleştirme

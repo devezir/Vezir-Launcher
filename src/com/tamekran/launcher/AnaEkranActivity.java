@@ -1469,6 +1469,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
             SimgeOnbellegi.tumunuTemizle();
             KlasorSimgeUretici.onbellegiTemizle();
+            DinamikSimgeYoneticisi.onbellegiTemizle();
         }
     }
 
@@ -1477,6 +1478,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         super.onLowMemory();
         SimgeOnbellegi.tumunuTemizle();
         KlasorSimgeUretici.onbellegiTemizle();
+        DinamikSimgeYoneticisi.onbellegiTemizle();
     }
 }
 

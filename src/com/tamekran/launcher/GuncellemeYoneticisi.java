@@ -9,8 +9,6 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.provider.Settings;
 import android.widget.Toast;
 
@@ -33,14 +31,6 @@ import java.net.URL;
 public class GuncellemeYoneticisi {
 
     private static final String SURUM_KONTROL_URL = "https://raw.githubusercontent.com/devezir/tam-ekran/main/version.json";
-    private static Handler anaKanal;
-
-    private static Handler getAnaKanal() {
-        if (anaKanal == null) {
-            anaKanal = new Handler(Looper.getMainLooper());
-        }
-        return anaKanal;
-    }
 
     public interface DurumDinleyici {
         void durumGuncelle(String mesaj);
@@ -182,7 +172,7 @@ public class GuncellemeYoneticisi {
                     final int fYerelVc = yerelVersionCode;
                     final String fYerelVn = yerelVersionName;
 
-                    getAnaKanal().post(new Runnable() {
+                    ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                         @Override
                         public void run() {
                             if (activity.isFinishing()) return;
@@ -222,7 +212,7 @@ public class GuncellemeYoneticisi {
     }
 
     private static void bildirHata(final Activity activity, final DurumDinleyici dinleyici, final String hata) {
-        getAnaKanal().post(new Runnable() {
+        ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
             @Override
             public void run() {
                 if (activity.isFinishing()) return;
@@ -457,7 +447,7 @@ public class GuncellemeYoneticisi {
                     final int yuzde = (int) ((toplam * 100L) / dosyaBoyutu);
                     if (yuzde != sonYuzde) {
                         sonYuzde = yuzde;
-                        getAnaKanal().post(new Runnable() {
+                        ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                             @Override
                             public void run() {
                                 if (aktiviteCanliMi(activity) && ilerlemeKutusu.isShowing()) {
@@ -558,7 +548,7 @@ public class GuncellemeYoneticisi {
                         } catch (Exception e) {
                             sonHata = e;
                             if (deneme == 0) {
-                                getAnaKanal().post(new Runnable() {
+                                ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                                     @Override
                                     public void run() {
                                         if (aktiviteCanliMi(activity) && ilerlemeKutusu.isShowing()) {
@@ -575,7 +565,7 @@ public class GuncellemeYoneticisi {
                     }
 
                     final File hazirApk = indirilenApk;
-                    getAnaKanal().post(new Runnable() {
+                    ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                         @Override
                         public void run() {
                             guvenliKapat(activity, ilerlemeKutusu);
@@ -586,7 +576,7 @@ public class GuncellemeYoneticisi {
                     });
 
                 } catch (final Exception e) {
-                    getAnaKanal().post(new Runnable() {
+                    ArkaPlanHavuzu.anaKanaldaCalistir(new Runnable() {
                         @Override
                         public void run() {
                             guvenliKapat(activity, ilerlemeKutusu);

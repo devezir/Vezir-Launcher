@@ -479,7 +479,7 @@ public class HizliEylemlerDiyalogu {
                 }
             }
             if (veri.kaynakTuru != SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakTuru != SuruklemeVerisi.KAYNAK_DOCK) {
-                KlasorYoneticisi.klasorSil(aktivite, kId);
+                MasaustuModelDeposu.klasorSil(aktivite, kId);
             }
         }
 

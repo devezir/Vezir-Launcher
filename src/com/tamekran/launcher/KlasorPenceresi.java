@@ -9,8 +9,6 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.DragEvent;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -43,15 +41,7 @@ public class KlasorPenceresi {
 
     private static WeakReference<ViewGroup> aktifBackdropRef = null;
     private static WeakReference<Runnable> aktifOnKapatildiRef = null;
-    private static Handler klasorHandler = null;
     private static Runnable bekleyenCikisKapatma = null;
-
-    private static Handler getKlasorHandler() {
-        if (klasorHandler == null) {
-            klasorHandler = new Handler(Looper.getMainLooper());
-        }
-        return klasorHandler;
-    }
 
     public static boolean acikMi() {
         ViewGroup backdrop = aktifBackdropRef != null ? aktifBackdropRef.get() : null;
@@ -60,9 +50,6 @@ public class KlasorPenceresi {
 
     public static void kapat() {
         cikisZamanlayicisiniIptalEt();
-        if (klasorHandler != null) {
-            klasorHandler.removeCallbacksAndMessages(null);
-        }
         ViewGroup backdrop = aktifBackdropRef != null ? aktifBackdropRef.get() : null;
         aktifBackdropRef = null;
         if (backdrop != null) {
@@ -79,8 +66,8 @@ public class KlasorPenceresi {
     }
 
     private static void cikisZamanlayicisiniIptalEt() {
-        if (bekleyenCikisKapatma != null && klasorHandler != null) {
-            klasorHandler.removeCallbacks(bekleyenCikisKapatma);
+        if (bekleyenCikisKapatma != null) {
+            ArkaPlanHavuzu.anaKanalGoreviIptalEt(bekleyenCikisKapatma);
             bekleyenCikisKapatma = null;
         }
     }
@@ -432,7 +419,7 @@ public class KlasorPenceresi {
                                         kapat();
                                     }
                                 };
-                                getKlasorHandler().postDelayed(bekleyenCikisKapatma, 220);
+                                ArkaPlanHavuzu.anaKanaldaGecikmeliCalistir(bekleyenCikisKapatma, 220);
                             }
                             return true;
                         case DragEvent.ACTION_DRAG_EXITED:

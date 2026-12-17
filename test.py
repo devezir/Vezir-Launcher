@@ -167,7 +167,7 @@ def run_static_guards():
     v1_writer_pattern = re.compile(
         r'\bMasaustuYoneticisi\.(?:sayfayaOgeEkle|sayfayaUygulamaEkle|masaustundenKaldir|sayfalariKaydet|bostaHucreyeVeyaYeniSayfayaEkle|sayfadaOgeDegistir)\s*\('
     )
-    v1_muaf = {"MasaustuYoneticisi.java", "KlasorYoneticisi.java", "MasaustuModelGocYoneticisi.java"}
+    v1_muaf = {"MasaustuYoneticisi.java", "MasaustuModelGocYoneticisi.java"}
     for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):
         if os.path.basename(java_path) in v1_muaf:
             continue
