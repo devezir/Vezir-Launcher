@@ -1205,7 +1205,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                             tumUygulamalarListesi.addAll(gecici);
 
                             if (MasaustuYoneticisi.isTekKatmanModu(AnaEkranActivity.this)) {
-                                MasaustuYoneticisi.tekKatmanSenkronizeEt(AnaEkranActivity.this, tumUygulamalarListesi);
+                                MasaustuModelDeposu.tekKatmanSenkronizeEt(AnaEkranActivity.this, tumUygulamalarListesi);
                             }
 
                             filtrele(girdiArama != null ? girdiArama.getText().toString() : "");

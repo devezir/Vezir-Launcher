@@ -239,6 +239,55 @@ public final class GuvenlikVeAltyapiTestleri {
             UygulamaKilidiYoneticisi.pinSifirla(null);
             d.dogrula("UygulamaKilidiYoneticisi: pinSifirla PIN kaydını temizler",
                     !UygulamaKilidiYoneticisi.pinAyarliMi(null));
+
+            // 10. Faz C V2 Tek Yazıcı (Izgara uyarlama, tek katman serpme ve senkronizasyon)
+            MasaustuModelDeposu.ModelDurumu uyarDurum = new MasaustuModelDeposu.ModelDurumu();
+            uyarDurum.sutun = 5;
+            uyarDurum.satir = 6;
+            uyarDurum.ogeler.add(new MasaustuKaydi(
+                    "u_tasan", MasaustuKaydi.TUR_WIDGET, "widget:1", "W",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 3, 4, 4, 3));
+            boolean uyarlandi = MasaustuModelDeposu.izgaraSinirlariniUyarlaBellek(uyarDurum, 3, 4);
+            MasaustuKaydi uyarlananOge = uyarDurum.idIleBul("u_tasan");
+            d.dogrula("MasaustuModelDeposu V2: izgaraSinirlariniUyarlaBellek span ve koordinatları sınırlar",
+                    uyarlandi && uyarlananOge != null
+                            && uyarlananOge.spanX == 3 && uyarlananOge.spanY == 3
+                            && uyarlananOge.cellX == 0 && uyarlananOge.cellY == 1);
+
+            MasaustuModelDeposu.ModelDurumu serpDurum = new MasaustuModelDeposu.ModelDurumu();
+            serpDurum.sutun = 2;
+            serpDurum.satir = 2; // Sayfa kapasitesi = 4
+            serpDurum.tekKatmanModu = true;
+            List<UygulamaBilgisi> serpilecekUyg = Arrays.asList(
+                    new UygulamaBilgisi("A1", "com.s.a1", "Main", null),
+                    new UygulamaBilgisi("A2", "com.s.a2", "Main", null),
+                    new UygulamaBilgisi("Gizli", "com.s.gizli", "Main", null),
+                    new UygulamaBilgisi("A3", "com.s.a3", "Main", null),
+                    new UygulamaBilgisi("A4", "com.s.a4", "Main", null),
+                    new UygulamaBilgisi("A5", "com.s.a5", "Main", null));
+            boolean serpildi = MasaustuModelDeposu.tumUygulamalariMasaustuneSerpBellek(
+                    serpDurum, serpilecekUyg, Arrays.asList("com.s.gizli"));
+            d.dogrula("MasaustuModelDeposu V2: tumUygulamalariMasaustuneSerpBellek gizliyi atlar ve sayfalara böler",
+                    serpildi && serpDurum.toplamSayfa == 2
+                            && serpDurum.sayfaOgeleri(0).size() == 4
+                            && serpDurum.sayfaOgeleri(1).size() == 1);
+
+            String kSerp = MasaustuModelDeposu.bosKlasorOlusturBellek(serpDurum, 1, "Klasör");
+            MasaustuModelDeposu.klasoreUygulamaEkleBellek(serpDurum, kSerp, "com.s.klasorde/Main");
+            List<UygulamaBilgisi> guncelListe = new ArrayList<UygulamaBilgisi>(serpilecekUyg);
+            guncelListe.add(new UygulamaBilgisi("Klasördeki", "com.s.klasorde", "Main", null));
+            guncelListe.add(new UygulamaBilgisi("Yeni", "com.s.yeni", "Main", null));
+            boolean senkron = MasaustuModelDeposu.tekKatmanSenkronizeEtBellek(
+                    serpDurum, guncelListe, Arrays.asList("com.s.gizli"));
+            d.dogrula("MasaustuModelDeposu V2: tekKatmanSenkronizeEtBellek klasördekini tekrar eklemez, yeniyi yerleştirir",
+                    senkron && serpDurum.masaustundeBul(1, "com.s.yeni/Main") != null
+                            && serpDurum.masaustundeBul(1, "com.s.klasorde/Main") == null);
+
+            boolean koordinatEklendi = MasaustuModelDeposu.masaustuneOgeEkleBellek(
+                    serpDurum, 1, "kisayol:test_1", 1, 1, 1, 1);
+            MasaustuKaydi ksKayit = serpDurum.masaustundeBul(1, "kisayol:test_1");
+            d.dogrula("MasaustuModelDeposu V2: masaustuneOgeEkleBellek hedef koordinata yerleştirir",
+                    koordinatEklendi && ksKayit != null && ksKayit.cellX == 1 && ksKayit.cellY == 1);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             silTempDizini(gecici);

@@ -1186,4 +1186,272 @@ public class MasaustuModelDeposu {
         }
         return degisti;
     }
+
+    /**
+     * Öğeyi belirtilen sayfada doğrudan verilen (cellX, cellY) koordinatına yerleştirir (V2 Tek Yazıcı).
+     */
+    public static boolean masaustuneOgeEkle(
+            Context context,
+            final int sayfa,
+            final String bilesenKimligi,
+            final int cellX,
+            final int cellY,
+            final int spanX,
+            final int spanY) {
+        if (bilesenKimligi == null || bilesenKimligi.trim().isEmpty()) return false;
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                return masaustuneOgeEkleBellek(durum, sayfa, bilesenKimligi, cellX, cellY, spanX, spanY);
+            }
+        });
+    }
+
+    public static boolean masaustuneOgeEkleBellek(
+            ModelDurumu durum,
+            int sayfa,
+            String bilesenKimligi,
+            int cellX,
+            int cellY,
+            int spanX,
+            int spanY) {
+        if (durum == null || bilesenKimligi == null || bilesenKimligi.trim().isEmpty()) return false;
+        int sx = Math.max(1, Math.min(durum.sutun, spanX));
+        int sy = Math.max(1, Math.min(durum.satir, spanY));
+        int hedefSayfa = Math.max(0, sayfa);
+        if (hedefSayfa >= durum.toplamSayfa) {
+            durum.toplamSayfa = hedefSayfa + 1;
+        }
+        int cx = Math.max(0, Math.min(Math.max(0, durum.sutun - sx), cellX));
+        int cy = Math.max(0, Math.min(Math.max(0, durum.satir - sy), cellY));
+
+        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
+            MasaustuKaydi k = durum.ogeler.get(i);
+            if (!k.masaustundeMi()) continue;
+            if ((durum.tekKatmanModu || k.sayfa == hedefSayfa)
+                    && DockYoneticisi.bilesenEslesiyorMu(k.bilesenKimligi, bilesenKimligi)) {
+                durum.ogeler.remove(i);
+            }
+        }
+
+        durum.ogeler.add(0, new MasaustuKaydi(
+                OgeTuru.klasorMu(bilesenKimligi) ? bilesenKimligi : yeniIdUret("d"),
+                MasaustuKaydi.turBelirle(bilesenKimligi),
+                bilesenKimligi,
+                "",
+                MasaustuKaydi.CONTAINER_MASAUSTU,
+                hedefSayfa, cx, cy, sx, sy));
+        butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
+    /**
+     * Izgara boyutu değiştiğinde sınırların dışına çıkan öğeleri güvenli sınırlara çeker (V2 Tek Yazıcı).
+     */
+    public static boolean izgaraSinirlariniUyarla(Context context, final int yeniSutun, final int yeniSatir) {
+        if (!AyarBankasi.baglamGecerliMi(context) || yeniSutun < 3 || yeniSatir < 3) return false;
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                return izgaraSinirlariniUyarlaBellek(durum, yeniSutun, yeniSatir);
+            }
+        });
+    }
+
+    public static boolean izgaraSinirlariniUyarlaBellek(ModelDurumu durum, int yeniSutun, int yeniSatir) {
+        if (durum == null || yeniSutun < 3 || yeniSatir < 3) return false;
+        durum.sutun = yeniSutun;
+        durum.satir = yeniSatir;
+        boolean degisti = false;
+        for (MasaustuKaydi oge : durum.ogeler) {
+            if (oge == null || !oge.masaustundeMi()) continue;
+            if (oge.spanX > yeniSutun) {
+                oge.spanX = yeniSutun;
+                degisti = true;
+            }
+            if (oge.spanY > yeniSatir) {
+                oge.spanY = yeniSatir;
+                degisti = true;
+            }
+            if (oge.cellX + oge.spanX > yeniSutun) {
+                oge.cellX = Math.max(0, yeniSutun - oge.spanX);
+                degisti = true;
+            }
+            if (oge.cellY + oge.spanY > yeniSatir) {
+                oge.cellY = Math.max(0, yeniSatir - oge.spanY);
+                degisti = true;
+            }
+        }
+        if (degisti) {
+            butunlukDogrulaVeOnar(durum);
+        }
+        return degisti;
+    }
+
+    /**
+     * Tek Katmanlı Mod (iOS / MIUI Tarzı): tüm görünür uygulamaları V2 model sayfalarına serper.
+     */
+    public static boolean tumUygulamalariMasaustuneSerp(
+            Context context,
+            final List<UygulamaBilgisi> uygulamalar) {
+        if (!AyarBankasi.baglamGecerliMi(context) || uygulamalar == null || uygulamalar.isEmpty()) {
+            return false;
+        }
+        final List<String> gizliListesi = YedeklemeYoneticisi.gizlenenleriAl(context);
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                return tumUygulamalariMasaustuneSerpBellek(durum, uygulamalar, gizliListesi);
+            }
+        });
+    }
+
+    public static boolean tumUygulamalariMasaustuneSerpBellek(
+            ModelDurumu durum,
+            List<UygulamaBilgisi> uygulamalar,
+            List<String> gizliListesi) {
+        if (durum == null || uygulamalar == null || uygulamalar.isEmpty()) return false;
+        List<UygulamaBilgisi> serpilecekler = new ArrayList<UygulamaBilgisi>();
+        for (UygulamaBilgisi u : uygulamalar) {
+            if (u != null && u.paketAdi != null
+                    && (gizliListesi == null || !gizliListesi.contains(u.paketAdi))) {
+                serpilecekler.add(u);
+            }
+        }
+
+        int sutun = Math.max(1, durum.sutun);
+        int satir = Math.max(1, durum.satir);
+        int sayfaKapasite = Math.max(1, sutun * satir);
+        int gerekenSayfa = Math.max(1, (int) Math.ceil((double) serpilecekler.size() / sayfaKapasite));
+        durum.toplamSayfa = gerekenSayfa;
+
+        Set<String> dockKlasorIdleri = new HashSet<String>();
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k != null && k.docktaMi() && k.klasorMu()) {
+                dockKlasorIdleri.add(k.getKlasorId());
+            }
+        }
+        for (int i = durum.ogeler.size() - 1; i >= 0; i--) {
+            MasaustuKaydi k = durum.ogeler.get(i);
+            if (k == null || k.masaustundeMi() || (!k.docktaMi() && !dockKlasorIdleri.contains(k.container))) {
+                durum.ogeler.remove(i);
+            }
+        }
+
+        for (int i = 0; i < serpilecekler.size(); i++) {
+            UygulamaBilgisi app = serpilecekler.get(i);
+            int sayfaNo = i / sayfaKapasite;
+            int slot = i % sayfaKapasite;
+            int cx = slot % sutun;
+            int cy = slot / sutun;
+            String kimlik = app.getBilesenKimligi();
+            durum.ogeler.add(new MasaustuKaydi(
+                    yeniIdUret("d"),
+                    MasaustuKaydi.turBelirle(kimlik),
+                    kimlik,
+                    "",
+                    MasaustuKaydi.CONTAINER_MASAUSTU,
+                    sayfaNo, cx, cy, 1, 1));
+        }
+        butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
+    /**
+     * Tek Katmanlı Mod senkronizasyonu: boşsa serper, doluysa yeni uygulamaları boş hücrelere ekler.
+     */
+    public static boolean tekKatmanSenkronizeEt(
+            Context context,
+            final List<UygulamaBilgisi> tumUygulamalar) {
+        if (!AyarBankasi.baglamGecerliMi(context)
+                || !MasaustuYoneticisi.isTekKatmanModu(context)
+                || tumUygulamalar == null
+                || tumUygulamalar.isEmpty()) {
+            return false;
+        }
+        final List<String> gizliListesi = YedeklemeYoneticisi.gizlenenleriAl(context);
+        return modelMutasyonuCalistir(context, new ModelMutasyonu() {
+            @Override
+            public boolean uygula(ModelDurumu durum) {
+                if (MasaustuYoneticisi.sonVeriBozukMu()) {
+                    LauncherLog.w("MasaustuModelDeposu",
+                            "tekKatmanSenkronizeEt: Bozuk veri algilandi, otomatik yeniden serpme atlandi.");
+                    return false;
+                }
+                return tekKatmanSenkronizeEtBellek(durum, tumUygulamalar, gizliListesi);
+            }
+        });
+    }
+
+    public static boolean tekKatmanSenkronizeEtBellek(
+            ModelDurumu durum,
+            List<UygulamaBilgisi> tumUygulamalar,
+            List<String> gizliListesi) {
+        if (durum == null || tumUygulamalar == null || tumUygulamalar.isEmpty()) return false;
+        boolean hicUygulamaYok = true;
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k != null && k.masaustundeMi()) {
+                hicUygulamaYok = false;
+                break;
+            }
+        }
+        if (hicUygulamaYok) {
+            return tumUygulamalariMasaustuneSerpBellek(durum, tumUygulamalar, gizliListesi);
+        }
+
+        List<String> mevcutKimlikler = new ArrayList<String>();
+        for (MasaustuKaydi o : durum.ogeler) {
+            if (o != null && o.bilesenKimligi != null && !o.docktaMi()) {
+                mevcutKimlikler.add(o.bilesenKimligi);
+            }
+        }
+
+        boolean degisiklik = false;
+        durum.toplamSayfa = Math.max(1, durum.toplamSayfa);
+        for (UygulamaBilgisi app : tumUygulamalar) {
+            if (app == null || app.paketAdi == null
+                    || (gizliListesi != null && gizliListesi.contains(app.paketAdi))) {
+                continue;
+            }
+            String kimlik = app.getBilesenKimligi();
+            boolean varMi = false;
+            for (String m : mevcutKimlikler) {
+                if (DockYoneticisi.bilesenEslesiyorMu(m, kimlik)
+                        || DockYoneticisi.bilesenEslesiyorMu(m, app.paketAdi)) {
+                    varMi = true;
+                    break;
+                }
+            }
+            if (!varMi) {
+                int hedefSayfa = -1;
+                int[] bos = null;
+                for (int s = 0; s < durum.toplamSayfa; s++) {
+                    bos = ilkBosHucreBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, 1, 1);
+                    if (bos != null) {
+                        hedefSayfa = s;
+                        break;
+                    }
+                }
+                if (bos == null) {
+                    hedefSayfa = durum.toplamSayfa;
+                    durum.toplamSayfa = durum.toplamSayfa + 1;
+                    bos = new int[]{0, 0};
+                }
+                durum.ogeler.add(new MasaustuKaydi(
+                        yeniIdUret("d"),
+                        MasaustuKaydi.turBelirle(kimlik),
+                        kimlik,
+                        "",
+                        MasaustuKaydi.CONTAINER_MASAUSTU,
+                        hedefSayfa, bos[0], bos[1], 1, 1));
+                mevcutKimlikler.add(kimlik);
+                degisiklik = true;
+            }
+        }
+
+        if (degisiklik) {
+            butunlukDogrulaVeOnar(durum);
+        }
+        return degisiklik;
+    }
 }

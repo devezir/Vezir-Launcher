@@ -165,7 +165,7 @@ def run_static_guards():
 
     # 10. V2 Tek Yazici Guard: Canli UI/alici siniflarinda dogrudan V1 masaustu yazicisi yasagi
     v1_writer_pattern = re.compile(
-        r'\bMasaustuYoneticisi\.(?:sayfayaOgeEkle|sayfayaUygulamaEkle|masaustundenKaldir|sayfalariKaydet|bostaHucreyeVeyaYeniSayfayaEkle|sayfadaOgeDegistir)\s*\('
+        r'\bMasaustuYoneticisi\.(?:sayfayaOgeEkle|sayfayaUygulamaEkle|masaustundenKaldir|sayfalariKaydet|bostaHucreyeVeyaYeniSayfayaEkle|sayfadaOgeDegistir|sayfayaOgeYerlestir|izgaraSinirlariniUyarla|tumUygulamalariMasaustuneSerp|tekKatmanSenkronizeEt)\s*\('
     )
     v1_muaf = {"MasaustuYoneticisi.java", "MasaustuModelGocYoneticisi.java"}
     for java_path in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True):

@@ -237,7 +237,7 @@ public class MasaustuGorunumKontrolcusu {
                 LauncherLog.e("MasaustuGorunumKontrolcusu", "Bozuk masaustu JSON tespit edildi; otomatik ilk kurulum ezmesi engellendi.");
                 ArayuzYardimcisi.toastUzun(aktivite, aktivite.getString(R.string.veri_karantina_uyarisi));
             } else if (MasaustuYoneticisi.isTekKatmanModu(aktivite)) {
-                MasaustuYoneticisi.tumUygulamalariMasaustuneSerp(aktivite, tumUygulamalarListesi);
+                MasaustuModelDeposu.tumUygulamalariMasaustuneSerp(aktivite, tumUygulamalarListesi);
                 kaydedilmisSayfalar = MasaustuYoneticisi.sayfalariYukle(aktivite);
                 toplamSayfa = MasaustuYoneticisi.getSayfaSayisi(aktivite);
             } else {
@@ -392,7 +392,7 @@ public class MasaustuGorunumKontrolcusu {
                     }
                     if (b) break;
                 }
-                MasaustuYoneticisi.sayfayaOgeYerlestir(aktivite, sayfaNo, k.paketAdi, kX, kY);
+                MasaustuModelDeposu.masaustuneOgeEkle(aktivite, sayfaNo, k.paketAdi, kX, kY, 1, 1);
                 View iconView = masaustuOgeGorunumuOlustur(k, sayfaNo, kX, kY, null);
                 CellLayout.LayoutParams lp = new CellLayout.LayoutParams(kX, kY, 1, 1);
                 cl.addView(iconView, lp);
