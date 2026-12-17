@@ -1,6 +1,7 @@
 package com.vezir.launcher.sistem;
 
 import com.vezir.launcher.depo.AyarBankasi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
 
@@ -213,14 +214,8 @@ public final class CiftSimAgYardimcisi {
 
     private static boolean niyetBaslat(Context context, Intent intent) {
         if (context == null || intent == null) return false;
-        try {
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
-            return true;
-        } catch (Exception e) {
-            LauncherLog.d(ETIKET, "Niyet acilamadi (" + intent.getAction() + " / " + intent.getComponent() + "): " + e.getMessage());
-            return false;
-        }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return GuvenliNiyetYardimcisi.baslat(context, intent);
     }
 
     @TargetApi(22)

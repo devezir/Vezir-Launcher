@@ -6,6 +6,7 @@ import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
 import com.vezir.launcher.sistem.SistemAraclariYardimcisi;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 import com.vezir.launcher.depo.UygulamaKilidiYoneticisi;
 
 
@@ -50,7 +51,7 @@ public class UygulamaDetayDiyalogu {
         PackageInfo pi = null;
         ApplicationInfo ai = null;
         try {
-            pi = pm.getPackageInfo(app.paketAdi, 0);
+            pi = UyumYardimcisi.paketBilgisiAl(pm, app.paketAdi);
             ai = pm.getApplicationInfo(app.paketAdi, 0);
         } catch (Throwable t) {
             LauncherLog.d("UygulamaDetayDiyalogu", "PackageInfo alinamadi: " + t.getMessage());

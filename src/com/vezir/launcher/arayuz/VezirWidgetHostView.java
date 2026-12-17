@@ -15,7 +15,7 @@ import android.view.ViewConfiguration;
  * Kısa dokunuş ve kaydırmalar widget'ın kendisine iletilir; uzun basma ise başlatıcıya
  * yakalanarak boş ekran menüsünün açılmasını önler.
  */
-public class TamEkranWidgetHostView extends AppWidgetHostView {
+public class VezirWidgetHostView extends AppWidgetHostView {
 
     private boolean uzunBasildi = false;
     private boolean suruklemeTetiklendi = false;
@@ -34,7 +34,7 @@ public class TamEkranWidgetHostView extends AppWidgetHostView {
         }
     };
 
-    public TamEkranWidgetHostView(Context context) {
+    public VezirWidgetHostView(Context context) {
         super(context);
         this.touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
     }

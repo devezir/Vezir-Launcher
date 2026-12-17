@@ -14,11 +14,11 @@ public final class AyarBankasi {
 
     private AyarBankasi() {}
 
-    public static final String AYARLAR_PREF = "tamekran_ayarlar";
-    public static final String PREF_OZEL_ETIKET_DOSYA = "tamekran_ozel_etiketler";
-    public static final String PREF_SAYAC_DOSYA = "tamekran_kullanim_sayaci";
-    public static final String PREF_KILIT_DOSYA = "tamekran_uygulama_kilidi";
-    public static final String PREF_AG_WIDGET_DOSYA = "tamekran_ag_widgetlari";
+    public static final String AYARLAR_PREF = "vezir_ayarlar";
+    public static final String PREF_OZEL_ETIKET_DOSYA = "vezir_ozel_etiketler";
+    public static final String PREF_SAYAC_DOSYA = "vezir_kullanim_sayaci";
+    public static final String PREF_KILIT_DOSYA = "vezir_uygulama_kilidi";
+    public static final String PREF_AG_WIDGET_DOSYA = "vezir_ag_widgetlari";
 
     public static final String AG_MODU_VARSAYILAN_LISTE = "2G,3G,4G,5G";
     public static final String AG_ACILIS_STANDART = "ayarlar";

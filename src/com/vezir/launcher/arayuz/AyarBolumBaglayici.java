@@ -12,6 +12,7 @@ import com.vezir.launcher.sistem.GuvenliAlanYoneticisi;
 import com.vezir.launcher.sistem.HareketYoneticisi;
 import com.vezir.launcher.sistem.KlasorKapakYoneticisi;
 import com.vezir.launcher.sistem.KlasorSimgeUretici;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.PaketDegisimAlicisi;
 import com.vezir.launcher.R;
@@ -23,6 +24,7 @@ import com.vezir.launcher.sistem.SistemAraclariYardimcisi;
 import com.vezir.launcher.yardimci.TemaYoneticisi;
 import com.vezir.launcher.model.UygulamaBilgisi;
 import com.vezir.launcher.sistem.UygulamaYukleyici;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 import com.vezir.launcher.yardimci.YaziStiliYoneticisi;
 import com.vezir.launcher.depo.YedeklemeYoneticisi;
 
@@ -426,7 +428,7 @@ public final class AyarBolumBaglayici {
                 dugmePilKisitlamasi.setVisibility(View.GONE);
             } else {
                 tiklamaBagla(activity, R.id.dugme_pil_kisitlamasi, new Runnable() {
-                    @Override public void run() { SistemAraclariYardimcisi.pilKisitlamaRehberiGoster(activity); }
+                    @Override public void run() { EkranKilitleyiciDiyalogu.pilKisitlamaRehberiGoster(activity); }
                 });
             }
         }
@@ -437,7 +439,7 @@ public final class AyarBolumBaglayici {
                 if (EkranKilitleyici.kilitYetkisiVarMi(activity)) {
                     EkranKilitleyici.kilitle(activity);
                 } else {
-                    EkranKilitleyici.izinDiyaloguGoster(activity);
+                    EkranKilitleyiciDiyalogu.izinDiyaloguGoster(activity);
                 }
             }
         });
@@ -457,7 +459,7 @@ public final class AyarBolumBaglayici {
             @Override public void run() { HizliEylemlerDiyalogu.uzunBasmaOzellestirDiyalogu(activity, false); }
         });
         tiklamaBagla(activity, R.id.dugme_ag_widget_ayarlari, new Runnable() {
-            @Override public void run() { activity.startActivity(new Intent(activity, AgModuWidgetAyarActivity.class)); }
+            @Override public void run() { GuvenliNiyetYardimcisi.aktiviteAc(activity, AgModuWidgetAyarActivity.class); }
         });
 
         tiklamaBagla(activity, R.id.dugme_varsayilan_sayfa, new Runnable() {
@@ -517,7 +519,7 @@ public final class AyarBolumBaglayici {
         TextView yaziSurum = (TextView) activity.findViewById(R.id.yazi_surum_bilgisi);
         if (yaziSurum != null) {
             try {
-                PackageInfo pInfo = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+                PackageInfo pInfo = UyumYardimcisi.paketBilgisiAl(activity.getPackageManager(), activity.getPackageName());
                 yaziSurum.setText(activity.getString(R.string.ayar_surum_bicimi, pInfo.versionName));
             } catch (Throwable t) {
                 LauncherLog.d("AyarBolumBaglayici", "Surum bilgisi alinamadi: " + t.getMessage());
@@ -576,7 +578,7 @@ public final class AyarBolumBaglayici {
             intent.putExtra(AnaEkranActivity.EXTRA_IZGARA_MODU, izgaraModu);
         }
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-        activity.startActivity(intent);
+        GuvenliNiyetYardimcisi.baslat(activity, intent);
         activity.finish();
     }
 

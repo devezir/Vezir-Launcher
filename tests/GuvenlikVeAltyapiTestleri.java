@@ -325,9 +325,11 @@ public final class GuvenlikVeAltyapiTestleri {
                             && UygulamaSagligiDiyalogu.getTemelSaglikPuani(null) == 0);
 
             d.dogrula("DilYoneticisi: Null baglamda getDilAdlari ve getDilAdi guvenli",
-                    DilYoneticisi.getDilAdlari(null).length == 3
+                    DilYoneticisi.getDilAdlari(null).length == 12
                             && DilYoneticisi.getDilAdi(null, "") != null
-                            && "English".equals(DilYoneticisi.getDilAdi(null, "en")));
+                            && "English".equals(DilYoneticisi.getDilAdi(null, "en"))
+                            && "zh".equals(DilYoneticisi.localeOlustur("zh-CN").getLanguage())
+                            && "CN".equals(DilYoneticisi.localeOlustur("zh-CN").getCountry()));
 
             d.dogrula("GuvenliNiyetYardimcisi: Null baglam/niyet ile baslat guvenle false doner",
                     !GuvenliNiyetYardimcisi.baslat(null, null)

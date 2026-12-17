@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Ana Ekran Teması: Duvar kağıdını arkada gösterir, sıfır başlık -->
-    <style name="Tema.TamEkran" parent="@android:style/Theme.Wallpaper.NoTitleBar">
+    <style name="Tema.Vezir" parent="@android:style/Theme.Wallpaper.NoTitleBar">
         <item name="android:windowShowWallpaper">true</item>
         <item name="android:windowNoTitle">true</item>
     </style>
 
     <!-- Ayarlar Ekranı Teması: Şık AMOLED Koyu Tema -->
-    <style name="Tema.TamEkran.Ayarlar" parent="@android:style/Theme.Black.NoTitleBar">
+    <style name="Tema.Vezir.Ayarlar" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">@color/renk_panel</item>
         <item name="android:windowNoTitle">true</item>
     </style>
 
     <!-- Tasarım Felsefesi: İçeriğe Göre Esneyen Standart Düğme Stilleri -->
-    <style name="TamEkran.Dugme" parent="@android:style/Widget.Button">
+    <style name="Vezir.Dugme" parent="@android:style/Widget.Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
@@ -29,15 +29,15 @@
         <item name="android:textSize">13sp</item>
     </style>
 
-    <style name="TamEkran.Dugme.Vurgu" parent="TamEkran.Dugme">
+    <style name="Vezir.Dugme.Vurgu" parent="Vezir.Dugme">
         <item name="android:textColor">@color/renk_vurgu</item>
     </style>
 
-    <style name="TamEkran.Dugme.Ikincil" parent="TamEkran.Dugme">
+    <style name="Vezir.Dugme.Ikincil" parent="Vezir.Dugme">
         <item name="android:textColor">@color/renk_yazi_ikincil</item>
     </style>
 
-    <style name="TamEkran.Dugme.Kompakt" parent="@android:style/Widget.Button">
+    <style name="Vezir.Dugme.Kompakt" parent="@android:style/Widget.Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
@@ -54,7 +54,7 @@
     </style>
 
     <!-- Ayarlar Ekranı Tekrar Kullanılabilir Stiller (DRY) -->
-    <style name="TamEkran.AyarDugme" parent="TamEkran.Dugme">
+    <style name="Vezir.AyarDugme" parent="Vezir.Dugme">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_min_yukseklik</item>
@@ -71,11 +71,11 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <style name="TamEkran.AyarDugme.Vurgu" parent="TamEkran.AyarDugme">
+    <style name="Vezir.AyarDugme.Vurgu" parent="Vezir.AyarDugme">
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TamEkran.AyarDugme.Kompakt" parent="TamEkran.Dugme.Kompakt">
+    <style name="Vezir.AyarDugme.Kompakt" parent="Vezir.Dugme.Kompakt">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/buton_kompakt_min_yukseklik</item>
@@ -87,7 +87,7 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <style name="TamEkran.AkordeonKart" parent="">
+    <style name="Vezir.AkordeonKart" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
@@ -96,7 +96,7 @@
         <item name="android:layout_marginBottom">10dp</item>
     </style>
 
-    <style name="TamEkran.AkordeonBaslik" parent="">
+    <style name="Vezir.AkordeonBaslik" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
@@ -107,7 +107,7 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <style name="TamEkran.AkordeonBaslikYazi" parent="">
+    <style name="Vezir.AkordeonBaslikYazi" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -116,7 +116,7 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TamEkran.AkordeonSayac" parent="">
+    <style name="Vezir.AkordeonSayac" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/renk_yazi_ikincil</item>
@@ -125,7 +125,7 @@
         <item name="android:layout_marginEnd">8dp</item>
     </style>
 
-    <style name="TamEkran.AkordeonOk" parent="">
+    <style name="Vezir.AkordeonOk" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:text">▸</item>
@@ -134,7 +134,7 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TamEkran.AkordeonIcerik" parent="">
+    <style name="Vezir.AkordeonIcerik" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
@@ -142,7 +142,7 @@
         <item name="android:visibility">gone</item>
     </style>
 
-    <style name="TamEkran.AyarGrupEtiket" parent="">
+    <style name="Vezir.AyarGrupEtiket" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/renk_yazi_ana</item>
@@ -151,7 +151,7 @@
     </style>
 
     <!-- Kalibratör Diyalogları Tekrar Kullanılabilir Stiller (DRY) -->
-    <style name="TamEkran.KalibratorAdimDugme" parent="@android:style/Widget.Button">
+    <style name="Vezir.KalibratorAdimDugme" parent="@android:style/Widget.Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minWidth">@dimen/buton_kompakt_min_yukseklik</item>
@@ -169,13 +169,13 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TamEkran.KalibratorKontrolDugme" parent="TamEkran.Dugme.Kompakt">
+    <style name="Vezir.KalibratorKontrolDugme" parent="Vezir.Dugme.Kompakt">
         <item name="android:layout_width">match_parent</item>
         <item name="android:textColor">@color/renk_yazi_acik</item>
         <item name="android:layout_marginBottom">6dp</item>
     </style>
 
-    <style name="TamEkran.KalibratorSekmeDugme" parent="TamEkran.Dugme.Kompakt">
+    <style name="Vezir.KalibratorSekmeDugme" parent="Vezir.Dugme.Kompakt">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
@@ -184,7 +184,7 @@
         <item name="android:textColor">@color/renk_yazi_pasif</item>
     </style>
 
-    <style name="TamEkran.KalibratorEtiket" parent="">
+    <style name="Vezir.KalibratorEtiket" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/renk_yazi_acik</item>
@@ -193,7 +193,7 @@
         <item name="android:layout_marginBottom">4dp</item>
     </style>
 
-    <style name="TamEkran.KalibratorSeekBar" parent="@android:style/Widget.SeekBar">
+    <style name="Vezir.KalibratorSeekBar" parent="@android:style/Widget.SeekBar">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>

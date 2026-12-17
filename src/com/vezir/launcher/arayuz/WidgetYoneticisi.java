@@ -5,6 +5,7 @@ import com.vezir.launcher.AnaEkranActivity;
 import com.vezir.launcher.yardimci.ArkaPlanHavuzu;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.sistem.HizliAraclarYoneticisi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.model.MasaustuKaydi;
 import com.vezir.launcher.depo.MasaustuModelDeposu;
@@ -133,7 +134,7 @@ public class WidgetYoneticisi {
         this.host = new AppWidgetHost(context, APPWIDGET_HOST_ID) {
             @Override
             protected AppWidgetHostView onCreateView(Context ctx, int appWidgetId, AppWidgetProviderInfo appWidget) {
-                return new TamEkranWidgetHostView(ctx);
+                return new VezirWidgetHostView(ctx);
             }
         };
     }
@@ -229,7 +230,7 @@ public class WidgetYoneticisi {
                 try {
                     tamEkranSimge = pm.getApplicationIcon(tamEkranPaket);
                 } catch (Throwable t) {
-                    LauncherLog.d("WidgetYoneticisi", "Tam Ekran simgesi alinamadi: " + t.getMessage());
+                    LauncherLog.d("WidgetYoneticisi", "Vezir Launcher simgesi alinamadi: " + t.getMessage());
                 }
                 if (tamEkranSimge == null) {
                     try {
@@ -481,8 +482,8 @@ public class WidgetYoneticisi {
                 }
             };
 
-            if (hostView instanceof TamEkranWidgetHostView) {
-                TamEkranWidgetHostView teView = (TamEkranWidgetHostView) hostView;
+            if (hostView instanceof VezirWidgetHostView) {
+                VezirWidgetHostView teView = (VezirWidgetHostView) hostView;
                 teView.setUzunBasmaDinleyicisi(uzunBasma);
                 teView.setSuruklemeBaslatGorevi(new Runnable() {
                     @Override
@@ -607,12 +608,7 @@ public class WidgetYoneticisi {
                     Intent cfgNiyet = new Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
                     cfgNiyet.setComponent(info.configure);
                     cfgNiyet.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
-                    try {
-                        activity.startActivity(cfgNiyet);
-                    } catch (Throwable t) {
-                        LauncherLog.w("WidgetYoneticisi", "Widget yapilandirma acilamadi", t);
-                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.widget_ayar_acilamadi));
-                    }
+                    GuvenliNiyetYardimcisi.baslat(activity, cfgNiyet, R.string.widget_ayar_acilamadi);
                 }
             });
         }

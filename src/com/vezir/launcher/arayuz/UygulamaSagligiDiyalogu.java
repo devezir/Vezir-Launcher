@@ -8,6 +8,7 @@ import com.vezir.launcher.sistem.CiftSimAgYardimcisi;
 import com.vezir.launcher.CihazYoneticiAlicisi;
 import com.vezir.launcher.sistem.EkranKilitleyici;
 import com.vezir.launcher.depo.KullanimSayaci;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
 import com.vezir.launcher.sistem.SistemAraclariYardimcisi;
@@ -135,7 +136,7 @@ public final class UygulamaSagligiDiyalogu {
                         ? activity.getString(erisilebilirlik ? R.string.saglik_durum_etkin : R.string.saglik_btn_ac_onayla)
                         : null,
                 erisilebilirlikUyumlu ? new Runnable() {
-                    @Override public void run() { EkranKilitleyici.erisilebilirlikOnayDiyaloguGoster(activity); }
+                    @Override public void run() { EkranKilitleyiciDiyalogu.erisilebilirlikOnayDiyaloguGoster(activity); }
                 } : null);
 
         // 3. Cihaz Yöneticisi (Yedek / API 8-27 kilit)
@@ -147,16 +148,12 @@ public final class UygulamaSagligiDiyalogu {
                 new Runnable() {
                     @Override
                     public void run() {
-                        try {
-                            ComponentName bilesen = new ComponentName(activity, CihazYoneticiAlicisi.class);
-                            Intent niyet = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
-                            niyet.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, bilesen);
-                            niyet.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                                    activity.getString(R.string.kilit_dpm_aciklama, activity.getString(R.string.uygulama_adi)));
-                            activity.startActivity(niyet);
-                        } catch (Throwable t) {
-                            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.kilit_dpm_acilamadi));
-                        }
+                        ComponentName bilesen = new ComponentName(activity, CihazYoneticiAlicisi.class);
+                        Intent niyet = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+                        niyet.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, bilesen);
+                        niyet.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                                activity.getString(R.string.kilit_dpm_aciklama, activity.getString(R.string.uygulama_adi)));
+                        GuvenliNiyetYardimcisi.baslat(activity, niyet, R.string.kilit_dpm_acilamadi);
                     }
                 });
 
@@ -167,7 +164,7 @@ public final class UygulamaSagligiDiyalogu {
                 activity.getString(R.string.saglik_pil_aciklama),
                 activity.getString(pilSinirsiz ? R.string.saglik_btn_detay : R.string.saglik_btn_duzelt),
                 new Runnable() {
-                    @Override public void run() { SistemAraclariYardimcisi.pilKisitlamaRehberiGoster(activity); }
+                    @Override public void run() { EkranKilitleyiciDiyalogu.pilKisitlamaRehberiGoster(activity); }
                 });
 
         // 5. Otomatik Başlatma (OEM arka plan koruması)
@@ -205,11 +202,7 @@ public final class UygulamaSagligiDiyalogu {
                 kullanimUyumlu ? new Runnable() {
                     @Override
                     public void run() {
-                        try {
-                            activity.startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
-                        } catch (Throwable t) {
-                            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.rapor_izin_acilamadi));
-                        }
+                        GuvenliNiyetYardimcisi.baslat(activity, new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), R.string.rapor_izin_acilamadi);
                     }
                 } : null);
 
@@ -222,11 +215,7 @@ public final class UygulamaSagligiDiyalogu {
                 new Runnable() {
                     @Override
                     public void run() {
-                        try {
-                            activity.startActivity(new Intent(activity, AgModuWidgetAyarActivity.class));
-                        } catch (Throwable t) {
-                            LauncherLog.d("UygulamaSagligi", "Ag widget ayari acilamadi: " + t.getMessage());
-                        }
+                        GuvenliNiyetYardimcisi.aktiviteAc(activity, AgModuWidgetAyarActivity.class);
                     }
                 });
 
@@ -241,11 +230,9 @@ public final class UygulamaSagligiDiyalogu {
                 Build.VERSION.SDK_INT >= 23 ? new Runnable() {
                     @Override
                     public void run() {
-                        try {
-                            Intent niyet = new Intent("android.settings.action.MANAGE_WRITE_SETTINGS");
-                            niyet.setData(Uri.parse("package:" + activity.getPackageName()));
-                            activity.startActivity(niyet);
-                        } catch (Throwable t) {
+                        Intent niyet = new Intent("android.settings.action.MANAGE_WRITE_SETTINGS");
+                        niyet.setData(Uri.parse("package:" + activity.getPackageName()));
+                        if (!GuvenliNiyetYardimcisi.baslat(activity, niyet)) {
                             SistemAraclariYardimcisi.uygulamaBilgisiAc(activity, activity.getPackageName());
                         }
                     }

@@ -31,7 +31,7 @@ import java.util.List;
  */
 public abstract class AgModuWidgetTemelSaglayici extends AppWidgetProvider {
 
-    public static final String ACTION_WIDGET_YENILE = "com.vezir.launcher.ACTION_AG_WIDGET_YENILE";
+    private static final String ACTION_WIDGET_YENILE = "com.vezir.launcher.ACTION_AG_WIDGET_YENILE";
 
     protected abstract boolean seritMi();
 

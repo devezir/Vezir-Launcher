@@ -53,8 +53,8 @@ public class OtomatikYedeklemeYoneticisi {
 
                     // Rotasyon: 2 -> 3, 1 -> 2
                     for (int i = MAKS_OTO_YEDEK - 1; i >= 1; i--) {
-                        File eski = new File(dizin, "TamEkran_OtoYedek_" + i + ".json");
-                        File yeni = new File(dizin, "TamEkran_OtoYedek_" + (i + 1) + ".json");
+                        File eski = new File(dizin, "VezirLauncher_OtoYedek_" + i + ".json");
+                        File yeni = new File(dizin, "VezirLauncher_OtoYedek_" + (i + 1) + ".json");
                         if (eski.exists()) {
                             if (yeni.exists()) yeni.delete();
                             eski.renameTo(yeni);
@@ -62,7 +62,7 @@ public class OtomatikYedeklemeYoneticisi {
                     }
 
                     // Ana yedeği 1 numaralı oto yedek olarak kopyala
-                    File hedef = new File(dizin, "TamEkran_OtoYedek_1.json");
+                    File hedef = new File(dizin, "VezirLauncher_OtoYedek_1.json");
                     dosyaKopyala(anaYedek, hedef);
                 } catch (Throwable t) {
                     LauncherLog.w("OtomatikYedeklemeYoneticisi", "otomatikYedekle hatasi", t);
@@ -82,7 +82,7 @@ public class OtomatikYedeklemeYoneticisi {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault());
 
         for (int i = 1; i <= MAKS_OTO_YEDEK; i++) {
-            File f = new File(dizin, "TamEkran_OtoYedek_" + i + ".json");
+            File f = new File(dizin, "VezirLauncher_OtoYedek_" + i + ".json");
             if (f.exists() && f.length() > 0) {
                 OtoYedekBilgisi info = new OtoYedekBilgisi();
                 info.dosya = f;

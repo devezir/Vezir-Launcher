@@ -625,9 +625,9 @@ public class BirimTestler {
         dogrula("AyarBankasi: Varsayılan çekmece sütun 4, satır 6",
                 AyarBankasi.getCekmeceSutun(null) == 4 && AyarBankasi.getCekmeceSatir(null) == 6);
         dogrula("AyarBankasi: Özel dosya anahtarları tanımlı",
-                "tamekran_kullanim_sayaci".equals(AyarBankasi.PREF_SAYAC_DOSYA)
-                        && "tamekran_ozel_etiketler".equals(AyarBankasi.PREF_OZEL_ETIKET_DOSYA)
-                        && "tamekran_uygulama_kilidi".equals(AyarBankasi.PREF_KILIT_DOSYA));
+                "vezir_kullanim_sayaci".equals(AyarBankasi.PREF_SAYAC_DOSYA)
+                        && "vezir_ozel_etiketler".equals(AyarBankasi.PREF_OZEL_ETIKET_DOSYA)
+                        && "vezir_uygulama_kilidi".equals(AyarBankasi.PREF_KILIT_DOSYA));
 
         // 6. Gerçek LauncherDurumu Durum Makinesi Sabitleri
         Set<Integer> durumlar = new HashSet<Integer>(Arrays.asList(

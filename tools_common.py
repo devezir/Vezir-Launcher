@@ -12,7 +12,26 @@ AAPT2 = os.path.join(TOOLS_DIR, "aapt2.exe" if os.name == "nt" else "aapt2")
 JAVAC = os.path.join(JDK_BIN, "javac.exe" if os.name == "nt" else "javac")
 JAVA = os.path.join(JDK_BIN, "java.exe" if os.name == "nt" else "java")
 JARSIGNER = os.path.join(JDK_BIN, "jarsigner.exe" if os.name == "nt" else "jarsigner")
-ANDROID_JAR = os.environ.get("ANDROID_JAR", os.path.join(TOOLS_DIR, "android-33.jar"))
+def _find_android_jar():
+    env_jar = os.environ.get("ANDROID_JAR")
+    if env_jar:
+        return env_jar
+    sdk_36 = os.path.join(
+        os.environ.get("LOCALAPPDATA", ""),
+        "Android", "Sdk", "platforms", "android-36", "android.jar"
+    )
+    candidates = [
+        os.path.join(TOOLS_DIR, "android-36.jar"),
+        sdk_36,
+        os.path.join(TOOLS_DIR, "android-33.jar"),
+    ]
+    for path in candidates:
+        if path and os.path.exists(path):
+            return path
+    return os.path.join(TOOLS_DIR, "android-33.jar")
+
+
+ANDROID_JAR = _find_android_jar()
 R8_JAR = os.path.join(TOOLS_DIR, "r8.jar")
 SIGNER_JAR = os.path.join(TOOLS_DIR, "uber-apk-signer.jar")
 BUNDLETOOL_JAR = os.path.join(TOOLS_DIR, "bundletool.jar")

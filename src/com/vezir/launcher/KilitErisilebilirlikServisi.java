@@ -2,21 +2,32 @@ package com.vezir.launcher;
 
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.Intent;
 import android.os.Build;
 import android.view.accessibility.AccessibilityEvent;
 
 /**
- * Tam Ekran - Çift Dokunmayla Ekran Kilitleme Servisi (Android 9.0 - 17)
+ * Vezir Launcher - Çift Dokunmayla Ekran Kilitleme Servisi (Android 9.0 - 17)
  * Parmak izi okuyucuyu devre dışı bırakmadan ekranı anında kilitler.
  */
 public class KilitErisilebilirlikServisi extends AccessibilityService {
 
-    public static KilitErisilebilirlikServisi ornek;
+    private static volatile KilitErisilebilirlikServisi ornek;
+
+    public static boolean isAktif() {
+        return ornek != null;
+    }
 
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
         ornek = this;
+    }
+
+    @Override
+    public boolean onUnbind(Intent intent) {
+        ornek = null;
+        return super.onUnbind(intent);
     }
 
     @Override
@@ -35,8 +46,9 @@ public class KilitErisilebilirlikServisi extends AccessibilityService {
      * Ekranı donanımsal güç tuşuna basılmış gibi anında kilitler.
      */
     public static boolean ekraniKilitle() {
-        if (ornek != null && Build.VERSION.SDK_INT >= 28) {
-            return ornek.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+        KilitErisilebilirlikServisi servis = ornek;
+        if (servis != null && Build.VERSION.SDK_INT >= 28) {
+            return servis.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
         }
         return false;
     }

@@ -3,6 +3,7 @@ package com.vezir.launcher;
 import com.vezir.launcher.sistem.AgModuWidgetTemelSaglayici;
 import com.vezir.launcher.yardimci.AlfabeIndeksYardimcisi;
 import com.vezir.launcher.arayuz.AnaEkranAramaYardimcisi;
+import com.vezir.launcher.arayuz.AnaEkranCanliOnizlemeYardimcisi;
 import com.vezir.launcher.arayuz.AnaEkranHareketVeTusYoneticisi;
 import com.vezir.launcher.arayuz.AnaEkranSuruklemeYardimcisi;
 import com.vezir.launcher.arayuz.AramaVeCekmeceKontrolcusu;
@@ -213,6 +214,10 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        com.vezir.launcher.sistem.KlasorSimgeUretici.kopruyiKaydet();
+        com.vezir.launcher.sistem.PinKisayolYardimcisi.kopruyiKaydet();
+        com.vezir.launcher.arayuz.EkranKilitleyiciDiyalogu.kopruyiKaydet();
+        com.vezir.launcher.arayuz.UygulamaKilidiDiyalogu.kopruyiKaydet();
         olusturmaDilKodu = DilYoneticisi.getSeciliDilKodu(this);
         setContentView(R.layout.activity_ana_ekran);
 
@@ -314,15 +319,8 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     public void cekmeceIzgaraGuncelle(int sutun, int satir, boolean kilavuz) {
-        if (panelTumUygulamalar != null && panelTumUygulamalar.getVisibility() != View.VISIBLE) {
-            cekmeceyiAc();
-        }
-        if (izgaraTumUygulamalar != null) {
-            izgaraTumUygulamalar.setNumColumns(sutun);
-        }
-        if (menuAdaptoru != null) {
-            menuAdaptoru.setIzgara(sutun, satir, kilavuz);
-        }
+        AnaEkranCanliOnizlemeYardimcisi.cekmeceIzgaraGuncelle(
+                this, panelTumUygulamalar, izgaraTumUygulamalar, menuAdaptoru, sutun, satir, kilavuz);
     }
 
     public void canliMasaustuSimgeBoyutuGuncelle(int olcek) {
@@ -338,31 +336,7 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     public void canliDockSimgeBoyutuGuncelle(int olcek) {
-        if (dockYuvalari != null) {
-            int dockYukseklikDp = AyarBankasi.getDockYuksekligi(this);
-            int dikeyPayDp = Math.max(28, dockYukseklikDp - 18);
-            float hedefSimgeDp = Math.min((float) dikeyPayDp, (dockYukseklikDp * 0.60f) * (olcek / 100.0f));
-            hedefSimgeDp = Math.max(24.0f, hedefSimgeDp);
-            int simgePx = ArayuzYardimcisi.dpToPx(this, (int) hedefSimgeDp);
-
-            for (int i = 0; i < dockYuvalari.getChildCount(); i++) {
-                View slot = dockYuvalari.getChildAt(i);
-                if (slot instanceof ViewGroup) {
-                    ViewGroup vg = (ViewGroup) slot;
-                    for (int j = 0; j < vg.getChildCount(); j++) {
-                        View sub = vg.getChildAt(j);
-                        if (sub instanceof ImageView) {
-                            ViewGroup.LayoutParams lp = sub.getLayoutParams();
-                            if (lp != null) {
-                                lp.width = simgePx;
-                                lp.height = simgePx;
-                                sub.setLayoutParams(lp);
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliDockSimgeBoyutuGuncelle(this, dockYuvalari, olcek);
     }
 
     public void canliSimgeBoyutuGuncelle(int olcek) {
@@ -372,34 +346,15 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     public void canliCekmeceSaydamlikGuncelle(int saydamlikYuzdesi) {
-        if (panelTumUygulamalar != null) {
-            if (panelTumUygulamalar.getVisibility() != View.VISIBLE) {
-                cekmeceyiAc();
-            }
-            int alpha = saydamlikYuzdesi * 255 / 100;
-            panelTumUygulamalar.setBackgroundColor(Color.argb(alpha, 26, 26, 26));
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliCekmeceSaydamlikGuncelle(this, panelTumUygulamalar, saydamlikYuzdesi);
     }
 
     public void canliDockSayisiGuncelle(int yeniSayi) {
-        SharedPreferences sp = AyarBankasi.getAyarlar(this);
-        AyarBankasi.editorKaydet(sp.edit().putInt(YedeklemeYoneticisi.PREF_DOCK_SIMGE_SAYISI, yeniSayi));
-        dockYukle();
+        AnaEkranCanliOnizlemeYardimcisi.canliDockSayisiGuncelle(this, yeniSayi);
     }
 
     public void canliDockYuksekligiGuncelle(int yeniYukseklikDp) {
-        View dockBar = findViewById(R.id.sabit_alt_cubuk);
-        if (dockBar != null) {
-            ViewGroup.LayoutParams lp = dockBar.getLayoutParams();
-            if (lp != null) {
-                lp.height = ArayuzYardimcisi.dpToPx(this, yeniYukseklikDp);
-                dockBar.setLayoutParams(lp);
-            }
-        }
-        dockYukle();
-        if (masaustuSayfaliGorunum != null) {
-            masaustuSayfaliGorunum.requestLayout();
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliDockYuksekligiGuncelle(this, masaustuSayfaliGorunum, yeniYukseklikDp);
     }
 
     public void canliEtiketGosterGuncelle(boolean goster) {
@@ -430,81 +385,39 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     }
 
     public void canliSikKullanilanlarGuncelle(boolean acik) {
-        if (satirSikKullanilanlar != null) {
-            if (acik) {
-                SharedPreferences sp = AyarBankasi.getAyarlar(this);
-                boolean eski = sp.getBoolean(AyarlarActivity.PREF_SIK_KULLANILANLAR_MODU, true);
-                AyarBankasi.editorKaydet(sp.edit().putBoolean(AyarlarActivity.PREF_SIK_KULLANILANLAR_MODU, true));
-                sikKullanilanlariGoster();
-                AyarBankasi.editorKaydet(sp.edit().putBoolean(AyarlarActivity.PREF_SIK_KULLANILANLAR_MODU, eski));
-            } else {
-                satirSikKullanilanlar.setVisibility(View.GONE);
-            }
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliSikKullanilanlarGuncelle(this, satirSikKullanilanlar, acik, new Runnable() {
+            @Override public void run() { sikKullanilanlariGoster(); }
+        });
     }
 
     public void canliCekmeceSekmeleriGuncelle(boolean goster) {
-        if (kapsayiciKategoriSekmeleri != null && kapsayiciKategoriSekmeleri.getParent() instanceof View) {
-            ((View) kapsayiciKategoriSekmeleri.getParent()).setVisibility(goster ? View.VISIBLE : View.GONE);
-            if (goster && kapsayiciKategoriSekmeleri.getChildCount() == 0) {
-                SharedPreferences sp = AyarBankasi.getAyarlar(this);
-                boolean eski = sp.getBoolean(AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, true);
-                AyarBankasi.editorKaydet(sp.edit().putBoolean(AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, true));
-                kategoriSekmeleriniYukle();
-                AyarBankasi.editorKaydet(sp.edit().putBoolean(AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, eski));
-            }
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliCekmeceSekmeleriGuncelle(this, kapsayiciKategoriSekmeleri, goster, new Runnable() {
+            @Override public void run() { kategoriSekmeleriniYukle(); }
+        });
     }
 
     public void canliSiralamaGuncelle(int siralama) {
-        CekmeceSiralamasi.setSiralamaTuru(this, siralama);
-        CekmeceSiralamasi.sirala(this, tumUygulamalarListesi);
-        if (menuAdaptoru != null) {
-            menuAdaptoru.notifyDataSetChanged();
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliSiralamaGuncelle(this, tumUygulamalarListesi, menuAdaptoru, siralama);
     }
 
     public void canliDockStiliGuncelle(int stil) {
-        View dockBar = findViewById(R.id.sabit_alt_cubuk);
-        if (dockBar != null) {
-            DockArkaPlanYoneticisi.stiliUygula(dockBar, this, stil);
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliDockStiliGuncelle(this, stil);
     }
 
     public void canliDockGorunurlukGuncelle(boolean gorunur) {
-        View dockBar = findViewById(R.id.sabit_alt_cubuk);
-        if (dockBar != null) {
-            dockBar.setVisibility(gorunur ? View.VISIBLE : View.GONE);
-        }
-        if (masaustuSayfaliGorunum != null) {
-            masaustuSayfaliGorunum.requestLayout();
-        }
+        AnaEkranCanliOnizlemeYardimcisi.canliDockGorunurlukGuncelle(this, masaustuSayfaliGorunum, gorunur);
     }
 
     public void guvenliAlanKilavuzunuGoster(int solDp, int ustDp, int sagDp, int altDp) {
-        if (guvenliAlanKilavuzu == null) return;
-        guvenliAlanKilavuzunuGuncelle(solDp, ustDp, sagDp, altDp);
-        guvenliAlanKilavuzu.setVisibility(View.VISIBLE);
+        AnaEkranCanliOnizlemeYardimcisi.guvenliAlanKilavuzunuGoster(this, guvenliAlanKilavuzu, solDp, ustDp, sagDp, altDp);
     }
 
     public void guvenliAlanKilavuzunuGuncelle(int solDp, int ustDp, int sagDp, int altDp) {
-        if (guvenliAlanKilavuzu == null) return;
-        int solPx = ArayuzYardimcisi.dpToPx(this, solDp);
-        int ustPx = ArayuzYardimcisi.dpToPx(this, ustDp);
-        int sagPx = ArayuzYardimcisi.dpToPx(this, sagDp);
-        int altPx = ArayuzYardimcisi.dpToPx(this, altDp);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT
-        );
-        lp.setMargins(solPx, ustPx, sagPx, altPx);
-        guvenliAlanKilavuzu.setLayoutParams(lp);
+        AnaEkranCanliOnizlemeYardimcisi.guvenliAlanKilavuzunuGuncelle(this, guvenliAlanKilavuzu, solDp, ustDp, sagDp, altDp);
     }
 
     public void guvenliAlanKilavuzunuGizle() {
-        if (guvenliAlanKilavuzu != null) {
-            guvenliAlanKilavuzu.setVisibility(View.GONE);
-        }
+        AnaEkranCanliOnizlemeYardimcisi.guvenliAlanKilavuzunuGizle(guvenliAlanKilavuzu);
     }
 
     @Override

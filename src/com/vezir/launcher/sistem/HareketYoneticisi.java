@@ -5,6 +5,7 @@ import com.vezir.launcher.yardimci.ArayuzTemelYardimcisi;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.AyarlarActivity;
 import com.vezir.launcher.R;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 
 
 
@@ -103,7 +104,7 @@ public class HareketYoneticisi {
                 activity.cekmeceyiAc();
                 break;
             case EYLEM_AYARLAR:
-                activity.startActivity(new Intent(activity, AyarlarActivity.class));
+                GuvenliNiyetYardimcisi.aktiviteAc(activity, AyarlarActivity.class);
                 break;
             case EYLEM_FENER:
                 FenerYoneticisi.toggle(activity);

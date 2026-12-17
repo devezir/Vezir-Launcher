@@ -238,13 +238,16 @@ public final class KalicilikVeGocTestleri {
             d.dogrula("Widget Izgara Modeli: widget:42 TUR_WIDGET olarak tanınır",
                     MasaustuKaydi.turBelirle("widget:42") == MasaustuKaydi.TUR_WIDGET);
 
-            // 5l. DilYoneticisi: yayın kapsamı Sistem + TR + EN (diğerleri docs/i18n-wip'te)
-            d.dogrula("DilYoneticisi: 3 seçenek (Sistem + TR + EN) ve Locale dönüşümü doğru",
-                    DilYoneticisi.DIL_KODLARI.length == 3
-                    && "en".equals(DilYoneticisi.localeOlustur("en").getLanguage())
-                    && "tr".equals(DilYoneticisi.localeOlustur("tr").getLanguage())
-                    && DilYoneticisi.localeOlustur("") == null
-                    && "Sistem Dili (Otomatik)".equals(DilYoneticisi.getDilAdi("bilinmeyen")));
+            // 5l. DilYoneticisi: 11 dil + Sistem (12 seçenek) ve Locale dönüşümü
+            d.dogrula("DilYoneticisi: 12 seçenek ve Locale dönüşümü doğru",
+                    DilYoneticisi.DIL_KODLARI.length == 12
+                            && DilYoneticisi.DIL_ADLARI.length == 12
+                            && "en".equals(DilYoneticisi.localeOlustur("en").getLanguage())
+                            && "tr".equals(DilYoneticisi.localeOlustur("tr").getLanguage())
+                            && "zh".equals(DilYoneticisi.localeOlustur("zh-CN").getLanguage())
+                            && "CN".equals(DilYoneticisi.localeOlustur("zh-CN").getCountry())
+                            && DilYoneticisi.localeOlustur("") == null
+                            && "Sistem Dili (Otomatik)".equals(DilYoneticisi.getDilAdi("bilinmeyen")));
 
             // 5m. Uygulama içi kısayol uzun basma tercihi (Ana Sayfa & Çekmece bağımsız) + null güvenliği
             boolean baslangicAktif = AyarBankasi.uzunBasmaOgesiAktifMi(null, true, "uygulama_kisayollari");

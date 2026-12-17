@@ -4,6 +4,7 @@ import com.vezir.launcher.AnaEkranActivity;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.sistem.FenerYoneticisi;
 import com.vezir.launcher.sistem.HareketYoneticisi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
 import com.vezir.launcher.sistem.SesModuYoneticisi;
@@ -165,14 +166,9 @@ public class SimgeKaydirmaYoneticisi {
                 return true;
 
             case EYLEM_SESLI_ARAMA:
-                try {
-                    Intent intent = new Intent(android.speech.RecognizerIntent.ACTION_WEB_SEARCH);
-                    intent.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                    aktivite.startActivity(intent);
-                    return true;
-                } catch (Throwable t) {
-                    return false;
-                }
+                Intent intent = new Intent(android.speech.RecognizerIntent.ACTION_WEB_SEARCH);
+                intent.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                return GuvenliNiyetYardimcisi.baslat(aktivite, intent);
 
             case EYLEM_AYARLAR:
                 HareketYoneticisi.eylemiCalistir(aktivite, HareketYoneticisi.EYLEM_AYARLAR);

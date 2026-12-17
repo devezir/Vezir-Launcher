@@ -6,6 +6,7 @@ import com.vezir.launcher.sistem.BildirimYoneticisi;
 import com.vezir.launcher.sistem.IsProfiliYardimcisi;
 import com.vezir.launcher.depo.KisayolYoneticisi;
 import com.vezir.launcher.depo.KullanimSayaci;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.model.OgeTuru;
 import com.vezir.launcher.R;
@@ -154,42 +155,18 @@ public final class ArayuzYardimcisi {
      */
     public static void playStoreAc(Context context, String paketAdi) {
         if (context == null || paketAdi == null) return;
-        try {
-            Intent niyet = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + paketAdi));
-            if (!(context instanceof Activity)) {
-                niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            }
-            context.startActivity(niyet);
-        } catch (Exception e) {
-            try {
-                Intent webNiyet = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + paketAdi));
-                if (!(context instanceof Activity)) {
-                    webNiyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                }
-                context.startActivity(webNiyet);
-            } catch (Exception e2) {
-                LauncherLog.w("ArayuzYardimcisi", "Play Store ve Web market acilamadi: " + paketAdi, e2);
-                toast(context, context.getString(R.string.magaza_acilamadi));
-            }
+        if (GuvenliNiyetYardimcisi.baslat(context, new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + paketAdi)))) {
+            return;
         }
+        Intent webNiyet = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + paketAdi));
+        GuvenliNiyetYardimcisi.baslat(context, webNiyet, R.string.magaza_acilamadi);
     }
 
     /**
      * Verilen paket adına ait uygulamanın varsayılan etkinliğini başlatır.
      */
     public static boolean uygulamaBaslat(Context context, String paketAdi) {
-        if (context == null || paketAdi == null) return false;
-        try {
-            Intent niyet = context.getPackageManager().getLaunchIntentForPackage(paketAdi);
-            if (niyet != null) {
-                niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(niyet);
-                return true;
-            }
-        } catch (Throwable t) {
-            LauncherLog.w("ArayuzYardimcisi", "Uygulama baslatilamadi: " + paketAdi, t);
-        }
-        return false;
+        return GuvenliNiyetYardimcisi.uygulamaBaslat(context, paketAdi);
     }
 
     private static boolean kalibratorKonumAltta = true;
@@ -397,26 +374,22 @@ public final class ArayuzYardimcisi {
         final Runnable baslatmaGorevi = new Runnable() {
             @Override
             public void run() {
-                try {
                     KullanimSayaci.uygulamayiBaslatti(activity, app.paketAdi);
-                    activity.startActivity(calistirilacakNiyet);
-                    if (onBaslatildi != null) {
-                        onBaslatildi.run();
+                    if (GuvenliNiyetYardimcisi.baslat(activity, calistirilacakNiyet)) {
+                        if (onBaslatildi != null) {
+                            onBaslatildi.run();
+                        }
+                        return;
                     }
-                } catch (Exception e) {
-                    try {
-                        Intent fallback = activity.getPackageManager().getLaunchIntentForPackage(app.paketAdi);
-                        if (fallback != null) {
-                            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            activity.startActivity(fallback);
+                    Intent fallback = activity.getPackageManager().getLaunchIntentForPackage(app.paketAdi);
+                    if (fallback != null) {
+                        fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        if (GuvenliNiyetYardimcisi.baslat(activity, fallback)) {
                             if (onBaslatildi != null) onBaslatildi.run();
                             return;
                         }
-                    } catch (Exception e2) {
-                        LauncherLog.w("ArayuzYardimcisi", "Fallback intent basarisiz", e2);
                     }
-                    toast(activity, activity.getString(R.string.acilamadi_hata, e.getMessage()));
-                }
+                    toast(activity, activity.getString(R.string.acilamadi_hata, calistirilacakNiyet.getAction()));
             }
         };
 

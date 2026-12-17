@@ -35,4 +35,39 @@ public final class GuvenliNiyetYardimcisi {
             return false;
         }
     }
+
+    public static boolean baslat(Context context, Intent niyet, String hataMetni) {
+        if (baslat(context, niyet, 0)) {
+            return true;
+        }
+        if (context != null && hataMetni != null && !hataMetni.isEmpty()) {
+            ArayuzTemelYardimcisi.toast(context, hataMetni);
+        }
+        return false;
+    }
+
+    /**
+     * Activity'den yeni ekran acar (Activity baglami olmayan yerde FLAG_ACTIVITY_NEW_TASK ekler).
+     */
+    public static void aktiviteAc(Context context, Class<?> hedefActivity) {
+        if (context == null || hedefActivity == null) return;
+        baslat(context, new Intent(context, hedefActivity));
+    }
+
+    /**
+     * Verilen paket adina ait uygulamanin varsayilan etkinligini baslatir.
+     */
+    public static boolean uygulamaBaslat(Context context, String paketAdi) {
+        if (context == null || paketAdi == null) return false;
+        try {
+            Intent niyet = context.getPackageManager().getLaunchIntentForPackage(paketAdi);
+            if (niyet != null) {
+                niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                return baslat(context, niyet);
+            }
+        } catch (Throwable t) {
+            LauncherLog.w("GuvenliNiyetYardimcisi", "Uygulama baslatilamadi: " + paketAdi, t);
+        }
+        return false;
+    }
 }

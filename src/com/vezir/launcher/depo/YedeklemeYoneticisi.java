@@ -97,7 +97,7 @@ public class YedeklemeYoneticisi {
 
     public static File yedekDosyasi(Context context) {
         File dizin = AyarBankasi.getDosyalarDizini(context);
-        return new File(dizin, "TamEkran_Yedek.json");
+        return new File(dizin, "VezirLauncher_Yedek.json");
     }
 
     public static List<String> gizlenenleriAl(Context context) {

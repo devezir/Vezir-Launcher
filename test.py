@@ -242,7 +242,8 @@ def run_static_guards():
     # 16 & 20. Sıkılaştırılmış Katmanlı Mimari DAG Guard:
     #   model -> depo/sistem/arayuz/root yasak
     #   yardimci -> sistem/arayuz/root yasak
-    #   depo -> arayuz yasak
+    #   depo -> sistem/arayuz yasak
+    #   sistem -> arayuz yasak
     sinif_katmanlari = {}
     for jp in glob.glob(os.path.join(base_dir, "src", "com", "vezir", "launcher", "**", "*.java"), recursive=True):
         rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "vezir", "launcher")).replace(os.sep, "/")
@@ -253,12 +254,14 @@ def run_static_guards():
     for jp in glob.glob(os.path.join(base_dir, "src", "com", "vezir", "launcher", "**", "*.java"), recursive=True):
         rel_pkg = os.path.relpath(jp, os.path.join(base_dir, "src", "com", "vezir", "launcher")).replace(os.sep, "/")
         kaynak_katman = rel_pkg.split("/")[0] if "/" in rel_pkg else "root"
-        if kaynak_katman not in ("model", "yardimci", "depo"):
+        if kaynak_katman not in ("model", "yardimci", "depo", "sistem"):
             continue
         if kaynak_katman == "model":
             yasak_hedefler = ("depo", "sistem", "arayuz", "root")
         elif kaynak_katman == "yardimci":
             yasak_hedefler = ("sistem", "arayuz", "root")
+        elif kaynak_katman == "depo":
+            yasak_hedefler = ("sistem", "arayuz")
         else:
             yasak_hedefler = ("arayuz",)
         with open(jp, "r", encoding="utf-8", errors="replace") as f:
@@ -268,8 +271,10 @@ def run_static_guards():
             hatalar.append(f"[DAG Ihlali] {rel} -> model/ katmani depo/sistem/arayuz/root import edemez")
         elif kaynak_katman == "yardimci" and re.search(r'^import\s+com\.vezir\.launcher\.(?:sistem|arayuz)\.', ham, flags=re.M):
             hatalar.append(f"[DAG Ihlali] {rel} -> yardimci/ katmani sistem/ veya arayuz/ import edemez")
-        elif kaynak_katman == "depo" and re.search(r'^import\s+com\.vezir\.launcher\.arayuz\.', ham, flags=re.M):
-            hatalar.append(f"[DAG Ihlali] {rel} -> depo/ katmani arayuz/ import edemez")
+        elif kaynak_katman == "depo" and re.search(r'^import\s+com\.vezir\.launcher\.(?:sistem|arayuz)\.', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> depo/ katmani sistem/ veya arayuz/ import edemez")
+        elif kaynak_katman == "sistem" and re.search(r'^import\s+com\.vezir\.launcher\.arayuz\.', ham, flags=re.M):
+            hatalar.append(f"[DAG Ihlali] {rel} -> sistem/ katmani arayuz/ import edemez")
         govde = re.sub(r'//.*', '', ham)
         govde = re.sub(r'/\*.*?\*/', '', govde, flags=re.S)
         govde = re.sub(r'^import\s+.*$', '', govde, flags=re.M)
@@ -304,12 +309,18 @@ def run_static_guards():
         if wild_import_pat.search(ham):
             hatalar.append(f"[Wildcard Import Ihlali] {rel}: acik import kullanin")
 
+    # 21. Eski Paket Kimligi (com.tamekran) Yasagi
+    for p in glob.glob(os.path.join(base_dir, "src", "**", "*.java"), recursive=True) + glob.glob(os.path.join(base_dir, "res", "**", "*.xml"), recursive=True) + [manifest_yolu]:
+        with open(p, "r", encoding="utf-8", errors="replace") as f:
+            if "com.tamekran" in f.read():
+                hatalar.append(f"[Eski Paket Ihlali] {os.path.relpath(p, base_dir)}: com.vezir kullanin")
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] 20/20 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n + Katman DAG + Play Uyum + ColorToken + Wildcard + Sikilastirilmis DAG).")
+    print("[*] 21/21 statik mimari guard kontrolleri gecti (UI + Catch + version.json + Dil + Play Store + OgeTuru + Koyu Diyalog + Uyum + Thread + V2 Tek Yazici + Handler + XML i18n + Olu Kaynak + Manifest + Java UI i18n + Katman DAG + Play Uyum + ColorToken + Wildcard + Sikilastirilmis DAG + Paket Kimligi).")
 
 
 run_static_guards()

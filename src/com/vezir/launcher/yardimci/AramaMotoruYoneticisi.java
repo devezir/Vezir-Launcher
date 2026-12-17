@@ -2,6 +2,7 @@ package com.vezir.launcher.yardimci;
 
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.R;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 
 
 
@@ -79,12 +80,7 @@ public class AramaMotoruYoneticisi {
                 break;
         }
 
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            activity.startActivity(intent);
-        } catch (Throwable t) {
-            ArayuzTemelYardimcisi.toast(activity, activity.getString(R.string.tarayici_acilamadi));
-        }
+        GuvenliNiyetYardimcisi.baslat(activity, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), R.string.tarayici_acilamadi);
     }
 }
 

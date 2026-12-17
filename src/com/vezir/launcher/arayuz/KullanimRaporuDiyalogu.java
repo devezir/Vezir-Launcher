@@ -5,6 +5,7 @@ import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.depo.KullanimSayaci;
 import com.vezir.launcher.R;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
@@ -111,11 +112,11 @@ public class KullanimRaporuDiyalogu {
             btnSureIzni.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    try {
-                        activity.startActivity(new android.content.Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
+                    if (GuvenliNiyetYardimcisi.baslat(
+                            activity,
+                            new android.content.Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS),
+                            R.string.rapor_izin_acilamadi)) {
                         ArayuzYardimcisi.toastUzun(activity, activity.getString(R.string.rapor_izin_rehber, activity.getString(R.string.uygulama_adi)));
-                    } catch (Throwable t) {
-                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.rapor_izin_acilamadi));
                     }
                 }
             });

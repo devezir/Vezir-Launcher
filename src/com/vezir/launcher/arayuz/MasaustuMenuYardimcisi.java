@@ -6,6 +6,7 @@ import com.vezir.launcher.sistem.EkranKilitleyici;
 import com.vezir.launcher.depo.KisayolYoneticisi;
 import com.vezir.launcher.R;
 import com.vezir.launcher.sistem.SistemAraclariYardimcisi;
+import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 
 
 
@@ -76,7 +77,7 @@ public final class MasaustuMenuYardimcisi {
                         EkranKilitleyici.kilitle(activity);
                         break;
                     case 7:
-                        activity.startActivity(new Intent(activity, AyarlarActivity.class));
+                        GuvenliNiyetYardimcisi.aktiviteAc(activity, AyarlarActivity.class);
                         break;
                 }
             }

@@ -1,23 +1,15 @@
 package com.vezir.launcher.sistem;
 
 import com.vezir.launcher.yardimci.ArayuzTemelYardimcisi;
-import com.vezir.launcher.arayuz.ArayuzYardimcisi;
-import com.vezir.launcher.arayuz.AyarDiyalogYardimcisi;
 import com.vezir.launcher.yardimci.GuvenliNiyetYardimcisi;
 import com.vezir.launcher.yardimci.LauncherLog;
 import com.vezir.launcher.R;
-import com.vezir.launcher.arayuz.UygulamaKilidiDiyalogu;
 import com.vezir.launcher.depo.UygulamaKilidiYoneticisi;
 
-
-
-
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.ContentUris;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -33,11 +25,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Tam Ekran - Merkezi Sistem Araçları ve Niyet Yardımcısı (System Tools & Intents Helper)
+ * Vezir Launcher - Merkezi Sistem Araçları ve Niyet Yardımcısı (System Tools & Intents Helper)
  * Saat, takvim, hesap makinesi, sesli arama, uygulama sistem ayarları ve kaldırma
  * işlemlerini tek bir merkezde toplar (DRY ve SRP).
  */
 public final class SistemAraclariYardimcisi {
+
+    public interface PinOnayIsteyici {
+        void iste(Activity activity, Runnable onBasarili);
+    }
+
+    private static volatile PinOnayIsteyici pinOnayIsteyici;
+
+    public static void setPinOnayIsteyici(PinOnayIsteyici isteyici) {
+        pinOnayIsteyici = isteyici;
+    }
 
     private SistemAraclariYardimcisi() {}
 
@@ -73,28 +75,19 @@ public final class SistemAraclariYardimcisi {
     }
 
     private static void saatUygulamasiniAcDahili(Context context) {
-        // 1. Standart AlarmClock niyetini dene
-        try {
-            Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
-            if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
+        Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+        if (GuvenliNiyetYardimcisi.baslat(context, intent)) {
             return;
-        } catch (Throwable t) {
-            LauncherLog.d("SistemAraclari", "Standart show alarms intent basarisiz: " + t.getMessage());
         }
 
-        try {
-            Intent intent2 = new Intent(AlarmClock.ACTION_SET_ALARM);
-            if (!(context instanceof Activity)) intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent2);
+        Intent intent2 = new Intent(AlarmClock.ACTION_SET_ALARM);
+        if (GuvenliNiyetYardimcisi.baslat(context, intent2)) {
             return;
-        } catch (Throwable t2) {
-            LauncherLog.d("SistemAraclari", "Standart set alarm intent basarisiz: " + t2.getMessage());
         }
 
         // 2. Yaygın üretici saat paketlerini dene
         for (String pkg : SAAT_PAKETLERI) {
-            if (ArayuzYardimcisi.uygulamaBaslat(context, pkg)) {
+            if (GuvenliNiyetYardimcisi.uygulamaBaslat(context, pkg)) {
                 return;
             }
         }
@@ -124,15 +117,15 @@ public final class SistemAraclariYardimcisi {
             builder.appendPath("time");
             ContentUris.appendId(builder, baslangic);
             Intent intent = new Intent(Intent.ACTION_VIEW).setData(builder.build());
-            if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
-            return;
+            if (GuvenliNiyetYardimcisi.baslat(context, intent)) {
+                return;
+            }
         } catch (Throwable t) {
             LauncherLog.d("SistemAraclari", "Standart takvim intent basarisiz: " + t.getMessage());
         }
 
         for (String pkg : TAKVIM_PAKETLERI) {
-            if (ArayuzYardimcisi.uygulamaBaslat(context, pkg)) {
+            if (GuvenliNiyetYardimcisi.uygulamaBaslat(context, pkg)) {
                 return;
             }
         }
@@ -144,7 +137,10 @@ public final class SistemAraclariYardimcisi {
         if (context instanceof Activity && adayPaketler != null) {
             for (String pkg : adayPaketler) {
                 if (UygulamaKilidiYoneticisi.kilitliMi(context, pkg)) {
-                    UygulamaKilidiDiyalogu.pinSorgulaVeCalistir((Activity) context, gorev);
+                    PinOnayIsteyici isteyici = pinOnayIsteyici;
+                    if (isteyici != null) {
+                        isteyici.iste((Activity) context, gorev);
+                    }
                     return;
                 }
             }
@@ -165,12 +161,8 @@ public final class SistemAraclariYardimcisi {
         niyetler.add(new Intent().setClassName("com.sec.android.app.popupcalculator", "com.sec.android.app.popupcalculator.Calculator"));
 
         for (Intent n : niyetler) {
-            try {
-                if (!(context instanceof Activity)) n.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(n);
+            if (GuvenliNiyetYardimcisi.baslat(context, n)) {
                 return;
-            } catch (Throwable t) {
-                LauncherLog.d("SistemAraclari", "Hesap makinesi intent basarisiz: " + t.getMessage());
             }
         }
 
@@ -200,14 +192,12 @@ public final class SistemAraclariYardimcisi {
     public static void uygulamaBilgisiAc(Context context, String paketAdi) {
         if (context == null || paketAdi == null) return;
 
-        try {
-            Intent niyet = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-            niyet.setData(Uri.parse("package:" + paketAdi));
-            if (!(context instanceof Activity)) niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(niyet);
-        } catch (Throwable t) {
-            ArayuzTemelYardimcisi.toast(context, context.getString(R.string.sistem_uygulama_bilgisi_hata, t.getMessage()));
-        }
+        Intent niyet = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        niyet.setData(Uri.parse("package:" + paketAdi));
+        GuvenliNiyetYardimcisi.baslat(
+                context,
+                niyet,
+                context.getString(R.string.sistem_uygulama_bilgisi_hata, paketAdi));
     }
 
     /**
@@ -238,10 +228,10 @@ public final class SistemAraclariYardimcisi {
         };
         for (Intent niyet : adaylar) {
             try {
-                if (!(context instanceof Activity)) niyet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (pm == null || niyet.resolveActivity(pm) != null) {
-                    context.startActivity(niyet);
-                    return;
+                    if (GuvenliNiyetYardimcisi.baslat(context, niyet)) {
+                        return;
+                    }
                 }
             } catch (Exception e) {
                 LauncherLog.d("SistemAraclari", "Kaldirma niyeti basarisiz (" + niyet.getAction() + "): " + e.getMessage());
@@ -258,12 +248,11 @@ public final class SistemAraclariYardimcisi {
     public static void duvarKagidiSeciciAc(Activity activity) {
         if (activity == null) return;
 
-        try {
-            Intent niyet = new Intent(Intent.ACTION_SET_WALLPAPER);
-            activity.startActivity(Intent.createChooser(niyet, activity.getString(R.string.duvar_kagidi_sec)));
-        } catch (Throwable t) {
-            ArayuzTemelYardimcisi.toast(activity, contextGetStringFallback(activity, R.string.sistem_duvar_kagidi_yok));
-        }
+        Intent niyet = new Intent(Intent.ACTION_SET_WALLPAPER);
+        GuvenliNiyetYardimcisi.baslat(
+                activity,
+                Intent.createChooser(niyet, activity.getString(R.string.duvar_kagidi_sec)),
+                R.string.sistem_duvar_kagidi_yok);
     }
 
     // =========================================================================
@@ -320,73 +309,53 @@ public final class SistemAraclariYardimcisi {
         if (manufacturer != null && (manufacturer.equalsIgnoreCase("xiaomi") ||
                                      manufacturer.equalsIgnoreCase("redmi") ||
                                      manufacturer.equalsIgnoreCase("poco"))) {
-            try {
-                Intent miuiIntent = new Intent("miui.intent.action.PREFERRED_APP_SETTINGS");
-                miuiIntent.addCategory(Intent.CATEGORY_DEFAULT);
-                activity.startActivity(miuiIntent);
+            Intent miuiIntent = new Intent("miui.intent.action.PREFERRED_APP_SETTINGS");
+            miuiIntent.addCategory(Intent.CATEGORY_DEFAULT);
+            if (GuvenliNiyetYardimcisi.baslat(activity, miuiIntent)) {
                 ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_miui_baslatici_sec, activity.getString(R.string.uygulama_adi)));
                 return;
-            } catch (Throwable t) {
-                LauncherLog.d("SistemAraclari", "MIUI Intent 1 basarisiz: " + t.getMessage());
             }
 
-            try {
-                Intent miuiIntent2 = new Intent();
-                miuiIntent2.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.appmanager.ApplicationsDetailsActivity"));
-                activity.startActivity(miuiIntent2);
+            Intent miuiIntent2 = new Intent();
+            miuiIntent2.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.appmanager.ApplicationsDetailsActivity"));
+            if (GuvenliNiyetYardimcisi.baslat(activity, miuiIntent2)) {
                 ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_miui_varsayilan_sec, activity.getString(R.string.uygulama_adi)));
                 return;
-            } catch (Throwable t) {
-                LauncherLog.d("SistemAraclari", "MIUI Intent 2 basarisiz: " + t.getMessage());
             }
         }
 
         // 3. Android Standart Ayarlar > Ana Ekran Ayarları
-        try {
-            Intent niyet = new Intent(Settings.ACTION_HOME_SETTINGS);
-            activity.startActivity(niyet);
+        if (GuvenliNiyetYardimcisi.baslat(activity, new Intent(Settings.ACTION_HOME_SETTINGS))) {
             return;
-        } catch (Throwable t) {
-            LauncherLog.d("SistemAraclari", "ACTION_HOME_SETTINGS basarisiz: " + t.getMessage());
         }
 
         // 4. Android Standart Ayarlar > Varsayılan Uygulamalar
-        try {
-            Intent niyet = new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS);
-            activity.startActivity(niyet);
+        if (GuvenliNiyetYardimcisi.baslat(activity, new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))) {
             return;
-        } catch (Throwable t) {
-            LauncherLog.d("SistemAraclari", "ACTION_MANAGE_DEFAULT_APPS_SETTINGS basarisiz: " + t.getMessage());
         }
 
         // 5. Sistem Başlatıcı Seçici Diyaloğu
-        try {
-            Intent homeChooser = new Intent(Intent.ACTION_MAIN);
-            homeChooser.addCategory(Intent.CATEGORY_HOME);
-            homeChooser.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            activity.startActivity(Intent.createChooser(homeChooser, activity.getString(R.string.sistem_varsayilan_baslatici_sec)));
+        Intent homeChooser = new Intent(Intent.ACTION_MAIN);
+        homeChooser.addCategory(Intent.CATEGORY_HOME);
+        homeChooser.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (GuvenliNiyetYardimcisi.baslat(activity,
+                Intent.createChooser(homeChooser, activity.getString(R.string.sistem_varsayilan_baslatici_sec)))) {
             return;
-        } catch (Throwable t) {
-            LauncherLog.d("SistemAraclari", "createChooser basarisiz: " + t.getMessage());
         }
 
         // 6. Uygulama Detayları Sayfası
-        try {
-            Intent detailsIntent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-            detailsIntent.setData(Uri.fromParts("package", activity.getPackageName(), null));
-            activity.startActivity(detailsIntent);
+        Intent detailsIntent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        detailsIntent.setData(Uri.fromParts("package", activity.getPackageName(), null));
+        if (GuvenliNiyetYardimcisi.baslat(activity, detailsIntent)) {
             ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_detaydan_varsayilan_sec, activity.getString(R.string.uygulama_adi)));
             return;
-        } catch (Throwable t) {
-            LauncherLog.d("SistemAraclari", "APPLICATION_DETAILS_SETTINGS basarisiz: " + t.getMessage());
         }
 
         // 7. Genel Sistem Ayarları Son Çare
-        try {
-            activity.startActivity(new Intent(Settings.ACTION_SETTINGS));
+        if (GuvenliNiyetYardimcisi.baslat(activity, new Intent(Settings.ACTION_SETTINGS))) {
             ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.sistem_ayarlardan_varsayilan_sec, activity.getString(R.string.uygulama_adi)));
-        } catch (Throwable t) {
-            LauncherLog.w("SistemAraclari", "Genel ayarlar dahi acilamadi", t);
+        } else {
+            LauncherLog.w("SistemAraclari", "Genel ayarlar dahi acilamadi");
         }
     }
 
@@ -429,74 +398,6 @@ public final class SistemAraclariYardimcisi {
         }
     }
 
-    public static void pilKisitlamaRehberiGoster(final Activity activity) {
-        if (activity == null || activity.isFinishing()) return;
-        boolean sinirsiz = pilKisitlamasiSinirsizMi(activity);
-        String marka = Build.MANUFACTURER != null ? Build.MANUFACTURER.toLowerCase(java.util.Locale.US) : "";
-        final boolean ozelUretici = marka.contains("xiaomi") || marka.contains("redmi") || marka.contains("poco")
-                || marka.contains("oppo") || marka.contains("realme") || marka.contains("oneplus")
-                || marka.contains("huawei") || marka.contains("honor");
-
-        StringBuilder mesaj = new StringBuilder();
-        mesaj.append(activity.getString(sinirsiz ? R.string.pil_durum_sinirsiz : R.string.pil_durum_kisitli));
-
-        String appAd = activity.getString(R.string.uygulama_adi);
-        if (marka.contains("xiaomi") || marka.contains("redmi") || marka.contains("poco")) {
-            mesaj.append(activity.getString(R.string.pil_adim_xiaomi, appAd));
-        } else if (marka.contains("samsung")) {
-            mesaj.append(activity.getString(R.string.pil_adim_samsung, appAd));
-        } else if (ozelUretici) {
-            mesaj.append(activity.getString(R.string.pil_adim_uretici));
-        } else {
-            mesaj.append(activity.getString(R.string.pil_adim_standart, appAd));
-        }
-
-        Runnable pilAyariAc = new Runnable() {
-            @Override
-            public void run() {
-                if (Build.VERSION.SDK_INT >= 23) {
-                    try {
-                        Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-                        activity.startActivity(intent);
-                        ArayuzTemelYardimcisi.toastUzun(activity, activity.getString(R.string.pil_listeden_sec_ipucu, activity.getString(R.string.uygulama_adi)));
-                        return;
-                    } catch (Throwable t) {
-                        LauncherLog.d("SistemAraclari", "ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS basarisiz: " + t.getMessage());
-                    }
-                }
-                uygulamaBilgisiAc(activity, activity.getPackageName());
-            }
-        };
-
-        CharSequence ikincilMetin = ozelUretici
-            ? activity.getString(R.string.otomatik_baslatma)
-            : activity.getString(R.string.erisilebilirlik);
-        Runnable ikincilGorev = ozelUretici
-            ? new Runnable() {
-                @Override
-                public void run() {
-                    otomatikBaslatmaAyariniAc(activity);
-                }
-            }
-            : new Runnable() {
-                @Override
-                public void run() {
-                    EkranKilitleyici.erisilebilirlikOnayDiyaloguGoster(activity);
-                }
-            };
-
-        AyarDiyalogYardimcisi.bilgiVeyaEylemDiyalogu(
-            activity,
-            activity.getString(R.string.pil_rehber_baslik),
-            mesaj.toString(),
-            activity.getString(R.string.pil_ayarini_ac),
-            pilAyariAc,
-            ikincilMetin,
-            ikincilGorev,
-            activity.getString(R.string.iptal)
-        );
-    }
-
     public static boolean sistemAyarYazmaIzniVarMi(Context context) {
         if (context == null) return false;
         if (Build.VERSION.SDK_INT < 23) return true;
@@ -520,11 +421,8 @@ public final class SistemAraclariYardimcisi {
             new Intent().setComponent(new ComponentName("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"))
         };
         for (Intent intent : adaylar) {
-            try {
-                activity.startActivity(intent);
+            if (GuvenliNiyetYardimcisi.baslat(activity, intent)) {
                 return;
-            } catch (Throwable t) {
-                LauncherLog.d("SistemAraclariYardimcisi", "Otomatik baslatma adayi atlandi: " + t.getMessage());
             }
         }
         uygulamaBilgisiAc(activity, activity.getPackageName());

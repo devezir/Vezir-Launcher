@@ -27,6 +27,19 @@ public final class PinKisayolYardimcisi {
 
     private PinKisayolYardimcisi() {}
 
+    static {
+        kopruyiKaydet();
+    }
+
+    public static void kopruyiKaydet() {
+        KisayolYoneticisi.setPinnedShortcutBaslatici(new KisayolYoneticisi.PinnedShortcutBaslatici() {
+            @Override
+            public boolean baslat(Context context, String paketAdi, String shortcutId) {
+                return baslatPinnedShortcut(context, paketAdi, shortcutId);
+            }
+        });
+    }
+
     public static boolean baslatPinnedShortcut(Context context, String paketAdi, String shortcutId) {
         if (Build.VERSION.SDK_INT < 25 || context == null || paketAdi == null || shortcutId == null) {
             return false;

@@ -4,6 +4,7 @@ import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.depo.KullanimSayaci;
 import com.vezir.launcher.R;
 import com.vezir.launcher.model.UygulamaBilgisi;
+import com.vezir.launcher.yardimci.UyumYardimcisi;
 
 
 
@@ -101,7 +102,7 @@ public class CekmeceSiralamasi {
             final Map<String, Long> zamanHaritasi = new HashMap<String, Long>();
             for (UygulamaBilgisi app : liste) {
                 try {
-                    PackageInfo pi = pm.getPackageInfo(app.paketAdi, 0);
+                    PackageInfo pi = UyumYardimcisi.paketBilgisiAl(pm, app.paketAdi);
                     zamanHaritasi.put(app.paketAdi, Math.max(pi.firstInstallTime, pi.lastUpdateTime));
                 } catch (Throwable t) {
                     LauncherLog.d("CekmeceSiralamasi", "PackageInfo firstInstallTime alinamadi: " + app.paketAdi);

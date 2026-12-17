@@ -134,7 +134,7 @@ if "--bump" in sys.argv:
         "date": datetime.now().strftime("%Y-%m-%d"),
         "changes": desc
     })
-    with open(version_file, "w", encoding="utf-8") as f:
+    with open(version_file, "w", encoding="utf-8", newline="\n") as f:
         json.dump(ver_data, f, indent=2, ensure_ascii=False)
     print(f"[*] Surum yukseltildi: v{cur_vn} (versionCode: {cur_vc})")
 
@@ -145,7 +145,7 @@ if os.path.exists(manifest_file):
 
     manifest_content = re.sub(r'android:versionCode="\d+"', f'android:versionCode="{cur_vc}"', manifest_content)
     manifest_content = re.sub(r'android:versionName="[^"]+"', f'android:versionName="{cur_vn}"', manifest_content)
-    with open(manifest_file, "w", encoding="utf-8") as f:
+    with open(manifest_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(manifest_content)
     print(f"[*] AndroidManifest.xml guncellendi: versionCode={cur_vc}, versionName={cur_vn}, targetSdk=36")
 
