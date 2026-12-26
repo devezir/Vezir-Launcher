@@ -102,19 +102,11 @@ public final class AyarDurumGuncelleyici {
                             : R.string.ayar_duzen_klasik_kisa));
         }
 
-        Button bSayfa = (Button) activity.findViewById(R.id.dugme_sayfa_sayisi);
-        if (bSayfa != null) {
-            int sayfaSayisi = AyarBankasi.getSayfaSayisi(activity);
-            bSayfa.setText(activity.getString(R.string.ayar_sayfa_sayisi_durum,
-                    activity.getString(R.string.ayar_sayfa_sayisi_oge, sayfaSayisi)));
-        }
-
-        Button bVarsayilanSayfa = (Button) activity.findViewById(R.id.dugme_varsayilan_sayfa);
-        if (bVarsayilanSayfa != null) {
+        Button bSayfalar = (Button) activity.findViewById(R.id.dugme_sayfalari_yonet);
+        if (bSayfalar != null) {
             int toplam = Math.max(1, AyarBankasi.getSayfaSayisi(activity));
             int vs = Math.max(0, Math.min(toplam - 1, AyarBankasi.getVarsayilanSayfa(activity)));
-            bVarsayilanSayfa.setText(activity.getString(R.string.ayar_varsayilan_sayfa_durum,
-                    activity.getString(R.string.ayar_sayfa_sira_oge, vs + 1)));
+            bSayfalar.setText(activity.getString(R.string.ayar_sayfalari_yonet_durum, toplam, vs + 1));
         }
 
         guncelleToggle(activity, ayarlar, R.id.dugme_sonsuz_kaydirma, AyarBankasi.PREF_SONSUZ_KAYDIRMA, false,

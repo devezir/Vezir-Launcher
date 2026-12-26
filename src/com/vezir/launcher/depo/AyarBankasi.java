@@ -602,7 +602,7 @@ public final class AyarBankasi {
         if (isTekKatmanModu(context)) {
             return Math.max(1, getInt(context, PREF_TEK_KATMAN_SAYFA_SAYISI, 1));
         }
-        return getInt(context, PREF_SAYFA_SAYISI, 3);
+        return Math.max(1, getInt(context, PREF_SAYFA_SAYISI, 1));
     }
 
     public static void setSayfaSayisi(Context context, int sayisi) {

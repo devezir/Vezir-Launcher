@@ -28,7 +28,7 @@ public final class KalibrasyonIntentYoneticisi {
             zamanlayici.postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    GuvenliAlanKalibratoru.goster(activity);
+                    IzgaraKalibratoru.goster(activity, IzgaraKalibratoru.MOD_GUVENLI_ALAN);
                 }
             }, 300);
         } else if (intent.getBooleanExtra(AnaEkranActivity.EXTRA_AC_IZGARA_KALIBRATORU, false)) {

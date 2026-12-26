@@ -46,6 +46,7 @@ public class MasaustuGorunumKontrolcusu {
     private final List<UygulamaBilgisi> tumUygulamalarListesi;
     private final List<CellLayout> sayfaCellLayoutlari = new ArrayList<CellLayout>();
     private WidgetYoneticisi aktifWidgetYoneticisi;
+    private boolean geciciSayfaAktif = false;
 
     public MasaustuGorunumKontrolcusu(
             AnaEkranActivity aktivite,
@@ -169,9 +170,10 @@ public class MasaustuGorunumKontrolcusu {
 
         for (int i = 0; i < toplamSayfa; i++) {
             final int sayfaIndeksi = i;
+            boolean geciciNokta = geciciSayfaAktif && i == toplamSayfa - 1;
             TextView nokta = new TextView(aktivite);
-            nokta.setText(i == aktifSayfa ? "●" : "○");
-            nokta.setTextSize(i == aktifSayfa ? 13 : 11);
+            nokta.setText(geciciNokta ? "+" : (i == aktifSayfa ? "●" : "○"));
+            nokta.setTextSize(geciciNokta ? 15 : (i == aktifSayfa ? 13 : 11));
             nokta.setTextColor(i == aktifSayfa ? vurgu : 0x88FFFFFF);
             nokta.setGravity(Gravity.CENTER);
             nokta.setPadding(dp8, 0, dp8, 0);
@@ -271,45 +273,85 @@ public class MasaustuGorunumKontrolcusu {
 
         masaustuSayfaliGorunum.removeAllViews();
         sayfaCellLayoutlari.clear();
+        geciciSayfaAktif = false;
 
         this.aktifWidgetYoneticisi = aktivite.getWidgetYoneticisi();
 
         for (int i = 0; i < toplamSayfa; i++) {
-            final int sayfaNo = i;
-
-            LinearLayout sayfaKapsayici = new LinearLayout(aktivite);
-            sayfaKapsayici.setOrientation(LinearLayout.VERTICAL);
-            sayfaKapsayici.setClipChildren(false);
-            sayfaKapsayici.setClipToPadding(false);
-            sayfaKapsayici.setLayoutParams(new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            ));
-
-            CellLayout cl = new CellLayout(aktivite);
-            cl.setGridBoyutu(sutun, satir);
-            int dp6 = ArayuzYardimcisi.dpToPx(aktivite, 6);
-            cl.setPadding(dp6, dp6, dp6, dp6);
-
-            sayfaCellLayoutDoldur(cl, sayfaNo, model.sayfaOgeleri(sayfaNo), tumKlasorler, sutun, satir);
-
-            android.widget.FrameLayout clKapsayici = new android.widget.FrameLayout(aktivite);
-            clKapsayici.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                0,
-                1.0f
-            ));
-            clKapsayici.addView(cl, new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            ));
-
-            sayfaCellLayoutlari.add(cl);
-            sayfaKapsayici.addView(clKapsayici);
-            masaustuSayfaliGorunum.addView(sayfaKapsayici);
+            CellLayout cl = bosSayfaGorunumuOlustur(sutun, satir);
+            sayfaCellLayoutDoldur(cl, i, model.sayfaOgeleri(i), tumKlasorler, sutun, satir);
         }
 
         sayfaNoktalariniGuncelle(masaustuSayfaliGorunum.getAktifSayfa(), toplamSayfa);
+    }
+
+    private CellLayout bosSayfaGorunumuOlustur(int sutun, int satir) {
+        LinearLayout sayfaKapsayici = new LinearLayout(aktivite);
+        sayfaKapsayici.setOrientation(LinearLayout.VERTICAL);
+        sayfaKapsayici.setClipChildren(false);
+        sayfaKapsayici.setClipToPadding(false);
+        sayfaKapsayici.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        CellLayout cl = new CellLayout(aktivite);
+        cl.setGridBoyutu(sutun, satir);
+        int dp6 = ArayuzYardimcisi.dpToPx(aktivite, 6);
+        cl.setPadding(dp6, dp6, dp6, dp6);
+
+        FrameLayout clKapsayici = new FrameLayout(aktivite);
+        clKapsayici.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1.0f
+        ));
+        clKapsayici.addView(cl, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        sayfaCellLayoutlari.add(cl);
+        sayfaKapsayici.addView(clKapsayici);
+        masaustuSayfaliGorunum.addView(sayfaKapsayici);
+        return cl;
+    }
+
+    public int geciciBosSayfaEkle() {
+        if (masaustuSayfaliGorunum == null) return -1;
+        if (geciciSayfaAktif) {
+            return sayfaCellLayoutlari.size() - 1;
+        }
+        int mevcut = sayfaCellLayoutlari.size();
+        if (mevcut >= MasaustuModelDeposu.MAKS_SAYFA_SAYISI) {
+            return -1;
+        }
+        int sutun = AyarBankasi.getMasaustuSutun(aktivite);
+        int satir = AyarBankasi.getMasaustuSatir(aktivite);
+        bosSayfaGorunumuOlustur(sutun, satir);
+        geciciSayfaAktif = true;
+        sayfaNoktalariniGuncelle(mevcut, mevcut + 1);
+        return mevcut;
+    }
+
+    public void geciciBosSayfayiTemizle() {
+        if (!geciciSayfaAktif || masaustuSayfaliGorunum == null) return;
+        geciciSayfaAktif = false;
+        int kaliciSayfa = AyarBankasi.getSayfaSayisi(aktivite);
+        while (sayfaCellLayoutlari.size() > kaliciSayfa && sayfaCellLayoutlari.size() > 1) {
+            int son = sayfaCellLayoutlari.size() - 1;
+            sayfaCellLayoutlari.remove(son);
+            if (son < masaustuSayfaliGorunum.getChildCount()) {
+                masaustuSayfaliGorunum.removeViewAt(son);
+            }
+        }
+        int toplam = sayfaCellLayoutlari.size();
+        int aktif = masaustuSayfaliGorunum.getAktifSayfa();
+        if (aktif >= toplam && toplam > 0) {
+            masaustuSayfaliGorunum.sayfayaGit(toplam - 1, true);
+            aktif = toplam - 1;
+        }
+        sayfaNoktalariniGuncelle(aktif, toplam);
     }
 
     private void sayfaCellLayoutDoldur(

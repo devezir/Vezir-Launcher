@@ -156,7 +156,7 @@ public class YedeklemeYoneticisi {
             new YedekAnahtari(PREF_GECIS_EFEKTI, PREF_GECIS_EFEKTI, TIP_INT, AyarBankasi.EFEKT_STANDART),
             new YedekAnahtari(TemaYoneticisi.PREF_VURGU_RENGI, TemaYoneticisi.PREF_VURGU_RENGI, TIP_INT, TemaYoneticisi.RENK_KIRMIZI),
             new YedekAnahtari(AyarBankasi.PREF_BILDIRIM_ROZETI_TURU, AyarBankasi.PREF_BILDIRIM_ROZETI_TURU, TIP_INT, AyarBankasi.ROZET_SAYI),
-            new YedekAnahtari(AyarBankasi.PREF_SAYFA_SAYISI, AyarBankasi.PREF_SAYFA_SAYISI, TIP_INT, 3),
+            new YedekAnahtari(AyarBankasi.PREF_SAYFA_SAYISI, AyarBankasi.PREF_SAYFA_SAYISI, TIP_INT, 1),
             new YedekAnahtari(AyarBankasi.PREF_SONSUZ_KAYDIRMA, AyarBankasi.PREF_SONSUZ_KAYDIRMA, TIP_BOOL, false),
             new YedekAnahtari(PREF_GIZLENENLER_CSV, PREF_GIZLENENLER_CSV, TIP_STRING, ""),
             new YedekAnahtari(AyarBankasi.PREF_MASAUSTU_MODU, AyarBankasi.PREF_MASAUSTU_MODU, TIP_INT, AyarBankasi.MOD_KLASIK_CIFTE_KATMAN),

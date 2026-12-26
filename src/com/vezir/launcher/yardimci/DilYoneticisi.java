@@ -6,12 +6,15 @@ import com.vezir.launcher.R;
 
 
 
+import android.annotation.TargetApi;
 import android.app.Activity;
+import android.app.LocaleManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
+import android.os.LocaleList;
 
 import java.util.Locale;
 
@@ -44,7 +47,78 @@ public final class DilYoneticisi {
 
     private DilYoneticisi() {}
 
+    @TargetApi(24)
+    private static final class Api24Yardimcisi {
+        static void localeListUygula(Configuration config, Locale hedef) {
+            config.setLocales(new LocaleList(hedef));
+        }
+
+        static Locale sistemBirincilLocaleAl() {
+            LocaleList liste = Resources.getSystem().getConfiguration().getLocales();
+            if (liste != null && !liste.isEmpty()) {
+                return liste.get(0);
+            }
+            return Locale.getDefault();
+        }
+    }
+
+    @TargetApi(33)
+    private static final class Api33Yardimcisi {
+        static boolean sistemUygulamaDiliAyarla(Context context, String kod) {
+            try {
+                LocaleManager lm = context.getSystemService(LocaleManager.class);
+                if (lm == null) return false;
+                String temiz = kod != null ? kod.trim() : "";
+                LocaleList liste = temiz.length() == 0
+                        ? LocaleList.getEmptyLocaleList()
+                        : LocaleList.forLanguageTags(temiz);
+                lm.setApplicationLocales(liste);
+                return true;
+            } catch (Exception e) {
+                LauncherLog.w("DilYoneticisi", "LocaleManager dil ayarlanamadi: " + e.getMessage());
+                return false;
+            }
+        }
+
+        static String sistemUygulamaDiliOku(Context context) {
+            try {
+                LocaleManager lm = context.getSystemService(LocaleManager.class);
+                if (lm == null) return null;
+                LocaleList liste = lm.getApplicationLocales();
+                if (liste == null || liste.isEmpty()) return "";
+                Locale ilk = liste.get(0);
+                if (ilk == null) return "";
+                String dil = ilk.getLanguage();
+                String ulke = ilk.getCountry();
+                if ("zh".equalsIgnoreCase(dil) && "CN".equalsIgnoreCase(ulke)) {
+                    return "zh-CN";
+                }
+                for (int i = 1; i < DIL_KODLARI.length; i++) {
+                    if (DIL_KODLARI[i].equalsIgnoreCase(dil)) {
+                        return DIL_KODLARI[i];
+                    }
+                }
+                return dil != null ? dil : "";
+            } catch (Exception e) {
+                LauncherLog.w("DilYoneticisi", "LocaleManager dil okunamadi: " + e.getMessage());
+                return null;
+            }
+        }
+    }
+
     public static String getSeciliDilKodu(Context context) {
+        if (context != null && Build.VERSION.SDK_INT >= 33) {
+            String sistemKod = Api33Yardimcisi.sistemUygulamaDiliOku(context);
+            if (sistemKod != null) {
+                if (AyarBankasi.baglamGecerliMi(context)) {
+                    String kayitli = AyarBankasi.getString(context, PREF_UYGULAMA_DILI, "");
+                    if (!sistemKod.equals(kayitli)) {
+                        AyarBankasi.putString(context, PREF_UYGULAMA_DILI, sistemKod);
+                    }
+                }
+                return sistemKod;
+            }
+        }
         if (!AyarBankasi.baglamGecerliMi(context)) return "";
         return AyarBankasi.getString(context, PREF_UYGULAMA_DILI, "");
     }
@@ -52,6 +126,22 @@ public final class DilYoneticisi {
     public static void setSeciliDilKodu(Context context, String kod) {
         if (!AyarBankasi.baglamGecerliMi(context)) return;
         AyarBankasi.putString(context, PREF_UYGULAMA_DILI, kod != null ? kod : "");
+    }
+
+    /**
+     * Seçili dili kaydeder ve Android 13+ üzerinde LocaleManager ile senkronize ederek uygular.
+     *
+     * @return API 33+ LocaleManager aktiviteyi otomatik yeniden oluşturduysa true
+     */
+    public static boolean dilDegistirVeUygula(Activity activity, String kod) {
+        String temiz = kod != null ? kod : "";
+        setSeciliDilKodu(activity, temiz);
+        if (activity != null && Build.VERSION.SDK_INT >= 33
+                && Api33Yardimcisi.sistemUygulamaDiliAyarla(activity, temiz)) {
+            return true;
+        }
+        yenidenOlustur(activity);
+        return false;
     }
 
     public static String[] getDilAdlari(Context context) {
@@ -126,12 +216,35 @@ public final class DilYoneticisi {
         if (base == null) return null;
         String kod = getSeciliDilKodu(base);
         Locale hedef = localeOlustur(kod);
-        if (hedef == null) return base;
+        Resources res = base.getResources();
+        if (hedef == null) {
+            Locale sistemLocale = Build.VERSION.SDK_INT >= 24
+                    ? Api24Yardimcisi.sistemBirincilLocaleAl()
+                    : Resources.getSystem().getConfiguration().locale;
+            if (sistemLocale != null) {
+                Locale.setDefault(sistemLocale);
+                if (Build.VERSION.SDK_INT >= 24) {
+                    Configuration sysCfg = new Configuration(res.getConfiguration());
+                    Api24Yardimcisi.localeListUygula(sysCfg, sistemLocale);
+                    sysCfg.setLayoutDirection(sistemLocale);
+                    return base.createConfigurationContext(sysCfg);
+                } else if (Build.VERSION.SDK_INT >= 17) {
+                    Configuration sysCfg = new Configuration(res.getConfiguration());
+                    sysCfg.setLocale(sistemLocale);
+                    sysCfg.setLayoutDirection(sistemLocale);
+                    return base.createConfigurationContext(sysCfg);
+                }
+            }
+            return base;
+        }
 
         Locale.setDefault(hedef);
-        Resources res = base.getResources();
         Configuration config = new Configuration(res.getConfiguration());
-        if (Build.VERSION.SDK_INT >= 17) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            Api24Yardimcisi.localeListUygula(config, hedef);
+            config.setLayoutDirection(hedef);
+            return base.createConfigurationContext(config);
+        } else if (Build.VERSION.SDK_INT >= 17) {
             config.setLocale(hedef);
             config.setLayoutDirection(hedef);
             return base.createConfigurationContext(config);

@@ -30,7 +30,7 @@ public final class MasaustuMenuYardimcisi {
             activity.getString(R.string.menu_ekran_araci_ekle),
             activity.getString(R.string.menu_sistem_kisayolu_ekle),
             activity.getString(R.string.menu_canli_duzen_studyosu),
-            activity.getString(R.string.menu_guvenli_alan),
+            activity.getString(R.string.menu_sayfalari_yonet),
             activity.getString(R.string.menu_kullanim_raporu),
             activity.getString(R.string.menu_ekrani_kilitle),
             activity.getString(R.string.ayar_baslik)
@@ -63,7 +63,12 @@ public final class MasaustuMenuYardimcisi {
                         IzgaraKalibratoru.goster(activity, IzgaraKalibratoru.MOD_MASAUSTU);
                         break;
                     case 4:
-                        GuvenliAlanKalibratoru.goster(activity);
+                        SayfaYonetimDiyalogu.goster(activity, new Runnable() {
+                            @Override
+                            public void run() {
+                                activity.masaustuSayfalariniTazele();
+                            }
+                        });
                         break;
                     case 5:
                         KullanimRaporuDiyalogu.goster(activity, activity.getTumUygulamalarListesi(), new Runnable() {

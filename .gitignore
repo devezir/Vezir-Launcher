@@ -21,6 +21,7 @@
 !test.py
 !tools_common.py
 !version.json
+!bundle_config.json
 !README.md
 !SPEC.md
 !LICENSE

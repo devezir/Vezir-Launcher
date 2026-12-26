@@ -39,6 +39,7 @@ public class SuruklemeKontrolcusu {
         void onCekmeceKapat();
         void onMasaustuSurukleniyor(SuruklemeVerisi veri, float screenX, float screenY);
         void onSuruklemeBitti();
+        int onGeciciSayfaEkle();
         boolean onMasaustuneBirakildi(SuruklemeVerisi veri, float screenX, float screenY);
     }
 
@@ -287,7 +288,20 @@ public class SuruklemeKontrolcusu {
                                     sonSayfaDegisimZamani = suan;
                                     SurukleBirakYardimcisi.titresim(aktivite, 20);
                                 } else if (x > genislik - esik) {
-                                    workspace.sonrakiSayfa();
+                                    int aktifSayfa = workspace.getAktifSayfa();
+                                    int toplamSayfa = workspace.getChildCount();
+                                    if (aktifSayfa >= toplamSayfa - 1
+                                            && toplamSayfa < MasaustuModelDeposu.MAKS_SAYFA_SAYISI
+                                            && dinleyici != null) {
+                                        int yeniSayfa = dinleyici.onGeciciSayfaEkle();
+                                        if (yeniSayfa >= 0) {
+                                            workspace.sayfayaGit(yeniSayfa, true);
+                                        } else {
+                                            workspace.sonrakiSayfa();
+                                        }
+                                    } else {
+                                        workspace.sonrakiSayfa();
+                                    }
                                     sonSayfaDegisimZamani = suan;
                                     SurukleBirakYardimcisi.titresim(aktivite, 20);
                                 }

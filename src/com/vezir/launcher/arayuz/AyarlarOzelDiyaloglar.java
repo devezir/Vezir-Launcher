@@ -133,9 +133,9 @@ public final class AyarlarOzelDiyaloglar {
                         new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                             @Override
                             public void onSecildi(int which) {
-                                DilYoneticisi.setSeciliDilKodu(aktivite, DilYoneticisi.DIL_KODLARI[which]);
+                                String yeniKod = DilYoneticisi.DIL_KODLARI[which];
                                 ArayuzYardimcisi.toast(aktivite, dilAdlari[which]);
-                                DilYoneticisi.yenidenOlustur(aktivite);
+                                DilYoneticisi.dilDegistirVeUygula(aktivite, yeniKod);
                             }
                         });
             }

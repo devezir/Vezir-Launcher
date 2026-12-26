@@ -41,6 +41,7 @@ public class MasaustuModelDeposu {
     public static final String PREF_MODEL_V2_KLASIK = "masaustu_model_v2_json";
     public static final String PREF_MODEL_V2_TEK_KATMAN = "masaustu_tek_katman_model_v2_json";
     public static final int SCHEMA_VERSION = 2;
+    public static final int MAKS_SAYFA_SAYISI = 9;
 
     public static final int VERI_DURUMU_ILK_KURULUM = 0;
     public static final int VERI_DURUMU_GECERLI = 1;
@@ -81,7 +82,7 @@ public class MasaustuModelDeposu {
      */
     public static class ModelDurumu {
         public final List<MasaustuKaydi> ogeler = new ArrayList<MasaustuKaydi>();
-        public int toplamSayfa = 3;
+        public int toplamSayfa = 1;
         public int sutun = 4;
         public int satir = 6;
         public int dockLimit = 5;
@@ -226,6 +227,72 @@ public class MasaustuModelDeposu {
 
     public static String yeniIdUret(String onek) {
         return (onek != null ? onek : "item") + "_" + System.currentTimeMillis() + "_" + ID_SAYACI.getAndIncrement();
+    }
+
+    public static int sayfaEkle(Context context) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return -1;
+        synchronized (MODEL_KILIDI) {
+            ModelDurumu durum = yukle(context);
+            int yeniIndeks = sayfaEkleBellek(durum);
+            if (yeniIndeks >= 0) {
+                kaydetDahili(context, durum);
+                AyarBankasi.degisiklikDamgasiGuncelle(context);
+            }
+            return yeniIndeks;
+        }
+    }
+
+    public static int sayfaEkleBellek(ModelDurumu durum) {
+        return MasaustuMutasyonYardimcisi.sayfaEkleBellek(durum);
+    }
+
+    public static boolean sayfaSil(Context context, int silinecekSayfa) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
+        synchronized (MODEL_KILIDI) {
+            ModelDurumu durum = yukle(context);
+            int eskiVarsayilan = AyarBankasi.getVarsayilanSayfa(context);
+            if (!sayfaSilBellek(durum, silinecekSayfa)) {
+                return false;
+            }
+            kaydetDahili(context, durum);
+            int yeniVarsayilan = varsayilanSayfaSilmeSonrasi(eskiVarsayilan, silinecekSayfa, durum.toplamSayfa);
+            AyarBankasi.setVarsayilanSayfa(context, yeniVarsayilan);
+            AyarBankasi.degisiklikDamgasiGuncelle(context);
+            klasorOnbelleginiTemizle();
+            return true;
+        }
+    }
+
+    public static boolean sayfaSilBellek(ModelDurumu durum, int silinecekSayfa) {
+        return MasaustuMutasyonYardimcisi.sayfaSilBellek(durum, silinecekSayfa);
+    }
+
+    public static boolean sayfaSirasiDegistir(Context context, int kaynak, int hedef) {
+        if (!AyarBankasi.baglamGecerliMi(context)) return false;
+        synchronized (MODEL_KILIDI) {
+            ModelDurumu durum = yukle(context);
+            int eskiVarsayilan = AyarBankasi.getVarsayilanSayfa(context);
+            if (!sayfaSirasiDegistirBellek(durum, kaynak, hedef)) {
+                return false;
+            }
+            kaydetDahili(context, durum);
+            AyarBankasi.setVarsayilanSayfa(context, varsayilanSayfaTakasSonrasi(eskiVarsayilan, kaynak, hedef));
+            AyarBankasi.degisiklikDamgasiGuncelle(context);
+            klasorOnbelleginiTemizle();
+            return true;
+        }
+    }
+
+    public static boolean sayfaSirasiDegistirBellek(ModelDurumu durum, int kaynak, int hedef) {
+        return MasaustuMutasyonYardimcisi.sayfaSirasiDegistirBellek(durum, kaynak, hedef);
+    }
+
+    public static int varsayilanSayfaSilmeSonrasi(int mevcutVarsayilan, int silinecekSayfa, int yeniToplamSayfa) {
+        return MasaustuMutasyonYardimcisi.varsayilanSayfaSilmeSonrasi(mevcutVarsayilan, silinecekSayfa, yeniToplamSayfa);
+    }
+
+    public static int varsayilanSayfaTakasSonrasi(int mevcutVarsayilan, int kaynak, int hedef) {
+        return MasaustuMutasyonYardimcisi.varsayilanSayfaTakasSonrasi(mevcutVarsayilan, kaynak, hedef);
     }
 
     private static String getModelPrefKey(boolean tekKatman) {

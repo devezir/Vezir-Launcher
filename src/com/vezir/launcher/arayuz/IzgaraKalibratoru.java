@@ -4,6 +4,7 @@ import com.vezir.launcher.AnaEkranActivity;
 import com.vezir.launcher.depo.AyarBankasi;
 import com.vezir.launcher.yardimci.CekmeceSiralamasi;
 import com.vezir.launcher.yardimci.DockArkaPlanYoneticisi;
+import com.vezir.launcher.sistem.GuvenliAlanYoneticisi;
 import com.vezir.launcher.sistem.KlasorSimgeUretici;
 import com.vezir.launcher.depo.MasaustuModelDeposu;
 import com.vezir.launcher.R;
@@ -32,6 +33,7 @@ public class IzgaraKalibratoru {
     public static final int MOD_MASAUSTU = 0;
     public static final int MOD_CEKMECE = 1;
     public static final int MOD_DOCK = 2;
+    public static final int MOD_GUVENLI_ALAN = 3;
 
     private static final String[] DOLGU_ISIMLERI = new String[]{
         "Dar (Tam Kenar)",
@@ -118,6 +120,10 @@ public class IzgaraKalibratoru {
         final boolean basSikKullanilanlar = AyarBankasi.getBoolean(aktivite, AyarBankasi.PREF_SIK_KULLANILANLAR_MODU, true);
         final boolean basCekmeceSekmeleri = AyarBankasi.isCekmeceSekmeleriGoster(aktivite);
         final int basSiralama = CekmeceSiralamasi.getSiralamaTuru(aktivite);
+        final int basGuvenliSol = GuvenliAlanYoneticisi.getSol(aktivite);
+        final int basGuvenliUst = GuvenliAlanYoneticisi.getUst(aktivite);
+        final int basGuvenliSag = GuvenliAlanYoneticisi.getSag(aktivite);
+        final int basGuvenliAlt = GuvenliAlanYoneticisi.getAlt(aktivite);
 
         // Düzenlenebilir anlık durumlar
         final int[] mSutun = new int[]{basMasaustuSutun};
@@ -141,6 +147,10 @@ public class IzgaraKalibratoru {
         final boolean[] sikKullanilanlar = new boolean[]{basSikKullanilanlar};
         final boolean[] cekmeceSekmeleri = new boolean[]{basCekmeceSekmeleri};
         final int[] siralama = new int[]{basSiralama};
+        final int[] gSol = new int[]{basGuvenliSol};
+        final int[] gUst = new int[]{basGuvenliUst};
+        final int[] gSag = new int[]{basGuvenliSag};
+        final int[] gAlt = new int[]{basGuvenliAlt};
 
         final int[] aktifMod = new int[]{baslangicModu};
         final boolean[] kilavuzAcik = new boolean[]{true};
@@ -153,10 +163,12 @@ public class IzgaraKalibratoru {
         final Button dugmeKonum = (Button) dialog.findViewById(R.id.dugme_konum);
         ArayuzYardimcisi.baglaKalibratorKonumDugmesi(dialog, dugmeKonum);
 
-        // 3 Sekme
+        // 4 Sekme
         final Button dugmeSekmeMasaustu = (Button) dialog.findViewById(R.id.dugme_sekme_masaustu);
         final Button dugmeSekmeCekmece = (Button) dialog.findViewById(R.id.dugme_sekme_cekmece);
         final Button dugmeSekmeDock = (Button) dialog.findViewById(R.id.dugme_sekme_dock);
+        final Button dugmeSekmeGuvenliAlan = (Button) dialog.findViewById(R.id.dugme_sekme_guvenli_alan);
+        final LinearLayout grupOrtakSliderlar = (LinearLayout) dialog.findViewById(R.id.grup_ortak_sliderlar);
 
         // Ortak / Polimorfik 3 Slider
         final TextView yaziSatir = (TextView) dialog.findViewById(R.id.yazi_etiket_satir);
@@ -178,6 +190,7 @@ public class IzgaraKalibratoru {
         final LinearLayout grupMasaustu = (LinearLayout) dialog.findViewById(R.id.grup_ek_masaustu);
         final LinearLayout grupCekmece = (LinearLayout) dialog.findViewById(R.id.grup_ek_cekmece);
         final LinearLayout grupDock = (LinearLayout) dialog.findViewById(R.id.grup_ek_dock);
+        final LinearLayout grupGuvenliAlan = (LinearLayout) dialog.findViewById(R.id.grup_ek_guvenli_alan);
 
         // Masaüstü Ek Kontrolleri
         final Button dugmeKilavuz = (Button) dialog.findViewById(R.id.dugme_kilavuz);
@@ -201,6 +214,27 @@ public class IzgaraKalibratoru {
         final Button dugmeDockStili = (Button) dialog.findViewById(R.id.dugme_dock_stili_canli);
         final Button dugmeDockGorunur = (Button) dialog.findViewById(R.id.dugme_dock_gorunur_canli);
 
+        // Güvenli Alan Ek Kontrolleri
+        final TextView yaziUst = (TextView) dialog.findViewById(R.id.yazi_etiket_ust);
+        final SeekBar seekUst = (SeekBar) dialog.findViewById(R.id.seekbar_ust);
+        final Button dugmeUstEksi = (Button) dialog.findViewById(R.id.dugme_ust_eksi);
+        final Button dugmeUstArti = (Button) dialog.findViewById(R.id.dugme_ust_arti);
+
+        final TextView yaziAlt = (TextView) dialog.findViewById(R.id.yazi_etiket_alt);
+        final SeekBar seekAlt = (SeekBar) dialog.findViewById(R.id.seekbar_alt);
+        final Button dugmeAltEksi = (Button) dialog.findViewById(R.id.dugme_alt_eksi);
+        final Button dugmeAltArti = (Button) dialog.findViewById(R.id.dugme_alt_arti);
+
+        final TextView yaziSol = (TextView) dialog.findViewById(R.id.yazi_etiket_sol);
+        final SeekBar seekSol = (SeekBar) dialog.findViewById(R.id.seekbar_sol);
+        final Button dugmeSolEksi = (Button) dialog.findViewById(R.id.dugme_sol_eksi);
+        final Button dugmeSolArti = (Button) dialog.findViewById(R.id.dugme_sol_arti);
+
+        final TextView yaziSag = (TextView) dialog.findViewById(R.id.yazi_etiket_sag);
+        final SeekBar seekSag = (SeekBar) dialog.findViewById(R.id.seekbar_sag);
+        final Button dugmeSagEksi = (Button) dialog.findViewById(R.id.dugme_sag_eksi);
+        final Button dugmeSagArti = (Button) dialog.findViewById(R.id.dugme_sag_arti);
+
         // Arayüzü ve Canlı Önizlemeyi Güncelleyen Yardımcı
         final Runnable guncelleArayuz = new Runnable() {
             @Override
@@ -209,16 +243,36 @@ public class IzgaraKalibratoru {
                 boolean masaustuMu = (mod == MOD_MASAUSTU);
                 boolean cekmeceMi = (mod == MOD_CEKMECE);
                 boolean dockMu = (mod == MOD_DOCK);
+                boolean guvenliAlanMi = (mod == MOD_GUVENLI_ALAN);
 
                 // Sekme renkleri
                 if (dugmeSekmeMasaustu != null) dugmeSekmeMasaustu.setTextColor(masaustuMu ? 0xFF00E5FF : 0xFF888888);
                 if (dugmeSekmeCekmece != null) dugmeSekmeCekmece.setTextColor(cekmeceMi ? 0xFF00E5FF : 0xFF888888);
                 if (dugmeSekmeDock != null) dugmeSekmeDock.setTextColor(dockMu ? 0xFF00E5FF : 0xFF888888);
+                if (dugmeSekmeGuvenliAlan != null) dugmeSekmeGuvenliAlan.setTextColor(guvenliAlanMi ? 0xFF00E5FF : 0xFF888888);
 
                 // Grup görünürlükleri
+                if (grupOrtakSliderlar != null) grupOrtakSliderlar.setVisibility(guvenliAlanMi ? View.GONE : View.VISIBLE);
                 if (grupMasaustu != null) grupMasaustu.setVisibility(masaustuMu ? View.VISIBLE : View.GONE);
                 if (grupCekmece != null) grupCekmece.setVisibility(cekmeceMi ? View.VISIBLE : View.GONE);
                 if (grupDock != null) grupDock.setVisibility(dockMu ? View.VISIBLE : View.GONE);
+                if (grupGuvenliAlan != null) grupGuvenliAlan.setVisibility(guvenliAlanMi ? View.VISIBLE : View.GONE);
+
+                if (guvenliAlanMi) {
+                    if (yaziUst != null) yaziUst.setText(aktivite.getString(R.string.guvenli_ust_bosluk, gUst[0]));
+                    if (yaziAlt != null) yaziAlt.setText(aktivite.getString(R.string.guvenli_alt_bosluk, gAlt[0]));
+                    if (yaziSol != null) yaziSol.setText(aktivite.getString(R.string.guvenli_sol_bosluk, gSol[0]));
+                    if (yaziSag != null) yaziSag.setText(aktivite.getString(R.string.guvenli_sag_bosluk, gSag[0]));
+                    if (seekUst != null && seekUst.getProgress() != gUst[0]) seekUst.setProgress(gUst[0]);
+                    if (seekAlt != null && seekAlt.getProgress() != gAlt[0]) seekAlt.setProgress(gAlt[0]);
+                    if (seekSol != null && seekSol.getProgress() != gSol[0]) seekSol.setProgress(gSol[0]);
+                    if (seekSag != null && seekSag.getProgress() != gSag[0]) seekSag.setProgress(gSag[0]);
+                    GuvenliAlanYoneticisi.uygulaPiksel(aktivite, gSol[0], gUst[0], gSag[0], gAlt[0]);
+                    aktivite.guvenliAlanKilavuzunuGoster(gSol[0], gUst[0], gSag[0], gAlt[0]);
+                    aktivite.guvenliAlanKilavuzunuGuncelle(gSol[0], gUst[0], gSag[0], gAlt[0]);
+                    return;
+                }
+                aktivite.guvenliAlanKilavuzunuGizle();
 
                 if (dockMu) {
                     // Alt Bar (Dock) slider değerleri
@@ -382,6 +436,22 @@ public class IzgaraKalibratoru {
                 }
             });
         }
+        if (dugmeSekmeGuvenliAlan != null) {
+            dugmeSekmeGuvenliAlan.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    aktifMod[0] = MOD_GUVENLI_ALAN;
+                    aktivite.cekmeceyiKapat();
+                    guncelleArayuz.run();
+                }
+            });
+        }
+
+        // Güvenli Alan Adımlayıcıları
+        ArayuzYardimcisi.baglaAyarAdimlayici(seekUst, dugmeUstEksi, dugmeUstArti, gUst, 0, 120, guncelleArayuz);
+        ArayuzYardimcisi.baglaAyarAdimlayici(seekAlt, dugmeAltEksi, dugmeAltArti, gAlt, 0, 120, guncelleArayuz);
+        ArayuzYardimcisi.baglaAyarAdimlayici(seekSol, dugmeSolEksi, dugmeSolArti, gSol, 0, 100, guncelleArayuz);
+        ArayuzYardimcisi.baglaAyarAdimlayici(seekSag, dugmeSagEksi, dugmeSagArti, gSag, 0, 100, guncelleArayuz);
 
         // Slider 1 Dinleyicileri (Satır 3-12 veya Dock Yükseklik 48-96 dp)
         baglaPolimorfikSlider(seekSatir, dugmeSatirEksi, dugmeSatirArti, aktifMod, guncelleArayuz, new PolimorfikSliderHedef() {
@@ -564,6 +634,15 @@ public class IzgaraKalibratoru {
                         aktivite.canliSikKullanilanlarGuncelle(sikKullanilanlar[0]);
                         aktivite.canliCekmeceSekmeleriGuncelle(cekmeceSekmeleri[0]);
                         aktivite.canliSiralamaGuncelle(siralama[0]);
+                    } else if (aktifMod[0] == MOD_GUVENLI_ALAN) {
+                        gSol[0] = 0; gUst[0] = 0; gSag[0] = 0; gAlt[0] = 0;
+                        if (seekUst != null) seekUst.setProgress(0);
+                        if (seekAlt != null) seekAlt.setProgress(0);
+                        if (seekSol != null) seekSol.setProgress(0);
+                        if (seekSag != null) seekSag.setProgress(0);
+                        guncelleArayuz.run();
+                        ArayuzYardimcisi.toast(aktivite, aktivite.getString(R.string.guvenli_alan_sifirlandi));
+                        return;
                     } else {
                         dYukseklik[0] = 72; dYuva[0] = 4; dSimge[0] = 100;
                         dKaydirilabilir[0] = false;
@@ -619,6 +698,9 @@ public class IzgaraKalibratoru {
                     KlasorSimgeUretici.setKlasorSekli(aktivite, klasorSekli[0]);
                     CekmeceSiralamasi.setSiralamaTuru(aktivite, siralama[0]);
                     DockArkaPlanYoneticisi.setDockStili(aktivite, dStil[0]);
+                    GuvenliAlanYoneticisi.kaydet(aktivite, gSol[0], gUst[0], gSag[0], gAlt[0]);
+                    GuvenliAlanYoneticisi.uygula(aktivite);
+                    aktivite.guvenliAlanKilavuzunuGizle();
 
                     MasaustuModelDeposu.izgaraSinirlariniUyarla(aktivite, mSutun[0], mSatir[0]);
 
@@ -662,6 +744,8 @@ public class IzgaraKalibratoru {
                 aktivite.canliDockGorunurlukGuncelle(basDockGorunur);
                 aktivite.canliDockStiliGuncelle(basDockStil);
                 aktivite.canliDockStudiouGuncelle(basDockYukseklik, basDockSimge, basDockYuva, basDockKaydirilabilir);
+                GuvenliAlanYoneticisi.uygulaPiksel(aktivite, basGuvenliSol, basGuvenliUst, basGuvenliSag, basGuvenliAlt);
+                aktivite.guvenliAlanKilavuzunuGizle();
                 if (baslangicModu == MOD_CEKMECE || aktifMod[0] == MOD_CEKMECE) {
                     aktivite.cekmeceyiKapat();
                 }
