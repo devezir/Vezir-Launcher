@@ -290,6 +290,60 @@ public final class KalicilikVeGocTestleri {
             List<WidgetYoneticisi.WidgetGrubu> pArama = WidgetYoneticisi.filtreleGruplar(pGruplar, "fener");
             d.dogrula("Widget Öncelikli Arama: Dahili araç adıyla Tam Ekran grubu bulunur",
                     pArama.size() == 1 && "com.vezir.launcher".equals(pArama.get(0).paketAdi));
+
+            // 5o. Yarı-Dinamik Ana Ekran Sayfaları (Varsayılan 1, Max 9, Veri Kayıpsız Silme & Sıralama)
+            MasaustuModelDeposu.ModelDurumu sayfaModel = new MasaustuModelDeposu.ModelDurumu();
+            d.dogrula("Sayfa Yönetimi: Yeni kurulum varsayılan toplamSayfa == 1",
+                    sayfaModel.toplamSayfa == 1);
+            d.dogrula("Sayfa Yönetimi: Tek sayfa varken silme reddedilir",
+                    !MasaustuModelDeposu.sayfaSilBellek(sayfaModel, 0) && sayfaModel.toplamSayfa == 1);
+
+            sayfaModel.sutun = 4;
+            sayfaModel.satir = 6;
+            int yeniS1 = MasaustuModelDeposu.sayfaEkleBellek(sayfaModel);
+            int yeniS2 = MasaustuModelDeposu.sayfaEkleBellek(sayfaModel);
+            d.dogrula("Sayfa Yönetimi: sayfaEkleBellek yeni indeksleri döner (1, 2 -> toplam 3)",
+                    yeniS1 == 1 && yeniS2 == 2 && sayfaModel.toplamSayfa == 3);
+
+            sayfaModel.ogeler.add(new MasaustuKaydi("p0", MasaustuKaydi.TUR_UYGULAMA, "com.a", "A",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 0, 1, 1));
+            sayfaModel.ogeler.add(new MasaustuKaydi("p1", MasaustuKaydi.TUR_UYGULAMA, "com.b", "B",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 1, 1, 1, 1, 1));
+            sayfaModel.ogeler.add(new MasaustuKaydi("p2", MasaustuKaydi.TUR_UYGULAMA, "com.c", "C",
+                    MasaustuKaydi.CONTAINER_MASAUSTU, 2, 2, 2, 1, 1));
+
+            boolean takasOk = MasaustuModelDeposu.sayfaSirasiDegistirBellek(sayfaModel, 0, 2);
+            d.dogrula("Sayfa Yönetimi: sayfaSirasiDegistirBellek öğeleri takas eder",
+                    takasOk
+                            && sayfaModel.idIleBul("p0").sayfa == 2
+                            && sayfaModel.idIleBul("p2").sayfa == 0
+                            && sayfaModel.idIleBul("p1").sayfa == 1);
+
+            boolean silOk = MasaustuModelDeposu.sayfaSilBellek(sayfaModel, 1);
+            d.dogrula("Sayfa Yönetimi: Dolu sayfa silinince öğeler kaybolmadan taşınır ve indeksler kayar",
+                    silOk
+                            && sayfaModel.toplamSayfa == 2
+                            && sayfaModel.ogeler.size() == 3
+                            && sayfaModel.idIleBul("p1").sayfa >= 0
+                            && sayfaModel.idIleBul("p1").sayfa < 2
+                            && sayfaModel.idIleBul("p0").sayfa == 1
+                            && sayfaModel.idIleBul("p2").sayfa == 0);
+
+            d.dogrula("Sayfa Yönetimi: Varsayılan sayfa silme/takas hesapları doğru",
+                    MasaustuModelDeposu.varsayilanSayfaSilmeSonrasi(2, 1, 2) == 1
+                            && MasaustuModelDeposu.varsayilanSayfaSilmeSonrasi(2, 2, 2) == 1
+                            && MasaustuModelDeposu.varsayilanSayfaSilmeSonrasi(0, 1, 2) == 0
+                            && MasaustuModelDeposu.varsayilanSayfaTakasSonrasi(0, 0, 2) == 2
+                            && MasaustuModelDeposu.varsayilanSayfaTakasSonrasi(2, 0, 2) == 0
+                            && MasaustuModelDeposu.varsayilanSayfaTakasSonrasi(1, 0, 2) == 1);
+
+            MasaustuModelDeposu.ModelDurumu maxModel = new MasaustuModelDeposu.ModelDurumu();
+            while (maxModel.toplamSayfa < MasaustuModelDeposu.MAKS_SAYFA_SAYISI) {
+                MasaustuModelDeposu.sayfaEkleBellek(maxModel);
+            }
+            d.dogrula("Sayfa Yönetimi: MAKS_SAYFA_SAYISI (9) üstünde ekleme reddedilir",
+                    maxModel.toplamSayfa == MasaustuModelDeposu.MAKS_SAYFA_SAYISI
+                            && MasaustuModelDeposu.sayfaEkleBellek(maxModel) == -1);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

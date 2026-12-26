@@ -341,10 +341,15 @@ if not debug_mode:
     aab_path = os.path.join(releases_dir, f"VezirLauncher_v{cur_vn}_vc{cur_vc}.aab")
     if os.path.exists(aab_path):
         os.remove(aab_path)
-    r_aab = subprocess.run([
+    aab_cmd = [
         java, "-jar", bundletool_jar, "build-bundle",
         f"--modules={base_zip}", f"--output={aab_path}"
-    ], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    ]
+    bundle_config = os.path.join(base_dir, "bundle_config.json")
+    if os.path.exists(bundle_config):
+        aab_cmd.append(f"--config={bundle_config}")
+        print("[*] AAB yapilandirmasi uygulanacak (LANGUAGE split kapali)...")
+    r_aab = subprocess.run(aab_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r_aab.returncode != 0:
         print("Bundletool hatasi:", r_aab.stderr)
         sys.exit(1)

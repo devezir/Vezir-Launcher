@@ -111,26 +111,10 @@ public final class AyarBolumBaglayici {
             }
         });
 
-        tiklamaBagla(activity, R.id.dugme_sayfa_sayisi, new Runnable() {
+        tiklamaBagla(activity, R.id.dugme_sayfalari_yonet, new Runnable() {
             @Override
             public void run() {
-                final int[] degerler = new int[]{1, 2, 3, 4, 5, 7};
-                final String[] secenekler = new String[degerler.length];
-                for (int i = 0; i < degerler.length; i++) {
-                    secenekler[i] = activity.getString(R.string.ayar_sayfa_sayisi_oge, degerler[i]);
-                }
-                AyarDiyalogYardimcisi.listeSecimDiyalogu(
-                        activity,
-                        activity.getString(R.string.ayar_sayfa_sayisi_baslik),
-                        secenekler,
-                        new AyarDiyalogYardimcisi.SecimDinleyicisi() {
-                            @Override
-                            public void onSecildi(int which) {
-                                AyarBankasi.setSayfaSayisi(activity, degerler[which]);
-                                onDurumGuncelle.run();
-                                ArayuzYardimcisi.toast(activity, activity.getString(R.string.ayar_sayfa_sayisi_guncellendi, degerler[which]));
-                            }
-                        });
+                SayfaYonetimDiyalogu.goster(activity, onDurumGuncelle);
             }
         });
 
@@ -240,9 +224,6 @@ public final class AyarBolumBaglayici {
         });
         tiklamaBagla(activity, R.id.dugme_cekmece_izgara_canli, new Runnable() {
             @Override public void run() { canliKalibratorAc(activity, AnaEkranActivity.EXTRA_AC_IZGARA_KALIBRATORU, IzgaraKalibratoru.MOD_CEKMECE); }
-        });
-        tiklamaBagla(activity, R.id.dugme_guvenli_alan, new Runnable() {
-            @Override public void run() { canliKalibratorAc(activity, AnaEkranActivity.EXTRA_AC_GUVENLI_ALAN, -1); }
         });
     }
 
@@ -460,26 +441,6 @@ public final class AyarBolumBaglayici {
         });
         tiklamaBagla(activity, R.id.dugme_ag_widget_ayarlari, new Runnable() {
             @Override public void run() { GuvenliNiyetYardimcisi.aktiviteAc(activity, AgModuWidgetAyarActivity.class); }
-        });
-
-        tiklamaBagla(activity, R.id.dugme_varsayilan_sayfa, new Runnable() {
-            @Override
-            public void run() {
-                int toplam = Math.max(1, AyarBankasi.getSayfaSayisi(activity));
-                String[] secenekler = new String[toplam];
-                for (int i = 0; i < toplam; i++) {
-                    secenekler[i] = activity.getString(R.string.ayar_sayfa_sira_oge, i + 1);
-                }
-                int aktif = Math.max(0, Math.min(toplam - 1, AyarBankasi.getVarsayilanSayfa(activity)));
-                AyarDiyalogYardimcisi.tekliSecimDiyalogu(activity, activity.getString(R.string.ayar_varsayilan_sayfa_baslik), secenekler, aktif, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
-                    @Override
-                    public void onSecildi(int which) {
-                        AyarBankasi.setVarsayilanSayfa(activity, which);
-                        onDurumGuncelle.run();
-                        ArayuzYardimcisi.toast(activity, activity.getString(R.string.ayar_varsayilan_sayfa_bildirim, which + 1));
-                    }
-                });
-            }
         });
 
         secimBagla(activity, R.id.dugme_hareket_sallama, activity.getString(R.string.ayar_sallama_hareketi_baslik), SallamaAlgilayici.getSallamaEylemMetinleri(activity), new SecimAksiyonu() {

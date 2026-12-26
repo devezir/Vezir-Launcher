@@ -423,4 +423,102 @@ public final class MasaustuMutasyonYardimcisi {
         MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
         return true;
     }
+
+    public static int sayfaEkleBellek(MasaustuModelDeposu.ModelDurumu durum) {
+        if (durum == null || durum.toplamSayfa >= MasaustuModelDeposu.MAKS_SAYFA_SAYISI) {
+            return -1;
+        }
+        int yeniIndeks = Math.max(1, durum.toplamSayfa);
+        durum.toplamSayfa = yeniIndeks + 1;
+        return yeniIndeks;
+    }
+
+    public static boolean sayfaSilBellek(MasaustuModelDeposu.ModelDurumu durum, int silinecekSayfa) {
+        if (durum == null || durum.toplamSayfa <= 1
+                || silinecekSayfa < 0 || silinecekSayfa >= durum.toplamSayfa) {
+            return false;
+        }
+
+        List<MasaustuKaydi> tasinacaklar = new ArrayList<MasaustuKaydi>();
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k == null || !k.masaustundeMi()) continue;
+            if (k.sayfa == silinecekSayfa) {
+                tasinacaklar.add(k);
+            } else if (k.sayfa > silinecekSayfa) {
+                k.sayfa = k.sayfa - 1;
+            }
+        }
+
+        int yeniToplam = Math.max(1, durum.toplamSayfa - 1);
+        durum.toplamSayfa = yeniToplam;
+        int yedekSayfa = Math.min(silinecekSayfa, yeniToplam - 1);
+
+        // Geçici olarak taşınacak öğeleri modelden ayırıp kalan sayfalardaki boş hücrelere yerleştir
+        durum.ogeler.removeAll(tasinacaklar);
+        for (MasaustuKaydi k : tasinacaklar) {
+            int sx = Math.max(1, Math.min(durum.sutun, k.spanX));
+            int sy = Math.max(1, Math.min(durum.satir, k.spanY));
+            int hedefSayfa = yedekSayfa;
+            int[] bos = MasaustuModelOnarici.ilkBosHucreBul(durum.sayfaOgeleri(yedekSayfa), durum.sutun, durum.satir, sx, sy);
+            if (bos == null) {
+                for (int s = 0; s < yeniToplam; s++) {
+                    if (s == yedekSayfa) continue;
+                    bos = MasaustuModelOnarici.ilkBosHucreBul(durum.sayfaOgeleri(s), durum.sutun, durum.satir, sx, sy);
+                    if (bos != null) {
+                        hedefSayfa = s;
+                        break;
+                    }
+                }
+            }
+            k.sayfa = hedefSayfa;
+            if (bos != null) {
+                k.cellX = bos[0];
+                k.cellY = bos[1];
+            } else {
+                k.cellX = 0;
+                k.cellY = 0;
+            }
+            durum.ogeler.add(k);
+        }
+
+        MasaustuModelDeposu.butunlukDogrulaVeOnar(durum);
+        return true;
+    }
+
+    public static boolean sayfaSirasiDegistirBellek(
+            MasaustuModelDeposu.ModelDurumu durum,
+            int kaynak,
+            int hedef) {
+        if (durum == null || kaynak == hedef
+                || kaynak < 0 || hedef < 0
+                || kaynak >= durum.toplamSayfa || hedef >= durum.toplamSayfa) {
+            return false;
+        }
+        for (MasaustuKaydi k : durum.ogeler) {
+            if (k == null || !k.masaustundeMi()) continue;
+            if (k.sayfa == kaynak) {
+                k.sayfa = hedef;
+            } else if (k.sayfa == hedef) {
+                k.sayfa = kaynak;
+            }
+        }
+        return true;
+    }
+
+    public static int varsayilanSayfaSilmeSonrasi(int mevcutVarsayilan, int silinecekSayfa, int yeniToplamSayfa) {
+        int ust = Math.max(0, yeniToplamSayfa - 1);
+        int sonuc;
+        if (mevcutVarsayilan > silinecekSayfa) {
+            sonuc = mevcutVarsayilan - 1;
+        } else {
+            sonuc = Math.min(mevcutVarsayilan, ust);
+        }
+        return Math.max(0, Math.min(ust, sonuc));
+    }
+
+    public static int varsayilanSayfaTakasSonrasi(int mevcutVarsayilan, int kaynak, int hedef) {
+        if (mevcutVarsayilan == kaynak) return hedef;
+        if (mevcutVarsayilan == hedef) return kaynak;
+        return mevcutVarsayilan;
+    }
 }

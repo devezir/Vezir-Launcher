@@ -103,7 +103,7 @@
 
                 <TextView
                     style="@style/Vezir.AkordeonSayac"
-                    android:text="@string/ayar_sayac_13" />
+                    android:text="@string/ayar_sayac_10" />
 
                 <TextView
                     android:id="@+id/ok_akordeon_1"
@@ -125,14 +125,9 @@
                     android:text="@string/ayar_varsayilan_masaustu_izgara_canli" />
 
                 <Button
-                    android:id="@+id/dugme_sayfa_sayisi"
+                    android:id="@+id/dugme_sayfalari_yonet"
                     style="@style/Vezir.AyarDugme"
-                    android:text="@string/ayar_varsayilan_sayfa_sayisi" />
-
-                <Button
-                    android:id="@+id/dugme_varsayilan_sayfa"
-                    style="@style/Vezir.AyarDugme"
-                    android:text="@string/ayar_varsayilan_ana_sayfa" />
+                    android:text="@string/ayar_varsayilan_sayfalari_yonet" />
 
                 <Button
                     android:id="@+id/dugme_sonsuz_kaydirma"
@@ -148,11 +143,6 @@
                     android:id="@+id/dugme_masaustu_dolgu"
                     style="@style/Vezir.AyarDugme"
                     android:text="@string/ayar_varsayilan_masaustu_dolgu" />
-
-                <Button
-                    android:id="@+id/dugme_guvenli_alan"
-                    style="@style/Vezir.AyarDugme"
-                    android:text="@string/ayar_varsayilan_guvenli_alan" />
 
                 <Button
                     android:id="@+id/dugme_duvar_kagidi_kaydirma"

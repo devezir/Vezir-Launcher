@@ -943,6 +943,16 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                     @Override
                     public void onSuruklemeBitti() {
                         masaustuOnizlemeyiTemizle();
+                        if (masaustuGorunumKontrolcusu != null) {
+                            masaustuGorunumKontrolcusu.geciciBosSayfayiTemizle();
+                        }
+                    }
+
+                    @Override
+                    public int onGeciciSayfaEkle() {
+                        return masaustuGorunumKontrolcusu != null
+                                ? masaustuGorunumKontrolcusu.geciciBosSayfaEkle()
+                                : -1;
                     }
 
                     @Override

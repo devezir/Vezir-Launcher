@@ -34,41 +34,34 @@
 
     </LinearLayout>
 
-    <!-- 2. Sabit 3 Sekme (Masaüstü | Çekmece | Alt Bar) -->
-    <LinearLayout
+    <!-- 2. Esnek 4 Sekme (Masaüstü | Çekmece | Alt Bar | Güvenli Alan) -->
+    <com.vezir.launcher.AkisSatiriLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="@dimen/buton_kompakt_min_yukseklik"
-        android:paddingTop="@dimen/buton_kompakt_ic_bosluk_dikey"
-        android:paddingBottom="@dimen/buton_kompakt_ic_bosluk_dikey"
-        android:orientation="horizontal"
         android:layout_marginBottom="10dp">
 
         <Button
             android:id="@+id/dugme_sekme_masaustu"
             style="@style/Vezir.KalibratorSekmeDugme"
-            android:layout_marginRight="3dp"
-            android:layout_marginEnd="3dp"
             android:text="@string/izgara_sekme_masaustu"
             android:textColor="@color/renk_vurgu" />
 
         <Button
             android:id="@+id/dugme_sekme_cekmece"
             style="@style/Vezir.KalibratorSekmeDugme"
-            android:layout_marginLeft="3dp"
-            android:layout_marginStart="3dp"
-            android:layout_marginRight="3dp"
-            android:layout_marginEnd="3dp"
             android:text="@string/izgara_sekme_cekmece" />
 
         <Button
             android:id="@+id/dugme_sekme_dock"
             style="@style/Vezir.KalibratorSekmeDugme"
-            android:layout_marginLeft="3dp"
-            android:layout_marginStart="3dp"
             android:text="@string/izgara_sekme_dock" />
 
-    </LinearLayout>
+        <Button
+            android:id="@+id/dugme_sekme_guvenli_alan"
+            style="@style/Vezir.KalibratorSekmeDugme"
+            android:text="@string/izgara_sekme_guvenli_alan" />
+
+    </com.vezir.launcher.AkisSatiriLayout>
 
     <!-- 3. Dikey Kaydırılabilir Orta Kontroller Alanı -->
     <ScrollView
@@ -84,96 +77,105 @@
             android:paddingRight="2dp"
             android:paddingEnd="2dp">
 
-            <!-- SLIDER 1: Satır Sayısı (Masaüstü/Çekmece) veya Yükseklik (Alt Bar) -->
-            <TextView
-                android:id="@+id/yazi_etiket_satir"
-                style="@style/Vezir.KalibratorEtiket"
-                android:text="@string/izgara_satir_varsayilan" />
-
+            <!-- Ortak / Polimorfik 3 Slider (Masaüstü, Çekmece, Alt Bar) -->
             <LinearLayout
+                android:id="@+id/grup_ortak_sliderlar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="10dp">
+                android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/dugme_satir_eksi"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="−" />
+                <!-- SLIDER 1: Satır Sayısı (Masaüstü/Çekmece) veya Yükseklik (Alt Bar) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_satir"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:text="@string/izgara_satir_varsayilan" />
 
-                <SeekBar
-                    android:id="@+id/seekbar_satir"
-                    style="@style/Vezir.KalibratorSeekBar"
-                    android:max="9"
-                    android:progress="3" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
 
-                <Button
-                    android:id="@+id/dugme_satir_arti"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="+" />
+                    <Button
+                        android:id="@+id/dugme_satir_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
 
-            </LinearLayout>
+                    <SeekBar
+                        android:id="@+id/seekbar_satir"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="9"
+                        android:progress="3" />
 
-            <!-- SLIDER 2: Sütun Sayısı (Masaüstü/Çekmece) veya Yuva Sayısı (Alt Bar) -->
-            <TextView
-                android:id="@+id/yazi_etiket_sutun"
-                style="@style/Vezir.KalibratorEtiket"
-                android:text="@string/izgara_sutun_varsayilan" />
+                    <Button
+                        android:id="@+id/dugme_satir_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="10dp">
+                </LinearLayout>
 
-                <Button
-                    android:id="@+id/dugme_sutun_eksi"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="−" />
+                <!-- SLIDER 2: Sütun Sayısı (Masaüstü/Çekmece) veya Yuva Sayısı (Alt Bar) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_sutun"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:text="@string/izgara_sutun_varsayilan" />
 
-                <SeekBar
-                    android:id="@+id/seekbar_sutun"
-                    style="@style/Vezir.KalibratorSeekBar"
-                    android:max="9"
-                    android:progress="1" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
 
-                <Button
-                    android:id="@+id/dugme_sutun_arti"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="+" />
+                    <Button
+                        android:id="@+id/dugme_sutun_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
 
-            </LinearLayout>
+                    <SeekBar
+                        android:id="@+id/seekbar_sutun"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="9"
+                        android:progress="1" />
 
-            <!-- SLIDER 3: Simge Büyüklüğü (%50 - %150) - Tüm Sekmelerde Ortak -->
-            <TextView
-                android:id="@+id/yazi_etiket_simge_boyutu"
-                style="@style/Vezir.KalibratorEtiket"
-                android:text="@string/izgara_simge_varsayilan" />
+                    <Button
+                        android:id="@+id/dugme_sutun_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="10dp">
+                </LinearLayout>
 
-                <Button
-                    android:id="@+id/dugme_simge_eksi"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="−" />
+                <!-- SLIDER 3: Simge Büyüklüğü (%50 - %150) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_simge_boyutu"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:text="@string/izgara_simge_varsayilan" />
 
-                <SeekBar
-                    android:id="@+id/seekbar_simge_boyutu"
-                    style="@style/Vezir.KalibratorSeekBar"
-                    android:max="100"
-                    android:progress="50" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
 
-                <Button
-                    android:id="@+id/dugme_simge_arti"
-                    style="@style/Vezir.KalibratorAdimDugme"
-                    android:text="+" />
+                    <Button
+                        android:id="@+id/dugme_simge_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_simge_boyutu"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="100"
+                        android:progress="50" />
+
+                    <Button
+                        android:id="@+id/dugme_simge_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -302,6 +304,155 @@
                     style="@style/Vezir.KalibratorKontrolDugme"
                     android:layout_marginBottom="0dp"
                     android:text="@string/izgara_dock_gorunur" />
+
+            </LinearLayout>
+
+            <!-- GÜVENLİ ALAN (KENAR KIRPMA) KONTROLLERİ -->
+            <LinearLayout
+                android:id="@+id/grup_ek_guvenli_alan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/guvenli_alan_alt_baslik"
+                    android:textColor="@color/renk_yazi_ikincil"
+                    android:textSize="11sp"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 1. ÜST (TOP) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_ust"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/guvenli_ust_varsayilan"
+                    android:textColor="@color/renk_yazi_ana" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+
+                    <Button
+                        android:id="@+id/dugme_ust_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_ust"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="120"
+                        android:progress="0" />
+
+                    <Button
+                        android:id="@+id/dugme_ust_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
+
+                </LinearLayout>
+
+                <!-- 2. ALT (BOTTOM) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_alt"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/guvenli_alt_varsayilan"
+                    android:textColor="@color/renk_yazi_ana" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+
+                    <Button
+                        android:id="@+id/dugme_alt_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_alt"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="120"
+                        android:progress="0" />
+
+                    <Button
+                        android:id="@+id/dugme_alt_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
+
+                </LinearLayout>
+
+                <!-- 3. SOL (LEFT) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_sol"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/guvenli_sol_varsayilan"
+                    android:textColor="@color/renk_yazi_ana" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+
+                    <Button
+                        android:id="@+id/dugme_sol_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_sol"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="100"
+                        android:progress="0" />
+
+                    <Button
+                        android:id="@+id/dugme_sol_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
+
+                </LinearLayout>
+
+                <!-- 4. SAĞ (RIGHT) -->
+                <TextView
+                    android:id="@+id/yazi_etiket_sag"
+                    style="@style/Vezir.KalibratorEtiket"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/guvenli_sag_varsayilan"
+                    android:textColor="@color/renk_yazi_ana" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Button
+                        android:id="@+id/dugme_sag_eksi"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="−" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_sag"
+                        style="@style/Vezir.KalibratorSeekBar"
+                        android:max="100"
+                        android:progress="0" />
+
+                    <Button
+                        android:id="@+id/dugme_sag_arti"
+                        style="@style/Vezir.KalibratorAdimDugme"
+                        android:text="+" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
